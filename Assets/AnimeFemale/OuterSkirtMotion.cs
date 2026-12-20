@@ -229,14 +229,14 @@ internal sealed class OuterSkirtMotion
         // the last segment for the turn over the knees when both thighs rise.
         bool shortSkirt = solver.overTrousers || slot.slotName is "RedcoatSkirt" or "RedcoatDress" or "MeijiSkirt" or "AdmiralSkirt"
             or "JapaneseSailorSkirt" or "JapaneseSailorNavySkirt" or "JapaneseSailorDress" or "RanNanjouSkirt"
-            or "AustrianGeneralSkirt" or "AustrianGeneralDress" or "MeijiMarshalBellDress"
+            or "AustrianGeneralSkirt" or "AustrianGeneralDress" or "USGeneralSkirt" or "MeijiMarshalBellDress"
             or "RussianAdmiralSkirt" or "RussianAdmiralDress" or "QingAdmiralSkirt" or "QingAdmiralDress";
         if (shortSkirt)
             foreach (var chain in solver.chains)
                 foreach (var joint in chain.joints)
                     joint.lapTurn = chain.joints[chain.joints.Length - 2].restPoint.z;
         solver.BuildProbes(data, mesh, drivers);
-        if (shortSkirt || closed || VesperPanelSetup.Kimono(slot.slotName) || VesperPanelSetup.GalleryOutfit(slot.slotName) || slot.slotName is "MeijiMarshalTailcoat" or "MeijiHakama" or "AdmiralDress" or "RussianAdmiralWinterDress" or "QingAdmiralMamian" or "QingAdmiralQipao" or
+        if (shortSkirt || closed || VesperPanelSetup.Kimono(slot.slotName) || VesperPanelSetup.GalleryOutfit(slot.slotName) || slot.slotName is "MeijiMarshalTailcoat" or "MeijiHakama" or "AdmiralDress" or "RussianAdmiralWinterDress" or "USGeneralCoat" or "QingAdmiralMamian" or "QingAdmiralQipao" or
             "GMOutfit" or "ROCFloralOutfit" or "ROCStudentOutfit" or
             "MagicSchoolOutfit" or "EnglandSchoolOutfit" or "FrenchSchoolOutfit" or "ManorMaidOutfit" or
             "SeifukuOutfit" or "AcademyBlazerOutfit" or "WingedValkyrieOutfit" or "KunoichiOutfit" or

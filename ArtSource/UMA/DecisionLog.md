@@ -47,3 +47,7 @@ Keep the UMA example scenes and tagged UMA wardrobe items available in Edit Mode
 Violet Cameo left the lower body uncovered when the skirt lifted in `Death01`. A preset replaces the whole wardrobe, so allowing the `BottomUnderlayer` slot alone cannot preserve what the previous character wore. For Anime Female skirts with bare legs, socks or separate stockings, include a compatible bottom in the preset and its importer. Full tights already cover the hips. Keep the leg meshes and the player's ability to change layers. See the [preset checks](../AnimeFemale/SkirtUnderlayers.md).
 
 The requested color match uses white for white and ivory hosiery, including striped ivory knee socks. Dark socks and bare legs keep black. Set the default in the preset so changing socks manually leaves the player's underlayer choice intact.
+
+## D-012 — Check coverage again under a different hem
+
+The Meiji Marshal's tails cover the seat of the riding breeches. The shorter [US General A tunic](../AnimeFemale/USGeneral.md#fit-and-verification) exposed skin through the same mesh in the rear view. The leg mask targets UDIM1004 while the seat belongs to UDIM1002. Share the slot and keep the extra seat mask on the new breeches recipe. This preserves the fit of the earlier set and restores the body when the trousers come off. Check the rear view while walking and a side view while seated when reusing trousers under a new jacket.

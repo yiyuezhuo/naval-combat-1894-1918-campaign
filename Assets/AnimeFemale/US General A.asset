@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: US General A
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Anime Female
+    Wardrobe:
+    - USGeneralTunic_Wardrobe
+    - USGeneralBreeches_Wardrobe
+    - USGeneralHair_Wardrobe
+    - USGeneralRidingBoots_Wardrobe
+    - USGeneralCap_Wardrobe
+    - USGeneralGloves_Wardrobe
+    Colors:
+    - name: Eyes
+      count: 2
+      channels:
+      - chan: 0
+        mCol: 4284912297
+        aCol: 0
+      shaderParms: []
+    Dna:
+    - Name: eyeStyle
+      val: 6667
+    - Name: mouthClosed
+      val: 10000
+    - Name: mouthWidth
+      val: 2900
+    - Name: armWidth
+      val: 3300
+    - Name: legSeparation
+      val: 1900
+    - Name: lowerWeight
+      val: 2500
+    - Name: lowerMuscle
+      val: 2100
+    - Name: feetSize
+      val: 3800
+    - Name: headSize
+      val: 7000
+    - Name: headWidth
+      val: 5500
+    - Name: chinSize
+      val: 4800
+    - Name: jawWidth
+      val: 5200
+    - Name: lowerFaceTaper
+      val: 6000
+    - Name: shoulderWidth
+      val: 3400
+    - Name: waist
+      val: 3000
+    - Name: legsSize
+      val: 3100
+    - Name: eyeSize
+      val: 4600
+    - Name: eyeAspect
+      val: 4500
+    - Name: eyeTilt
+      val: 5700
+    - Name: eyeSpacing
+      val: 4700
+    - Name: armLength
+      val: 2500
+    - Name: breastSize
+      val: 700
+    - Name: handsSize
+      val: 3600
+    - Name: height
+      val: 4400
+  Icon: {fileID: 2800000, guid: 866fe8aad89fbe242ad54e9caa2cf8f5, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: f417b7c6fc63087408241b6a357056f4, type: 2}
+  - {fileID: 11400000, guid: 315cb062ea77f8d4b8603d0c44ba904b, type: 2}
+  - {fileID: 11400000, guid: 3e01d5e1b07cebf409d79d8ee67f22db, type: 2}
+  - {fileID: 11400000, guid: db59814c1d6c36041ac4a27aaa018aa6, type: 2}
+  - {fileID: 11400000, guid: 4bcfd319f398f0b4784fd049c5e389e4, type: 2}
+  - {fileID: 11400000, guid: d8322bb5b52d7d64e85356b3e40b078e, type: 2}

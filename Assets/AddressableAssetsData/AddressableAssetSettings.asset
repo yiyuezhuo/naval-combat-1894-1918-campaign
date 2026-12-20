@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: 19e0d302d8290814cb2b493f2c82f3d8
   m_currentHash:
     serializedVersion: 2
-    Hash: 03208bd8d4f0fe30b732f3c378facc95
+    Hash: 1bfae351304c86d4d7f9f180300f14c1
   m_ExtractTypeTreeData: 0
   m_DisableWriteTypeTree: 0
   m_OptimizeCatalogSize: 0
@@ -1043,6 +1043,20 @@ MonoBehaviour:
     - MeijiMarshalPonytail_Wardrobe
     - MeijiMarshalBun_Wardrobe
     - MeijiMarshalBob_Wardrobe
+    - USGeneralTunic_Wardrobe
+    - USGeneralJacket_Wardrobe
+    - USGeneralSkirt_Wardrobe
+    - USGeneralCoat_Wardrobe
+    - USGeneralHat_Wardrobe
+    - USGeneralHair_Wardrobe
+    - USGeneralBreeches_Wardrobe
+    - USGeneralRidingBoots_Wardrobe
+    - USGeneralGloves_Wardrobe
+    - USGeneralTights_Wardrobe
+    - USGeneralCape_Wardrobe
+    - USGeneralLaceBoots_Wardrobe
+    - USGeneralFieldBoots_Wardrobe
+    - USGeneralCap_Wardrobe
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: b621af904d31fdd4b8cf6958a197059d, type: 2}

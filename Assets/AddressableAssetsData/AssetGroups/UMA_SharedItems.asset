@@ -147,6 +147,14 @@ MonoBehaviour:
     - UMA_Default
     - underwear_greenPalettes_Recipe
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 02dcc74054958be40bf7f25ca254e7d8
+    m_Address: UMA/SlotDataAsset-USGeneralCap
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralCap_Wardrobe
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 032145f8778d6b045b962160a49fc9cc
     m_Address: UMA/OverlayDataAsset-RussianAdmiralTights_overlay
     m_ReadOnly: 0
@@ -461,6 +469,14 @@ MonoBehaviour:
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0b03fa4389c562c4996422cc9b83d0cb
+    m_Address: UMA/OverlayDataAsset-USGeneralJacket_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralJacket_Wardrobe
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0b1af6bf23457aa469d7e61b9bb1aa77
     m_Address: UMA/SlotDataAsset-JapaneseNavyUniformFemale
     m_ReadOnly: 0
@@ -518,6 +534,14 @@ MonoBehaviour:
     - Beard_Neckbeard_Recipe
     - UMA_Base
     - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0ba2f0c35cb84c948af31a329332185f
+    m_Address: UMA/OverlayDataAsset-USGeneralLaceBoots_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralLaceBoots_Wardrobe
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0c31d1f884c94c545ad9a8a09008b173
     m_Address: UMA/SlotDataAsset-AzureKnightHair
@@ -790,6 +814,22 @@ MonoBehaviour:
     - ChineseNavyUniformFemale_Recipe
     - UMA_Base
     - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 10cf267b23b0db54fa890d128d211624
+    m_Address: UMA/SlotDataAsset-USGeneralCoat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralCoat_Wardrobe
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 115a9c9a0b284c84e837c712192fbd0c
+    m_Address: UMA/OverlayDataAsset-USGeneralRidingBoots_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralRidingBoots_Wardrobe
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 116825e9a361354449cb130a66da9d44
     m_Address: UMA/SlotDataAsset-WhiteBajiMale
@@ -1966,6 +2006,14 @@ MonoBehaviour:
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2ccd173b2f1dedb45a1793171275da02
+    m_Address: UMA/SlotDataAsset-USGeneralTunic
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralTunic_Wardrobe
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2cdf8250b43034042979451759fcd80e
     m_Address: UMA/SlotDataAsset-JapaneseNavyTrousersMale
     m_ReadOnly: 0
@@ -2098,6 +2146,7 @@ MonoBehaviour:
     - RussianAdmiralTights_Wardrobe
     - UMA_Base
     - UMA_Default
+    - USGeneralTights_Wardrobe
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3088a06dbbf4a364ab3c6db40fb74dbc
     m_Address: UMA/SlotDataAsset-ArmyCommandRosMale
@@ -3613,6 +3662,14 @@ MonoBehaviour:
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 52e5116a92bfcb04c8c971103de8f27a
+    m_Address: UMA/OverlayDataAsset-USGeneralSkirt_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralSkirt_Wardrobe
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 530f730ab41b99f4599508143f5a3fa2
     m_Address: UMA/OverlayDataAsset-StarHealerHair_overlay
     m_ReadOnly: 0
@@ -3804,6 +3861,14 @@ MonoBehaviour:
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5782de2c9d574ce45835377b49afc21a
+    m_Address: UMA/SlotDataAsset-USGeneralHair
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralHair_Wardrobe
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 579332db3e665ff42af4aba7f7de5d8d
     m_Address: UMA/SlotDataAsset-CaramelMidCalfBoots
     m_ReadOnly: 0
@@ -3985,6 +4050,14 @@ MonoBehaviour:
     - GalleryC1Hair_Wardrobe
     - UMA_Base
     - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5ac5dc73a58a7a34692aa61bad9c7b54
+    m_Address: UMA/OverlayDataAsset-USGeneralGloves_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralGloves_Wardrobe
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5b28d018f3991aa498e5f18ebb7116ed
     m_Address: UMA/SlotDataAsset-RussianNavyShoesFemale
@@ -4361,6 +4434,14 @@ MonoBehaviour:
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 65ee782bcfcb64246a343c2adafc550d
+    m_Address: UMA/SlotDataAsset-USGeneralJacket
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralJacket_Wardrobe
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 661263759c349ae45b4b1593e37f589c
     m_Address: UMA/SlotDataAsset-SilkSlippers
     m_ReadOnly: 0
@@ -4408,6 +4489,14 @@ MonoBehaviour:
     - JapaneseSailorDress_Wardrobe
     - UMA_Base
     - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 678f4ae0b95ee6c4890ba22e20bbe56e
+    m_Address: UMA/OverlayDataAsset-USGeneralHat_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralHat_Wardrobe
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 67d2e01ac5edadc4592c15139c8e4033
     m_Address: UMA/SlotDataAsset-IvoryHairBows
@@ -4553,6 +4642,14 @@ MonoBehaviour:
     - UMA_Base
     - UMA_Default
     - WharfTrousersFemale_Wardrobe
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6bab1cd5aeb58244eb43b892da38ff87
+    m_Address: UMA/SlotDataAsset-USGeneralSkirt
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralSkirt_Wardrobe
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6bae8a57ca791ea40bba7a8301313b6d
     m_Address: UMA/SlotDataAsset-PeriodInfantryJipijapaFemale
@@ -4767,6 +4864,8 @@ MonoBehaviour:
     - RussianAdmiralTallBoots_Wardrobe
     - UMA_Base
     - UMA_Default
+    - USGeneralFieldBoots_Wardrobe
+    - USGeneralRidingBoots_Wardrobe
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6e929fccaad80f14bb0e5754f854e22a
     m_Address: UMA/OverlayDataAsset-JapaneseNavyTrousers_Overlay
@@ -4816,6 +4915,14 @@ MonoBehaviour:
     - EarlyOverseasInfantryHeadgearMale_Recipe
     - UMA_Base
     - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6fce436d867a10b4cb163f08570838d9
+    m_Address: UMA/SlotDataAsset-USGeneralHat
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralHat_Wardrobe
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 700829e4cda8d5b428224ef2932af8f6
     m_Address: UMA/OverlayDataAsset-underwear_bra_green_bb_underwear_bra_green_mat
@@ -5663,6 +5770,14 @@ MonoBehaviour:
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 83f9d5020c6fcc74982e227ee2794e41
+    m_Address: UMA/OverlayDataAsset-USGeneralTights_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralTights_Wardrobe
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 845b58bd90c31434c92062fb576861c8
     m_Address: UMA/OverlayDataAsset-bb_male_haircut_hair_male_blinn1
     m_ReadOnly: 0
@@ -5671,6 +5786,14 @@ MonoBehaviour:
     - UMA_Default
     - bb_Male_Military_Hair_Recipe
     - bb_male_haircut_Recipe
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 84956d66bb4bfe846a187acff156c1d9
+    m_Address: UMA/OverlayDataAsset-USGeneralFieldBoots_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralFieldBoots_Wardrobe
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 84b2b99c33814a44baf46ad2b8454215
     m_Address: UMA/SlotDataAsset-IceBlueStockings
@@ -6042,6 +6165,14 @@ MonoBehaviour:
     - GiltCirclet_Wardrobe
     - UMA_Base
     - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8c926c6e2e9f63e4b8dd9312bf6ace8a
+    m_Address: UMA/OverlayDataAsset-USGeneralCoat_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralCoat_Wardrobe
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8c99756ae985b4d429937f7e0905cae3
     m_Address: UMA/SlotDataAsset-ChapelClericHair
@@ -7599,6 +7730,14 @@ MonoBehaviour:
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ada0580c44265d44cba6c6a86a48c7a2
+    m_Address: UMA/OverlayDataAsset-USGeneralHair_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralHair_Wardrobe
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ada60cdbf60f26c4b87053d4f648a1de
     m_Address: UMA/SlotDataAsset-sportswear_top_slot
     m_ReadOnly: 0
@@ -8411,6 +8550,7 @@ MonoBehaviour:
     - MeijiMarshalBreeches_Wardrobe
     - UMA_Base
     - UMA_Default
+    - USGeneralBreeches_Wardrobe
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bfe4c339c15bb9849bf6ff650cdeba21
     m_Address: UMA/SlotDataAsset-ChineseNavyUniformMale
@@ -8733,6 +8873,14 @@ MonoBehaviour:
     - UMA_Base
     - UMA_Default
     - WarmIvoryStockings_Wardrobe
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c71cfc48af95a054eb0a83de3ed3eed8
+    m_Address: UMA/OverlayDataAsset-USGeneralTunic_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralTunic_Wardrobe
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c792a4f114589c04fb19f2d447dd68c2
     m_Address: UMA/OverlayDataAsset-MontojoBeardRoots_Overlay
@@ -9156,6 +9304,14 @@ MonoBehaviour:
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d1694e439af45ea4db5cd7b860beccef
+    m_Address: UMA/OverlayDataAsset-USGeneralCap_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralCap_Wardrobe
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d16cac4b65bcb5a4da420c584ad6006f
     m_Address: UMA/SlotDataAsset-BraidedQueueAnime
     m_ReadOnly: 0
@@ -9330,6 +9486,7 @@ MonoBehaviour:
     - AdmiralCape_Wardrobe
     - UMA_Base
     - UMA_Default
+    - USGeneralCape_Wardrobe
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d50eb849fb4c7fc48b691a3a75fa7627
     m_Address: UMA/OverlayDataAsset-WeylerCommandCloth_Overlay
@@ -9432,6 +9589,14 @@ MonoBehaviour:
     - CrimsonBandedThighHighs_Wardrobe
     - UMA_Base
     - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d64d86ab38248aa4e948237007153579
+    m_Address: UMA/SlotDataAsset-USGeneralLaceBoots
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralLaceBoots_Wardrobe
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d67701252b9202046a2280bb75016cd9
     m_Address: UMA/SlotDataAsset-Eyebrows_Arched_slot
@@ -10539,6 +10704,7 @@ MonoBehaviour:
     - AdmiralGloves_Wardrobe
     - UMA_Base
     - UMA_Default
+    - USGeneralGloves_Wardrobe
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ee7b9733c62265d4582768c74dd1517b
     m_Address: UMA/SlotDataAsset-Eyebrows_Average_slot
@@ -10556,6 +10722,14 @@ MonoBehaviour:
     - UMA_Base
     - UMA_Default
     - WhiteRibbonPair_Wardrobe
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eeac9980a01125248a6da9beb407c70d
+    m_Address: UMA/OverlayDataAsset-USGeneralCape_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralCape_Wardrobe
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: eeae12efd3d144444b173dde9c6965c7
     m_Address: UMA/OverlayDataAsset-PearlComb_overlay
@@ -10712,6 +10886,14 @@ MonoBehaviour:
     - AustroHungarianNavyPeakedCapMale_Recipe
     - UMA_Base
     - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f2094f14f91db844bafc568221fc1cd9
+    m_Address: UMA/OverlayDataAsset-USGeneralBreeches_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - UMA_Base
+    - UMA_Default
+    - USGeneralBreeches_Wardrobe
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f2a3816e71da1684c837458e1806e80c
     m_Address: UMA/OverlayDataAsset-RussianFieldCloth_Overlay

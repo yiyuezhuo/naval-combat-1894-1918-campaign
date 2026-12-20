@@ -218,7 +218,7 @@ def gloves():
     save(g, "AdmiralGloves", atlas)
 
 
-def ponytail():
+def swept_hair():
     h = PeriodHair()
     h.shell()
     # Tuck the lower edge behind the ears and taper the nape into the tie.
@@ -271,6 +271,11 @@ def ponytail():
                 normal=(s, 0.3, 0),
                 thickness=0.57,
             )
+    return h
+
+
+def ponytail():
+    h = swept_hair()
     for j in range(14):
         a = tau * j / 14
         x, y = sin(a), cos(a)

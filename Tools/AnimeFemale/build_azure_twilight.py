@@ -29,7 +29,6 @@ from build_four_heroes import leg_ring, tree
 A = np.array
 sin, cos, pi = np.sin, np.cos, np.pi
 tau = 2 * pi
-ROWS = json.loads(Path(__file__).with_name("azure_twilight.json").read_text())
 
 
 def shirt(a, z, pad=0):
@@ -659,7 +658,7 @@ def beret(key, tex):
 if __name__ == "__main__":
     for name in ("ForeheadBob", "ShionaLongHair"):
         bpy.data.objects.remove(bpy.data.objects[name], do_unlink=True)
-    for row in ROWS:
+    for row in json.loads(Path(__file__).with_name("azure_twilight.json").read_text()):
         key = row["key"]
         reader = key == "GalleryAzureReader"
         tex = ASSETS / (key + "Fabric.png")

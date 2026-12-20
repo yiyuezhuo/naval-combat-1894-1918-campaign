@@ -311,6 +311,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6d1c5c976564ae24ab56b90fd93f33fb, type: 2}
   - {fileID: 11400000, guid: 550f6089ff053224788720b08ccdfd1b, type: 2}
   - {fileID: 11400000, guid: 7e943588627d327498725f013ed2befb, type: 2}
+  - {fileID: 11400000, guid: 8e153ad557a25be4e80aabb674965822, type: 2}
+  - {fileID: 11400000, guid: cb8ad523f47bbae47816e9715aefe04d, type: 2}
+  - {fileID: 11400000, guid: 6c0a59e3565ea5043a5113d6e04447f0, type: 2}
   presetGuids: []
   nonHistoricalRecipes: []
 --- !u!114 &882775717

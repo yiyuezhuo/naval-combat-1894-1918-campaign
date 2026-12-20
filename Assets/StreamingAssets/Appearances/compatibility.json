@@ -128,6 +128,7 @@
                 "SpanishSailorJumperFemale_Recipe",
                 "SpanishSailorJumperMale_Recipe",
                 "sportswear_sweater_granit_Recipe",
+                "USGeneralTunic_Wardrobe",
                 "USNavyServiceCoatFemale_Recipe",
                 "USNavyServiceCoatMale_Recipe"
             ]
@@ -172,7 +173,8 @@
                 "QingAdmiralTunic_Wardrobe",
                 "RedcoatTunic_Wardrobe",
                 "RedcoatTunicLong_Wardrobe",
-                "RussianAdmiralTunic_Wardrobe"
+                "RussianAdmiralTunic_Wardrobe",
+                "USGeneralJacket_Wardrobe"
             ]
         },
         {
@@ -184,7 +186,8 @@
                 "MeijiSummerSkirt_Wardrobe",
                 "QingAdmiralSkirt_Wardrobe",
                 "RedcoatSkirt_Wardrobe",
-                "RussianAdmiralSkirt_Wardrobe"
+                "RussianAdmiralSkirt_Wardrobe",
+                "USGeneralSkirt_Wardrobe"
             ]
         },
         {
