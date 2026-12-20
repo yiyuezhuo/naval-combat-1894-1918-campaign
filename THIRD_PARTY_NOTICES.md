@@ -16,7 +16,7 @@ These files retain their own terms and credits. Any license adopted for the proj
 | Naval software components | [Markdig](Assets/NavalCombat/Plugins/Markdig.LICENSE.txt) and [Markdown renderer](Assets/NavalCombat/Plugins/MarkdownRenderer.LICENSE.txt). Verify the redistribution terms and notices for GeographicLib.dll and SunCalcSharp.dll in [Plugins](Assets/NavalCombat/Plugins). |
 | Quaternius animation assets | [Bundled CC0 notice](Assets/CharacterAnimations/License.txt). Mixamo files are separate. |
 | Noto fonts | [SIL Open Font License](Assets/StreamingAssets/NavalCombat/Credits/noto-fonts-OFL.txt) |
-| Music and sound | [Music catalog](Assets/StreamingAssets/Music/catalog.json), [music credits](Assets/StreamingAssets/NavalCombat/Credits/music.json) and [sound effects](Assets/StreamingAssets/NavalCombat/Credits/sound-effects.json) |
+| Music and sound | [Music catalog](Assets/StreamingAssets/Music/catalog.json), [music credits](Assets/StreamingAssets/NavalCombat/Credits/music.json), [naval effects](Assets/StreamingAssets/NavalCombat/Credits/sound-effects.json) and [campaign effects](Assets/StreamingAssets/NavalCombat/Credits/Campaign3Audio.json) |
 | Flags and geography | [Campaign flags](Assets/StreamingAssets/NavalCombat/Credits/Campaign3Flags.json) and [Natural Earth coastline records](Assets/StreamingAssets/NavalCombat/Coastlines) |
 
 Review the provenance of retained character components, packed textures, source artwork, photographs and other bundled content before distribution. The wardrobe labels record selection decisions and do not establish rights to source material.

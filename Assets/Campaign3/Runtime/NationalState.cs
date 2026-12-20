@@ -348,6 +348,8 @@ namespace Campaign3
     [Serializable]
     internal sealed partial class NationalState
     {
+        internal event Action<int, int> WarDeclared, LandingStarted;
+
         public const int MinNationCount = 2;
         public const int CurrentVersion = 14;
         public static readonly int[] ClockRates = { 1, 3, 12, 24 };

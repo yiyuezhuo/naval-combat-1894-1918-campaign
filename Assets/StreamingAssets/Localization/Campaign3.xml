@@ -108,6 +108,9 @@
   <text en="Campaign saved." zh-CN="已保存战役。" zh-TW="已儲存戰役。" ja-JP="保存しました。" />
   <text en="Could not save campaign: " zh-CN="保存战役失败：" zh-TW="儲存戰役失敗：" ja-JP="保存失敗：" />
   <text en="Settings" zh-CN="设置" zh-TW="設定" ja-JP="設定" />
+  <text en="Music volume" zh-CN="音乐音量" zh-TW="音樂音量" ja-JP="音楽音量" />
+  <text en="Effects volume" zh-CN="音效音量" zh-TW="音效音量" ja-JP="効果音量" />
+  <text en="Next track" zh-CN="下一首" zh-TW="下一首" ja-JP="次の曲" />
   <text en="Return to game" zh-CN="返回游戏" zh-TW="返回遊戲" ja-JP="ゲームに戻る" />
   <text en="Return to campaign start" zh-CN="返回战役开始界面" zh-TW="返回戰役開始畫面" ja-JP="キャンペーン開始画面へ" />
   <text en="Return to campaign start?" zh-CN="返回战役开始界面？" zh-TW="返回戰役開始畫面？" ja-JP="キャンペーン開始画面に戻りますか？" />

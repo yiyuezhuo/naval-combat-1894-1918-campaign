@@ -35,6 +35,7 @@ namespace Campaign3
                         ExpandDivision(division);
                 }
                 selectedUnitIds.UnionWith(ships.Select(h => h.Id));
+                sound.Play(CampaignCue.SelectNavy);
                 selectionAnchor = ships[0].Id;
                 unitId = ships[^1].Id;
             }
@@ -505,6 +506,7 @@ namespace Campaign3
                 return;
             }
             SelectPort(world.Ports[corps.Port], focus, "Army");
+            sound.Play(CampaignCue.SelectArmy);
             collapsedForces.Remove(corps.Id);
             ShowUnits(new[] { corps.Id });
         }
@@ -651,6 +653,7 @@ namespace Campaign3
                 else expanded.Add(id);
             }
             unitId = selectedUnitIds.Contains(id) ? id : selectedUnitIds.Count > 0 ? selectedUnitIds.Last() : -1;
+            if (selectedUnitIds.Contains(id)) sound.Play(tab == "Army" ? CampaignCue.SelectArmy : CampaignCue.SelectNavy);
             Refresh();
         }
 
@@ -762,6 +765,7 @@ namespace Campaign3
                 return;
             }
             SelectPort(world.Ports[fleet.Port], focus, "Fleet");
+            sound.Play(CampaignCue.SelectNavy);
             unitId = fleet.Id;
             expanded.Add(fleet.Id);
             RefreshFormation();
@@ -773,6 +777,7 @@ namespace Campaign3
             ClearUnitSelection();
             selected = world.Ports[trip.Destination];
             tab = trip.Army || trip.SingleRegiment ? "Army" : "Fleet";
+            sound.Play(tab == "Army" ? CampaignCue.SelectArmy : CampaignCue.SelectNavy);
             unitId = trip.Unit;
             if (focus) atlas.FocusPosition(trip.Position);
             Refresh();
@@ -842,6 +847,7 @@ namespace Campaign3
                     }
                     ClearUnitSelection();
                     selected = port;
+                    sound.Play(CampaignCue.MoveOrder);
                     Toast(L("Moving to ") + port.DisplayName);
                 }
                 if (trip.Retreat) Toast(L("Retreating units cannot change course."));
@@ -871,6 +877,7 @@ namespace Campaign3
                 if (reasons.Count > 3) message += $"\n… +{reasons.Count - 3}";
             }
             if (message.Length > 0) Toast(message);
+            if (movedId >= 0) sound.Play(CampaignCue.MoveOrder);
             if (movedId >= 0 && !invasion)
             {
                 ClearUnitSelection();

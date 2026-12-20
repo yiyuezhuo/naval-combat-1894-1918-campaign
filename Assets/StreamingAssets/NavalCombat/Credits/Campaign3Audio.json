@@ -1,0 +1,87 @@
+{
+  "description": "Campaign sound effects. Original synthesized knocks, low drums and telegraph pulses mixed with the sources listed below. Samples were trimmed, filtered, pitched and mixed with fades and short room reflections. Stereo 48 kHz PCM.",
+  "sample_license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sources": {
+    "v": {
+      "author": "Versilian Studios (VSCO 2 Community Edition, horn and snare)",
+      "source": "https://versilian-studios.com/vsco-community/"
+    },
+    "bell": {
+      "author": "Sojan",
+      "source": "https://freesound.org/people/Sojan/sounds/353233/"
+    },
+    "stamp": {
+      "author": "I.fekry",
+      "source": "https://freesound.org/people/I.fekry/sounds/470710/"
+    },
+    "pen": {
+      "author": "odilonmarcenaro",
+      "source": "https://freesound.org/people/odilonmarcenaro/sounds/615052/"
+    },
+    "lever": {
+      "author": "A_Kuha",
+      "source": "https://freesound.org/people/A_Kuha/sounds/676412/"
+    },
+    "gun": {
+      "author": "kyles",
+      "source": "https://freesound.org/people/kyles/sounds/450854/"
+    },
+    "boots": {
+      "author": "dlanders",
+      "source": "https://freesound.org/people/dlanders/sounds/508410/"
+    },
+    "water": {
+      "author": "Fission9",
+      "source": "https://freesound.org/people/Fission9/sounds/583348/"
+    },
+    "fx6": {
+      "author": "craigsmith",
+      "source": "https://freesound.org/people/craigsmith/sounds/675605/"
+    }
+  },
+  "effects": {
+    "Button.wav": [],
+    "SelectNavy.wav": [
+      "lever",
+      "bell"
+    ],
+    "SelectArmy.wav": [
+      "boots"
+    ],
+    "MoveOrder.wav": [
+      "pen"
+    ],
+    "LandBattle.wav": [
+      "v",
+      "gun"
+    ],
+    "DeclareWar.wav": [
+      "stamp",
+      "v"
+    ],
+    "WarDeclared.wav": [
+      "bell",
+      "v"
+    ],
+    "Landing.wav": [
+      "water",
+      "boots"
+    ],
+    "EnemyLanding.wav": [
+      "water",
+      "boots",
+      "bell"
+    ],
+    "NavalBattle.wav": [
+      "bell",
+      "fx6"
+    ],
+    "LandVictory.wav": [
+      "v"
+    ],
+    "LandDefeat.wav": [
+      "v"
+    ]
+  }
+}

@@ -23,6 +23,7 @@ namespace Campaign3
 #endif
         readonly CancellationTokenSource lifetime = new();
         NationalState world;
+        CampaignAudio sound;
         Catalog catalog;
         WorldSeaChart chart;
         CampaignAtlas atlas;
@@ -70,6 +71,7 @@ namespace Campaign3
         async void Start()
         {
             NavalHostServices.InitializeLanguage();
+            sound = gameObject.AddComponent<CampaignAudio>();
             PortraitPreferences.Changed += RefreshPortraits;
             root = GetComponent<UIDocument>().rootVisualElement;
             GameUiTheme.AttachDropdowns(root);
@@ -152,11 +154,15 @@ namespace Campaign3
             DateTime start = new(1894, 1, 1);
             Text(form, L("Starting date"), "section-title");
             var bar = Row(form);
-            var previousYear = new Button { text="«", tooltip=L("Previous year") };bar.Add(previousYear);
-            var previousMonth = new Button { text="‹", tooltip=L("Previous month") };bar.Add(previousMonth);
+            var previousYear = Button(bar, "«", null);
+            previousYear.tooltip = L("Previous year");
+            var previousMonth = Button(bar, "‹", null);
+            previousMonth.tooltip = L("Previous month");
             var title = Text(bar, "", "calendar-title");
-            var nextMonth = new Button { text="›", tooltip=L("Next month") };bar.Add(nextMonth);
-            var nextYear = new Button { text="»", tooltip=L("Next year") };bar.Add(nextYear);
+            var nextMonth = Button(bar, "›", null);
+            nextMonth.tooltip = L("Next month");
+            var nextYear = Button(bar, "»", null);
+            nextYear.tooltip = L("Next year");
             var calendar = new VisualElement();
             form.Add(calendar);
             previousYear.clicked+=()=>SetDate(start.AddYears(-1));
@@ -431,6 +437,7 @@ namespace Campaign3
 
         void Begin()
         {
+            sound.Bind(world);
             CloseForecast();
             campaignResultShown = false;
             world.InviteCouncilToday();
@@ -549,7 +556,8 @@ namespace Campaign3
             icons.Attach(ships, "ship-profile");
             void AddLayer(string icon, string label, Action toggle, Func<bool> visible)
             {
-                var button = new Button { tooltip = (visible() ? L("Hide ") : L("Show ")) + label };
+                var button = Button(bar, "", null);
+                button.tooltip = (visible() ? L("Hide ") : L("Show ")) + label;
                 button.EnableInClassList("command-selected", visible());
                 button.clicked += () =>
                 {
@@ -557,7 +565,6 @@ namespace Campaign3
                     button.EnableInClassList("command-selected", visible());
                     button.tooltip = (visible() ? L("Hide ") : L("Show ")) + label;
                 };
-                bar.Add(button);
                 icons.Attach(button, icon);
             }
             AddLayer("port-regions", L("sea regions by sailing time"), atlas.ToggleRegions, () =>
@@ -880,9 +887,10 @@ namespace Campaign3
         void Act(VisualElement parent, string label, Action operation) =>
             Button(parent, label, () => Change(operation));
 
-        static Button Button(VisualElement parent, string label, Action action)
+        Button Button(VisualElement parent, string label, Action action)
         {
             var b = new Button(action) { text = label };
+            b.clicked += sound.Click;
             parent.Add(b);
             return b;
         }

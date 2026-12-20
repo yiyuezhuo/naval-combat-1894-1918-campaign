@@ -376,6 +376,7 @@ namespace Campaign3
                             ClearEndedBombardment(p);
                             foreach (var g in landing.Garrisons) ApplyBombardment(g, p.BombardmentExposure);
                             Landings.Add(landing);
+                            LandingStarted?.Invoke(c.Country, p.Owner);
                             if (p.Owner == Player)
                                 Notify("Enemy landing", F($"{Nations[c.Country].DisplayName} is landing troops at {p.DisplayName}."));
                         }

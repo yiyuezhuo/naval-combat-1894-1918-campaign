@@ -108,14 +108,13 @@ namespace Campaign3
             {
                 if (i == rows.childCount)
                 {
-                    var row = new Button();
+                    var row = Button(shipyardQueue, "", null);
                     row.clicked += () => ShowWork(row.userData);
                     row.AddToClassList("campaign-summary-row");
                     row.Add(SummaryIcon(jobs[i].Icon));
                     Text(row, "", "sidebar-name");
                     Text(row, "", "sidebar-value");
                     icons.AttachTooltip(row,alignRight:true);
-                    shipyardQueue.Add(row);
                 }
                 var job = jobs[i];
                 var entry = rows[i];

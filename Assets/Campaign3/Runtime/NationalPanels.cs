@@ -616,6 +616,7 @@ namespace Campaign3
 
         void BattleDialog(Encounter e)
         {
+            sound.Play(CampaignCue.NavalBattle);
             var panel = OpenDialog(e.ActionName, dismissible: false);
             modal.userData = e;
             if (e.Type == ActionType.TorpedoRaid)
@@ -662,6 +663,8 @@ namespace Campaign3
             var player = notice.LandSides.Find(s => s.Country == world.Player);
             if (player != null)
             {
+                if (player.Outcome != 0)
+                    sound.Play(player.Outcome > 0 ? CampaignCue.LandVictory : CampaignCue.LandDefeat);
                 string result = player.Outcome == 0 ? "No decision" : player.Outcome > 0 ? "Victory" : "Defeat";
                 BattleVerdict(panel, L(result), player.Outcome);
             }

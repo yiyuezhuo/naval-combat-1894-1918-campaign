@@ -1,0 +1,44 @@
+{
+  "tracks": [
+    {
+      "file": "albinoni-op9-no2-adagio.mp3",
+      "gain_db": -1.9
+    },
+    {
+      "file": "bach-air.mp3",
+      "gain_db": -17.7
+    },
+    {
+      "file": "berlioz-marche-hongroise.ogg",
+      "gain_db": -13.1
+    },
+    {
+      "file": "bach-badinerie.ogg",
+      "gain_db": 0.0
+    },
+    {
+      "file": "grieg-morning.ogg",
+      "gain_db": -10.5
+    },
+    {
+      "file": "grieg-mountain-king.ogg",
+      "gain_db": -17.1
+    },
+    {
+      "file": "mussorgsky-great-gate-of-kiev.ogg",
+      "gain_db": -18.2
+    },
+    {
+      "file": "tchaikovsky-1812.ogg",
+      "gain_db": -15.2
+    },
+    {
+      "file": "elgar-pomp-no1.mp3",
+      "gain_db": -7.7
+    },
+    {
+      "file": "strauss-kaiserwalzer.ogg",
+      "gain_db": -10.9
+    }
+  ]
+}

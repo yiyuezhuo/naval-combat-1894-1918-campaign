@@ -85,6 +85,7 @@ namespace Campaign3
             var message = F($"{Nations[a].DisplayName} declared war on {Nations[b].DisplayName}");
             if (b == Player) Notify("War declared on your country", message);
             else Log(message);
+            WarDeclared?.Invoke(a, b);
             CallPartners(war);
             return true;
         }

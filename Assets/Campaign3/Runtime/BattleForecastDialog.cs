@@ -150,6 +150,7 @@ namespace Campaign3
         void ShowBattleForecast(ChartPort port, Landing landing)
         {
             if (modal != null || Blocked || world.Player < 0) return;
+            bool opening = forecastPanel == null || forecastPort != port || forecastLanding != landing;
             CloseForecast();
             forecastPort = port;
             forecastLanding = landing;
@@ -180,6 +181,8 @@ namespace Campaign3
             forecastScroll.AddToClassList("option-list");
             forecastPanel.Add(forecastScroll);
             RefreshForecast();
+            if (opening && forecastPanel != null)
+                sound.Play(landing == null ? CampaignCue.NavalBattle : CampaignCue.LandBattle);
         }
 
         static void EnableForecastDrag(VisualElement window, VisualElement header)

@@ -99,6 +99,13 @@ namespace Campaign3
                 Array.IndexOf(NavalText.Cultures, NavalText.Instance.Culture)) { name = "settingsLanguage" };
             settings.Add(language);
             language.RegisterValueChangedCallback(_ => ChangeCampaignLanguage(NavalText.Cultures[language.index]));
+            var music = new Slider(L("Music volume"), 0, 1) { name = "campaignMusicVolume", value = sound.MusicVolume };
+            music.RegisterValueChangedCallback(e => sound.MusicVolume = e.newValue);
+            settings.Add(music);
+            var effects = new Slider(L("Effects volume"), 0, 1) { name = "campaignEffectsVolume", value = sound.EffectsVolume };
+            effects.RegisterValueChangedCallback(e => sound.EffectsVolume = e.newValue);
+            settings.Add(effects);
+            Button(settings, L("Next track"), sound.Skip).name = "campaignNextTrack";
             settings.Add(NavalPaintPreferences.CreateField());
             var rules = NavalGame.LeaderRulesField(L("Naval leader rules"), NavalGame.PreferredLeaderRules(true));
             settings.Add(rules);
