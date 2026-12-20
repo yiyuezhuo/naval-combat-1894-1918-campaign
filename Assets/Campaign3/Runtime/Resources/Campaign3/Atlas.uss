@@ -337,7 +337,7 @@
 .fleet-header Button.battle-icon-button { width:34px; height:30px; padding:3px; flex-shrink:0; }
 .fleet-header .battle-icon { width:20px; height:20px; }
 .fleet-tools { padding:6px 0; border-bottom-width:1px; border-bottom-color:var(--ui-border); }
-.fleet-tools #fleet-SplitFleet { margin-right:12px; }
+.fleet-tools #fleet-SplitFleet, .fleet-tools #army-SplitForce { margin-right:12px; }
 .fleet-tools #fleet-Scrap, .fleet-tools #army-Disband { margin-left:auto; }
 .fleet-tools #fleet-Scrap .battle-icon, .fleet-tools #army-Disband .battle-icon { --unity-image-tint-color:var(--ui-danger); }
 .invasion-order { flex-shrink:0; padding:5px 0; border-bottom-width:1px; border-bottom-color:var(--ui-border); }

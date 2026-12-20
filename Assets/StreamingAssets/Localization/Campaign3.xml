@@ -268,6 +268,7 @@
   <text en="Cancel preparation" zh-CN="取消准备" zh-TW="取消準備" ja-JP="準備を中止" />
   <text en="Unassigned regiments · {0}" zh-CN="未编组的团 · {0}" zh-TW="未編組的團 · {0}" ja-JP="未所属の連隊 · {0}" />
   <text en="Create marine force" zh-CN="组建陆战队" zh-TW="組建陸戰隊" ja-JP="陸戦隊を新編" />
+  <text en="Split marine force" zh-CN="拆分陆战队" zh-TW="拆分陸戰隊" ja-JP="陸戦隊を分割" />
   <text en="Choose an available marine force in the same port." zh-CN="请选择同一港口内可以改编的陆战队。" zh-TW="請選擇同一港口內可以改編的陸戰隊。" ja-JP="同じ港で再編可能な陸戦隊を選択してください。" />
   <text en="Some units could not join. Check their port and combat status." zh-CN="部分单位未能编入。请检查所在港口和交战状态。" zh-TW="部分單位未能編入。請檢查所在港口和交戰狀態。" ja-JP="一部の部隊を編入できません。所在港と交戦状況を確認してください。" />
   <text en="Some units could not carry out the order." zh-CN="部分单位无法执行此命令。" zh-TW="部分單位無法執行此命令。" ja-JP="一部の部隊が命令を実行できませんでした。" />
@@ -923,6 +924,9 @@
   <text en="Port garrison" zh-CN="港口守军" zh-TW="港口守軍" ja-JP="港湾守備隊" />
   <text en="Port garrison {0}" zh-CN="港口守军第{0}团" zh-TW="港口守軍第{0}團" ja-JP="港湾守備隊第{0}連隊" />
   <text en="Edit appearance" zh-CN="编辑形象" zh-TW="編輯形象" ja-JP="容姿を編集" />
+  <text en="Choose a portrait" zh-CN="选择人物照片" zh-TW="選擇人物照片" ja-JP="人物の写真を選択" />
+  <text en="Could not open the file picker." zh-CN="无法打开文件选择器。" zh-TW="無法開啟檔案選擇器。" ja-JP="ファイル選択画面を開けませんでした。" />
+  <text en="Could not read the portrait. Choose a PNG or JPEG image." zh-CN="无法读取照片，请选择 PNG 或 JPEG 图片。" zh-TW="無法讀取照片，請選擇 PNG 或 JPEG 圖片。" ja-JP="写真を読み込めませんでした。PNG または JPEG 画像を選択してください。" />
   <text en="Out of service" zh-CN="已退出服役" zh-TW="已退出服役" ja-JP="除籍" />
   <text en="Crew" zh-CN="舰员" zh-TW="艦員" ja-JP="乗組員" />
   <text en="Day {0} · Sea control needs 75% at both ports" zh-CN="第 {0} 天 · 出发港和目标港均需 75% 制海权" zh-TW="第 {0} 天 · 出發港和目標港均需 75% 制海權" ja-JP="{0} 日目 · 両港で制海権 75% が必要" />

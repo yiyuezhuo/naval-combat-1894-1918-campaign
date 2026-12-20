@@ -53,7 +53,7 @@ namespace Campaign3
         internal static NationalState DeserializeSave(string json)
         {
             var state = JsonUtility.FromJson<NationalState>(json);
-            if (state == null || (state.Version < 9 || state.Version > CurrentVersion) || state.Player < 0 || state.Ports.Count == 0)
+            if (state == null || state.Version != CurrentVersion || state.Player < 0 || state.Ports.Count == 0)
                 throw new InvalidDataException(L("Unsupported campaign save."));
             if (!ClockRates.Contains(state.ClockRate))
                 state.ClockRate = 1;
@@ -142,7 +142,7 @@ namespace Campaign3
                     return null;
                 if (!leaders.TryGetValue(o.Id, out var l))
                 {
-                    l = Library.Export(o);
+                    l = o.Export();
                     leaders.Add(o.Id, l);
                     game.leaders.Add(l);
                 }

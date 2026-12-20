@@ -151,17 +151,18 @@ public sealed class NavalLeaderPortraitCache : MonoBehaviour
         cardModels.Clear();
     }
 
-    public Entry Get(PictureReference reference)
+    public Entry Get(PictureReference reference,bool reload=false)
     {
         string path=reference.path.Replace('\\','/');
         string key=$"{reference.isBuiltin}|{path}";
-        if(entries.TryGetValue(key,out var entry))return entry;
-        entry=new Entry();entries.Add(key,entry);
-        StartCoroutine(Load(path,reference.isBuiltin,entry));
+        if(entries.TryGetValue(key,out var previous) && (!reload || !previous.Finished))return previous;
+        var entry=new Entry();
+        if(previous==null)entries.Add(key,entry);
+        StartCoroutine(Load(path,reference.isBuiltin,entry,previous));
         return entry;
     }
 
-    IEnumerator Load(string path,bool builtin,Entry entry)
+    IEnumerator Load(string path,bool builtin,Entry entry,Entry previous)
     {
         string uri;
         try
@@ -175,6 +176,12 @@ public sealed class NavalLeaderPortraitCache : MonoBehaviour
             requests.Add(request);
             yield return request.SendWebRequest();
             if(request.result==UnityWebRequest.Result.Success)entry.Texture=DownloadHandlerTexture.GetContent(request);
+            // A reselected file may have changed on disk. Keep the old photo if decoding fails.
+            if(previous!=null && entry.Texture!=null)
+            {
+                if(previous.Texture!=null)Destroy(previous.Texture);
+                previous.Texture=entry.Texture;
+            }
             entry.Finished=true;
             requests.Remove(request);
         }

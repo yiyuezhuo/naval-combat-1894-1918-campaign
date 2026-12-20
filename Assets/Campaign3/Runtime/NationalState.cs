@@ -145,14 +145,33 @@ namespace Campaign3
             Country,
             Seat,
             Captor = -1;
-        public string TemplateId, Name,
-            Appearance;
+        public GlobalString Names;
+        public string Name => Names.GetShortName();
+        public PictureReference Portrait;
+        public List<LeaderTrait> Traits;
+        public string Appearance;
         public Duty Duty;
         public const int SkillCount = (int)Skill.Political + 1;
         public int[] Levels = new int[SkillCount];
         public double[] Experience = new double[SkillCount];
         public double Seniority;
         public List<string> History = new();
+
+        public Leader Export() => new()
+        {
+            objectId = "wc3-person-" + Id,
+            name = Names.Clone(),
+            portraitReference = Portrait.Clone(),
+            traits = new List<LeaderTrait>(Traits),
+            umaAppearance = Appearance,
+            navalTactical = (LeaderSkillLevel)(Levels[(int)Skill.NavalTactical] + 1),
+            navalOperational = (LeaderSkillLevel)(Levels[(int)Skill.NavalOperational] + 1),
+            navalStrategic = (LeaderSkillLevel)(Levels[(int)Skill.NavalStrategic] + 1),
+            landTactical = (LeaderSkillLevel)(Levels[(int)Skill.LandTactical] + 1),
+            landOperational = (LeaderSkillLevel)(Levels[(int)Skill.LandOperational] + 1),
+            landStrategic = (LeaderSkillLevel)(Levels[(int)Skill.LandStrategic] + 1),
+            political = (LeaderSkillLevel)(Levels[(int)Skill.Political] + 1),
+        };
 
         public void Earn(Skill skill, double amount)
         {
@@ -319,30 +338,6 @@ namespace Campaign3
                     Designs.Add(design);
             }
         }
-
-        public Leader Export(Officer o)
-        {
-            var source = Template(o.TemplateId);
-            return new Leader
-            {
-                objectId = "wc3-person-" + o.Id,
-                name = source?.name.Clone() ?? new GlobalString { english = o.Name },
-                portraitReference = new PictureReference
-                {
-                    path = source?.portraitReference?.path,
-                    isBuiltin = source?.portraitReference?.isBuiltin ?? false,
-                },
-                umaAppearance = o.Appearance,
-                traits = source == null ? new List<LeaderTrait>() : new List<LeaderTrait>(source.traits),
-                navalTactical = (LeaderSkillLevel)(o.Levels[0] + 1),
-                navalOperational = (LeaderSkillLevel)(o.Levels[1] + 1),
-                navalStrategic = (LeaderSkillLevel)(o.Levels[2] + 1),
-                landTactical = (LeaderSkillLevel)(o.Levels[3] + 1),
-                landOperational = (LeaderSkillLevel)(o.Levels[4] + 1),
-                landStrategic = (LeaderSkillLevel)(o.Levels[5] + 1),
-                political = (LeaderSkillLevel)(o.Levels[(int)Skill.Political] + 1),
-            };
-        }
     }
 
     [Serializable]
@@ -351,7 +346,7 @@ namespace Campaign3
         internal event Action<int, int> WarDeclared, LandingStarted;
 
         public const int MinNationCount = 2;
-        public const int CurrentVersion = 14;
+        public const int CurrentVersion = 15;
         public static readonly int[] ClockRates = { 1, 3, 12, 24 };
         public int ClockRate = 1;
         public const double StartingIncomeMultiplier = 2.5;
@@ -540,17 +535,6 @@ namespace Campaign3
                 foreach (var d in Divisions)
                     d.Fleet = -1;
                 AssemblePortFleets(true);
-            }
-            if (Version < 4)
-            {
-                foreach (var officer in People)
-                {
-                    Array.Resize(ref officer.Levels, Officer.SkillCount);
-                    Array.Resize(ref officer.Experience, Officer.SkillCount);
-                    var rank = library.Template(officer.TemplateId)?.political ?? LeaderSkillLevel.Unknown;
-                    officer.Levels[(int)Skill.Political] = rank == LeaderSkillLevel.Unknown
-                        ? (int)LeaderSkillLevel.Average - 1 : (int)rank - 1;
-                }
             }
             if (Version < 5)
                 ResettleDisplacedOfficers();
@@ -967,8 +951,9 @@ namespace Campaign3
             {
                 Id = ++Serial,
                 Country = nation,
-                TemplateId = leader?.objectId,
-                Name = leader?.name.GetShortName() ?? VolunteerName(),
+                Names = leader?.name.Clone() ?? new GlobalString { english = VolunteerName() },
+                Portrait = leader?.portraitReference?.Clone() ?? new PictureReference(),
+                Traits = leader == null ? new() : new(leader.traits),
                 Appearance = PreferAppearance && !string.IsNullOrWhiteSpace(leader?.umaAppearance)
                     ? leader.umaAppearance : appearance(NextInt(int.MaxValue)),
             };

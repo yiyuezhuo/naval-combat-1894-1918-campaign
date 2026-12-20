@@ -1,7 +1,9 @@
 using static Campaign3.CampaignText;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using CoreUtils;
 using NavalCombat.Unity;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -126,7 +128,7 @@ namespace Campaign3
             view.RegisterCallback<DetachFromPanelEvent>(_ => portrait.Dispose());
             float yaw = 0, zoom = 1;
             portrait.SetInspectionView(yaw, zoom);
-            portrait.SetLeader(catalog.Export(o), Posting(o), false);
+            portrait.SetLeader(o.Export(), Posting(o), false);
             var image = view.Q<Image>(className: "leader-image");
             if (captive) AddPrisonBars(image, true);
             if (!string.IsNullOrWhiteSpace(o.Appearance))
@@ -166,7 +168,12 @@ namespace Campaign3
             header.Add(info);
             Text(info, world.Nations[o.Country].DisplayName, "option-name");
             Text(info, o.Captor >= 0 ? L("Prisoner of ") + world.Nations[o.Captor].DisplayName : Posting(o), "muted");
-            Button(info, L("Edit appearance"), () => EditOfficerAppearance(o)).name = "editOfficerAppearance";
+            var edit = Button(info, L("Edit appearance"), () =>
+            {
+                if (PortraitPreferences.PrefersPhoto) ChooseOfficerPhoto(o, portrait);
+                else EditOfficerAppearance(o);
+            });
+            edit.name = "editOfficerAppearance";
             OfficerMetric(info, "seniority", o.Seniority.ToString("N1"), L("Seniority"));
             Text(scroll, L("Abilities and experience"), "section-title");
             for (int i = 0; i < SkillNames.Length; i++)
@@ -182,6 +189,47 @@ namespace Campaign3
                 Text(scroll, L("No recorded engagements."), "muted");
             for (int i = o.History.Count - 1; i >= 0; i--)
                 Text(scroll, o.History[i], "officer-action");
+        }
+
+        void ChooseOfficerPhoto(Officer officer, NavalLeaderPortraitView portrait)
+        {
+            string path;
+            try { path = OfficerPhotoPicker.Open(); }
+            catch (Exception ex)
+            {
+                Toast(L("Could not open the file picker.") + " " + ex.Message);
+                return;
+            }
+            if (!string.IsNullOrEmpty(path))
+                StartCoroutine(ApplyOfficerPhoto(officer, portrait, path));
+        }
+
+        IEnumerator ApplyOfficerPhoto(Officer officer, NavalLeaderPortraitView portrait, string path)
+        {
+            var edit = modal.Q<Button>("editOfficerAppearance");
+            edit.SetEnabled(false);
+            var photo = new PictureReference { path = path, isBuiltin = false };
+            var entry = portraits.Get(photo, reload: true);
+            while (!entry.Finished) yield return null;
+            if (portrait.Root.panel == null) yield break;
+            edit.SetEnabled(true);
+            if (entry.Texture == null)
+            {
+                Toast(L("Could not read the portrait. Choose a PNG or JPEG image."));
+                yield break;
+            }
+
+            var original = officer.Portrait;
+            officer.Portrait = photo;
+            try { world.Save(); }
+            catch (Exception ex)
+            {
+                officer.Portrait = original;
+                Toast(L("Could not save campaign: ") + ex.Message);
+                yield break;
+            }
+            portrait.SetLeader(officer.Export(), Posting(officer), false);
+            RefreshPortraits();
         }
 
         static (NationalState state, int officer, int port, string tab) appearanceReturn;

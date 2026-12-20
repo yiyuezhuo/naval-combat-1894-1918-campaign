@@ -13,7 +13,7 @@ namespace CoreUtils
         All,
     }
 
-    // [Serializable]
+    [Serializable]
     public partial class GlobalString
     {
         // public string english = "unnamed";

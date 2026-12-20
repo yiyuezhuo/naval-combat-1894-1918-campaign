@@ -180,6 +180,24 @@ namespace Campaign3
         internal bool CanOrderForce(Marines force) =>
             force.Country == Player && force.Port >= 0 && !force.Fighting && !Defending(force);
 
+        internal bool CanSplitForce(Marines force, out List<Regiment> members)
+        {
+            members = null;
+            if (force == null || !Corps.Contains(force) || !CanOrderForce(force)) return false;
+            members = Regiments.Where(r => r.Corps == force.Id).ToList();
+            return members.Count >= 2 && members.All(r => CanBoard(r, force));
+        }
+
+        internal Marines SplitForce(Marines force)
+        {
+            if (!CanSplitForce(force, out var members)) return null;
+            var created = CreateCorps(force.Port, force.Country);
+            // Keep the first regiment, the commander and any invasion preparations in the original force.
+            for (int i = (members.Count + 1) / 2; i < members.Count; i++)
+                JoinCorps(members[i], created);
+            return created;
+        }
+
         internal bool MergeForces(Marines source, Marines target)
         {
             if (source == target || source.Port != target.Port || !CanOrderForce(source) || !CanOrderForce(target)

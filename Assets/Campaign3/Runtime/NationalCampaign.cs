@@ -596,7 +596,7 @@ namespace Campaign3
                 if (view != null && !view.contentViewport.worldBound.Overlaps(image.worldBound))
                     continue;
                 var texture = portraits.CardImage(
-                    catalog.Export(o),
+                    o.Export(),
                     PortraitPreferences.Mode,
                     out bool loading,
                     captive: o.Captor >= 0

@@ -131,6 +131,14 @@ namespace Campaign3
             var force = count == 1 ? forces.FirstOrDefault() : null;
             var local = forces.Where(c => c.Port == selected.Id && world.CanOrderForce(c)).ToList();
             var ready = regiments.Where(r => r.Port == selected.Id && world.CanReorganize(r)).ToList();
+            if (force != null && force.Port == selected.Id && world.CanSplitForce(force, out _))
+                UnitTool(row, "SplitForce", L("Split marine force"), () =>
+                {
+                    var created = world.SplitForce(force);
+                    if (created == null) return;
+                    collapsedForces.Remove(force.Id);
+                    ShowForce(created);
+                }, icon: "SplitFleet");
             if (count == 1)
             {
                 string detail = L("Detail");
