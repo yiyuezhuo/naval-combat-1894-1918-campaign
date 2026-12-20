@@ -1,0 +1,180 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: Douglas Haig
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Human Male 3.0
+    Wardrobe:
+    - HaigCommandHeadgearMale_Recipe
+    - HaigCommandTunicMale_Recipe
+    - HaigCommandTrousersMale_Recipe
+    - PeriodInfantryBootsMale_Recipe
+    - bb_Male_Military_Hair_Recipe
+    - Eyebrows_Average_Average
+    - Mustache_Chevron
+    - HaigCommandFace_Recipe
+    Colors:
+    - name: Hair
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4294967295
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      shaderParms:
+      - Color;#665549FF;_RootColor
+      - Color;#998671FF;_BaseColor
+      - Color;#C6B39FFF;_Tip_Color
+    - name: Eyes
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4285429621
+        aCol: 0
+      - chan: 1
+        mCol: 0
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      shaderParms: []
+    - name: Skin
+      count: 14
+      channels:
+      - chan: 0
+        mCol: 4294967295
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      - chan: 3
+        mCol: 4294967295
+        aCol: 0
+      - chan: 4
+        mCol: 4294967295
+        aCol: 0
+      - chan: 5
+        mCol: 4294967295
+        aCol: 0
+      - chan: 6
+        mCol: 4294967295
+        aCol: 0
+      - chan: 7
+        mCol: 4294967295
+        aCol: 0
+      - chan: 8
+        mCol: 4294967295
+        aCol: 0
+      - chan: 9
+        mCol: 4294967295
+        aCol: 0
+      - chan: 10
+        mCol: 4294967295
+        aCol: 0
+      - chan: 11
+        mCol: 4294967295
+        aCol: 0
+      - chan: 12
+        mCol: 4294967295
+        aCol: 0
+      - chan: 13
+        mCol: 4294967295
+        aCol: 0
+      shaderParms:
+      - Color;#D7CDC6FF;_Base_Color
+      - Color;#F7796A00;_SubsurfaceColor
+      - Float;0.4000;_SSSBlend
+      - Float;1.0000;_Skinmask_Amount
+      - Vector;0.10,0.35,0,0;_Smoothness_Remap
+      - Float;0.07;_OilLobeWeight
+    - name: Brows
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4284896585
+        aCol: 4278190080
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      shaderParms:
+      - Color;#665549FF;_RootColor
+      - Color;#998671FF;_BaseColor
+      - Color;#C6B39FFF;_Tip_Color
+    Dna:
+    - Name: shoulderWidth
+      val: 5200
+    - Name: upperWeight
+      val: 5000
+    - Name: neckThickness
+      val: 5200
+    - Name: headWidth
+      val: 4900
+    - Name: EyePosition
+      val: 6000
+    - Name: eyeSize
+      val: 4100
+    - Name: eyeSpacing
+      val: 4800
+    - Name: eyeDepth
+      val: 5600
+    - Name: BrowPosition
+      val: 4500
+    - Name: nosePosition
+      val: 4300
+    - Name: noseSize
+      val: 5900
+    - Name: noseWidth
+      val: 4400
+    - Name: nosePronounced
+      val: 6000
+    - Name: noseCurve
+      val: 5800
+    - Name: cheekSize
+      val: 4400
+    - Name: cheekWidth
+      val: 5200
+    - Name: lowCheekPronounced
+      val: 4900
+    - Name: jawsSize
+      val: 5000
+    - Name: chinSize
+      val: 6000
+    - Name: chinPosition
+      val: 5000
+    - Name: chinPronounced
+      val: 5800
+    - Name: mouthSize
+      val: 5400
+    - Name: lipsSize
+      val: 3400
+  Icon: {fileID: 2800000, guid: 11da0a22bab840e45886eb10c5b3d9c1, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: 5cb2f39729349204abfc2310eb010573, type: 2}
+  - {fileID: 11400000, guid: 686649c5ee62ce74fb92103a3ee44b39, type: 2}
+  - {fileID: 11400000, guid: 9a83bcddcea9a214083a9519a1019468, type: 2}
+  - {fileID: 11400000, guid: cb8f868e1b3fcd14bb800bc3226c5759, type: 2}
+  - {fileID: 11400000, guid: 0e9919e9aa10fa04e9ad86d565261678, type: 2}
+  - {fileID: 11400000, guid: e3805e813715d1f4ca28a9999eca393d, type: 2}
+  - {fileID: 11400000, guid: 0cb58c92842c05d4e82ac64dbde63aa3, type: 2}
+  - {fileID: 11400000, guid: 225792a6ff3721d4ca5c7abc918e0176, type: 2}

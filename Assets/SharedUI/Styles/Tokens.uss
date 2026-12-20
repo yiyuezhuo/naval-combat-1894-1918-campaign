@@ -1,0 +1,29 @@
+/* Semantic roles shared by the game screens. Keep map data colors independent. */
+:root {
+    --ui-bg: #0b0f17;
+    --ui-surface: #131a24;
+    --ui-elevated: #1a2330;
+    --ui-hover: #253448;
+    --ui-border: #303d4f;
+    --ui-border-strong: #52657e;
+    --ui-text: #f2f4f7;
+    --ui-secondary: #b5c0cf;
+    --ui-muted: #98aabe;
+    --ui-accent: #22c55e;
+    --ui-accent-hover: #4ade80;
+    --ui-accent-pressed: #1cb356;
+    --ui-on-accent: #07140d;
+    --ui-accent-soft: #14372a;
+    --ui-danger: #ff8981;
+    --ui-warning: #ffba62;
+    --ui-link: #9bd7ff;
+    --ui-backdrop: rgba(3,7,13,.70);
+    --ui-overlay: rgba(19,26,36,.985);
+    --ui-caption: rgba(11,15,23,.84);
+    --ui-radius-sm: 4px;
+    --ui-radius: 7px;
+    --ui-radius-panel: 10px;
+    --ui-control-height: 36px;
+    --ui-font: 14px;
+    --ui-heading: 20px;
+}

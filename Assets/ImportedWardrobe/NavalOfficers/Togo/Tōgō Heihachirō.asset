@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: "T\u014Dg\u014D Heihachir\u014D"
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Human Male 3.0
+    Wardrobe:
+    - JapaneseNavyUniformIIMale_Recipe
+    - JapaneseNavyTrousersMale_Recipe
+    - JapaneseNavyShoesMale_Recipe
+    - bb_Male_Military_Hair_Recipe
+    - JapaneseNavyCapMale_Recipe
+    - TogoFace_Recipe
+    - TogoBeard_Recipe
+    - Eyebrows_Average_Average
+    Colors:
+    - name: Skin
+      count: 6
+      channels:
+      - chan: 0
+        mCol: 4294967295
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      - chan: 3
+        mCol: 4294967295
+        aCol: 0
+      - chan: 4
+        mCol: 4294967295
+        aCol: 0
+      - chan: 5
+        mCol: 4294967295
+        aCol: 0
+      shaderParms:
+      - Color;#F2E8E8FF;_Base_Color
+      - Color;#FF847600;_SubsurfaceColor
+      - Float;0.5000;_SSSBlend
+      - Float;1.0000;_Skinmask_Amount
+      - Vector;0.10,0.35,0,0;_Smoothness_Remap
+      - Float;0.07;_OilLobeWeight
+    - name: Hair
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4294967295
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      shaderParms:
+      - Color;#514E4AFF;_RootColor
+      - Color;#817C76FF;_BaseColor
+      - Color;#B7B0A6FF;_Tip_Color
+    - name: Eyes
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4283053351
+        aCol: 0
+      - chan: 1
+        mCol: 0
+        aCol: 0
+      shaderParms: []
+    - name: Brows
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4286676086
+        aCol: 0
+      shaderParms:
+      - Color;#514E4AFF;_RootColor
+      - Color;#817C76FF;_BaseColor
+      - Color;#B7B0A6FF;_Tip_Color
+    Dna:
+    - Name: legsSize
+      val: 4460
+    - Name: upperMuscle
+      val: 6060
+    - Name: upperWeight
+      val: 6030
+    - Name: headWidth
+      val: 5100
+    - Name: foreheadSize
+      val: 5400
+    - Name: EyePosition
+      val: 6600
+    - Name: eyeSize
+      val: 4200
+    - Name: eyeSpacing
+      val: 4900
+    - Name: eyeDepth
+      val: 5000
+    - Name: eyeRotation
+      val: 4900
+    - Name: BrowPosition
+      val: 5000
+    - Name: nosePosition
+      val: 4500
+    - Name: noseSize
+      val: 5300
+    - Name: noseWidth
+      val: 5400
+    - Name: nosePronounced
+      val: 4700
+    - Name: noseCurve
+      val: 5100
+    - Name: cheekPosition
+      val: 5600
+    - Name: cheekSize
+      val: 4600
+    - Name: cheekWidth
+      val: 5400
+    - Name: lowCheekPronounced
+      val: 5100
+    - Name: jawsSize
+      val: 5000
+    - Name: chinSize
+      val: 5000
+    - Name: chinPronounced
+      val: 5600
+    - Name: mouthSize
+      val: 5500
+    - Name: lipsSize
+      val: 4000
+  Icon: {fileID: 2800000, guid: f72f1840505e8b54eb3364ef29b442e8, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: 569fad5635a8c3c4d9c471345ed57232, type: 2}
+  - {fileID: 11400000, guid: 13a2484e56615124b9f97350b9011566, type: 2}
+  - {fileID: 11400000, guid: d97374725b9e1124583c7dd51cad2449, type: 2}
+  - {fileID: 11400000, guid: 0e9919e9aa10fa04e9ad86d565261678, type: 2}
+  - {fileID: 11400000, guid: 78987edfaf4c01641beddcf72376f3cf, type: 2}
+  - {fileID: 11400000, guid: 0e9568a774312264fa8ae0bbe2a18675, type: 2}
+  - {fileID: 11400000, guid: 2bab5331eab196e44996f146cceb300a, type: 2}
+  - {fileID: 11400000, guid: e3805e813715d1f4ca28a9999eca393d, type: 2}

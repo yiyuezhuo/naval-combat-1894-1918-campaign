@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: Austro-Hungarian Infantry 1914
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Human Male 3.0
+    Wardrobe:
+    - AustrianInfantryTunicMale_Recipe
+    - AustrianInfantryTrousersMale_Recipe
+    - AustrianInfantryHeadgearMale_Recipe
+    - PeriodInfantryBootsMale_Recipe
+    - bb_Male_Military_Hair_Recipe
+    - Eyebrows_Thin_Average
+    - Mustache_Shaped
+    Colors:
+    - name: Hair
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4294967295
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      shaderParms:
+      - Color;#302922FF;_RootColor
+      - Color;#443A30FF;_BaseColor
+      - Color;#605045FF;_Tip_Color
+    - name: Eyes
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4283775786
+        aCol: 0
+      - chan: 1
+        mCol: 0
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      shaderParms: []
+    - name: Skin
+      count: 14
+      channels:
+      - chan: 0
+        mCol: 4294967295
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      - chan: 3
+        mCol: 4294967295
+        aCol: 0
+      - chan: 4
+        mCol: 4294967295
+        aCol: 0
+      - chan: 5
+        mCol: 4294967295
+        aCol: 0
+      - chan: 6
+        mCol: 4294967295
+        aCol: 0
+      - chan: 7
+        mCol: 4294967295
+        aCol: 0
+      - chan: 8
+        mCol: 4294967295
+        aCol: 0
+      - chan: 9
+        mCol: 4294967295
+        aCol: 0
+      - chan: 10
+        mCol: 4294967295
+        aCol: 0
+      - chan: 11
+        mCol: 4294967295
+        aCol: 0
+      - chan: 12
+        mCol: 4294967295
+        aCol: 0
+      - chan: 13
+        mCol: 4294967295
+        aCol: 0
+      shaderParms:
+      - Color;#D7CDC6FF;_Base_Color
+      - Color;#F7796A00;_SubsurfaceColor
+      - Float;0.4000;_SSSBlend
+      - Float;1.0000;_Skinmask_Amount
+      - Vector;0.10,0.35,0,0;_Smoothness_Remap
+      - Float;0.07;_OilLobeWeight
+    - name: Brows
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4284699981
+        aCol: 4278190080
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      shaderParms: []
+    Dna:
+    - Name: headWidth
+      val: 4980
+    - Name: jawsSize
+      val: 4520
+    - Name: chinSize
+      val: 5170
+    - Name: noseWidth
+      val: 4940
+    - Name: nosePronounced
+      val: 5200
+    - Name: cheekWidth
+      val: 4900
+    - Name: eyeSize
+      val: 4080
+    - Name: eyeDepth
+      val: 5000
+    - Name: lipsSize
+      val: 5320
+    - Name: chinPronounced
+      val: 4430
+    - Name: shoulderWidth
+      val: 5200
+  Icon: {fileID: 2800000, guid: e811606ca92a29f4d93b4ec3d513cefa, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: acc10d7e74829e94c9f728a35c898759, type: 2}
+  - {fileID: 11400000, guid: 2ada235bf23209546a88efda6233bdbd, type: 2}
+  - {fileID: 11400000, guid: 7b5c2cbd32c4ea440bdf09ea889089d4, type: 2}
+  - {fileID: 11400000, guid: cb8f868e1b3fcd14bb800bc3226c5759, type: 2}
+  - {fileID: 11400000, guid: 0e9919e9aa10fa04e9ad86d565261678, type: 2}
+  - {fileID: 11400000, guid: a2c761c69d08dd14e9957da3600a78d2, type: 2}
+  - {fileID: 11400000, guid: fa98a7599a056084e9b9872aa2a49a75, type: 2}

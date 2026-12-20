@@ -1,0 +1,81 @@
+{
+  "dnaMin": 0.35,
+  "dnaMax": 0.65,
+  "heightMin": 0.45,
+  "heightMax": 0.55,
+  "headSizeMin": 0.4,
+  "headSizeMax": 0.6,
+  "skipSocksChance": 0.25,
+  "originalLegsChance": 0.5,
+  "originalHelmetChance": 0.5,
+  "animeMouthClosedChance": 0.95,
+  "excludeAnimeEyeStyles": [
+    "Celeste",
+    "Quill",
+    "Poppy",
+    "Nocturne",
+    "Yuki"
+  ],
+  "skipSlots": [
+    "Shoulders",
+    "Hands"
+  ],
+  "excludeRecipes": [],
+  "excludeByRace": [
+    {
+      "race": "Human Female 3.0",
+      "slot": "Face",
+      "names": [
+        "Aged_U_Wardrobe",
+        "Aged_U2_Wardrobe",
+        "Senior_U_Wardrobe"
+      ],
+      "prefix": "Scar"
+    }
+  ],
+  "historicalExclude": [],
+  "historicalInclude": [],
+  "skinWeights": [
+    {
+      "name": "Ebony",
+      "weight": 2
+    },
+    {
+      "name": "Dark Brown",
+      "weight": 2
+    },
+    {
+      "name": "Chocolate",
+      "weight": 3
+    },
+    {
+      "name": "Medium Brown",
+      "weight": 5
+    },
+    {
+      "name": "Light Brown",
+      "weight": 10
+    },
+    {
+      "name": "Tan",
+      "weight": 20
+    },
+    {
+      "name": "Light",
+      "weight": 30
+    },
+    {
+      "name": "Fair",
+      "weight": 20
+    },
+    {
+      "name": "Ork Green",
+      "weight": 1
+    },
+    {
+      "name": "Night Elf Purple",
+      "weight": 1
+    }
+  ],
+  "recipeWeights": []
+}

@@ -1,0 +1,56 @@
+@import url("Tokens.uss");
+@import url("Controls.uss");
+@import url("Collections.uss");
+
+:root {
+    color: var(--ui-text);
+    font-size: var(--ui-font);
+}
+
+.ui-compact {
+    --ui-control-height: 28px;
+    --ui-radius: 5px;
+    font-size: 13px;
+}
+
+Button {
+    color: var(--ui-text);
+    background-color: var(--ui-elevated);
+    background-image: none;
+    border-color: var(--ui-border);
+    border-width: 1px;
+    border-radius: var(--ui-radius);
+    margin: 2px;
+    padding: 4px 10px;
+    min-height: var(--ui-control-height);
+    transition-property: background-color, border-color, color;
+    transition-duration: 100ms;
+}
+Button:hover { background-color: var(--ui-hover); border-color: var(--ui-border-strong); }
+Button:active { background-color: var(--ui-bg); }
+Button:focus { border-color: var(--ui-accent); }
+Button:disabled { opacity: .48; }
+
+Button.primary, Button.command-selected, Button.selected, Button.chosen {
+    background-color: var(--ui-accent);
+    border-color: var(--ui-accent);
+    color: var(--ui-on-accent);
+    -unity-font-style: bold;
+}
+Button.primary:hover, Button.command-selected:hover, Button.selected:hover, Button.chosen:hover {
+    background-color: var(--ui-accent-hover);
+    border-color: var(--ui-accent-hover);
+}
+Button.primary:focus, Button.command-selected:focus, Button.selected:focus, Button.chosen:focus {
+    border-color: var(--ui-text);
+}
+Button.primary:active, Button.command-selected:active, Button.selected:active, Button.chosen:active {
+    background-color: var(--ui-accent-pressed);
+}
+
+.ui-panel {
+    background-color: var(--ui-surface);
+    border-width: 1px;
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius-panel);
+}

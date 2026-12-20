@@ -1,0 +1,687 @@
+{
+    "cuts": [
+        {
+            "name": "WaistLength",
+            "recipes": [
+                "colors_top_Recipe",
+                "JapaneseSailorBlouse_Wardrobe",
+                "MeijiSummerWaist_Wardrobe",
+                "MeijiWaist_Wardrobe",
+                "RedcoatTunicWaist_Wardrobe",
+                "sportswear_top_granit_Recipe",
+                "sportswear_top_Recipe",
+                "swimwear_black_top_Recipe"
+            ]
+        },
+        {
+            "name": "Tuckable",
+            "recipes": [
+                "BracesShirtFemale_Wardrobe",
+                "BracesShirtMale_Wardrobe",
+                "male_tanktop_yellow_Recipe",
+                "male_tshirt_white_Recipe",
+                "tanktop_whiteBlackStraps_Recipe",
+                "tanktop_yellow_Recipe",
+                "tanktop_zebra_Recipe",
+                "tshirt_turquoise_Recipe",
+                "TuckedLawn_Wardrobe"
+            ]
+        },
+        {
+            "name": "HipLength",
+            "recipes": [
+                "AmericanInfantryTunicFemale_Recipe",
+                "AmericanInfantryTunicMale_Recipe",
+                "AmericanSailorJumperFemale_Recipe",
+                "AmericanSailorJumperMale_Recipe",
+                "AustrianInfantryTunicFemale_Recipe",
+                "AustrianInfantryTunicMale_Recipe",
+                "AustrianSailorJumperFemale_Recipe",
+                "AustrianSailorJumperMale_Recipe",
+                "AustroHungarianNavyServiceCoatFemale_Recipe",
+                "AustroHungarianNavyServiceCoatMale_Recipe",
+                "BritishInfantryTunicFemale_Recipe",
+                "BritishInfantryTunicMale_Recipe",
+                "BritishSailorJumperFemale_Recipe",
+                "BritishSailorJumperMale_Recipe",
+                "ChineseInfantryTunicFemale_Recipe",
+                "ChineseInfantryTunicMale_Recipe",
+                "ChineseNavyUniformFemale_Recipe",
+                "ChineseNavyUniformIIFemale_Recipe",
+                "ChineseNavyUniformIIMale_Recipe",
+                "ChineseNavyUniformMale_Recipe",
+                "ChineseSailorJumperFemale_Recipe",
+                "ChineseSailorJumperMale_Recipe",
+                "CivilianLoungeJacketFemale_Recipe",
+                "CivilianLoungeJacketMale_Recipe",
+                "dress_tennis_granit_Recipe",
+                "EarlyBritainInfantryTunicFemale_Recipe",
+                "EarlyBritainInfantryTunicMale_Recipe",
+                "EarlyCubaInfantryTunicFemale_Recipe",
+                "EarlyCubaInfantryTunicMale_Recipe",
+                "EarlyDualInfantryTunicFemale_Recipe",
+                "EarlyDualInfantryTunicMale_Recipe",
+                "EarlyHuaiInfantryTunicFemale_Recipe",
+                "EarlyHuaiInfantryTunicMale_Recipe",
+                "EarlyItalyInfantryTunicFemale_Recipe",
+                "EarlyItalyInfantryTunicMale_Recipe",
+                "EarlyMeijiInfantryTunicFemale_Recipe",
+                "EarlyMeijiInfantryTunicMale_Recipe",
+                "EarlyMeijiSummerInfantryTunicFemale_Recipe",
+                "EarlyMeijiSummerInfantryTunicMale_Recipe",
+                "EarlyOverseasInfantryTunicFemale_Recipe",
+                "EarlyOverseasInfantryTunicMale_Recipe",
+                "EarlyPrussiaInfantryTunicFemale_Recipe",
+                "EarlyPrussiaInfantryTunicMale_Recipe",
+                "EarlyRegularInfantryTunicFemale_Recipe",
+                "EarlyRegularInfantryTunicMale_Recipe",
+                "EarlyTsarInfantryTunicFemale_Recipe",
+                "EarlyTsarInfantryTunicMale_Recipe",
+                "F_ChallengerTorsoArmor_Recipe",
+                "FrenchInfantryTunicFemale_Recipe",
+                "FrenchInfantryTunicMale_Recipe",
+                "FrenchNavyServiceCoatFemale_Recipe",
+                "FrenchNavyServiceCoatMale_Recipe",
+                "FrenchSailorJumperFemale_Recipe",
+                "FrenchSailorJumperMale_Recipe",
+                "GermanInfantryTunicFemale_Recipe",
+                "GermanInfantryTunicMale_Recipe",
+                "GermanSailorJumperFemale_Recipe",
+                "GermanSailorJumperMale_Recipe",
+                "Hoodie_turquoise_Recipe",
+                "ImperialNavyServiceCoatFemale_Recipe",
+                "ImperialNavyServiceCoatMale_Recipe",
+                "IndigoDuanguaFemale_Wardrobe",
+                "IndigoDuanguaMale_Wardrobe",
+                "ItalianInfantryTunicFemale_Recipe",
+                "ItalianInfantryTunicMale_Recipe",
+                "ItalianNavyServiceCoatFemale_Recipe",
+                "ItalianNavyServiceCoatMale_Recipe",
+                "ItalianSailorJumperFemale_Recipe",
+                "ItalianSailorJumperMale_Recipe",
+                "jacket_hive.001_Recipe",
+                "JapaneseInfantryTunicFemale_Recipe",
+                "JapaneseInfantryTunicMale_Recipe",
+                "JapaneseNavyUniformFemale_Recipe",
+                "JapaneseNavyUniformIIFemale_Recipe",
+                "JapaneseNavyUniformIIMale_Recipe",
+                "JapaneseNavyUniformMale_Recipe",
+                "JapaneseSailorJumperFemale_Recipe",
+                "JapaneseSailorJumperMale_Recipe",
+                "M_ChallengerTorsoArmor_Recipe",
+                "male_hoodie_blue_Recipe",
+                "male_hoodie_blueWhite_Recipe",
+                "male_hoodie_grey_Recipe",
+                "male_jacket_hive_Recipe",
+                "PinaBarongFemale_Wardrobe",
+                "PinaBarongMale_Wardrobe",
+                "RoyalNavyServiceCoatFemale_Recipe",
+                "RoyalNavyServiceCoatMale_Recipe",
+                "RussianInfantryTunicFemale_Recipe",
+                "RussianInfantryTunicMale_Recipe",
+                "RussianSailorJumperFemale_Recipe",
+                "RussianSailorJumperMale_Recipe",
+                "SpanishInfantryTunicFemale_Recipe",
+                "SpanishInfantryTunicMale_Recipe",
+                "SpanishNavyServiceCoatFemale_Recipe",
+                "SpanishNavyServiceCoatMale_Recipe",
+                "SpanishSailorJumperFemale_Recipe",
+                "SpanishSailorJumperMale_Recipe",
+                "sportswear_sweater_granit_Recipe",
+                "USNavyServiceCoatFemale_Recipe",
+                "USNavyServiceCoatMale_Recipe"
+            ]
+        },
+        {
+            "name": "LongCoat",
+            "recipes": [
+                "CivilianDressCoatFemale_Recipe",
+                "CivilianDressCoatMale_Recipe",
+                "CivilianFrockCoatFemale_Recipe",
+                "CivilianFrockCoatMale_Recipe",
+                "CottonKurtaFemale_Wardrobe",
+                "CottonKurtaMale_Wardrobe",
+                "EarlyFranceInfantryTunicFemale_Recipe",
+                "EarlyFranceInfantryTunicMale_Recipe",
+                "F_Freebie Robeset Robe_Recipe",
+                "IvoryDurumagiFemale_Wardrobe",
+                "IvoryDurumagiMale_Wardrobe",
+                "M_Freebie Robeset Robe_Recipe",
+                "RussianNavyUniformFemale_Recipe",
+                "RussianNavyUniformMale_Recipe",
+                "StamboulCoatFemale_Wardrobe",
+                "StamboulCoatMale_Wardrobe"
+            ]
+        },
+        {
+            "name": "FlaredSkirt",
+            "recipes": [
+                "GoredSkirt_Wardrobe",
+                "MeijiHakama_Wardrobe",
+                "MeijiSummerHakama_Wardrobe",
+                "QingAdmiralMamian_Wardrobe",
+                "skirt_turquoise_Recipe"
+            ]
+        },
+        {
+            "name": "SkirtTunic",
+            "recipes": [
+                "AdmiralTunic_Wardrobe",
+                "MeijiSummerTunic_Wardrobe",
+                "MeijiTunic_Wardrobe",
+                "QingAdmiralTunic_Wardrobe",
+                "RedcoatTunic_Wardrobe",
+                "RedcoatTunicLong_Wardrobe",
+                "RussianAdmiralTunic_Wardrobe"
+            ]
+        },
+        {
+            "name": "UniformPleats",
+            "recipes": [
+                "AdmiralSkirt_Wardrobe",
+                "JapaneseSailorNavySkirt_Wardrobe",
+                "MeijiSkirt_Wardrobe",
+                "MeijiSummerSkirt_Wardrobe",
+                "QingAdmiralSkirt_Wardrobe",
+                "RedcoatSkirt_Wardrobe",
+                "RussianAdmiralSkirt_Wardrobe"
+            ]
+        },
+        {
+            "name": "BeltedPleats",
+            "recipes": [
+                "JapaneseSailorSkirt_Wardrobe"
+            ]
+        }
+    ],
+    "cutPairs": [
+        {
+            "chest": "HipLength",
+            "legs": "FlaredSkirt",
+            "allow": false
+        },
+        {
+            "chest": "LongCoat",
+            "legs": "FlaredSkirt",
+            "allow": false
+        },
+        {
+            "chest": "HipLength",
+            "legs": "UniformPleats",
+            "allow": false
+        },
+        {
+            "chest": "LongCoat",
+            "legs": "UniformPleats",
+            "allow": false
+        },
+        {
+            "chest": "SkirtTunic",
+            "legs": "FlaredSkirt",
+            "allow": false
+        },
+        {
+            "chest": "SkirtTunic",
+            "legs": "UniformPleats",
+            "allow": true
+        },
+        {
+            "chest": "HipLength",
+            "legs": "BeltedPleats",
+            "allow": false
+        },
+        {
+            "chest": "LongCoat",
+            "legs": "BeltedPleats",
+            "allow": false
+        },
+        {
+            "chest": "SkirtTunic",
+            "legs": "BeltedPleats",
+            "allow": false
+        }
+    ],
+    "recipePairs": [
+        {
+            "chest": "RedcoatTunic_Wardrobe",
+            "legs": "JapaneseSailorSkirt_Wardrobe",
+            "allow": true
+        },
+        {
+            "chest": "QingAdmiralTunic_Wardrobe",
+            "legs": "QingAdmiralMamian_Wardrobe",
+            "allow": true
+        }
+    ],
+    "headwear": [
+        {
+            "helmet": "HumanKomonShimadaPins_Wardrobe",
+            "hair": [
+                "HumanKomonShimada_Wardrobe",
+                "AnimeKomonShimada_Wardrobe"
+            ],
+            "requireMatch": false
+        },
+        {
+            "helmet": "HumanFurisodeShimadaPins_Wardrobe",
+            "hair": [
+                "HumanFurisodeShimada_Wardrobe",
+                "AnimeFurisodeShimada_Wardrobe"
+            ],
+            "requireMatch": false
+        },
+        {
+            "helmet": "JadeHairpin_Wardrobe",
+            "hair": [
+                "CloudBun_Wardrobe",
+                "CloudBunAnime_Wardrobe"
+            ],
+            "requireMatch": false
+        },
+        {
+            "helmet": "JadeBinyeo_Wardrobe",
+            "hair": [
+                "NapeKnot_Wardrobe",
+                "NapeKnotAnime_Wardrobe"
+            ],
+            "requireMatch": false
+        },
+        {
+            "helmet": "ManilaComb_Wardrobe",
+            "hair": [
+                "CloudBun_Wardrobe",
+                "CloudBunAnime_Wardrobe"
+            ],
+            "requireMatch": false
+        }
+    ],
+    "originals": [
+        {
+            "parent": "AmericanInfantryTunicFemale_Recipe",
+            "items": [
+                "AmericanInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "AmericanSailorJumperFemale_Recipe",
+            "items": [
+                "AmericanSailorTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "AnimeFurisodeShimada_Wardrobe",
+            "items": [
+                "HumanFurisodeShimadaPins_Wardrobe"
+            ]
+        },
+        {
+            "parent": "AnimeKomonShimada_Wardrobe",
+            "items": [
+                "HumanKomonShimadaPins_Wardrobe"
+            ]
+        },
+        {
+            "parent": "AustrianInfantryTunicFemale_Recipe",
+            "items": [
+                "AustrianInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "AustrianSailorJumperFemale_Recipe",
+            "items": [
+                "AustrianSailorTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "AustroHungarianNavyServiceCoatFemale_Recipe",
+            "items": [
+                "RoyalNavyServiceTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "BracesShirtFemale_Wardrobe",
+            "items": [
+                "WharfTrousersFemale_Wardrobe"
+            ]
+        },
+        {
+            "parent": "BraidedQueueAnime_Wardrobe",
+            "items": [
+                "MelonCap_Wardrobe",
+                "KnottedCloth_Wardrobe"
+            ]
+        },
+        {
+            "parent": "BritishInfantryTunicFemale_Recipe",
+            "items": [
+                "BritishInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "BritishSailorJumperFemale_Recipe",
+            "items": [
+                "BritishSailorTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "ChestnutRollAnime_Wardrobe",
+            "items": [
+                "PlumeBonnet_Wardrobe",
+                "PearlComb_Wardrobe",
+                "StrawBoater_Wardrobe",
+                "ServiceCap_Wardrobe"
+            ]
+        },
+        {
+            "parent": "ChineseInfantryTunicFemale_Recipe",
+            "items": [
+                "ChineseInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "ChineseNavyUniformFemale_Recipe",
+            "items": [
+                "ChineseNavyTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "ChineseNavyUniformIIFemale_Recipe",
+            "items": [
+                "ChineseNavyTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "ChineseNavyUniformMale_Recipe",
+            "items": [
+                "ChineseNavyTrousersMale_Recipe"
+            ]
+        },
+        {
+            "parent": "ChineseSailorJumperFemale_Recipe",
+            "items": [
+                "ChineseSailorTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "CivilianDressCoatFemale_Recipe",
+            "items": [
+                "CivilianDressTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "CivilianFrockCoatFemale_Recipe",
+            "items": [
+                "CivilianStripedTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "CivilianLoungeJacketFemale_Recipe",
+            "items": [
+                "CivilianLoungeTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "CloudBunAnime_Wardrobe",
+            "items": [
+                "JadeHairpin_Wardrobe",
+                "WingedHeaddress_Wardrobe",
+                "ManilaComb_Wardrobe"
+            ]
+        },
+        {
+            "parent": "CottonKurtaFemale_Wardrobe",
+            "items": [
+                "CottonPajamaFemale_Wardrobe"
+            ]
+        },
+        {
+            "parent": "EarlyBritainInfantryTunicFemale_Recipe",
+            "items": [
+                "EarlyBritainInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "EarlyCubaInfantryTunicFemale_Recipe",
+            "items": [
+                "EarlyCubaInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "EarlyDualInfantryTunicFemale_Recipe",
+            "items": [
+                "EarlyDualInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "EarlyFranceInfantryTunicFemale_Recipe",
+            "items": [
+                "EarlyFranceInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "EarlyHuaiInfantryTunicFemale_Recipe",
+            "items": [
+                "EarlyHuaiInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "EarlyItalyInfantryTunicFemale_Recipe",
+            "items": [
+                "EarlyItalyInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "EarlyMeijiInfantryTunicFemale_Recipe",
+            "items": [
+                "EarlyMeijiInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "EarlyMeijiSummerInfantryTunicFemale_Recipe",
+            "items": [
+                "EarlyMeijiSummerInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "EarlyOverseasInfantryTunicFemale_Recipe",
+            "items": [
+                "EarlyOverseasInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "EarlyPrussiaInfantryTunicFemale_Recipe",
+            "items": [
+                "EarlyPrussiaInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "EarlyRegularInfantryTunicFemale_Recipe",
+            "items": [
+                "EarlyRegularInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "EarlyTsarInfantryTunicFemale_Recipe",
+            "items": [
+                "EarlyTsarInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "FrenchInfantryTunicFemale_Recipe",
+            "items": [
+                "FrenchInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "FrenchNavyServiceCoatFemale_Recipe",
+            "items": [
+                "RoyalNavyServiceTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "FrenchSailorJumperFemale_Recipe",
+            "items": [
+                "FrenchSailorTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "GermanInfantryTunicFemale_Recipe",
+            "items": [
+                "GermanInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "GermanSailorJumperFemale_Recipe",
+            "items": [
+                "GermanSailorTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "ImperialNavyServiceCoatFemale_Recipe",
+            "items": [
+                "RoyalNavyServiceTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "IndigoDuanguaFemale_Wardrobe",
+            "items": [
+                "HempTrousersFemale_Wardrobe"
+            ]
+        },
+        {
+            "parent": "ItalianInfantryTunicFemale_Recipe",
+            "items": [
+                "ItalianInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "ItalianNavyServiceCoatFemale_Recipe",
+            "items": [
+                "ItalianNavyServiceTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "ItalianSailorJumperFemale_Recipe",
+            "items": [
+                "ItalianSailorTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "IvoryDurumagiFemale_Wardrobe",
+            "items": [
+                "WhiteBajiFemale_Wardrobe"
+            ]
+        },
+        {
+            "parent": "JapaneseInfantryTunicFemale_Recipe",
+            "items": [
+                "JapaneseInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "JapaneseNavyUniformFemale_Recipe",
+            "items": [
+                "JapaneseNavyTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "JapaneseNavyUniformIIFemale_Recipe",
+            "items": [
+                "JapaneseNavyTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "JapaneseNavyUniformMale_Recipe",
+            "items": [
+                "JapaneseNavyTrousersMale_Recipe"
+            ]
+        },
+        {
+            "parent": "JapaneseSailorJumperFemale_Recipe",
+            "items": [
+                "JapaneseSailorTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "NapeKnotAnime_Wardrobe",
+            "items": [
+                "JadeBinyeo_Wardrobe",
+                "CoinDiadem_Wardrobe",
+                "JasmineCirclet_Wardrobe",
+                "LinenNurseCap_Wardrobe"
+            ]
+        },
+        {
+            "parent": "PinaBarongFemale_Wardrobe",
+            "items": [
+                "ManilaTrousersFemale_Wardrobe"
+            ]
+        },
+        {
+            "parent": "RoyalNavyServiceCoatFemale_Recipe",
+            "items": [
+                "RoyalNavyServiceTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "RussianInfantryTunicFemale_Recipe",
+            "items": [
+                "RussianInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "RussianNavyUniformFemale_Recipe",
+            "items": [
+                "RussianNavyTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "RussianSailorJumperFemale_Recipe",
+            "items": [
+                "RussianSailorTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "SpanishInfantryTunicFemale_Recipe",
+            "items": [
+                "SpanishInfantryTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "SpanishNavyServiceCoatFemale_Recipe",
+            "items": [
+                "RoyalNavyServiceTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "SpanishSailorJumperFemale_Recipe",
+            "items": [
+                "SpanishSailorTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "StamboulCoatFemale_Wardrobe",
+            "items": [
+                "BosporusTrousersFemale_Wardrobe"
+            ]
+        },
+        {
+            "parent": "USNavyServiceCoatFemale_Recipe",
+            "items": [
+                "USNavyServiceTrousersFemale_Recipe"
+            ]
+        },
+        {
+            "parent": "colors_top_Recipe",
+            "items": [
+                "colors_top_bottom_Recipe"
+            ]
+        },
+        {
+            "parent": "swimwear_black_top_Recipe",
+            "items": [
+                "swimwear_black_bottom_Recipe"
+            ]
+        }
+    ]
+}

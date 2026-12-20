@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: Russian Admiral C
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Anime Female
+    Wardrobe:
+    - RussianAdmiralWinterDress_Wardrobe
+    - RussianAdmiralHair_Wardrobe
+    - RussianAdmiralTights_Wardrobe
+    - RussianAdmiralTallBoots_Wardrobe
+    - RussianAdmiralCap_Wardrobe
+    - AdmiralGloves_Wardrobe
+    - RussianAdmiralCape_Wardrobe
+    Colors:
+    - name: Eyes
+      count: 2
+      channels:
+      - chan: 0
+        mCol: 4284785872
+        aCol: 0
+      shaderParms: []
+    Dna:
+    - Name: eyeStyle
+      val: 6667
+    - Name: mouthClosed
+      val: 10000
+    - Name: mouthWidth
+      val: 2900
+    - Name: armWidth
+      val: 3300
+    - Name: legSeparation
+      val: 1900
+    - Name: lowerWeight
+      val: 2500
+    - Name: lowerMuscle
+      val: 2100
+    - Name: feetSize
+      val: 3800
+    - Name: headSize
+      val: 7400
+    - Name: headWidth
+      val: 5500
+    - Name: chinSize
+      val: 4500
+    - Name: jawWidth
+      val: 5200
+    - Name: lowerFaceTaper
+      val: 5700
+    - Name: shoulderWidth
+      val: 3000
+    - Name: waist
+      val: 2600
+    - Name: legsSize
+      val: 3100
+    - Name: eyeSize
+      val: 5400
+    - Name: eyeAspect
+      val: 6000
+    - Name: eyeTilt
+      val: 4200
+    - Name: eyeSpacing
+      val: 4700
+    - Name: armLength
+      val: 3200
+    - Name: breastSize
+      val: 700
+    - Name: handsSize
+      val: 3600
+    - Name: height
+      val: 4200
+  Icon: {fileID: 2800000, guid: e192075bdbf50774cadb4d82d5035f19, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: 741ec657c4be3984e9fd8d37c5b391a7, type: 2}
+  - {fileID: 11400000, guid: b8d2b32f2201a904c8148fef186d692b, type: 2}
+  - {fileID: 11400000, guid: ca92b4b1ce3341f4eaa6f564e1b69473, type: 2}
+  - {fileID: 11400000, guid: b948e7f14e00c3444a678142246dbbd6, type: 2}
+  - {fileID: 11400000, guid: 8aa2af134c61fbf49996b70c00368a2a, type: 2}
+  - {fileID: 11400000, guid: 6877ed62e94426a4aa2744d04697903f, type: 2}
+  - {fileID: 11400000, guid: 665c6fbb3834af34ebd4a26792ccb568, type: 2}

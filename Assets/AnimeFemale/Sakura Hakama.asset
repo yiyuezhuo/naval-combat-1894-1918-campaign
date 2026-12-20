@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: Sakura Hakama
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Anime Female
+    Wardrobe:
+    - SakuraHakama_Wardrobe
+    - SakuraWaves_Wardrobe
+    - CherryBlossomHairOrnament_Wardrobe
+    - PeriodLaceBoots_Wardrobe
+    Colors:
+    - name: Eyes
+      count: 2
+      channels:
+      - chan: 0
+        mCol: 4290921311
+        aCol: 0
+      shaderParms: []
+    Dna:
+    - Name: mouthClosed
+      val: 10000
+    - Name: eyeSize
+      val: 4700
+    - Name: eyeAspect
+      val: 5300
+    - Name: eyeSpacing
+      val: 5200
+    - Name: eyeTilt
+      val: 4800
+    - Name: headWidth
+      val: 4200
+    - Name: chinSize
+      val: 5000
+    - Name: jawWidth
+      val: 4000
+    - Name: lowerFaceTaper
+      val: 7200
+    - Name: mouthWidth
+      val: 4800
+    - Name: headSize
+      val: 5800
+    - Name: shoulderWidth
+      val: 3100
+    - Name: waist
+      val: 3900
+    - Name: eyeStyle
+      val: 6667
+  Icon: {fileID: 2800000, guid: 525343f9b04345f4a855cfe7a48029e3, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: 6783f6e0a37e4a2449880533b03b6004, type: 2}
+  - {fileID: 11400000, guid: 6b1d28a96a496a64cbdfd012c8776e0f, type: 2}
+  - {fileID: 11400000, guid: 6fddcc5d40f565142845c687ed9e6cf5, type: 2}
+  - {fileID: 11400000, guid: b803f37969977d54a8d27479269cc656, type: 2}

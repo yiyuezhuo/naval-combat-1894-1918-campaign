@@ -1,0 +1,25 @@
+@import url("../../Styles/Tokens.uss");
+@import url("../../Styles/Scrollbars.uss");
+
+/* GenericDropdownMenu is a sibling of the UIDocument on the runtime panel. */
+.unity-base-dropdown__container-outer {
+    background-color: var(--ui-surface);
+    border-width: 1px;
+    border-color: var(--ui-border-strong);
+    border-radius: var(--ui-radius);
+    overflow: hidden;
+}
+.unity-base-dropdown__container-inner {
+    background-color: var(--ui-surface);
+    padding: 3px;
+}
+.unity-base-dropdown__item {
+    background-color: transparent;
+    border-radius: var(--ui-radius-sm);
+    color: var(--ui-text);
+}
+.unity-base-dropdown__label { color: var(--ui-text); font-size: var(--ui-font); }
+.unity-base-dropdown__item:checked { background-color: var(--ui-accent-soft); }
+.unity-base-dropdown__item:hover, .unity-base-dropdown__item:focus { background-color: var(--ui-hover); }
+.unity-base-dropdown__checkmark { -unity-background-image-tint-color: var(--ui-accent); }
+.unity-base-dropdown__separator { background-color: var(--ui-border); }

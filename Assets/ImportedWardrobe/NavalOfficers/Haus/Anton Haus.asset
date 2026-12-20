@@ -1,0 +1,155 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: Anton Haus
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Human Male 3.0
+    Wardrobe:
+    - AustroHungarianNavyServiceCoatMale_Recipe
+    - AustroHungarianNavyPeakedCapMale_Recipe
+    - AustroHungarianNavyBoatCloakMale_Recipe
+    - RoyalNavyServiceTrousersMale_Recipe
+    - RussianNavyShoesMale_Recipe
+    - bb_Male_Military_Hair_Recipe
+    - HausFace_Recipe
+    - HausBeard_Recipe
+    - Eyebrows_Average_Average
+    Colors:
+    - name: Skin
+      count: 6
+      channels:
+      - chan: 0
+        mCol: 4294967295
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      - chan: 3
+        mCol: 4294967295
+        aCol: 0
+      - chan: 4
+        mCol: 4294967295
+        aCol: 0
+      - chan: 5
+        mCol: 4294967295
+        aCol: 0
+      shaderParms:
+      - Color;#F2E8E8FF;_Base_Color
+      - Color;#FF847600;_SubsurfaceColor
+      - Float;0.5000;_SSSBlend
+      - Float;1.0000;_Skinmask_Amount
+      - Vector;0.10,0.35,0,0;_Smoothness_Remap
+      - Float;0.07;_OilLobeWeight
+    - name: Hair
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4294967295
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      shaderParms:
+      - Color;#675F57FF;_RootColor
+      - Color;#928A7DFF;_BaseColor
+      - Color;#B4ADA2FF;_Tip_Color
+    - name: Eyes
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4283913034
+        aCol: 0
+      - chan: 1
+        mCol: 0
+        aCol: 0
+      shaderParms: []
+    - name: Brows
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4285688673
+        aCol: 0
+      shaderParms:
+      - Color;#5A5148FF;_RootColor
+      - Color;#726B61FF;_BaseColor
+      - Color;#989082FF;_Tip_Color
+    Dna:
+    - Name: upperMuscle
+      val: 4900
+    - Name: headWidth
+      val: 5000
+    - Name: foreheadSize
+      val: 5500
+    - Name: EyePosition
+      val: 7550
+    - Name: eyeSize
+      val: 4500
+    - Name: eyeSpacing
+      val: 4900
+    - Name: eyeDepth
+      val: 6300
+    - Name: BrowPosition
+      val: 4100
+    - Name: eyeRotation
+      val: 4950
+    - Name: nosePosition
+      val: 3950
+    - Name: noseSize
+      val: 6500
+    - Name: noseWidth
+      val: 5500
+    - Name: nosePronounced
+      val: 7200
+    - Name: noseCurve
+      val: 5800
+    - Name: cheekPosition
+      val: 5700
+    - Name: cheekWidth
+      val: 5600
+    - Name: cheekSize
+      val: 4500
+    - Name: lowCheekPronounced
+      val: 5800
+    - Name: jawsSize
+      val: 4800
+    - Name: chinSize
+      val: 5000
+    - Name: chinPronounced
+      val: 5800
+    - Name: mouthSize
+      val: 5700
+    - Name: lipsSize
+      val: 3300
+    - Name: upperWeight
+      val: 4900
+    - Name: waist
+      val: 4800
+    - Name: shoulderWidth
+      val: 5500
+  Icon: {fileID: 2800000, guid: af2e1071527367743a6b03d6bac2ea50, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: 10563fb2461d59847a6942777a274525, type: 2}
+  - {fileID: 11400000, guid: 065eba0d7b5878b44a6bde0fffbd961c, type: 2}
+  - {fileID: 11400000, guid: 0a01958a5cb6b084a9ad1b2bf339796e, type: 2}
+  - {fileID: 11400000, guid: e91106f939e6aa541bf4cb52e82834dc, type: 2}
+  - {fileID: 11400000, guid: e50153a9fd00a1f4f87fd16707734f2c, type: 2}
+  - {fileID: 11400000, guid: 0e9919e9aa10fa04e9ad86d565261678, type: 2}
+  - {fileID: 11400000, guid: 3b2b7f727edbda84cace7cba5a23b72b, type: 2}
+  - {fileID: 11400000, guid: 75049a1d2a8d72543b1c6edbabce5f0b, type: 2}
+  - {fileID: 11400000, guid: e3805e813715d1f4ca28a9999eca393d, type: 2}

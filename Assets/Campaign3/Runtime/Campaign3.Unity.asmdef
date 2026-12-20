@@ -1,0 +1,13 @@
+{
+  "name": "Campaign3.Unity",
+  "references": [
+    "LandCombat.Core",
+    "NavalCombat.Core",
+    "NavalCombat.Application",
+    "NavalCombat.Unity",
+    "Unity.InputSystem",
+    "CharacterAnimations.Playback",
+    "UMA_Core",
+    "IndexBasedCharacterCreator"
+  ]
+}

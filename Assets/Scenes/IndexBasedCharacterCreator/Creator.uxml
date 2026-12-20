@@ -1,0 +1,59 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Creator.uss"/>
+    <ui:VisualElement name="editor" class="editor">
+        <ui:VisualElement class="bar">
+            <ui:Label name="title" text="Index Based Character Creator" class="title"/>
+            <ui:DropdownField name="creatorLanguage"/>
+            <ui:Button name="import" text="Paste appearance"/>
+            <ui:Button name="copy" text="Copy appearance"/>
+            <ui:Button name="load" text="Load…"/>
+            <ui:Button name="save" text="Save…"/>
+            <ui:Button name="mods" text="Open Mods Folder"/>
+            <ui:Button name="cancel" text="Cancel"/>
+            <ui:Button name="apply" text="Apply and return" class="primary"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="body">
+            <ui:VisualElement class="preview-column">
+                <ui:VisualElement name="viewport" class="viewport"/>
+                <ui:VisualElement class="preview-tools">
+                    <ui:VisualElement class="view-tools">
+                        <ui:VisualElement class="background-tools">
+                            <ui:VisualElement name="backgroundModes" class="background-modes" tooltip="Background">
+                                <ui:Button name="solid" text="Solid"/>
+                                <ui:Button name="studio" text="Studio"/>
+                                <ui:Button name="bridge" text="Bridge"/>
+                            </ui:VisualElement>
+                            <ui:Button name="bridgeShip" text="Select a ship class…"/>
+                            <ui:Button name="moveCharacter" text="Move"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="camera-tools">
+                            <ui:DropdownField name="cameraMode" label="Camera" tooltip="Fixed scale keeps the same viewpoint when height changes."/>
+                            <ui:Button name="frame" text="Full body / Close-up"/>
+                            <ui:Button name="resetView" text="Reset view"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="positionTools" class="view-tools">
+                        <ui:Label name="positionHint"/>
+                        <ui:Label name="positionValues"/>
+                        <ui:Button name="resetPosition" text="Reset position"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="view-tools">
+                        <ui:DropdownField name="animationLibrary" tooltip="Animation library"/>
+                        <ui:DropdownField name="animationClip" label="Motion"/>
+                        <ui:Button name="replay" text="Replay"/>
+                        <ui:Label name="viewHint" text="Left drag to turn · Scroll to zoom · Middle drag to pan · Shift + middle drag to orbit"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="inspector" name="inspector">
+                <ui:VisualElement class="model-row">
+                    <ui:DropdownField name="race" label="Character model"/>
+                    <ui:Toggle name="fullModels" text="Full"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="tabs" class="row"/>
+                <ui:ScrollView name="controls"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="status" class="status"/>
+    </ui:VisualElement>
+</ui:UXML>

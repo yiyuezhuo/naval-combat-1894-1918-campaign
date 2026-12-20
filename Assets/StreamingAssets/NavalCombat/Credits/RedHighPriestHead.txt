@@ -1,0 +1,8 @@
+Red High Priest face sculpt
+
+Based on "Female asian 3d head Base Mesh - Head part" by reconpeanut
+https://sketchfab.com/3d-models/female-asian-3d-head-base-mesh-head-part-c6e0c1cc154241708d5226b583f2c8fb
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+The reference was scaled and aligned, and the facial surface adapted to the UMA head.

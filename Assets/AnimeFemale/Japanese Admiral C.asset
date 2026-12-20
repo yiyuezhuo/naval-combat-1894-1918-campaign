@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: Japanese Admiral C
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Anime Female
+    Wardrobe:
+    - AdmiralDress_Wardrobe
+    - AdmiralHair_Wardrobe
+    - MidnightBlueTights_Wardrobe
+    - AdmiralHeels_Wardrobe
+    - AdmiralCap_Wardrobe
+    - AdmiralGloves_Wardrobe
+    - AdmiralCape_Wardrobe
+    Colors:
+    - name: Eyes
+      count: 2
+      channels:
+      - chan: 0
+        mCol: 4284502653
+        aCol: 0
+      shaderParms: []
+    Dna:
+    - Name: eyeStyle
+      val: 10000
+    - Name: mouthClosed
+      val: 10000
+    - Name: mouthWidth
+      val: 2900
+    - Name: armWidth
+      val: 3300
+    - Name: legSeparation
+      val: 1900
+    - Name: lowerWeight
+      val: 2500
+    - Name: lowerMuscle
+      val: 2100
+    - Name: feetSize
+      val: 3800
+    - Name: headSize
+      val: 7500
+    - Name: headWidth
+      val: 5500
+    - Name: chinSize
+      val: 4500
+    - Name: jawWidth
+      val: 5200
+    - Name: lowerFaceTaper
+      val: 6400
+    - Name: shoulderWidth
+      val: 2300
+    - Name: waist
+      val: 2600
+    - Name: legsSize
+      val: 3100
+    - Name: eyeSize
+      val: 4800
+    - Name: eyeAspect
+      val: 4700
+    - Name: eyeTilt
+      val: 5400
+    - Name: eyeSpacing
+      val: 4700
+    - Name: armLength
+      val: 3200
+    - Name: breastSize
+      val: 700
+    - Name: handsSize
+      val: 3600
+    - Name: height
+      val: 3000
+  Icon: {fileID: 2800000, guid: 3d1c1c469c2fca14895508a1d97027d6, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: d407fc0d59696f947a1f19cecdbfca5a, type: 2}
+  - {fileID: 11400000, guid: d28fed88e1b5123409f5fea285d147af, type: 2}
+  - {fileID: 11400000, guid: 64c3fe3d2587c0645a7ae3688b4cf99b, type: 2}
+  - {fileID: 11400000, guid: 3e8030f2abfd5034daa35a9bed57eb32, type: 2}
+  - {fileID: 11400000, guid: e626b120317610643a0930c0a5675b6f, type: 2}
+  - {fileID: 11400000, guid: 6877ed62e94426a4aa2744d04697903f, type: 2}
+  - {fileID: 11400000, guid: 9893543a9faa0b844a7af5a1fdf485af, type: 2}

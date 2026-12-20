@@ -1,0 +1,122 @@
+[
+  [
+    "British",
+    "Royal Navy Sailor",
+    "Flat",
+    "H.M.S. PEMBROKE",
+    "232a37",
+    "52678a",
+    "e4dfcf",
+    "e7e1d4",
+    3,
+    "plain"
+  ],
+  [
+    "German",
+    "Kiel Torpedo Sailor",
+    "Ribbon",
+    "I. TORPEDO-DIVISION I.",
+    "262c38",
+    "617795",
+    "e1dcca",
+    "292b32",
+    3,
+    "knot"
+  ],
+  [
+    "American",
+    "USS Michigan Sailor",
+    "Broad",
+    "U.S.S. MICHIGAN",
+    "262a3a",
+    "293144",
+    "272934",
+    "262937",
+    3,
+    "plain"
+  ],
+  [
+    "Japanese",
+    "Japanese Destroyer Sailor",
+    "Flat",
+    "大日本第二驅逐隊",
+    "d3cfc3",
+    "263449",
+    "e9e7dd",
+    "efebe0",
+    2,
+    "plain"
+  ],
+  [
+    "French",
+    "French Navy Sailor",
+    "Bachi",
+    "",
+    "252d40",
+    "98abc0",
+    "e8e4d7",
+    "e6e3db",
+    2,
+    "stripe"
+  ],
+  [
+    "Russian",
+    "Imperial Russian Sailor",
+    "Ribbon",
+    "",
+    "292d39",
+    "556e90",
+    "e9e4d8",
+    "272a32",
+    3,
+    "stripe"
+  ],
+  [
+    "Austrian",
+    "Austro-Hungarian Sailor",
+    "Cockade",
+    "K. u. K. KRIEGSMARINE",
+    "242c3a",
+    "9bafc2",
+    "e8e4d8",
+    "e9e4d8",
+    2,
+    "plain"
+  ],
+  [
+    "Italian",
+    "Regia Marina Sailor",
+    "Flat",
+    "",
+    "212b3a",
+    "4b607c",
+    "e9e4d8",
+    "ede9dd",
+    2,
+    "plain"
+  ],
+  [
+    "Spanish",
+    "Spanish Navy Sailor",
+    "Broad",
+    "ESPAÑA",
+    "d5d0c3",
+    "425976",
+    "e7e2d6",
+    "222738",
+    3,
+    "plain"
+  ],
+  [
+    "Chinese",
+    "Hai Chi Sailor",
+    "Flat",
+    "",
+    "29313d",
+    "42546d",
+    "eae5d9",
+    "e8e4da",
+    2,
+    "landing"
+  ]
+]

@@ -1,0 +1,4 @@
+{
+    "name": "CharacterAnimations.Playback",
+    "references": ["UMA_Core", "Unity.Addressables", "Unity.ResourceManager"]
+}

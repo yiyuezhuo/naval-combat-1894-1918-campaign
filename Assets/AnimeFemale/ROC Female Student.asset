@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: ROC Female Student
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Anime Female
+    Wardrobe:
+    - ROCStudentOutfit_Wardrobe
+    - ROCStudentHair_Wardrobe
+    - BlackSchoolStrapShoes_Wardrobe
+    - WhiteAnkleSocks_Wardrobe
+    Colors:
+    - name: Eyes
+      count: 2
+      channels:
+      - chan: 0
+        mCol: 4284041539
+        aCol: 0
+      shaderParms: []
+    Dna:
+    - Name: eyeStyle
+      val: 6667
+    - Name: mouthClosed
+      val: 10000
+    - Name: eyeSize
+      val: 4400
+    - Name: eyeAspect
+      val: 4900
+    - Name: eyeSpacing
+      val: 5000
+    - Name: eyeTilt
+      val: 5000
+    - Name: headWidth
+      val: 4500
+    - Name: lowerFaceTaper
+      val: 6000
+    - Name: jawWidth
+      val: 4300
+    - Name: chinSize
+      val: 4800
+    - Name: mouthWidth
+      val: 4200
+    - Name: headSize
+      val: 6200
+    - Name: waist
+      val: 3800
+    - Name: shoulderWidth
+      val: 3400
+    - Name: legsSize
+      val: 4000
+    - Name: lowerWeight
+      val: 3900
+    - Name: armWidth
+      val: 4300
+    - Name: forearmWidth
+      val: 4300
+    - Name: feetSize
+      val: 4400
+  Icon: {fileID: 2800000, guid: ed6093a6647bc5c49a54051deda3d043, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: fed79bdbf2f1a8d44a0a15a70746d7c8, type: 2}
+  - {fileID: 11400000, guid: a1df810a5f676b34690d34fc56bf16a8, type: 2}
+  - {fileID: 11400000, guid: c3799b61aefe63d4ba4708deef4d6dd2, type: 2}
+  - {fileID: 11400000, guid: 934e03cde2f9c0e40bc7cd369fbf1297, type: 2}

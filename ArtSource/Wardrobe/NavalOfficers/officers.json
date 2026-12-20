@@ -1,0 +1,310 @@
+[
+  {
+    "id": "Togo",
+    "name": "Tōgō Heihachirō",
+    "uniform": "Togo",
+    "removeCape": false,
+    "brows": "Eyebrows_Average_Average",
+    "beards": [
+      "Beard_Trimmed"
+    ],
+    "length": 0.014,
+    "taper": 0.2,
+    "hair": [
+      "514E4A",
+      "817C76",
+      "B7B0A6"
+    ],
+    "dna": {
+      "headWidth": 0.51,
+      "foreheadSize": 0.54,
+      "EyePosition": 0.66,
+      "eyeSize": 0.42,
+      "eyeSpacing": 0.49,
+      "eyeDepth": 0.5,
+      "eyeRotation": 0.49,
+      "BrowPosition": 0.5,
+      "nosePosition": 0.45,
+      "noseSize": 0.53,
+      "noseWidth": 0.54,
+      "nosePronounced": 0.47,
+      "noseCurve": 0.51,
+      "cheekPosition": 0.56,
+      "cheekSize": 0.46,
+      "cheekWidth": 0.54,
+      "lowCheekPronounced": 0.51,
+      "jawsSize": 0.5,
+      "chinSize": 0.5,
+      "chinPronounced": 0.56,
+      "mouthSize": 0.55,
+      "lipsSize": 0.4
+    },
+    "shape": {
+      "ala": -0.5,
+      "bridge": 0.4,
+      "jaw": 0.8,
+      "chinDrop": 0.7,
+      "lid": 1.2
+    },
+    "iris": "4A3527"
+  },
+  {
+    "id": "Kamimura",
+    "name": "Kamimura Hikonojō",
+    "uniform": "Togo",
+    "removeCape": false,
+    "brows": "Eyebrows_Thin_Average",
+    "beards": [
+      "Mustache_Small"
+    ],
+    "length": 0,
+    "taper": 0,
+    "hair": [
+      "201C1B",
+      "373330",
+      "5E5650"
+    ],
+    "dna": {
+      "headWidth": 0.59,
+      "foreheadSize": 0.61,
+      "EyePosition": 0.6,
+      "eyeSize": 0.34,
+      "eyeSpacing": 0.56,
+      "eyeDepth": 0.39,
+      "eyeRotation": 0.52,
+      "BrowPosition": 0.6,
+      "nosePosition": 0.47,
+      "noseSize": 0.42,
+      "noseWidth": 0.58,
+      "nosePronounced": 0.38,
+      "noseCurve": 0.44,
+      "cheekPosition": 0.6,
+      "cheekSize": 0.57,
+      "cheekWidth": 0.62,
+      "lowCheekPronounced": 0.38,
+      "jawsSize": 0.62,
+      "chinSize": 0.62,
+      "chinPronounced": 0.52,
+      "mouthSize": 0.5,
+      "lipsSize": 0.46
+    },
+    "shape": {
+      "ala": 1.1,
+      "bridge": -1.5,
+      "jaw": 2.6,
+      "chinDrop": -0.8,
+      "lid": 1.5
+    },
+    "iris": "3B2D25"
+  },
+  {
+    "id": "Rozhestvensky",
+    "name": "Zinovy Rozhestvensky",
+    "uniform": "Rozhestvensky",
+    "removeCape": false,
+    "brows": "Eyebrows_Bushy_Average",
+    "beards": [
+      "Beard_Goatee_Bushy",
+      "Mustache_Full_Bushy"
+    ],
+    "length": 0.024,
+    "taper": 0.23,
+    "hair": [
+      "423B35",
+      "62584F",
+      "998B7B"
+    ],
+    "dna": {
+      "headWidth": 0.53,
+      "foreheadSize": 0.61,
+      "EyePosition": 0.6,
+      "eyeSize": 0.41,
+      "eyeSpacing": 0.47,
+      "eyeDepth": 0.65,
+      "eyeRotation": 0.52,
+      "BrowPosition": 0.43,
+      "nosePosition": 0.39,
+      "noseSize": 0.67,
+      "noseWidth": 0.55,
+      "nosePronounced": 0.68,
+      "noseCurve": 0.57,
+      "cheekPosition": 0.61,
+      "cheekSize": 0.41,
+      "cheekWidth": 0.52,
+      "lowCheekPronounced": 0.64,
+      "jawsSize": 0.6,
+      "chinSize": 0.58,
+      "chinPronounced": 0.68,
+      "mouthSize": 0.58,
+      "lipsSize": 0.32
+    },
+    "shape": {
+      "ala": 0.8,
+      "bridge": 2.4,
+      "jaw": 1.9,
+      "chinDrop": 2.2,
+      "lid": 0.28
+    },
+    "iris": "61544A",
+    "moustacheColor": [
+      "201C1A",
+      "322C29",
+      "564E49"
+    ]
+  },
+  {
+    "id": "Vitgeft",
+    "name": "Wilgelm Vitgeft",
+    "uniform": "Rozhestvensky",
+    "removeCape": false,
+    "brows": "Eyebrows_EndArch_Average",
+    "beards": [
+      "Beard_Curtain_Bushy",
+      "Beard_Goatee_Bushy",
+      "Mustache_Shaped_Bushy"
+    ],
+    "length": 0.035,
+    "taper": 0.12,
+    "hair": [
+      "605248",
+      "96867A",
+      "C2B6A7"
+    ],
+    "dna": {
+      "headWidth": 0.47,
+      "foreheadSize": 0.65,
+      "EyePosition": 0.69,
+      "eyeSize": 0.35,
+      "eyeSpacing": 0.49,
+      "eyeDepth": 0.6,
+      "eyeRotation": 0.48,
+      "BrowPosition": 0.55,
+      "nosePosition": 0.38,
+      "noseSize": 0.61,
+      "noseWidth": 0.45,
+      "nosePronounced": 0.63,
+      "noseCurve": 0.68,
+      "cheekPosition": 0.49,
+      "cheekSize": 0.39,
+      "cheekWidth": 0.49,
+      "lowCheekPronounced": 0.59,
+      "jawsSize": 0.46,
+      "chinSize": 0.51,
+      "chinPronounced": 0.59,
+      "mouthSize": 0.6,
+      "lipsSize": 0.33
+    },
+    "shape": {
+      "ala": -1.3,
+      "bridge": 2.6,
+      "jaw": -1.3,
+      "chinDrop": 1.6,
+      "lid": 0.45
+    },
+    "iris": "685C50",
+    "moustacheColor": [
+      "312820",
+      "514237",
+      "7B6C5E"
+    ]
+  },
+  {
+    "id": "Ding",
+    "name": "Ding Ruchang",
+    "uniform": "Ding Ruchang",
+    "removeCape": false,
+    "brows": "Eyebrows_Arched_Average",
+    "beards": [
+      "Beard_Goatee",
+      "Mustache_ShortHorseshoe"
+    ],
+    "length": 0.067,
+    "taper": 0.8,
+    "hair": [
+      "241D19",
+      "382F28",
+      "625347"
+    ],
+    "dna": {
+      "headWidth": 0.46,
+      "foreheadSize": 0.55,
+      "EyePosition": 0.62,
+      "eyeSize": 0.41,
+      "eyeSpacing": 0.53,
+      "eyeDepth": 0.48,
+      "eyeRotation": 0.47,
+      "BrowPosition": 0.52,
+      "nosePosition": 0.42,
+      "noseSize": 0.55,
+      "noseWidth": 0.57,
+      "nosePronounced": 0.51,
+      "noseCurve": 0.55,
+      "cheekPosition": 0.64,
+      "cheekSize": 0.35,
+      "cheekWidth": 0.6,
+      "lowCheekPronounced": 0.68,
+      "jawsSize": 0.41,
+      "chinSize": 0.42,
+      "chinPronounced": 0.55,
+      "mouthSize": 0.45,
+      "lipsSize": 0.37
+    },
+    "shape": {
+      "ala": 0.8,
+      "bridge": 0.5,
+      "jaw": -2.8,
+      "chinDrop": 4.2,
+      "lid": 0.72
+    },
+    "iris": "443128"
+  },
+  {
+    "id": "Liu",
+    "name": "Liu Buchan",
+    "uniform": "Ding Ruchang",
+    "removeCape": true,
+    "brows": "Eyebrows_Bushy_Average",
+    "beards": [
+      "Beard_Circle_Bushy"
+    ],
+    "length": 0.018,
+    "taper": 0.16,
+    "hair": [
+      "1C1918",
+      "2C2725",
+      "4B433D"
+    ],
+    "dna": {
+      "headWidth": 0.64,
+      "foreheadSize": 0.51,
+      "EyePosition": 0.54,
+      "eyeSize": 0.38,
+      "eyeSpacing": 0.55,
+      "eyeDepth": 0.47,
+      "eyeRotation": 0.51,
+      "BrowPosition": 0.47,
+      "nosePosition": 0.5,
+      "noseSize": 0.46,
+      "noseWidth": 0.66,
+      "nosePronounced": 0.43,
+      "noseCurve": 0.41,
+      "cheekPosition": 0.53,
+      "cheekSize": 0.67,
+      "cheekWidth": 0.66,
+      "lowCheekPronounced": 0.42,
+      "jawsSize": 0.68,
+      "chinSize": 0.64,
+      "chinPronounced": 0.59,
+      "mouthSize": 0.61,
+      "lipsSize": 0.52
+    },
+    "shape": {
+      "ala": 2.1,
+      "bridge": -1.1,
+      "jaw": 3.6,
+      "chinDrop": -1.1,
+      "lid": 0.9
+    },
+    "iris": "402D24"
+  }
+]

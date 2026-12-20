@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: British Redcoat B Navy
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Anime Female
+    Wardrobe:
+    - RedcoatDressNavy_Wardrobe
+    - Gallery3Hair_Wardrobe
+    - RedcoatHosiery_Wardrobe
+    - RedcoatBoots_Wardrobe
+    Colors:
+    - name: Eyes
+      count: 2
+      channels:
+      - chan: 0
+        mCol: 4284512663
+        aCol: 0
+      shaderParms: []
+    Dna:
+    - Name: eyeStyle
+      val: 10000
+    - Name: mouthClosed
+      val: 10000
+    - Name: mouthWidth
+      val: 2900
+    - Name: armWidth
+      val: 3300
+    - Name: legSeparation
+      val: 1900
+    - Name: lowerWeight
+      val: 2500
+    - Name: lowerMuscle
+      val: 2100
+    - Name: feetSize
+      val: 3800
+    - Name: headSize
+      val: 8600
+    - Name: headWidth
+      val: 5500
+    - Name: chinSize
+      val: 3100
+    - Name: jawWidth
+      val: 5200
+    - Name: lowerFaceTaper
+      val: 4500
+    - Name: shoulderWidth
+      val: 2300
+    - Name: waist
+      val: 2600
+    - Name: legsSize
+      val: 3100
+    - Name: eyeSize
+      val: 6100
+    - Name: eyeAspect
+      val: 9200
+    - Name: eyeTilt
+      val: 3900
+    - Name: eyeSpacing
+      val: 4700
+    - Name: armLength
+      val: 3200
+    - Name: breastSize
+      val: 700
+    - Name: handsSize
+      val: 3600
+    - Name: height
+      val: 900
+  Icon: {fileID: 2800000, guid: 85632f9f907ec0c4bba522987a1827f3, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: df78751e14f34004cbdd595e10c7feb9, type: 2}
+  - {fileID: 11400000, guid: 51bae5fdfab1bb94b82c3ded034030a6, type: 2}
+  - {fileID: 11400000, guid: b33bfff3a9d972043b45979972934de7, type: 2}
+  - {fileID: 11400000, guid: 81ad32d59d769244d908d3a7d3a0f3a0, type: 2}

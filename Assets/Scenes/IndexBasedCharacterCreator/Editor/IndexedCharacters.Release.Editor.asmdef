@@ -1,0 +1,5 @@
+{
+    "name": "IndexedCharacters.Release.Editor",
+    "references": ["IndexBasedCharacterCreator", "UMA_Core", "Unity.Addressables", "Unity.Addressables.Editor"],
+    "includePlatforms": ["Editor"]
+}

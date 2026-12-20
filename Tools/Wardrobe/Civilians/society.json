@@ -1,0 +1,13 @@
+{
+  "Dock": ["Dock Worker 1890-1910","M",[["BracesShirt","Chest","Rolled Sleeves and Braces"],["WharfTrousers","Legs","Charcoal Work Trousers"],["TweedCap","Helmet","Tweed Flat Cap"]],["PeriodInfantryBootsMale_Recipe","bb_Male_Military_Hair_Recipe"]],
+  "Walk": ["Victorian Walking Dress 1894-96","F",[["VioletGigot","Chest","Violet Gigot Walking Dress"],["ChestnutRoll","Hair","Chestnut Rolled Chignon"],["PlumeBonnet","Helmet","Plumed Velvet Hat"]],["PeriodLaceBoots_Wardrobe"]],
+  "Ball": ["Victorian Ball Gown 1898-1900","F",[["GildedTulle","Chest","Rose Silk Ball Gown"],["PearlComb","Helmet","Pearl Diadem"],["SilkSlippers","Feet","Satin Evening Slippers"],["OperaGloves","Hands","Ivory Opera Gloves"]],["ChestnutRoll"]],
+  "Blouse": ["Edwardian Blouse and Skirt 1900s","F",[["TuckedLawn","Chest","Pintucked Lawn Blouse"],["GoredSkirt","Legs","High-Waisted Gored Skirt"],["StrawBoater","Helmet","Ribbon Straw Boater"]],["ChestnutRoll","PeriodLaceBoots_Wardrobe"]],
+  "Maid": ["Victorian Maid 1894","F",[["ServiceApron","Chest","Black Dress and Bib Apron"],["ServiceCap","Helmet","Ruffled Linen Cap"]],["ChestnutRoll","PeriodLaceBoots_Wardrobe"]],
+  "Haori": ["Meiji Gentleman (19th C.)","M",[["IndigoHaori","Chest","Woven Haori and Nagagi"],["BlackZori","Feet","White Tabi and Black Thong Zori"]],["bb_Male_Military_Hair_Recipe"]],
+  "Hakama": ["Meiji Formal Hakama (Early 20th C.)","M",[["CrestHaori","Chest","Crested Haori and Striped Hakama"]],["bb_Male_Military_Hair_Recipe","BlackZori"]],
+  "Magua": ["Qing Gentleman c.1900","M",[["SilkMagua","Chest","Dark Magua and Long Gown"],["BraidedQueue","Hair","Braided Queue"],["MelonCap","Helmet","Six-Panel Skullcap"],["ClothShoes","Feet","Round Toe Cloth Shoes"]],[]],
+  "Han": ["Qing Han Lady (19th C.)","F",[["PeonyMamian","Chest","Embroidered Ao and Horse-Face Skirt"],["CloudBun","Hair","Centre-Parted Cloud Bun"],["JadeHairpin","Helmet","Jade and Peony Hairpins"]],["ClothShoes"]],
+  "Manchu": ["Qing Manchu Lady (Late Qing)","F",[["OrchidRobe","Chest","Orchid Border Manchu Robe"],["WingedHeaddress","Helmet","Manchu Winged Headdress"],["PedestalShoes","Feet","Embroidered Pedestal Shoes"]],["CloudBun"]],
+  "Labour": ["Qing Labourer c.1896","M",[["IndigoDuangua","Chest","Indigo Short Work Jacket"],["HempTrousers","Legs","Loose Hemp Trousers"],["KnottedCloth","Helmet","Knotted Cotton Headcloth"]],["BraidedQueue","ClothShoes"]]
+}

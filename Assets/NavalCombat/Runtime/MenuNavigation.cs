@@ -1,0 +1,42 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace NavalCombat.Unity;
+
+// Remember the entry point across tactical sorties and campaign restarts.
+public static class MenuNavigation
+{
+    public const string Campaign = "CampaignPrototype3";
+    public const string Scenarios = "NavalCombat";
+    public const string Shipyard = "ShipClassEditor";
+    public static string Entry { get; private set; }
+    public static string ReturnLabel => NavalText.Instance.Text("Ui.Main.Return");
+    static bool continueCampaign;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void Reset()
+    {
+        Entry = null;
+        continueCampaign = false;
+    }
+
+    public static void Open(string scene, bool resume = false)
+    {
+        Entry = scene;
+        continueCampaign = resume;
+        SceneManager.LoadScene(scene);
+    }
+
+    public static bool TakeContinueRequest()
+    {
+        bool resume = continueCampaign;
+        continueCampaign = false;
+        return resume;
+    }
+
+    public static void Return()
+    {
+        Reset();
+        SceneManager.LoadScene("MainMenu");
+    }
+}

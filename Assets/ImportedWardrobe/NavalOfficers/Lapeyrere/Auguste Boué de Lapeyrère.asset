@@ -1,0 +1,153 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: "Auguste Bou\xE9 de Lapeyr\xE8re"
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Human Male 3.0
+    Wardrobe:
+    - FrenchNavyServiceCoatMale_Recipe
+    - FrenchNavyPeakedCapMale_Recipe
+    - RoyalNavyServiceTrousersMale_Recipe
+    - RussianNavyShoesMale_Recipe
+    - bb_Male_Military_Hair_Recipe
+    - LapeyrereFace_Recipe
+    - LapeyrereBeard_Recipe
+    - Eyebrows_Bushy_Average
+    Colors:
+    - name: Skin
+      count: 6
+      channels:
+      - chan: 0
+        mCol: 4294967295
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      - chan: 3
+        mCol: 4294967295
+        aCol: 0
+      - chan: 4
+        mCol: 4294967295
+        aCol: 0
+      - chan: 5
+        mCol: 4294967295
+        aCol: 0
+      shaderParms:
+      - Color;#F2E8E8FF;_Base_Color
+      - Color;#FF847600;_SubsurfaceColor
+      - Float;0.5000;_SSSBlend
+      - Float;1.0000;_Skinmask_Amount
+      - Vector;0.10,0.35,0,0;_Smoothness_Remap
+      - Float;0.07;_OilLobeWeight
+    - name: Hair
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4294967295
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      shaderParms:
+      - Color;#858178FF;_RootColor
+      - Color;#A69F91FF;_BaseColor
+      - Color;#C9C3B8FF;_Tip_Color
+    - name: Eyes
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4283976767
+        aCol: 0
+      - chan: 1
+        mCol: 0
+        aCol: 0
+      shaderParms: []
+    - name: Brows
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4285622363
+        aCol: 0
+      shaderParms:
+      - Color;#564F47FF;_RootColor
+      - Color;#71685BFF;_BaseColor
+      - Color;#988D7BFF;_Tip_Color
+    Dna:
+    - Name: shoulderWidth
+      val: 5500
+    - Name: upperWeight
+      val: 5500
+    - Name: upperMuscle
+      val: 4900
+    - Name: waist
+      val: 5200
+    - Name: headWidth
+      val: 5700
+    - Name: foreheadSize
+      val: 5900
+    - Name: EyePosition
+      val: 7800
+    - Name: eyeSize
+      val: 4300
+    - Name: eyeSpacing
+      val: 5100
+    - Name: eyeDepth
+      val: 6200
+    - Name: eyeRotation
+      val: 4900
+    - Name: BrowPosition
+      val: 4500
+    - Name: nosePosition
+      val: 4000
+    - Name: noseSize
+      val: 6300
+    - Name: noseWidth
+      val: 5400
+    - Name: nosePronounced
+      val: 7200
+    - Name: noseCurve
+      val: 5600
+    - Name: cheekPosition
+      val: 5700
+    - Name: cheekSize
+      val: 4800
+    - Name: cheekWidth
+      val: 5400
+    - Name: lowCheekPronounced
+      val: 5600
+    - Name: jawsSize
+      val: 5500
+    - Name: chinSize
+      val: 5700
+    - Name: chinPronounced
+      val: 6200
+    - Name: mouthSize
+      val: 5200
+    - Name: lipsSize
+      val: 3200
+  Icon: {fileID: 2800000, guid: b81f3915d7b8692439eb785f159d42c7, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: bf7eb460987184246ac57117cf6395db, type: 2}
+  - {fileID: 11400000, guid: 27b6d0fddf40fd14daaf899d11d29320, type: 2}
+  - {fileID: 11400000, guid: e91106f939e6aa541bf4cb52e82834dc, type: 2}
+  - {fileID: 11400000, guid: e50153a9fd00a1f4f87fd16707734f2c, type: 2}
+  - {fileID: 11400000, guid: 0e9919e9aa10fa04e9ad86d565261678, type: 2}
+  - {fileID: 11400000, guid: d89e578e7559a354cae9e4ab470ed083, type: 2}
+  - {fileID: 11400000, guid: 29f57fbdb04ad2a43939af0bdf711725, type: 2}
+  - {fileID: 11400000, guid: 6e29fcfe1fb38be4286a570da83a48ad, type: 2}

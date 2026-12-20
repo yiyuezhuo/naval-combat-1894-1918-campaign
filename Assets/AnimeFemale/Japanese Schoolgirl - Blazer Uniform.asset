@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: Japanese Schoolgirl - Blazer Uniform
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Anime Female
+    Wardrobe:
+    - AcademyBlazerOutfit_Wardrobe
+    - AcademyBlazerHair_Wardrobe
+    - SilverHairpins_Wardrobe
+    - CharcoalKneeSocks_Wardrobe
+    - BlackSchoolLoafers_Wardrobe
+    Colors:
+    - name: Eyes
+      count: 2
+      channels:
+      - chan: 0
+        mCol: 4282994535
+        aCol: 0
+      shaderParms: []
+    Dna:
+    - Name: eyeStyle
+      val: 10000
+    - Name: mouthClosed
+      val: 10000
+    - Name: eyeSize
+      val: 3700
+    - Name: eyeAspect
+      val: 5000
+    - Name: eyeTilt
+      val: 5000
+    - Name: eyeSpacing
+      val: 4900
+    - Name: lowerFaceTaper
+      val: 7000
+    - Name: headWidth
+      val: 4400
+    - Name: jawWidth
+      val: 3800
+    - Name: browHeight
+      val: 4900
+    - Name: mouthWidth
+      val: 4000
+    - Name: waist
+      val: 3600
+    - Name: headSize
+      val: 5900
+    - Name: armWidth
+      val: 4000
+    - Name: forearmWidth
+      val: 4000
+    - Name: shoulderWidth
+      val: 2800
+    - Name: legsSize
+      val: 3900
+    - Name: lowerWeight
+      val: 3400
+    - Name: legSeparation
+      val: 2100
+    - Name: feetSize
+      val: 4000
+  Icon: {fileID: 2800000, guid: 4f2b9abd38886fe4d9a3d643ce18f2f4, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: 0168d6ac999ae8f49b1e1eda72b58425, type: 2}
+  - {fileID: 11400000, guid: 86740dfbd06d91a4e80de3ed933fafb2, type: 2}
+  - {fileID: 11400000, guid: a155b7f91b2d4a94e9030faa56a35ac6, type: 2}
+  - {fileID: 11400000, guid: 6cab92b6af097c243bad42d3b531d4e1, type: 2}
+  - {fileID: 11400000, guid: b59581f41d803164d90bd2d6fa33089d, type: 2}

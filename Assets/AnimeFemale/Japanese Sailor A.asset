@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: Japanese Sailor A
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Anime Female
+    Wardrobe:
+    - JapaneseSailorBlouse_Wardrobe
+    - JapaneseSailorSkirt_Wardrobe
+    - JapaneseSailorBob_Wardrobe
+    - JapaneseSailorSocks_Wardrobe
+    - RussianAdmiralBoots_Wardrobe
+    - JapaneseSailorCap_Wardrobe
+    - underwear_black_Recipe
+    Colors:
+    - name: Eyes
+      count: 2
+      channels:
+      - chan: 0
+        mCol: 4288960805
+        aCol: 0
+      shaderParms: []
+    Dna:
+    - Name: eyeStyle
+      val: 6667
+    - Name: mouthClosed
+      val: 8500
+    - Name: mouthWidth
+      val: 2900
+    - Name: armWidth
+      val: 3300
+    - Name: legSeparation
+      val: 1900
+    - Name: lowerWeight
+      val: 2500
+    - Name: lowerMuscle
+      val: 2100
+    - Name: feetSize
+      val: 3800
+    - Name: headSize
+      val: 7700
+    - Name: headWidth
+      val: 5500
+    - Name: chinSize
+      val: 4000
+    - Name: jawWidth
+      val: 5200
+    - Name: lowerFaceTaper
+      val: 5600
+    - Name: shoulderWidth
+      val: 2700
+    - Name: waist
+      val: 2600
+    - Name: legsSize
+      val: 3100
+    - Name: eyeSize
+      val: 5500
+    - Name: eyeAspect
+      val: 6200
+    - Name: eyeTilt
+      val: 5300
+    - Name: eyeSpacing
+      val: 4700
+    - Name: armLength
+      val: 3200
+    - Name: breastSize
+      val: 700
+    - Name: handsSize
+      val: 3600
+    - Name: height
+      val: 2100
+  Icon: {fileID: 2800000, guid: ebba6e21537b1874591f86099378efc9, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: b026b44eef2305b43a54ce7ba9d8649b, type: 2}
+  - {fileID: 11400000, guid: 619a6790dc8c3dd4aab4fcb81a3de20e, type: 2}
+  - {fileID: 11400000, guid: acedb39f08d1f5344bfd45eacd45640c, type: 2}
+  - {fileID: 11400000, guid: 50e0fdc7bdedae444baacfc1e5d6c3c8, type: 2}
+  - {fileID: 11400000, guid: 29ef5a14ecbef7f468ba65075b2c19fb, type: 2}
+  - {fileID: 11400000, guid: d6381185ccddb6847a27ec621899e80c, type: 2}
+  - {fileID: 11400000, guid: 508a51f98a1fbb44f954541c576a1110, type: 2}

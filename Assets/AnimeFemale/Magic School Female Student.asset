@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: Magic School Female Student
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Anime Female
+    Wardrobe:
+    - MagicSchoolOutfit_Wardrobe
+    - MagicSchoolHair_Wardrobe
+    - BlackSchoolLoafers_Wardrobe
+    - CharcoalKneeSocks_Wardrobe
+    Colors:
+    - name: Eyes
+      count: 2
+      channels:
+      - chan: 0
+        mCol: 4284892494
+        aCol: 0
+      shaderParms: []
+    Dna:
+    - Name: eyeStyle
+      val: 6667
+    - Name: mouthClosed
+      val: 10000
+    - Name: eyeSize
+      val: 4400
+    - Name: eyeAspect
+      val: 4700
+    - Name: eyeSpacing
+      val: 4900
+    - Name: eyeTilt
+      val: 4900
+    - Name: browHeight
+      val: 4900
+    - Name: lowerFaceTaper
+      val: 6800
+    - Name: headWidth
+      val: 4300
+    - Name: chinSize
+      val: 4800
+    - Name: jawWidth
+      val: 3700
+    - Name: mouthWidth
+      val: 4100
+    - Name: headSize
+      val: 6300
+    - Name: waist
+      val: 3700
+    - Name: shoulderWidth
+      val: 2900
+    - Name: armWidth
+      val: 4200
+    - Name: forearmWidth
+      val: 4300
+    - Name: legsSize
+      val: 4400
+    - Name: legSeparation
+      val: 3000
+    - Name: lowerWeight
+      val: 3600
+    - Name: feetSize
+      val: 4300
+  Icon: {fileID: 2800000, guid: 2bbce04aca9f04f439711bf4361bf455, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: 82d0135d1cde099408a4c8687ebf9cba, type: 2}
+  - {fileID: 11400000, guid: f5ed8ebda8ab86f4b82e1f032c6084a1, type: 2}
+  - {fileID: 11400000, guid: b59581f41d803164d90bd2d6fa33089d, type: 2}
+  - {fileID: 11400000, guid: 6cab92b6af097c243bad42d3b531d4e1, type: 2}

@@ -1,0 +1,269 @@
+@import url("CommandUI.uss");
+
+/* Naval screen layout. */
+.unity-ui-document__root { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.naval-root { flex-grow: 1; min-height: 0; font-size: var(--ui-font); color: var(--ui-text); }
+.hidden { display: none; }
+.grow { flex-grow: 1; min-height: 0; }
+.columns { flex-direction: row; flex-grow: 1; min-height: 0; }
+.page, .battle { flex-grow: 1; flex-basis: 0; min-height: 0; }
+.page { padding: 28px; background-color: var(--ui-bg); }
+.panel { padding: 10px; }
+.toolbar { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 7px; flex-shrink: 0; }
+.title { font-size: 24px; -unity-font-style: bold; margin-bottom: 14px; white-space: normal; flex-shrink: 0; }
+.subtitle { font-size: 17px; margin-bottom: 18px; white-space: normal; flex-shrink: 0; }
+#archiveCredit { margin-left: auto; flex-shrink: 0; white-space: nowrap; }
+.prose { white-space: normal; margin-bottom: 12px; flex-shrink: 0; }
+.section-title { margin-top: 12px; margin-bottom: 10px; -unity-font-style: bold; white-space: normal; flex-shrink: 0; }
+.validation-error { color: var(--ui-danger); white-space: normal; }
+.scenario-list { width: 44%; margin-top: 14px; margin-right: 28px; }
+.scenario-row { min-height: 0; margin: 0; padding: 2px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -unity-text-align: middle-left; }
+.preview { flex-grow: 1; flex-basis: 0; margin-top: 14px; }
+.status { min-height: 18px; font-size: 11px; padding: 1px 12px; white-space: normal; flex-shrink: 0; background-color: var(--ui-bg); }
+
+/* Header and optional fleet sidebar. */
+.masthead { flex-direction: row; flex-shrink: 0; min-height: 42px; align-items: flex-start; padding: 8px 10px 0; }
+#hudActions Button, #hudTimePanel Button, .hud-section .row Button { flex-grow: 0; flex-shrink: 0; min-height: 28px; padding: 3px 6px; margin: 2px; font-size: 12px; white-space: nowrap; }
+#clock { flex-grow: 0; flex-shrink: 0; height: 24px; font-size: 13px; margin: 2px; white-space: nowrap; -unity-text-align: middle-left; }
+#battleClockTooltip { position: absolute; right: 8px; padding: 5px 8px; background-color: var(--command-tip); color: var(--command-tip-text); border-radius: 3px; font-size: 13px; white-space: pre; }
+#hudLeftToolbar { flex-direction: column; flex-grow: 1; flex-basis: 0; min-width: 0; margin-right: 8px; }
+.hud-actions { flex-direction: row; flex-wrap: wrap; align-items: center; align-content: flex-start; justify-content: flex-start; flex-shrink: 0; min-width: 0; }
+#hudToolbarSurface { align-self: flex-start; max-width: 100%; flex-direction: column; flex-shrink: 0; min-width: 0; background-color: var(--command-toolbar-surface); }
+#hudLeftToolbar > .view-hint { align-self: flex-start; max-width: 100%; flex-shrink: 0; margin: 0; }
+#hudToolbarSurface, #hudTimePanel { padding: 4px; border-width: 1px; border-color: var(--ui-border); border-radius: var(--command-panel-radius); }
+#hudTimePanel { flex-direction: row; align-items: flex-start; width: 392px; min-width: 392px; max-width: 392px; flex-shrink: 0; background-color: var(--command-toolbar-surface); }
+#hudTimeControls { flex-grow: 1; flex-basis: 0; min-width: 0; }
+#hudSpeedControls { flex-direction: row; flex-wrap: nowrap; border-radius: var(--ui-radius); background-color: var(--ui-bg); }
+#hudTimePanel #menu { margin-left: 4px; }
+#hudSpeedControls Button {
+    flex-grow: 1; flex-basis: 0; min-width: 38px; padding-left: 2px; padding-right: 2px;
+    background-color: transparent; border-color: transparent;
+}
+#hudSpeedControls Button:hover { background-color: var(--ui-hover); }
+#hudSpeedControls Button.command-selected { background-color: var(--ui-accent); }
+#hudSpeedControls Button:focus { border-color: var(--ui-secondary); }
+#hudActions #chart, #hudActions #resetView, #hudActions #tracksButton, #hudActions #delegateAi { margin-left: 8px; }
+.fleet-switch { flex-direction: row; align-items: center; flex-shrink: 0; margin: 2px 5px; font-size: 12px; }
+.fleet-switch > Label { margin-right: 4px; }
+.fleet-switch > Toggle { margin: 0; flex-grow: 0; flex-shrink: 0; }
+.battle-hud #status { display: none; }
+.archive-screen .masthead, .archive-screen #status, .briefing-screen .masthead, .briefing-screen #status { display: none; }
+#hudActions { display: none; }
+.battle-hud #hudActions { display: flex; }
+#battle > .toolbar { display: none; }
+#bridgeControls { display: flex; padding: 2px 0; }
+#bridgeControls Button { flex-shrink: 0; min-height: 28px; padding: 3px 6px; margin: 2px; font-size: 12px; white-space: nowrap; }
+.bridge-height { flex-direction: row; align-items: center; flex-shrink: 0; margin-left: 8px; }
+.bridge-height > Label { margin-right: 4px; font-size: 12px; }
+#bridgeHeight { width: 70px; height: 26px; min-height: 0; margin: 0; padding: 0; font-size: 12px; }
+#bridgeHeight .unity-base-field__input { min-height: 0; padding: 1px 4px; }
+#bridgeControls .fleet-switch > Label, .bridge-height > Label { margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; }
+#bridgeControls.hidden { display: none; }
+#deckPad { display:none; position:absolute; bottom:54px; left:12px; flex-direction:row; }
+.touch-input #deckPad { display:flex; }
+#deckPad Button { width:44px; height:40px; }
+.fleet-row { flex-direction: row; align-items: center; flex-grow: 1; }
+.fleet-name { flex-grow: 1; flex-basis: 0; white-space: nowrap; }
+.fleet-speed { width: 60px; font-size: 12px; -unity-text-align: middle-right; }
+
+/* Camera viewport and world-space label overlays. */
+.battle-center { flex-grow: 1; flex-basis: 0; min-width: 0; }
+.viewport { flex-grow: 1; min-width: 0; min-height: 100px; }
+.view-hint { border-radius: var(--ui-radius-sm); background-color: var(--ui-caption); color: #ffffff; font-size: 11px; padding: 3px 6px; white-space: normal; }
+.ship-label { border-radius: var(--ui-radius-sm); position: absolute; left: 0; top: 0; color: #ff837a; background-color: var(--ui-caption); font-size: 12px; padding: 2px 4px; max-width: 150px; }
+.ship-label.friendly { color: var(--ui-link); }
+
+/* Battle inspector. */
+.inspector-column { position: absolute; right: 8px; top: 8px; bottom: 8px; width: 350px; align-items: stretch; }
+#inspector { flex-grow: 1; flex-basis: 0; flex-shrink: 1; min-height: 0; padding: 0; font-size: 14px; }
+.hud-section { flex-shrink: 0; margin: 0 0 6px 0; padding: 5px 10px; border-width: 1px; border-color: var(--ui-border); background-color: var(--command-inspector-surface); border-radius: var(--command-panel-radius); }
+.hud-section > .unity-foldout__toggle { margin: 0; min-height: 25px; -unity-font-style: bold; font-size: 15px; }
+.hud-section > .unity-foldout__content { margin-left: 0; }
+.hud-section > .unity-foldout__toggle:hover .unity-toggle__text { color: var(--ui-link); }
+.hud-section .prose { margin-bottom: 5px; }
+.hud-section .status-row, .hud-section .weapon-row { font-size: 12px; }
+#shipStats { color: var(--ui-secondary); font-size: 13px; margin-bottom: 4px; }
+.maneuver-row { flex-direction: row; align-items: center; }
+.maneuver-row > .unity-slider { flex-grow: 1; flex-basis: 0; min-width: 0; }
+.maneuver-row > .unity-float-field { width: 75px; }
+.maneuver-row .unity-base-field__label { min-width: 55px; }
+#currentManeuver { color: var(--ui-muted); font-size: 12px; margin-bottom: 5px; }
+#damageTable { padding: 3px 0; }
+.status-row, .weapon-row { flex-direction: row; justify-content: space-between; padding: 2px 0; flex-shrink: 0; }
+.status-key { color: var(--ui-secondary); flex-shrink: 1; white-space: normal; margin-right: 8px; }
+.status-value { flex-grow: 1; flex-basis: 0; white-space: normal; -unity-text-align: upper-right; }
+.weapon-row { margin-top: 6px; padding-top: 5px; }
+#damageAlerts { color: var(--ui-muted); font-size: 12px; margin-bottom: 2px; padding-top: 3px; border-top-width: 1px; border-top-color: var(--ui-border); }
+.armament-compact { white-space: normal; font-size: 12px; margin-top: 4px; }
+#damageBar { height: 14px; margin: 2px 0; }
+#damageBar .unity-progress-bar__title { font-size: 11px; }
+#previewMode { align-self: flex-end; width: 130px; flex-shrink: 0; margin: 3px 0; }
+#damageAlerts.validation-error { color: var(--ui-danger); }
+#damageBar .unity-progress-bar__progress { background-color: #843c39; border-right-color: var(--ui-danger); }
+#previewMode .unity-base-field__input { min-height: 0; padding: 1px 4px; }
+.preview-square { border-radius: var(--ui-radius-panel); position: relative; align-self: flex-end; flex-shrink: 0; overflow: hidden; background-color: var(--ui-surface); }
+#leaderPreview { position: absolute; bottom: 8px; overflow: hidden; }
+.leader-portrait { border-radius: var(--ui-radius-panel); position: relative; overflow: hidden; flex-shrink: 0; }
+.leader-image { width: 100%; height: 100%; background-color: rgba(25,40,45,.75); }
+.leader-image.leader-model { background-color: transparent; }
+.leader-mode { position: absolute; right: 3px; top: 0; width: 104px; height: 22px; min-height: 0; margin: 0; font-size: 11px; }
+.leader-mode .unity-base-field__input { min-height: 0; padding: 1px 3px; }
+.leader-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 4px; background-color: rgba(10,20,25,.86); }
+.leader-caption Label { color: white; white-space: normal; -unity-text-align: middle-center; margin: 0; padding: 0; }
+.leader-position { font-size: 11px; }
+.leader-name { font-size: 13px; -unity-font-style: bold; }
+.leader-navigation { position: absolute; left: 2px; top: 0; flex-direction: row; }
+.leader-navigation Button { width: 24px; height: 22px; min-height: 0; font-size: 16px; margin: 0 1px; padding: 0; }
+.leader-dossier { flex-direction: row; flex-grow: 1; min-height: 0; }
+.leader-dossier-portrait { width: 256px; height: 320px; margin-right: 16px; }
+.leader-dossier-portrait.leader-collapsed { width: 170px; height: 22px; }
+.leader-dossier-details { flex-grow: 1; flex-basis: 0; min-width: 0; }
+#vesselPlan { position: absolute; flex-shrink: 0; margin: 0; }
+
+/* Compact log and report content. */
+#officerFooter { position: absolute; left: 8px; right: 8px; bottom: 8px; flex-direction: column; align-items: stretch; }
+.combat-log { width: 30%; min-width: 88px; max-width: 300px; height: 120px; padding: 5px 8px 25px 8px; background-color: var(--ui-overlay); border-radius: var(--ui-radius-panel); border-width: 1px; border-color: var(--ui-border); }
+#officerCards { flex-grow: 0; flex-shrink: 0; min-width: 0; margin-top: 4px; }
+#officerCards .unity-scroll-view__content-container { flex-direction: row; align-items: flex-end; }
+.officer-command-row, .officer-captains { flex-direction: row; flex-shrink: 0; align-items: flex-end; }
+.officer-command-label { align-self: center; max-width: 88px; margin: 0 4px; padding: 3px 5px; white-space: normal; color: white; background-color: rgba(0,0,0,.55); font-size: 12px; }
+#officerCards .officer-card { flex-shrink: 0; margin: 0 3px 0 0; padding: 0; border-width: 1px; border-color: rgba(225,236,239,.28); border-radius: var(--ui-radius); background-image: none; background-color: var(--ui-caption); overflow: hidden; align-items: center; justify-content: center; }
+#officerCards .officer-card:hover { background-color: var(--ui-elevated); border-color: rgba(255,255,255,.8); }
+#officerCards.officer-oob-order .officer-expanded { border-bottom-width: 3px; border-bottom-color: var(--ui-accent); }
+#officerCards .officer-selected { border-color: var(--ui-accent); }
+#officerCards .officer-card, #leaderPreview .leader-image { background-size: cover; background-position-x: center; background-position-y: top; background-repeat: no-repeat; }
+.officer-card Label { width: 100%; margin: 0; padding: 2px; white-space: normal; color: white; -unity-font-style: bold; -unity-text-align: middle-center; font-size: 13px; }
+.officer-card .officer-ship-type { position: absolute; top: 1px; right: 1px; width: auto; padding: 0 3px; white-space: nowrap; background-color: rgba(0,0,0,.70); font-size: 11px; }
+.officer-divider { align-self: stretch; flex-shrink: 0; background-color: var(--ui-border-strong); margin: 5px 5px 5px 2px; }
+.combat-log > .section-title { display: none; }
+.hud-log-line { font-size: 11px; white-space: normal; margin: 0; padding: 0; color: var(--ui-secondary); flex-shrink: 0; }
+#logDetails { position: absolute; right: 4px; bottom: 2px; font-size: 11px; min-height: 20px; padding: 1px 6px; }
+.log-detail-line { white-space: normal; font-size: 14px; margin: 0; padding: 2px 4px; flex-shrink: 0; }
+#victoryReport { flex-grow: 1; flex-basis: 0; min-height: 0; }
+.victory-card { padding: 12px; margin-bottom: 12px; flex-shrink: 0; }
+.victory-card > Label, .victory-card > MultiColumnListView { flex-shrink: 0; }
+.victory-legend { margin: 12px 8px 6px; color: var(--ui-secondary); white-space: normal; flex-shrink: 0; }
+.victory-side { min-width: 0; min-height: 0; flex-basis: 0; flex-grow: 1; padding: 0 10px; }
+.victory-divider { border-right-width: 1px; border-right-color: var(--ui-border); }
+.victory-heading { flex-direction: row; align-items: center; padding: 4px 0 8px; flex-shrink: 0; }
+.victory-heading .title { font-size: 20px; flex-grow: 1; flex-shrink: 1; margin: 0; }
+.victory-count { flex-shrink: 0; color: var(--ui-secondary); -unity-font-style: bold; }
+.victory-ship { padding: 8px 6px 10px 0; border-top-width: 1px; border-top-color: var(--ui-border); flex-shrink: 0; }
+.victory-ship .section-title, .victory-ship .prose { margin: 0; }
+.victory-ship .sunk { color: var(--ui-danger); }
+.victory-damage { height: 10px; margin: 5px 2px; flex-direction: row; background-color: var(--ui-border); }
+
+/* Modal sizing, contextual menus and document layouts. */
+.dialog { padding: 20px; max-width: 94%; max-height: 90%; }
+#modalBody { flex-basis: 0; min-height: 0; }
+#modalActions { flex-shrink: 0; }
+#modalActions .toolbar { justify-content: flex-end; padding: 10px 0 0; }
+.dialog-medium #modalActions, .dialog-large #modalActions { border-top-width: 1px; border-top-color: var(--ui-border); margin-top: 8px; }
+#modalActions Button { min-width: 82px; }
+.menu-body { max-width: 560px; align-self: center; width: 100%; }
+.dialog-compact { width: 520px; height: auto; }
+.dialog-compact #modalBody { flex-grow: 0; flex-basis: auto; }
+.dialog-compact .menu-body { width: auto; align-self: stretch; }
+.dialog-compact .title { font-size: 22px; margin-bottom: 10px; }
+.dialog-compact .unity-scroll-view { max-height: 430px; }
+.dialog-medium { width: 760px; height: 76%; }
+.dialog-large { width: 88%; height: 88%; }
+.tactical-context { position: absolute; left: 0; top: 0; min-width: 230px; max-width: 420px; padding: 5px; background-color: var(--command-dialog); border-width: 1px; border-color: var(--ui-border-strong); border-radius: var(--ui-radius-panel); overflow: visible; }
+.context-submenu { min-width: 180px; }
+.context-item { margin: 0; background-color: transparent; border-color: transparent; min-height: 32px; -unity-text-align: middle-left; }
+.context-group { padding-right: 30px; }
+.context-arrow { position: absolute; right: 12px; top: 50%; margin-top: -4px; width: 8px; height: 8px; border-right-width: 2px; border-bottom-width: 2px; border-color: var(--ui-secondary); rotate: -45deg; }
+.context-opens-left .context-arrow { rotate: 135deg; }
+Button.context-expanded { background-color: var(--command-selected); color: var(--command-selected-text); border-color: var(--command-selected-border); }
+.context-expanded .context-arrow { border-color: var(--command-selected-text); }
+.analysis-targets { width: 45%; margin-right: 14px; }
+.analysis-details { flex-grow: 1; flex-basis: 0; min-width: 0; }
+.torpedo-diagram { flex-grow: 1; min-height: 240px; background-color: #f5f5f2; overflow: hidden; }
+.dossier-plan { height: 250px; flex-shrink: 0; }
+.weapon-diagram { flex-direction: row; flex-wrap: wrap; flex-shrink: 0; background-color: white; margin-bottom: 12px; padding: 8px; }
+.weapon-sectors { flex-grow: 1; flex-basis: 340px; min-width: 310px; height: 330px; }
+.weapon-penetration { flex-grow: 2; flex-basis: 490px; min-width: 360px; height: 330px; }
+.weapon-plot-caption { position: absolute; margin: 0; padding: 0; white-space: nowrap; }
+.dossier-content { padding: 0 6px; }
+.dossier-eyebrow { font-size: 12px; white-space: normal; flex-shrink: 0; margin: 0; }
+.dossier-subtitle { font-size: 16px; margin: 4px 0; white-space: normal; flex-shrink: 0; }
+.dossier-section-heading { flex-direction: row; align-items: center; margin: 18px 0 10px 0; flex-shrink: 0; }
+.dossier-rule { flex-grow: 1; height: 1px; background-color: var(--ui-border); margin-left: 14px; }
+.dossier-record { flex-shrink: 0; padding: 8px; border-bottom-width: 1px; border-bottom-color: var(--ui-border); }
+.dossier-record-line { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+.dossier-record-name { width: 210px; flex-shrink: 0; -unity-font-style: bold; white-space: normal; margin: 0 8px 0 0; }
+.dossier-record-summary { flex-grow: 1; flex-basis: 180px; white-space: normal; margin: 0; }
+.dossier-record-detail { font-size: 12px; color: var(--ui-secondary); white-space: normal; margin: 5px 0 0 0; }
+.dossier-inline-link { color: var(--ui-link); flex-shrink: 0; margin: 0 0 0 12px; padding: 0 0 2px 0; background-color: transparent; border-width: 0; border-bottom-width: 1px; border-bottom-color: var(--ui-border); border-radius: 0; -unity-font-style: bold; }
+.dossier-inline-link:hover { background-color: var(--ui-hover); }
+.dossier-body .dossier-facts { justify-content: space-between; }
+.dossier-body .dossier-fact { width: auto; flex-basis: 49%; flex-grow: 0; min-width: 280px; border-bottom-width: 1px; border-bottom-color: var(--ui-border); }
+.dossier-body .fact-label, .dossier-body .fact-value { margin: 0; }
+
+.history-card { flex-direction: row; flex-wrap: wrap; flex-shrink: 0; padding: 6px; margin-bottom: 8px; border-width: 1px; border-color: var(--ui-border); }
+.history-pie { width: 220px; min-width: 220px; height: 220px; flex-grow: 0; flex-shrink: 0; margin-right: 8px; }
+.history-bar-column { flex-grow: 1; flex-basis: 560px; min-width: 0; margin-right: 8px; }
+.history-bars { flex-grow: 0; flex-shrink: 0; height: 260px; }
+.history-legend { flex-grow: 1; flex-basis: 220px; min-width: 120px; }
+.history-bar-legend { flex-grow: 0; flex-shrink: 1; flex-basis: 180px; max-width: 180px; }
+.history-legend-row { flex-direction: row; align-items: center; margin-bottom: 6px; }
+.history-legend-row > Label { margin: 0; padding: 0; }
+.history-swatch { width: 12px; height: 12px; flex-shrink: 0; margin-right: 6px; border-width: 1px; border-color: black; }
+.history-bar-details { flex-direction: row; flex-wrap: nowrap; margin-top: 6px; }
+.history-bar-detail { position: absolute; top: 0; min-width: 0; margin: 0; }
+.history-bar-detail-title { -unity-font-style: bold; -unity-text-align: upper-center; white-space: normal; margin: 0 0 4px 0; padding: 0; }
+.dossier-log { height: 350px; flex-shrink: 0; }
+.dossier-facts { flex-direction: row; flex-wrap: wrap; }
+.dossier-fact { width: 50%; flex-direction: row; padding: 8px; }
+.fact-label { width: 45%; white-space: normal; }
+.fact-value { flex-grow: 1; flex-basis: 0; white-space: normal; }
+.armor-row { flex-direction: row; padding: 8px; }
+.armor-value { width: 105px; -unity-text-align: middle-right; }
+.armor-table { height: 230px; flex-shrink: 0; }
+.fault-details { flex-grow: 1; align-items: stretch; }
+.fault-details > .unity-base-field__input { white-space: normal; }
+
+/* Allow scrollable native controls to fit bounded flex containers.
+   No global input/slider dimensions: they also affect scrollbar internals. */
+.unity-scroll-view { min-height: 0; }
+.unity-tab-view { flex-grow: 1; min-height: 0; }
+.unity-tab-view__content-container, .unity-tab, .unity-tab__content-container { flex-grow: 1; flex-basis: 0; min-height: 0; }
+.unity-collection-view__scroll-view { flex-grow: 1; flex-basis: 0; min-height: 0; }
+.unity-multi-column-view__cell Label, .unity-multi-column-header__column__title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.touch-input .context-item { min-height: 40px; padding: 6px 12px; }
+#touchActions { position: absolute; left: 0; bottom: 188px; max-height: 48%; width: 260px; max-width: 48%; padding: 6px; background-color: var(--ui-overlay); display: none; }
+#touchToggle { position: absolute; left: 0; bottom: 132px; width: 260px; max-width: 48%; display: none; }
+.touch-action { min-height: 48px; flex-shrink: 0; font-size: 18px; white-space: normal; padding: 8px 12px; margin: 3px 0; }
+.touch-choices .touch-action { min-height: 56px; }
+.touch-input #modalActions Button { min-height: 44px; font-size: 18px; padding: 6px 14px; }
+#helpMarkdown { flex-shrink: 0; font-size: 17px; }
+.battle-help .markdown-list-item { margin-bottom: 8px; }
+.battle-help .markdown-list-content .markdown-paragraph { margin-top: 0; margin-bottom: 0; }
+.battle-help .markdown-list-bullet-marker { height: 24px; }
+
+/* Dense selected-vessel readout; keep native foldout and input controls. */
+.hud-section Label { margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; }
+.hud-section .unity-foldout__content { padding: 0; }
+.hud-section .status-row, .hud-section .weapon-row { min-height: 17px; padding: 0; }
+.hud-section .weapon-row { margin-top: 4px; padding-top: 3px; border-top-width: 1px; border-top-color: var(--ui-border); }
+.hud-section .status-key, .hud-section .status-value { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+.hud-section .status-key { margin-right: 5px; }
+.maneuver-row .unity-base-field { height: 25px; min-height: 0; margin-top: 1px; margin-bottom: 1px; font-size: 12px; }
+.maneuver-row .unity-base-field__input { min-height: 0; padding-top: 1px; padding-bottom: 1px; }
+#damageHeader { height: 22px; flex-shrink: 0; margin-bottom: 3px; }
+#damageHeader #damageBar { height: 18px; min-height: 0; flex-shrink: 0; margin: 2px 0; }
+#damageBar .unity-progress-bar__container, #damageBar .unity-progress-bar__background, #damageBar .unity-progress-bar__progress { min-height: 0; height: 18px; margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; }
+#previewMode { position: absolute; right: 3px; width: 110px; height: 22px; min-height: 0; margin: 0; font-size: 11px; }
+#previewMode .unity-base-field__input { min-height: 0; padding: 1px 3px; }
+#mapCompass { position: absolute; left: 12px; top: 30px; width: 64px; height: 64px; align-items: center; justify-content: center; }
+#mapNorth { width: 44px; height: 28px; margin: 0; font-size: 17px; color: white; background-color: var(--ui-caption); padding: 3px; -unity-text-align: middle-center; }
+#mapScale { position: absolute; left: 12px; top: 102px; height: 23px; border-bottom-width: 2px; border-left-width: 2px; border-right-width: 2px; border-color: white; background-color: var(--ui-caption); }
+#mapScaleText { font-size: 11px; color: white; white-space: nowrap; margin: 0; padding: 0 3px; }
+
+#cursorRange, #mapConditions { position: absolute; left: 12px; margin: 0; padding: 2px 4px; font-size: 12px; color: white; background-color: var(--ui-caption); }
+#cursorRange { top: 134px; }
+#mapConditions { top: 162px; -unity-text-align: middle-left; }
+.ship-label-leader { position: absolute; height: 1px; background-color: rgba(220,230,235,.75); transform-origin: 0% 50%; }
+
+#hudActions Button.battle-icon-button { padding:2px; }

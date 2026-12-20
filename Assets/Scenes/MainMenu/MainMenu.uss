@@ -1,0 +1,53 @@
+@import url("../../SharedUI/Styles/SharedUI.uss");
+
+#cover {
+    flex-grow: 1;
+    background-image: url("Monarch.png");
+    background-size: cover;
+    background-position-x: left;
+    background-position-y: center;
+    background-repeat: no-repeat;
+    align-items: flex-end;
+    justify-content: center;
+    color: var(--ui-text);
+}
+#shade, #settingsBackdrop { position:absolute; left:0; right:0; top:0; bottom:0; }
+#commands { width:456px; margin-right:7%; flex-shrink:0; transform-origin:right center; }
+#cover Label { margin:0; padding:0; -unity-text-align:middle-center; }
+#title { font-size:62px; color:var(--ui-text); }
+.era { flex-direction:row; align-items:center; margin:6px 20px 38px; }
+.era Label { color:var(--ui-secondary); font-size:23px; letter-spacing:5px; }
+.rule { height:1px; background-color:var(--ui-border-strong); flex-grow:1; margin:0 18px; }
+#commands Button {
+    font-size: 20px;
+    letter-spacing: .5px;
+    height: 51px;
+    margin: 4px 20px;
+    background-color: var(--ui-overlay);
+    border-color: var(--ui-border-strong);
+}
+#commands Button:hover, #commands Button:focus {
+    background-color: var(--ui-hover);
+    border-color: var(--ui-accent);
+}
+#commands Button:active { background-color: var(--ui-accent-soft); }
+#cover #Settings { margin-top:20px; }
+#cover #credits { margin-top:26px; font-size:15px; letter-spacing:1px; color:var(--ui-secondary); }
+#settingsBackdrop { display:none; background-color:var(--ui-backdrop); align-items:center; justify-content:center; }
+#settingsPanel { width:420px; max-width:96%; max-height:94%; padding:22px; }
+#settingsFields { flex-shrink:1; min-height:0; }
+#cover #settingsTitle { font-size:24px; -unity-font-style:bold; color:var(--ui-text); }
+#cover #languageTitle { margin:15px 0 10px; font-size:16px; color:var(--ui-secondary); }
+#cover #portraitTitle { margin:18px 20px 0; border-top-width:1px; border-top-color:var(--ui-border); padding-top:10px; font-size:16px; color:var(--ui-secondary); }
+#settingsPanel #campaignPortraitPreference, #settingsPanel #scenarioPortraitPreference { margin-top:8px; }
+#settingsPanel #shipPaint { border-top-width:1px; border-top-color:var(--ui-border); padding-top:14px; }
+#settingsPanel Button { height:40px; margin:3px 20px; font-size:16px; }
+#settingsPanel .unity-base-popup-field { margin:16px 20px 0; }
+#cover #settingsPanel .unity-base-field__label { width:112px; min-width:0; color:var(--ui-secondary); margin-right:8px; -unity-text-align:middle-left; }
+#settingsPanel .unity-base-popup-field .unity-base-field__input { flex-grow:1; min-width:0; }
+#cover #Done { margin-top:20px; }
+#campaignAppearance { margin:18px 20px 0; border-top-width:1px; border-top-color:var(--ui-border); padding-top:10px; }
+#cover #campaignAppearance .section-title { color:var(--ui-secondary); font-size:16px; margin-bottom:6px; }
+#cover #campaignAppearance Toggle { min-height:24px; color:var(--ui-text); }
+#cover #campaignAppearance Toggle Label { -unity-text-align:middle-left; margin-left:7px; }
+#campaignAppearance #includeNonHistorically { margin-top:7px; }

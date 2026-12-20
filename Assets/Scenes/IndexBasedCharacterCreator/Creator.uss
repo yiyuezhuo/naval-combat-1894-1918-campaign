@@ -1,0 +1,93 @@
+@import url("../../SharedUI/Styles/SharedUI.uss");
+
+.editor { flex-grow: 1; color: var(--ui-text); font-size: var(--ui-font); }
+.bar, .row, .body, .tiles { flex-direction: row; }
+.bar { background-color: var(--ui-surface); padding: 10px 18px; align-items: center; flex-wrap: wrap; }
+#creatorLanguage { min-width: 115px; margin-right: 6px; }
+.title { color: var(--ui-text); font-size: var(--ui-heading); -unity-font-style: bold; flex-grow: 1; }
+.bar Button { padding: 4px 8px; }
+#tabs { padding: 2px; background-color: var(--ui-bg); border-radius: var(--ui-radius); margin-top: 6px; }
+#tabs Button { flex-grow: 1; min-height: 30px; }
+#tabs Button.selected { color: var(--ui-on-accent); }
+.body, .preview-column, .viewport { flex-grow: 1; min-height: 0; }
+.preview-column { flex-basis: 0; min-width: 0; }
+.preview-tools {
+    flex-shrink: 0; padding: 5px 8px;
+    background-color: var(--ui-surface);
+    border-top-width: 1px; border-top-color: var(--ui-border);
+}
+.view-tools {
+    flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center;
+}
+.background-tools, .background-modes, .camera-tools {
+    flex-direction: row; flex-shrink: 0; align-items: center; justify-content: center;
+}
+.background-tools { margin-right: 10px; }
+.background-modes { padding: 2px; background-color: var(--ui-bg); border-radius: var(--ui-radius); }
+.background-modes Button { margin: 1px; padding: 2px 10px; min-height: 30px; }
+#bridgeShip { display: none; width: 122px; margin-left: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#moveCharacter { display: none; }
+.viewport { overflow: hidden; }
+#positionTools { display: none; background-color: var(--ui-bg); border-radius: var(--ui-radius); padding: 2px; }
+#positionHint { font-size: 13px; color: var(--ui-secondary); white-space: normal; }
+#positionValues { -unity-text-align: middle-center; min-width: 218px; }
+#bridgeDialog .appearance-dialog { max-width: 760px; }
+#bridgeDialog .unity-base-field__label { min-width: 155px; }
+#classList { height: 408px; min-height: 80px; margin-top: 8px; background-color: var(--ui-bg); }
+#classList .unity-collection-view__item { padding: 0 10px; -unity-text-align: middle-left; color: var(--ui-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#classList .unity-collection-view__item:hover { background-color: var(--ui-accent-soft); }
+#classList .unity-collection-view__item--selected, #classList .unity-collection-view__item--selected:hover {
+    background-color: var(--ui-accent); color: var(--ui-on-accent);
+}
+#bridgeActions { margin-top: 10px; align-items: center; }
+#bridgeActions Label { flex-grow: 1; color: var(--ui-secondary); }
+#viewHint {
+    flex-basis: 310px; flex-grow: 1; max-width: 405px; margin: 2px 6px;
+    color: var(--ui-secondary); font-size: 13px; white-space: normal; -unity-text-align: middle-center;
+}
+#cameraMode { min-width: 158px; align-items: center; }
+#cameraMode .unity-base-field__label { min-width: 0; margin-right: 6px; }
+.inspector { border-left-width: 1px; border-left-color: var(--ui-border); width: 42%; min-width: 285px; max-width: 640px; padding: 14px; background-color: var(--ui-surface); }
+.model-row { flex-direction: row; align-items: center; }
+#race { flex-grow: 1; min-width: 0; }
+#race .unity-base-field__label { min-width: 0; margin-right: 8px; }
+#fullModels { flex-shrink: 0; margin-left: 8px; }
+#fullModels .unity-toggle__text { margin-left: 5px; }
+.inspector ScrollView { flex-grow: 1; min-height: 0; margin-top: 10px; }
+.row, .tiles { flex-wrap: wrap; }
+.tiles Button { width: 23.8%; min-width: 100px; padding: 7px 4px; min-height: 76px; flex-direction: column; align-items: center; justify-content: center; white-space: normal; }
+.tiles Image { width: 78px; height: 65px; }
+.tiles Button.selected, .tiles Button.selected:hover { background-color: var(--ui-accent-soft); color: var(--ui-text); border-color: var(--ui-accent); }
+.tiles Label { font-size: 13px; white-space: normal; -unity-text-align: middle-center; }
+.metadata-badges { position: absolute; left: 2px; top: 2px; }
+.metadata-badges Label {
+    width: 24px; height: 18px; padding: 0; margin: 0 2px 2px 0;
+    border-radius: 4px; font-size: 12px; -unity-font-style: bold; white-space: nowrap;
+}
+.metadata-badges .non-commercial { background-color: rgb(255,196,84); color: rgb(58,38,6); }
+.metadata-badges .deprecated { background-color: rgb(152,53,56); color: white; }
+.metadata-badges .non-historically { background-color: rgb(45,83,141); color: white; }
+.tiles Button.metadata-text-only { padding-top: 23px; }
+.metadata-text-only .metadata-badges { flex-direction: row; }
+.status { margin: 0; min-height: 28px; padding: 3px 16px; background-color: var(--ui-surface); color: var(--ui-text); white-space: normal; }
+.heading { color: var(--ui-secondary); -unity-font-style: bold; margin-top: 10px; margin-bottom: 4px; }
+.inspector Slider { min-height: 26px; }
+.editor Button.swatch { width: 25px; height: 25px; min-height: 25px; padding: 0; }
+.palette-row { flex-direction: row; flex-wrap: wrap; align-items: center; margin: 2px 0; }
+.palette-row > Label { min-width: 48px; }
+.color-part { flex-direction: row; align-items: center; }
+.color-part.selected Label { color: var(--ui-on-accent); }
+.part-sample { width: 19px; height: 19px; margin-right: 5px; border-width: 1px; border-color: var(--ui-border-strong); }
+
+#animationClip .unity-base-field__label { min-width: 0; margin-right: 6px; }
+#animationClip { min-width: 180px; }
+.appearance-shade { position: absolute; left: 0; right: 0; top: 0; bottom: 0; align-items: center; justify-content: center; background-color: var(--ui-backdrop); }
+.appearance-dialog { border-radius: var(--ui-radius-panel); border-width: 1px; border-color: var(--ui-border); width: 85%; max-width: 540px; max-height: 85%; padding: 16px; background-color: var(--ui-surface); color: var(--ui-text); }
+.appearance-dialog .dialog-title { font-size: var(--ui-heading); -unity-font-style: bold; margin-bottom: 8px; }
+#editMetadata { color: var(--ui-text); margin-right: 8px; }
+#assetMetadata { white-space: normal; margin-bottom: 8px; }
+#savedAppearances { height: 220px; min-height: 50px; margin-bottom: 8px; }
+.appearance-dialog Button.appearance-entry { -unity-text-align: middle-left; white-space: normal; }
+#appearanceName { margin-bottom: 6px; }
+#appearanceName .unity-base-field__label { min-width: 66px; }
+#saveError { white-space: normal; color: var(--ui-danger); }

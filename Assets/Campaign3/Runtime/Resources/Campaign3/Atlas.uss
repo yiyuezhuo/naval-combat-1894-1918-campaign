@@ -1,0 +1,370 @@
+@import url("../../../../NavalCombat/Runtime/Resources/Naval/CommandUI.uss");
+
+.world-campaign {
+    flex-grow: 1; color: var(--ui-text); font-size: var(--ui-font);
+}
+.chart-panel {
+    position: absolute; padding: 12px; background-color: var(--command-inspector-surface);
+    border-width: 1px; border-color: var(--ui-border); border-radius: var(--ui-radius-panel);
+}
+.start-panel { background-color: var(--command-dialog); }
+.national-tools, .clock-panel { background-color: var(--command-toolbar-surface); }
+.national-tools, .clock-panel, .sidebar-panel, .national-detail, .national-fleets {
+    --ui-control-height: 28px;
+}
+.national-tools Button, .clock-panel Button, .national-detail Button {
+    padding: 3px 7px;
+}
+.chart-label, .card-count, .card-tons { margin: 0; padding: 0; }
+.start-panel { left: 6%; top: 12%; width: 390px; max-width: 90%; max-height: 82%; padding: 23px; }
+.start-panel ScrollView { flex-shrink: 1; }
+.heading { font-size: 25px; -unity-font-style: bold; margin-bottom: 16px; }
+.section-title { -unity-font-style: bold; margin-top: 9px; margin-bottom: 5px; }
+.sea-control-heading { margin-top:14px; padding-top:10px; border-top-width:1px; border-top-color:var(--ui-border); }
+.muted { color: var(--ui-secondary); font-size: 13px; white-space: normal; }
+.notice { color: var(--ui-warning); white-space: normal; margin-top: 5px; margin-bottom: 5px; }
+.clock-panel { top: 12px; right: 12px; align-items: flex-end; }
+.campaign-sidebar { position:absolute; right:12px; bottom:88px; width:290px; max-width:40%; }
+.sidebar-panel { padding:3px 6px; border-width:1px; border-color:var(--ui-border); border-radius:var(--ui-radius-panel); background-color:var(--command-toolbar-surface); flex-shrink:1; min-height:0; }
+.sidebar-panel ScrollView { flex-shrink:1; min-height:0; }
+.shipyard-queue { max-height:70%; }
+.land-battle-queue, .war-queue { max-height:22%; flex-shrink:0; margin-bottom:4px; }
+.naval-battle-queue { max-height:42%; margin-bottom:4px; }
+.port-ship-row { align-items:flex-start; white-space:normal; }
+.campaign-summary-row { flex-direction:row; align-items:center; min-height:23px; flex-shrink:0; margin:1px 0; padding:0 4px; }
+.sidebar-panel .summary-icon { width:17px; height:17px; margin-right:6px; flex-shrink:0; --unity-image-tint-color:var(--ui-secondary); }
+.naval-summary { flex-direction:column; align-items:stretch; flex-shrink:0; padding:2px 6px; margin:1px 0; }
+.naval-summary Label { margin:0; padding:0; font-size:13px; white-space:nowrap; }
+.naval-summary .sidebar-name { -unity-font-style:bold; margin-right:4px; }
+.naval-summary .sidebar-value { color:var(--ui-warning); }
+.naval-control { flex-grow:1; -unity-text-align:middle-left; }
+.naval-friendly { color:var(--ui-link); }
+.naval-summary .muted { margin:0 6px; }
+.naval-enemy { color:var(--ui-danger); }
+.shipyard-queue .campaign-summary-row { height:22px; min-height:22px; margin:0; background-color:transparent; border-color:transparent; }
+.shipyard-queue Button:hover { background-color:var(--ui-hover); }
+.shipyard-queue Button:focus { border-color:var(--ui-accent); }
+.shipyard-queue Button:active { background-color:var(--ui-bg); }
+.work-highlight { background-color:var(--ui-hover); border-radius:var(--ui-radius); padding:4px; }
+.work-highlight .register-line, .register-line.work-highlight { color:var(--ui-link); -unity-font-style:bold; }
+.shipyard-queue .campaign-summary-row Label { align-self:stretch; margin-top:0; margin-bottom:0; padding-top:0; padding-bottom:0; }
+.sidebar-name { flex-grow:1; flex-shrink:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; -unity-text-align:middle-left; }
+.sidebar-value { flex-shrink:0; margin-left:5px; white-space:nowrap; -unity-text-align:middle-right; }
+.war-flags { flex-direction:row; flex-wrap:wrap; flex-grow:1; flex-shrink:1; min-width:0; }
+.war-flags .national-flag { width:24px; height:15px; margin:2px 4px 2px 0; }
+.clock-date { font-size: 22px; -unity-font-style: bold; }
+.control-row { flex-direction: row; align-items: center; }
+.clock-panel Button { min-width: 33px; padding: 2px 6px; }
+.detail-panel { left: 12px; top: 12px; width: 270px; max-height: 59%; }
+.detail-panel ScrollView { flex-shrink: 1; }
+.detail-heading { flex-grow: 1; font-size: 19px; -unity-font-style: bold; white-space: normal; }
+.national-flag { width: 42px; height: 26px; margin: 5px 9px 4px 0; flex-shrink: 0; }
+.nation-name { flex-shrink: 1; white-space: normal; }
+.skills { font-size: 13px; white-space: normal; color: var(--ui-secondary); }
+.register-line { margin-top: 2px; white-space: normal; }
+.voyage-panel { right: 12px; bottom: 12px; align-items: flex-end; }
+.national-tools { --command-tool-width: 34px; --command-icon-size: 21px; }
+.national-tools Button.battle-icon-button { height: 30px; padding: 3px; }
+.leader-portrait { position: relative; overflow: hidden; min-height: 68px; background-color: var(--ui-elevated); }
+/* Cap height at the 384 × 480 portrait's aspect ratio to avoid a bottom letterbox. */
+.leader-portrait.player-portrait { position: absolute; left: 0; bottom: 0; width: 185px; height: 34%; max-height: 231.25px; background-color: transparent; }
+.player-portrait .leader-caption { visibility: hidden; }
+.leader-mode { display: none; }
+.detail-panel .leader-portrait { height: 145px; margin: 6px 0; flex-shrink: 0; }
+.detail-panel .leader-image { background-size: cover; background-position-y: top; background-repeat: no-repeat; }
+.leader-image { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.leader-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 3px 6px; background-color: var(--ui-caption); }
+.leader-position { font-size: 11px; color: var(--ui-secondary); }
+.leader-name { font-size: 14px; white-space: normal; }
+
+.chart-label { position: absolute; font-size: 12px; color: var(--ui-text);
+    background-color: var(--ui-caption); border-radius: 2px; -unity-text-align: middle-left;
+}
+.encounter-card { position:absolute; padding:3px 5px; background-color:var(--ui-caption); border-radius:2px; }
+.encounter-card Label { margin:2px 0 0 0; padding:0; font-size:11px; color:var(--ui-text); white-space:nowrap; }
+.encounter-card .encounter-title { -unity-font-style:bold; }
+.land-strength { flex-direction:row; align-items:center; justify-content:center; margin-top:3px; }
+.land-strength .national-flag { width:21px; height:13px; margin:0; }
+.land-strength Label { margin:0 7px; -unity-text-align:middle-center; }
+.encounter-force { height:16px; flex-direction:row; align-items:center; }
+.encounter-card .encounter-force { width:245px; }
+.national-detail .encounter-force { height:21px; }
+.national-detail .encounter-force Label { font-size:12px; padding:0; white-space:nowrap; }
+.national-detail .encounter-force .force-tons { min-width:46px; }
+.national-detail .encounter-force .force-control { min-width:40px; }
+.national-detail .encounter-force .force-share { min-width:48px; }
+.encounter-force .national-flag { width:18px; height:11px; margin:0 5px 0 0; }
+.encounter-force Label { margin:0; flex-shrink:0; -unity-text-align:middle-left; }
+.encounter-force Image { width:14px; height:14px; margin-right:3px; --unity-image-tint-color:var(--ui-link); }
+.encounter-force .force-tons { min-width:38px; padding-right:4px; }
+.encounter-force .force-control { min-width:32px; padding-right:4px; }
+.encounter-force .force-share { min-width:39px; color:var(--ui-link); }
+.encounter-force .force-ships { flex-grow:1; flex-shrink:1; min-width:0; overflow:hidden; text-overflow:ellipsis; color:var(--ui-secondary); }
+.encounter-track { height:6px; background-color:#303a40; border-width:1px; border-color:#efd8bb; }
+.port-activity { position:absolute; flex-direction:row; background-color:var(--ui-overlay); border-radius:2px; }
+.port-activity Image { width:16px; height:16px; padding:1px; }
+.port-activity .building, .ship-in-yard .building { --unity-image-tint-color:#ffe2a0; }
+.port-activity .repairing, .ship-in-yard .repairing { --unity-image-tint-color:#86d9ec; }
+.port-activity .bombardment { --unity-image-tint-color:#ff8161; }
+.port-activity .unassigned { --unity-image-tint-color:#fff; }
+.encounter-fill { height:100%; background-color:#ff964e; }
+.land-midpoint { display:none; position:absolute; left:50%; width:1px; height:100%; background-color:#fff3dd; }
+.land-battle .land-midpoint { display:flex; }
+.land-battle .encounter-fill { background-color:#ec7067; }
+.encounter-card:hover { background-color:rgba(38,70,88,.96); }
+.encounter-card:hover .encounter-track { border-color:white; }
+.national-tools { left:8px; top:8px; flex-direction:row; align-items:center; padding:0; border-width:0; }
+.national-tools .national-standard { border-radius:var(--ui-radius); overflow:hidden; width:104px; min-height:66px; height:auto; align-self:stretch; margin:0; border-width:2px; border-color:var(--ui-border); }
+.national-tools .national-standard:focus { border-color:var(--ui-accent); }
+.national-resources { flex-grow:1; border-bottom-width:1px; border-bottom-color:var(--ui-border); }
+.national-resource { padding:0 9px; border-right-width:1px; border-right-color:var(--ui-border); }
+.national-resource Image { width:18px; height:18px; --unity-image-tint-color:var(--ui-secondary); }
+.resource-value { margin:0 0 0 5px; -unity-font-style:bold; }
+.country-metrics { flex-wrap:wrap; margin:3px 0; }
+.country-metrics .national-resource { flex-shrink:0; }
+.command-dialog.campaign-menu { width:300px; height:auto; }
+.command-dialog.campaign-settings { width:440px; height:auto; max-height:88%; }
+.campaign-settings ScrollView { flex-shrink:1; min-height:0; }
+#campaignAppearance { margin: 4px 0 8px; }
+#campaignAppearance Toggle { min-height: 23px; margin-left: 4px; }
+#campaignAppearance #includeNonHistorically { margin-top: 6px; }
+.portrait-options { flex-direction:row; flex-wrap:wrap; }
+.portrait-options RadioButton { flex-grow:1; flex-basis:45%; }
+.portrait-examples { flex-grow:1; flex-basis:0; padding:2px 2px 5px; }
+.portrait-example { width:46px; height:58px; margin:0 2px; background-size:cover; background-position-x:center; background-position-y:top; background-repeat:no-repeat; }
+.portrait-example.edwardian-example { background-size:88px 88px; background-position-y:22%; }
+.portrait-example.admiral-example { background-size:96px 96px; }
+.campaign-toast-area { position:absolute; left:10%; right:10%; top:80px; align-items:center; }
+.campaign-toast { color:white; background-color:var(--ui-elevated); padding:6px 12px; border-radius:3px; white-space:normal; }
+.national-toolbar-rows { padding:1px 4px; }
+.national-standard:focus, .port-standard:focus { border-width:1px; border-color:var(--ui-accent); }
+.port-command-cards { flex-wrap:wrap; margin:3px 0; }
+.national-detail { left:10px; top:94px; width:340px; max-width:43%; bottom:92px; }
+.national-detail ScrollView { flex-grow:1; flex-shrink:1; }
+.national-detail Label { white-space:normal; }
+.national-detail .design-slot { height:94px; flex-shrink:0; margin:4px 0; padding:8px 10px; border-width:1px; border-color:var(--ui-border); border-radius:var(--ui-radius); justify-content:space-between; }
+.national-detail Button.design-slot { flex-direction:row; align-items:center; -unity-text-align:middle-left; }
+.national-detail Button.design-slot:hover, .national-detail .design-slot.work-highlight { border-color:var(--ui-link); background-color:var(--ui-hover); }
+.national-detail Button.design-slot:focus { border-color:var(--ui-accent); }
+.design-slot .design-add { color:var(--ui-link); font-size:28px; margin-right:6px; }
+.design-slot .control-row { flex-shrink:0; }
+.design-slot .control-row Label, .design-slot > .muted { margin:0 2px; padding:0; flex-shrink:0; }
+.design-slot .option-name { flex-grow:1; }
+.design-slot .control-row Button { color:var(--ui-danger); font-size:12px; margin:0; }
+.design-slot ProgressBar { margin:3px 1px; }
+.design-slot ProgressBar, .design-slot .unity-progress-bar__container, .design-slot .unity-progress-bar__background { height:12px; min-height:0; }
+.design-slot .unity-progress-bar__title-container { display:none; }
+.design-slot .unity-progress-bar__progress { background-color:var(--ui-accent); }
+.command-dialog.design-dialog { width:460px; height:auto; }
+.design-dialog .section-title { margin-top:16px; }
+.design-types { flex-wrap:wrap; }
+.design-types Button { min-width:48px; }
+.design-actions { margin-top:14px; padding-top:10px; border-top-width:1px; border-top-color:var(--ui-border); }
+.design-actions > VisualElement { flex-grow:1; flex-basis:0; }
+.design-actions Button { white-space:normal; }
+.national-fleets { border-width:0; bottom:0; min-height:82px; padding:2px; background-color:transparent; }
+.national-fleets .unity-scroll-view__content-viewport { min-height:75px; }
+.fleet-card { background-color:var(--ui-caption); border-color:rgba(225,236,239,.28); }
+.fleet-card:hover { background-color:var(--ui-elevated); border-color:rgba(255,255,255,.8); }
+.fleet-card.command-selected, .fleet-card.command-selected:hover { background-color:var(--ui-accent-soft); border-color:var(--ui-accent); }
+.national-fleets .fleet-card, .port-command-cards .fleet-card { width:58px; min-width:58px; max-width:58px; height:73px; margin:0 2px; padding:0; flex-shrink:0; overflow:hidden; background-size:cover; background-position-x:center; background-position-y:top; background-repeat:no-repeat; }
+.port-command-cards .fleet-card { margin-bottom:3px; }
+.fleet-card .vacant-portrait { position:absolute; top:0; left:0; width:100%; height:100%; }
+.fleet-card .card-count { position:absolute; right:1px; bottom:15px; background-color:rgba(0,0,0,.70); font-size:10px; color:white; padding:0 2px; }
+.fleet-card .card-tons { position:absolute; left:0; right:0; bottom:0; -unity-text-align:middle-center; font-size:10px; color:white; background-color:rgba(0,0,0,.70); }
+.posting { margin:5px 0; }.posting .portrait-button { width:43px;height:50px;padding:1px; margin-right:9px;border-width:1px; }
+.officer-image { background-size:cover; background-position-x:center; background-position-y:top; background-repeat:no-repeat; flex-shrink:0; }
+.portrait-button .officer-image { width:36.8px;height:46px; }
+.candidate .officer-image { aspect-ratio:0.8; align-self:stretch; }
+.officer-entry .officer-image { width:72px; aspect-ratio:0.8; align-self:center; }
+.officer-glyph.vacant-portrait { --unity-image-tint-color:white; }
+.formation-row { padding-top:2px; border-left-width:1px; border-left-color:var(--ui-border); }
+.formation-row .branch-toggle { width:21px;min-height:21px;padding:0;flex-shrink:0; }
+.formation-row .portrait-button {width:24px;height:28px;min-height:28px;padding:0;flex-shrink:0;align-items:center;justify-content:center;}
+.formation-row .officer-image {width:20.8px;height:26px;}
+.formation-row .ship-node {flex-grow:1;}
+.formation-row .ship-in-yard { padding-right:25px; }
+.ship-in-yard .summary-icon { position:absolute; right:4px; width:16px; height:16px; }
+.ship-in-yard.command-selected .summary-icon { --unity-image-tint-color:var(--ui-bg); }
+.regiment-bars { align-self:center; height:23px; margin-right:3px; flex-shrink:0; }
+.regiment-bar { width:6px; height:100%; margin-right:1px; justify-content:flex-end; background-color:#303a40; border-width:1px; border-color:#303a40; }
+.organization-fill { background-color:#80c876; }
+.strength-fill { background-color:#eeab54; }
+.formation-node,.ship-node { background-color:transparent; border-color:transparent; -unity-text-align:middle-left;font-size:13px;white-space:normal; }
+.formation-node { flex-grow:1; }.world-campaign .ship-node { min-height:22px; margin-top:1px; margin-bottom:1px; }
+.fleet-unit.command-selected, .army-unit.command-selected { -unity-font-style:normal; }
+.command-dialog { width:520px;max-width:94%;height:76%; max-height:610px; padding:14px;border-width:1px;border-color:var(--ui-border);border-radius:var(--ui-radius-panel); }
+.dialog-title {font-size:20px;-unity-font-style:bold;flex-grow:1;white-space:normal;}
+.command-dialog TextField {margin:8px 0;}.command-dialog Toggle {margin-right:12px;}
+.command-dialog.event-dialog { height:auto; max-height:86%; }
+.command-dialog.regiment-dialog { width:430px; height:auto; max-height:80%; }
+.regiment-dialog Toggle { min-height:26px; }
+.command-dialog.naval-dialog { width:860px; height:auto; max-height:88%; }
+.command-dialog.campaign-result { width:720px; height:78%; max-height:680px; padding:18px; }
+.campaign-result .dialog-title { font-size:24px; }
+.result-summary { margin:12px 0 5px; padding:12px 0; border-top-width:1px; border-bottom-width:1px; border-color:var(--ui-border); flex-shrink:0; }
+.result-summary .national-flag { width:64px; height:40px; margin-right:12px; }
+.result-country { flex-grow:1; min-width:0; }
+.result-summary .summary-icon { width:26px; height:26px; --unity-image-tint-color:var(--ui-warning); }
+.result-caption { color:var(--ui-warning); -unity-font-style:bold; }
+.result-prestige { font-size:42px; -unity-font-style:bold; color:var(--ui-warning); margin:0 4px 0 9px; }
+.campaign-result .section-title { font-size:17px; }
+.campaign-result .register-line { flex-shrink:0; padding:6px 8px 6px 0; margin:0; }
+.command-dialog.war-dialog { width:730px; height:auto; max-height:80%; }
+.war-dialog .battle-pair { padding:6px 0; }
+.war-dialog .dialog-title { margin-bottom:4px; }
+.war-dialog .section-title { margin-bottom:2px; }
+.war-dialog .battle-strength { margin-bottom:6px; }
+.war-dialog .country-link { justify-content:flex-start; padding:6px; margin:2px 0; }
+.war-dialog .country-link .national-flag { width:36px; height:23px; margin-right:10px; }
+.war-dialog .country-link Label { margin:0; padding:0; -unity-text-align:middle-left; }
+.naval-dialog Label { margin:1px 0; padding:0; white-space:normal; }
+.naval-dialog .dialog-title { margin-bottom:4px; }
+.naval-dialog .battle-verdict { font-size:24px; -unity-font-style:bold; color:var(--ui-warning); }
+.battle-verdict.victory { color:var(--ui-accent-hover); }
+.battle-verdict.defeat { color:var(--ui-danger); }
+.naval-dialog .option-list { margin:0 0 8px; }
+.battle-pair { align-items:stretch; flex-shrink:0; }
+.battle-side { flex-basis:0; flex-grow:1; min-width:0; padding:4px 10px; }
+.battle-opponent { border-left-width:1px; border-left-color:var(--ui-border); }
+.battle-strength { color:var(--ui-link); -unity-font-style:bold; }
+.battle-opponent .battle-strength, .battle-side .battle-loss { color:var(--ui-danger); }
+.tonnage-bar { height:5px; flex-shrink:0; margin:4px 0; background-color:#aa5149; }
+.tonnage-bar > VisualElement { height:100%; background-color:#34698a; }
+.battle-officers { align-items:flex-start; flex-wrap:wrap; }
+.battle-officers .posting { flex-basis:155px; flex-grow:1; min-width:0; }
+.battle-side .portrait-button { flex-shrink:0; }
+.battle-gain { flex-shrink:0; }
+.battle-gain .metric-value { font-size:12px; color:var(--ui-accent); white-space:nowrap; }
+.battle-gain .officer-glyph { width:14px; height:14px; --unity-image-tint-color:var(--ui-accent); }
+.battle-ship .portrait-button { width:30px; height:37px; margin:0 5px 0 0; padding:0; align-items:center; justify-content:center; }
+.battle-ship .officer-image { width:28px; height:35px; }
+.battle-ship { padding:4px 0; border-top-width:1px; border-top-color:var(--ui-border); }
+.battle-ship-info { flex-basis:0; flex-grow:1; min-width:0; padding:0 6px; }
+.battle-type { width:30px; font-size:12px; -unity-font-style:bold; -unity-text-align:middle-center; background-color:var(--ui-elevated); }
+.battle-tons { flex-shrink:0; font-size:13px; -unity-text-align:middle-right; }
+.battle-actions { flex-shrink:0; }
+.battle-actions Button { flex-basis:0; flex-grow:1; white-space:normal; }
+.command-dialog.forecast-dialog { position:absolute; left:50%; top:50%; translate:-50% -50%; width:860px; max-width:78%; height:86%; max-height:780px; }
+.forecast-dialog .section-title { margin-top:10px; }
+.forecast-chance { flex-basis:0; flex-grow:1; min-width:0; padding:5px 8px; margin:4px 2px; background-color:var(--ui-elevated); }
+.forecast-chance .muted { flex-grow:1; }
+.forecast-meter { height:4px; margin-top:3px; background-color:var(--ui-border); }
+.forecast-meter > VisualElement { height:100%; background-color:#34698a; }
+.forecast-ship { flex-direction:row; align-items:center; height:auto; margin:1px 0; padding:3px 5px; }
+.forecast-ship .battle-ship-info { -unity-text-align:middle-left; padding-left:5px; }
+.command-dialog.council-dialog { width:660px; height:auto; max-height:88%; }
+.council-dialog .option-list { flex-shrink:1; }
+.council-bench { justify-content:center; }
+.council-seat { width:16%; max-width:80px; aspect-ratio:0.8; margin:2px; border-width:2px; border-color:transparent; }
+.council-seat .officer-image { width:100%; height:100%; }
+.council-speaker { border-color:var(--ui-accent); }
+.council-chamber { width:100%; aspect-ratio:2.2857; flex-shrink:0; }
+.council-statement { align-items:flex-start; margin-top:6px; }
+.council-statement .officer-image { width:64px; height:80px; }
+.council-statement .section-title { margin-top:0; white-space:normal; }
+.council-dialog .register-line { white-space:normal; }
+.event-dialog ScrollView { flex-shrink:1; }
+.event-message { white-space:normal; margin:8px 0; }
+.event-person { flex-grow:1; flex-basis:0; min-width:0; align-items:center; margin:4px 2px 12px; }
+.event-person .officer-image { width:88px; height:110px; }
+.event-person Label { white-space:normal; -unity-text-align:middle-center; }
+.event-dialog .control-row Button { flex-grow:1; }
+.option-list { flex-grow:1;flex-shrink:1;min-height:0;margin:6px 0; }
+.option-row {align-items:flex-start;}.option-name {-unity-font-style:bold;font-size:14px;white-space:normal;}
+.command-selected Label { color:var(--command-selected-text); }
+.fleet-card.command-selected Label { color:var(--ui-text); }
+.fleet-card.command-selected .vacant-portrait { --unity-image-tint-color:var(--ui-text); }
+.world-campaign .candidate {flex-direction:row;align-items:center;margin:2px 0;padding:0 4px 0 0;min-height:55px;}
+.candidate-info {flex-grow:1;flex-basis:0;min-width:0;margin-left:6px;}
+.candidate-info .option-name,.candidate-info .muted { -unity-text-align:middle-left; }
+.officer-glyph { width:18px; height:18px; flex-shrink:0; --unity-image-tint-color:var(--ui-secondary); }
+.command-selected .officer-glyph { --unity-image-tint-color:var(--ui-on-accent); }
+.branch-toggle { align-items:center; justify-content:center; }
+.branch-toggle .officer-glyph { width:12px; height:12px; }
+.candidate-header { flex-grow:1; flex-basis:0; padding:4px; border-width:1px; border-color:transparent; }
+.candidate-row .candidate { flex-grow:1; flex-basis:0; min-width:0; }
+.candidate-row { align-items:stretch; }
+.candidate-detail { width:52px; flex-shrink:0; align-self:center; margin:0 1px 0 3px; padding:0; }
+.ability-column { width:36px; height:24px; flex-shrink:0; align-items:center; justify-content:center; }
+.ability-column .officer-glyph { width:22px; height:22px; }
+.officer-directory { width:620px; }
+.ship-register-entry { padding:4px 0; border-bottom-width:1px; border-bottom-color:var(--ui-border); }
+.ship-register-entry Label { margin:0; white-space:normal; }
+.order-design { flex-grow:1; flex-basis:0; min-width:0; align-items:flex-start; }
+.ship-order-row { align-items:stretch; }
+.ship-order-row .order-design { justify-content:center; padding:1px 6px; margin:1px; }
+.order-design Label { margin:0; padding:0; -unity-text-align:middle-left; }
+.ship-order-row .order-action { width:30px; height:20px; min-height:20px; padding:1px; margin:1px; }
+.order-action .battle-icon { width:15px; height:15px; --unity-image-tint-color:var(--ui-secondary); }
+.order-action.command-selected .battle-icon { --unity-image-tint-color:var(--ui-on-accent); }
+.command-dialog.vessel-dossier { width:840px; height:auto; max-height:88%; }
+.vessel-columns { align-items:flex-start; flex-shrink:0; }
+.vessel-overview { width:52%; padding-right:14px; }
+.vessel-specs { width:48%; padding-left:14px; border-left-width:1px; border-left-color:var(--ui-border); }
+.vessel-dossier Label { white-space:normal; margin:2px 0; padding:0; }
+.vessel-dossier .section-title { margin:7px 0 3px; }
+.ship-model { width:100%; height:175px; }
+.vessel-overview Button { white-space:normal; height:auto; min-height:28px; margin:6px 0; }
+.vessel-stat { border-bottom-width:1px; border-bottom-color:var(--ui-border); padding:2px 0; }
+.vessel-stat-name { flex-grow:1; flex-shrink:1; font-size:13px; }
+.vessel-stat-value { flex-shrink:0; min-width:65px; -unity-text-align:middle-right; -unity-font-style:bold; }
+.officer-entry { flex-direction:row; border-bottom-width:1px; border-bottom-color:var(--ui-border); }
+.command-dialog.officer-dossier { width:820px; }
+.dossier-columns { flex-grow:1; min-height:0; align-items:stretch; }
+.dossier-columns #officerDetail { flex-basis:0; min-width:0; }
+.dossier-stage { width:44%; margin-right:12px; }
+.dossier-stage .leader-portrait { flex-grow:1; min-height:0; }
+.dossier-stage .leader-image { position:absolute; left:0; top:0; right:0; bottom:0; background-size:contain; background-position-x:center; background-position-y:center; background-repeat:no-repeat; }
+.dossier-stage .leader-caption { display:none; visibility:hidden; }
+.dossier-stage .leader-mode { display:flex; align-self:flex-start; }
+.dossier-stage .dossier-orbit-hint { display:none; position:absolute; left:0; right:0; bottom:0; -unity-text-align:middle-center; white-space:normal; }
+.dossier-stage .leader-model > .dossier-orbit-hint { display:flex; }
+.officer-image.captive-portrait { background-color:rgb(55,68,75); }
+.dossier-stage .leader-model .dossier-orbit-hint { color:white; background-color:rgba(16,25,31,.82); }
+.directory-actions { width:26%; max-width:150px; flex-shrink:0; justify-content:center; }
+.officer-action { white-space:normal; margin:4px 0; }
+.directory-details { flex-grow:1; flex-basis:0; min-width:0; padding:4px 4px 4px 6px; }
+.officer-entry .option-name, .officer-entry .muted { margin:0; padding:0; }
+.directory-skills { margin-top:4px; }
+.officer-metric.directory-skill { flex-basis:0; flex-grow:1; min-width:0; margin-right:0; padding:2px 0; }
+.officer-metric { margin-right:6px; }
+.officer-metric .metric-value { margin:0 0 0 3px; padding:0; font-size:13px; }
+.fleet-header { flex-shrink:0; margin-bottom:4px; }
+.fleet-header .heading { margin:0 4px 1px 0; padding:0; flex-grow:1; min-width:0; }
+.fleet-header .section-title { margin:2px 0; padding:0; }
+.fleet-header .national-flag { width:24px; height:15px; margin:0 7px 0 0; }
+.fleet-header Button.battle-icon-button { width:34px; height:30px; padding:3px; flex-shrink:0; }
+.fleet-header .battle-icon { width:20px; height:20px; }
+.fleet-tools { padding:6px 0; border-bottom-width:1px; border-bottom-color:var(--ui-border); }
+.fleet-tools #fleet-SplitFleet { margin-right:12px; }
+.fleet-tools #fleet-Scrap, .fleet-tools #army-Disband { margin-left:auto; }
+.fleet-tools #fleet-Scrap .battle-icon, .fleet-tools #army-Disband .battle-icon { --unity-image-tint-color:var(--ui-danger); }
+.invasion-order { flex-shrink:0; padding:5px 0; border-bottom-width:1px; border-bottom-color:var(--ui-border); }
+.invasion-order Label { margin:1px 0; padding:0; }
+.command-dialog.scrap-dialog { width:420px; height:auto; max-height:75%; }
+.scrap-dialog .option-name { color:var(--ui-secondary); margin-top:6px; }
+.scrap-dialog .register-line { margin:0; padding:6px 4px; border-bottom-width:1px; border-bottom-color:var(--ui-border); }
+.scrap-dialog .control-row { justify-content:flex-end; }
+.scrap-dialog #confirmScrap, .scrap-dialog #confirmDisband { min-width:100px; margin-left:8px; color:var(--ui-danger); border-color:var(--ui-danger); }
+.fleet-hint { flex-shrink:0; margin:5px 0 0; padding:7px 0 0; border-top-width:1px; border-top-color:var(--ui-border); font-size:12px; white-space:normal; color:var(--ui-secondary); }
+.command-dialog.fleet-dossier { width:440px; height:auto; max-height:80%; }
+.fleet-dossier .option-list Button { -unity-text-align:middle-left; white-space:normal; }
+.fleet-dossier .force-member { flex-grow:1; min-width:0; font-size:13px; }
+.fleet-panel .heading { margin:3px 0 6px; padding:0; }
+.fleet-panel .section-title { margin:6px 0 2px; padding:0; }
+.fleet-panel .muted, .fleet-panel .register-line, .fleet-panel .notice, .fleet-panel .option-name { margin:1px 0; padding:0; }
+.fleet-panel .formation-row { padding-top:1px; }
+.fleet-panel .posting { margin:5px 0; }
+.calendar-title {-unity-text-align:middle-center;flex-grow:1;}
+.world-campaign .cal-cell {flex-basis:0;flex-grow:1;min-width:0;min-height:23px;margin:1px;padding:0;-unity-text-align:middle-center;font-size:12px;}
+.country-list {height:340px;flex-shrink:1;min-height:70px;}.start-panel SliderInt {margin:6px 0;}
+.country-link { flex-direction:row; align-items:center; }
+.country-link .national-flag { width:31px; height:19px; margin:1px 3px; }
+
+.supply-warning {
+    background-color: rgb(154, 66, 24);
+    color: white;
+    -unity-font-style: bold;
+    min-width: 26px;
+}

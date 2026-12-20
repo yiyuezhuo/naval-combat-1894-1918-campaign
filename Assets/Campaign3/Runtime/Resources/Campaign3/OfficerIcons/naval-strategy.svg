@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="-3 -3 38 38">
+  <!-- Cropped east coast of Britain, southern Norway, Jutland and the German Bight. -->
+  <g fill="#fff">
+    <path d="M-2-2H2.8L1.2-.5 4.1 1Q6.8 2.2 5.4 4.2L3.6 6.4 4.8 6.7 3.4 8.9 4.2 11.4 3.6 13.8Q4.1 17 6.6 19L8.2 22.6 7.1 24.1Q11.2 24 10.5 27.2L8.8 30.9 10.6 31.4 7.7 32.7 4 32.2 1.5 33.6-2 33Z"/>
+    <path d="M22.5-2H34V3.8L31 6.2Q28.1 8.7 26.8 8L24.5 6.4 25.5 5.1 23.2 4.2 24.6 3.1 23 1Z"/>
+    <path d="M33.4 9.6 32.7 13.7 31.2 16.4 32.8 18.4 31.7 20.2 34 21V34H13.5L17.1 31 19.5 28.4 21 25.9 23 24.7 23.5 26.1 25.6 25 27.5 25.8 28.4 24.2 27 22.6 27.3 19.1 26.5 17.2 27.8 13.8Z"/>
+  </g>
+  <!-- Offshore arc from southern Norway towards the German Bight. -->
+  <path d="M25.3 8.2 21 9.4 M18.4 10.4Q15.4 11.7 13.6 13.3 M12.9 16.1Q13.7 18.3 15.2 20.4 M17 22.5Q18.8 24.6 20.8 25.7" fill="none" stroke="#fff" stroke-width="2.4"/>
+</svg>

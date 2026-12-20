@@ -1,0 +1,343 @@
+port,neighbor
+Sasebo,Fusan (Busan)
+Sasebo,Shanghai
+Sasebo,Nagasaki
+Yokosuka,Kobe
+Yokosuka,Hakodate
+Yokosuka,Midway
+Yokosuka,Guam
+Kure,Fusan (Busan)
+Kure,Nagasaki
+Kure,Kobe
+Maizuru,Vladivostok
+Maizuru,Fusan (Busan)
+Maizuru,Hakodate
+Weihaiwei,Port Arthur (Lushun)
+Weihaiwei,Chemulpo (Incheon)
+Weihaiwei,Kiaochow Bay
+Port Arthur (Lushun),Tientsin (Tianjin)
+Chemulpo (Incheon),Fusan (Busan)
+Chemulpo (Incheon),Kiaochow Bay
+Chemulpo (Incheon),Shanghai
+Vladivostok,Fusan (Busan)
+Vladivostok,Hakodate
+Fusan (Busan),Shanghai
+Kiaochow Bay,Shanghai
+Shanghai,Foochow (Fuzhou)
+Shanghai,Taipei (Tamsui)
+Shanghai,Nagasaki
+Foochow (Fuzhou),Taipei (Tamsui)
+Foochow (Fuzhou),Amoy
+Taipei (Tamsui),Takao (Kaohsiung)
+Taipei (Tamsui),Nagasaki
+Taipei (Tamsui),Amoy
+Taipei (Tamsui),Guam
+Taipei (Tamsui),Palau
+Takao (Kaohsiung),Hong Kong
+Takao (Kaohsiung),Manila
+Takao (Kaohsiung),Amoy
+Takao (Kaohsiung),Swatow
+Takao (Kaohsiung),Cebu
+Takao (Kaohsiung),Palau
+Hong Kong,Manila
+Hong Kong,Swatow
+Hong Kong,Saigon
+Hong Kong,Haiphong
+Manila,Cebu
+Manila,Iloilo
+Manila,Saigon
+Nagasaki,Kobe
+Nagasaki,Guam
+Kobe,Guam
+Hakodate,Petropavlovsk
+Hakodate,Midway
+Amoy,Swatow
+Cebu,Iloilo
+Cebu,Amboina
+Cebu,Palau
+Iloilo,Saigon
+Iloilo,Amboina
+Iloilo,Balikpapan
+Saigon,Haiphong
+Saigon,Singapore
+Singapore,Penang
+Singapore,Batavia
+Penang,Batavia
+Penang,Rangoon
+Penang,Trincomalee
+Penang,Colombo
+Batavia,Surabaya
+Batavia,Colombo
+Batavia,Port Louis
+Batavia,Fremantle
+Surabaya,Macassar
+Surabaya,Fremantle
+Surabaya,Balikpapan
+Macassar,Fremantle
+Macassar,Amboina
+Macassar,Balikpapan
+Macassar,Darwin
+Rangoon,Calcutta
+Rangoon,Madras
+Rangoon,Trincomalee
+Calcutta,Madras
+Madras,Trincomalee
+Trincomalee,Colombo
+Colombo,Bombay
+Colombo,Aden
+Colombo,Diego Suarez
+Colombo,Port Louis
+Bombay,Karachi
+Bombay,Muscat
+Bombay,Aden
+Karachi,Muscat
+Muscat,Aden
+Aden,Mombasa
+Aden,Diego Suarez
+Aden,Massaua
+Suez,Port Said
+Suez,Massaua
+Alexandria,Port Said
+Alexandria,Limassol
+Alexandria,Heraklion
+Alexandria,Tobruk
+Port Said,Limassol
+Malta,Piraeus
+Malta,Taranto
+Malta,Bizerte
+Malta,Benghazi
+Malta,Tripoli
+Piraeus,Smyrna
+Piraeus,Taranto
+Piraeus,Heraklion
+Piraeus,Benghazi
+Smyrna,Constantinople
+Smyrna,Heraklion
+Constantinople,Odessa
+Constantinople,Sevastopol
+Odessa,Sevastopol
+Trieste,Venice
+Trieste,Taranto
+Naples,Genoa
+Naples,Bizerte
+Genoa,Toulon
+Toulon,Marseille
+Toulon,Barcelona
+Toulon,Algiers
+Toulon,Bizerte
+Marseille,Barcelona
+Barcelona,Cartagena
+Barcelona,Algiers
+Cartagena,Gibraltar
+Cartagena,Algiers
+Cartagena,Oran
+Gibraltar,Oran
+Gibraltar,Tangier
+Cadiz,Lisbon
+Cadiz,Tangier
+Cadiz,Casablanca
+Lisbon,Ferrol
+Lisbon,Dakar
+Lisbon,St John's
+Lisbon,Casablanca
+Ferrol,Brest
+Ferrol,Queenstown
+Ferrol,St John's
+Brest,Cherbourg
+Brest,Plymouth
+Brest,Queenstown
+Cherbourg,Portsmouth
+Cherbourg,Plymouth
+Cherbourg,Dover
+Portsmouth,Dover
+Plymouth,Queenstown
+Dover,Rotterdam
+Queenstown,Liverpool
+Queenstown,Scapa Flow
+Queenstown,St John's
+Queenstown,Reykjavik
+Liverpool,Scapa Flow
+Scapa Flow,Bergen
+Scapa Flow,Wilhelmshaven
+Scapa Flow,Rotterdam
+Scapa Flow,Reykjavik
+Bergen,Kiel
+Bergen,Wilhelmshaven
+Copenhagen,Kiel
+Copenhagen,Stockholm
+Kiel,Wilhelmshaven
+Wilhelmshaven,Rotterdam
+Kronstadt,Helsingfors
+Helsingfors,Stockholm
+Algiers,Bizerte
+Algiers,Oran
+Bizerte,Tripoli
+Tangier,Casablanca
+Dakar,Freetown
+Dakar,St John's
+Dakar,Bridgetown
+Dakar,Para
+Dakar,Recife
+Dakar,Casablanca
+Freetown,Lagos
+Freetown,Luanda
+Freetown,Recife
+Lagos,Luanda
+Luanda,Cape Town
+Luanda,Recife
+Cape Town,Simon's Town
+Cape Town,Recife
+Cape Town,Salvador
+Cape Town,Rio de Janeiro
+Simon's Town,Durban
+Simon's Town,Rio de Janeiro
+Simon's Town,Stanley
+Durban,Lourenco Marques
+Durban,Port Louis
+Durban,Albany
+Lourenco Marques,Dar es Salaam
+Lourenco Marques,Diego Suarez
+Lourenco Marques,Port Louis
+Zanzibar,Mombasa
+Zanzibar,Dar es Salaam
+Mombasa,Dar es Salaam
+Mombasa,Diego Suarez
+Dar es Salaam,Diego Suarez
+Diego Suarez,Port Louis
+Port Louis,Fremantle
+Port Louis,Albany
+Halifax,St John's
+Halifax,Boston
+Halifax,Philadelphia
+Halifax,San Juan
+St John's,San Juan
+St John's,Bridgetown
+St John's,Reykjavik
+Boston,New York
+Boston,Philadelphia
+New York,Philadelphia
+Philadelphia,Norfolk
+Philadelphia,San Juan
+Norfolk,Charleston
+Norfolk,San Juan
+Charleston,Key West
+Charleston,Santiago de Cuba
+Charleston,San Juan
+Key West,Pensacola
+Key West,New Orleans
+Key West,Havana
+Key West,Santiago de Cuba
+Pensacola,New Orleans
+New Orleans,Havana
+New Orleans,Veracruz
+Havana,Santiago de Cuba
+Havana,Kingston
+Havana,Veracruz
+Santiago de Cuba,Kingston
+Santiago de Cuba,San Juan
+Kingston,San Juan
+Kingston,Cartagena de Indias
+Kingston,La Guaira
+San Juan,Bridgetown
+San Juan,La Guaira
+Bridgetown,La Guaira
+Bridgetown,Para
+Cartagena de Indias,La Guaira
+Para,Recife
+Recife,Salvador
+Salvador,Rio de Janeiro
+Rio de Janeiro,Santos
+Rio de Janeiro,Montevideo
+Rio de Janeiro,Stanley
+Santos,Montevideo
+Montevideo,Buenos Aires
+Montevideo,Stanley
+Punta Arenas,Talcahuano
+Punta Arenas,Lyttelton
+Punta Arenas,Stanley
+Punta Arenas,Papeete
+Valparaiso,Talcahuano
+Valparaiso,Callao
+Talcahuano,Callao
+Talcahuano,Papeete
+Callao,Guayaquil
+Callao,Acapulco
+Callao,Papeete
+Guayaquil,Panama City
+Guayaquil,Acapulco
+Panama City,Acapulco
+Acapulco,Mazatlan
+Acapulco,Papeete
+Mazatlan,San Diego
+Mazatlan,Papeete
+San Diego,San Francisco
+San Diego,Honolulu
+San Diego,Papeete
+San Francisco,Esquimalt
+San Francisco,Sitka
+San Francisco,Honolulu
+San Francisco,Dutch Harbor
+Esquimalt,Sitka
+Sitka,Dutch Harbor
+Honolulu,Pago Pago
+Honolulu,Dutch Harbor
+Honolulu,Midway
+Honolulu,Tarawa
+Honolulu,Papeete
+Pago Pago,Suva
+Pago Pago,Auckland
+Pago Pago,Tarawa
+Pago Pago,Papeete
+Suva,Noumea
+Suva,Auckland
+Suva,Guadalcanal
+Suva,Tarawa
+Noumea,Auckland
+Noumea,Sydney
+Noumea,Brisbane
+Noumea,Guadalcanal
+Auckland,Wellington
+Auckland,Sydney
+Auckland,Papeete
+Wellington,Lyttelton
+Wellington,Sydney
+Wellington,Hobart
+Wellington,Papeete
+Lyttelton,Hobart
+Lyttelton,Papeete
+Sydney,Melbourne
+Sydney,Hobart
+Sydney,Brisbane
+Melbourne,Hobart
+Melbourne,Albany
+Hobart,Albany
+Brisbane,Guadalcanal
+Brisbane,Moresby
+Fremantle,Albany
+Fremantle,Darwin
+Dutch Harbor,Petropavlovsk
+Dutch Harbor,Midway
+Petropavlovsk,Midway
+Midway,Truk
+Midway,Guam
+Midway,Tarawa
+Truk,Guam
+Truk,Guadalcanal
+Truk,Rabaul
+Truk,Tarawa
+Truk,Palau
+Guam,Palau
+Guadalcanal,Moresby
+Guadalcanal,Rabaul
+Guadalcanal,Tarawa
+Moresby,Rabaul
+Moresby,Darwin
+Rabaul,Palau
+Amboina,Balikpapan
+Amboina,Darwin
+Amboina,Palau
+Limassol,Heraklion
+Heraklion,Tobruk
+Heraklion,Benghazi
+Tobruk,Benghazi
+Benghazi,Tripoli

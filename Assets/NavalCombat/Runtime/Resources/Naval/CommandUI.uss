@@ -1,0 +1,47 @@
+@import url("../../../../SharedUI/Styles/SharedUI.uss");
+
+/* Shared by the naval, land and national campaign screens. */
+:root {
+    --command-toolbar-surface: var(--ui-overlay);
+    --command-inspector-surface: var(--ui-surface);
+    --command-panel-radius: var(--ui-radius-panel);
+    --command-selected: var(--ui-accent);
+    --command-selected-text: var(--ui-on-accent);
+    --command-selected-border: var(--ui-accent);
+    --command-tip: var(--ui-bg);
+    --command-tip-text: var(--ui-text);
+    --command-dialog: var(--ui-surface);
+    --command-backdrop: var(--ui-backdrop);
+    --command-icon-size: 18px;
+    --command-tool-width: 32px;
+}
+
+Button.battle-icon-button {
+    width: var(--command-tool-width);
+    padding: 2px;
+    align-items: center;
+    justify-content: center;
+}
+.battle-icon { --unity-image-tint-color: var(--ui-secondary); width: var(--command-icon-size); height: var(--command-icon-size); }
+.battle-icon-button:hover .battle-icon { --unity-image-tint-color: var(--ui-text); }
+.command-selected .battle-icon, .command-selected:hover .battle-icon,
+.primary .battle-icon { --unity-image-tint-color: var(--ui-on-accent); }
+Label.battle-icon-tooltip {
+    position: absolute;
+    padding: 4px 8px;
+    border-radius: var(--ui-radius-sm); border-width: 1px; border-color: var(--ui-border);
+    color: var(--command-tip-text);
+    background-color: var(--command-tip);
+    font-size: 13px;
+}
+.modal {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    align-items: center; justify-content: center;
+    background-color: var(--command-backdrop);
+}
+.dialog {
+    background-color: var(--command-dialog);
+    border-width: 1px;
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius-panel);
+}

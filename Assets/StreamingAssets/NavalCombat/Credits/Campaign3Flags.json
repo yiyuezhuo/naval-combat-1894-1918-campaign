@@ -1,0 +1,433 @@
+{
+  "usage": "Period flags rasterized and resized for Campaign 3 map markers. Each source links to the original and its license.",
+  "flags": [
+    {
+      "key": "GB",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(1-2).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Original: Acts of Union 1800 Vector:  Zscout370",
+      "attribution": ""
+    },
+    {
+      "key": "ES",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Spain_(1785%E2%80%931873,_1875%E2%80%931931).svg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "artist": "previous version User:Ignaciogavira ; current version HansenBCN, designs from SanchoPanzaXXI",
+      "attribution": ""
+    },
+    {
+      "key": "FR",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Original: Unknown Vector:  SKopp",
+      "attribution": ""
+    },
+    {
+      "key": "RU",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Russia.svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Peter the Great",
+      "attribution": ""
+    },
+    {
+      "key": "NL",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Netherlands.svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Zscout370",
+      "attribution": ""
+    },
+    {
+      "key": "IT",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Italy_(1861%E2%80%931946).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "F l a n k e r",
+      "attribution": ""
+    },
+    {
+      "key": "DE",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Germany_(1867%E2%80%931918).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Original: Adolf Soetbeer, Otto von Bismarck Vector:  B1mbo, Madden",
+      "attribution": ""
+    },
+    {
+      "key": "PT",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1830%E2%80%931910).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Tonyjeff, based on ancient national symbol.",
+      "attribution": ""
+    },
+    {
+      "key": "PTrep",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(official).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Original: Columbano Bordalo Pinheiro Vector:  Vítor Luís Rodrigues, António Martins-Tuválkin",
+      "attribution": ""
+    },
+    {
+      "key": "DK",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Denmark.svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Madden and others",
+      "attribution": ""
+    },
+    {
+      "key": "SEunion",
+      "source": "https://commons.wikimedia.org/wiki/File:Swedish_civil_ensign_(1844%E2%80%931905).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Jeltz",
+      "attribution": ""
+    },
+    {
+      "key": "SE",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Sweden_(pre-1906).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Liggliluff, Jon Harald Søby and others.",
+      "attribution": ""
+    },
+    {
+      "key": "NO",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Original: Fredrik Meltzer Vector:  Gutten på Hemsen",
+      "attribution": ""
+    },
+    {
+      "key": "AH",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Austria-Hungary_(1867%E2%80%931918).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "ThrashedParanoid and Peregrine981 (original authors)",
+      "attribution": ""
+    },
+    {
+      "key": "GR",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Greece.svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Unknown authorUnknown author",
+      "attribution": ""
+    },
+    {
+      "key": "CN",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_China_(1889%E2%80%931912).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Original: zh:清朝政府 Vector:  Sodacan",
+      "attribution": ""
+    },
+    {
+      "key": "CNrep",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_China_(1912%E2%80%931928).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Original: en:Provisional Government of the Republic of China (1912) Vector:  Kibinsky",
+      "attribution": ""
+    },
+    {
+      "key": "JP",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Japan_(1870%E2%80%931999).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "kahusi - (Talk)",
+      "attribution": ""
+    },
+    {
+      "key": "KR",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Korea_(1893).svg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Lumia1234",
+      "attribution": ""
+    },
+    {
+      "key": "KRemp",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Korea_(1899).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Lumia1234",
+      "attribution": ""
+    },
+    {
+      "key": "TR",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Ottoman_Empire_(1844%E2%80%931922).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "User:Orwellianist",
+      "attribution": ""
+    },
+    {
+      "key": "MA",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Morocco_(1666%E2%80%931915).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Flad",
+      "attribution": ""
+    },
+    {
+      "key": "MAstar",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Morocco.svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Denelson83, Zscout370",
+      "attribution": ""
+    },
+    {
+      "key": "OM",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Muscat.svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "",
+      "attribution": ""
+    },
+    {
+      "key": "US",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1891%E2%80%931896).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "No machine-readable author provided. Jacobolus assumed (based on copyright claims).",
+      "attribution": ""
+    },
+    {
+      "key": "US45",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1896%E2%80%931908).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "No machine-readable author provided. Jacobolus assumed (based on copyright claims).",
+      "attribution": ""
+    },
+    {
+      "key": "US46",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1908%E2%80%931912).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "No machine-readable author provided. Jacobolus assumed (based on copyright claims).",
+      "attribution": ""
+    },
+    {
+      "key": "US48",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1912-1959).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Created by jacobolus using Adobe Illustrator.",
+      "attribution": ""
+    },
+    {
+      "key": "BR",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Brazil_(1889%E2%80%931960).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Raimundo Teixeira Mendes",
+      "attribution": ""
+    },
+    {
+      "key": "MX",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Mexico_(1893%E2%80%931916).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "TownDown",
+      "attribution": ""
+    },
+    {
+      "key": "MXrev",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Mexico_(1916%E2%80%931934).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "SVG by TownDown",
+      "attribution": ""
+    },
+    {
+      "key": "CL",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Chile.svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "See file history below for details.",
+      "attribution": ""
+    },
+    {
+      "key": "CO",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Colombia.svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "See File history below for details.",
+      "attribution": ""
+    },
+    {
+      "key": "AR",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Argentina_(1818%E2%80%931819,_1820%E2%80%931829,_1861%E2%80%932010).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Manuel Belgrano",
+      "attribution": ""
+    },
+    {
+      "key": "UY",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Uruguay.svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "See File history below for details.",
+      "attribution": ""
+    },
+    {
+      "key": "PE",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Peru_(1884%E2%80%931950).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Huhsunqu",
+      "attribution": ""
+    },
+    {
+      "key": "EC",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Colombia.svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "See File history below for details.",
+      "attribution": ""
+    },
+    {
+      "key": "ECrep",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Ecuador_(1900%E2%80%932009).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Original: Unknown author Vector:  Indoor-Fanatiker",
+      "attribution": ""
+    },
+    {
+      "key": "VE",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Venezuela_(1863%E2%80%931905).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "",
+      "attribution": ""
+    },
+    {
+      "key": "VEnew",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Venezuela_(1905%E2%80%931930).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "",
+      "attribution": ""
+    },
+    {
+      "key": "HI",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Hawaii.svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Dbenbenn",
+      "attribution": ""
+    },
+    {
+      "key": "WS",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Kingdom_of_Samoa_(1873%E2%80%931886,_1889%E2%80%931900).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Original: Malietoa Laupepa Vector:  Orange Tuesday",
+      "attribution": ""
+    },
+    {
+      "key": "CU",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Cuba.svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Miguel Teurbe Tolón and Narciso López",
+      "attribution": ""
+    },
+    {
+      "key": "PA",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Panama.svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Zscout370 et al.",
+      "attribution": ""
+    },
+    {
+      "key": "IS",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Iceland_(1918%E2%80%931944).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Original: Matthías Þórðarson Vector:  Gustavo Ronconi",
+      "attribution": ""
+    },
+    {
+      "key": "FI",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Finland_1918_(state).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Ningyou",
+      "attribution": ""
+    },
+    {
+      "key": "FIblue",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Finland_(1918%E2%80%931920).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Flag_of_Finland.svg: SKopp\nderivative work: Fry1989 (talk) 00:04, 20 June 2011 (UTC)",
+      "attribution": ""
+    },
+    {
+      "key": "CRE",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Cretan_State.svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Vectorization:  Froztbyte",
+      "attribution": ""
+    },
+    {
+      "key": "TW",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_Formosa_(1895).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Henry Szytko, vectorised by cypp0847",
+      "attribution": ""
+    },
+    {
+      "key": "SOV",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Russian_Soviet_Federative_Socialist_Republic_(1918%E2%80%931925).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Sergey Chekhonin",
+      "attribution": ""
+    },
+    {
+      "key": "UA",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Ukraine_(1917%E2%80%931921).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Original: Unknown author Vector:  Ιγκόρ",
+      "attribution": ""
+    },
+    {
+      "key": "PH",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Philippines_(1898%E2%80%931901).svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "See File history below for details.",
+      "attribution": ""
+    },
+    {
+      "key": "RED",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_flag.svg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "burts",
+      "attribution": ""
+    },
+    {
+      "key": "JOINT",
+      "source": "Original map symbol for joint administrations"
+    }
+  ]
+}

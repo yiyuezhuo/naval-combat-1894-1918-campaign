@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: Franz von Hipper
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Human Male 3.0
+    Wardrobe:
+    - ImperialNavyServiceCoatMale_Recipe
+    - ImperialNavyPeakedCapMale_Recipe
+    - RoyalNavyServiceTrousersMale_Recipe
+    - RussianNavyShoesMale_Recipe
+    - HipperFace_Recipe
+    - HipperFacialHair_Recipe
+    - Eyebrows_Average_Average
+    Colors:
+    - name: Hair
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4294967295
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      shaderParms:
+      - Color;#2F2A28FF;_RootColor
+      - Color;#463E39FF;_BaseColor
+      - Color;#71675EFF;_Tip_Color
+    - name: Eyes
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4287666843
+        aCol: 0
+      - chan: 1
+        mCol: 0
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      shaderParms: []
+    - name: Skin
+      count: 14
+      channels:
+      - chan: 0
+        mCol: 4294967295
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      - chan: 3
+        mCol: 4294967295
+        aCol: 0
+      - chan: 4
+        mCol: 4294967295
+        aCol: 0
+      - chan: 5
+        mCol: 4294967295
+        aCol: 0
+      - chan: 6
+        mCol: 4294967295
+        aCol: 0
+      - chan: 7
+        mCol: 4294967295
+        aCol: 0
+      - chan: 8
+        mCol: 4294967295
+        aCol: 0
+      - chan: 9
+        mCol: 4294967295
+        aCol: 0
+      - chan: 10
+        mCol: 4294967295
+        aCol: 0
+      - chan: 11
+        mCol: 4294967295
+        aCol: 0
+      - chan: 12
+        mCol: 4294967295
+        aCol: 0
+      - chan: 13
+        mCol: 4294967295
+        aCol: 0
+      shaderParms:
+      - Color;#D7CDC6FF;_Base_Color
+      - Color;#F7796A00;_SubsurfaceColor
+      - Float;0.4000;_SSSBlend
+      - Float;1.0000;_Skinmask_Amount
+      - Vector;0.10,0.35,0,0;_Smoothness_Remap
+      - Float;0.07;_OilLobeWeight
+    - name: Brows
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4283450430
+        aCol: 4278190080
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      shaderParms: []
+    Dna:
+    - Name: shoulderWidth
+      val: 5600
+    - Name: upperMuscle
+      val: 4600
+    - Name: upperWeight
+      val: 5000
+    - Name: waist
+      val: 4700
+    - Name: neckThickness
+      val: 5400
+    - Name: headSize
+      val: 5000
+    - Name: headWidth
+      val: 4900
+    - Name: EyePosition
+      val: 7300
+    - Name: eyeSize
+      val: 4000
+    - Name: eyeSpacing
+      val: 4800
+    - Name: BrowPosition
+      val: 4900
+    - Name: eyeDepth
+      val: 6300
+    - Name: cheekPosition
+      val: 6500
+    - Name: cheekSize
+      val: 3700
+    - Name: cheekWidth
+      val: 5300
+    - Name: lowCheekPronounced
+      val: 6300
+    - Name: jawsSize
+      val: 5300
+    - Name: jawsPosition
+      val: 5400
+    - Name: chinPosition
+      val: 6000
+    - Name: chinPronounced
+      val: 6600
+    - Name: chinSize
+      val: 6000
+    - Name: nosePosition
+      val: 3200
+    - Name: noseSize
+      val: 6500
+    - Name: nosePronounced
+      val: 7200
+    - Name: noseWidth
+      val: 4800
+    - Name: mouthSize
+      val: 4600
+    - Name: lipsSize
+      val: 2800
+  Icon: {fileID: 2800000, guid: 0a0d6fea97b22674990fa5e2bbbd800d, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: f48185d9eff8752409707aba3b6db44a, type: 2}
+  - {fileID: 11400000, guid: f98a9954a72081147a2798af720a9680, type: 2}
+  - {fileID: 11400000, guid: e91106f939e6aa541bf4cb52e82834dc, type: 2}
+  - {fileID: 11400000, guid: e50153a9fd00a1f4f87fd16707734f2c, type: 2}
+  - {fileID: 11400000, guid: d254222aa3b02d342a20950a98acbed1, type: 2}
+  - {fileID: 11400000, guid: 9fc96d8d48d19664daa40a3570a3ef4b, type: 2}
+  - {fileID: 11400000, guid: e3805e813715d1f4ca28a9999eca393d, type: 2}

@@ -1,0 +1,20 @@
+.unity-scroll-view__vertical-scroller, .unity-scroll-view__horizontal-scroller {
+    background-color: transparent;
+    border-width: 0;
+}
+.unity-scroller__low-button, .unity-scroller__high-button { display: none; }
+.unity-scroller .unity-base-slider__tracker { background-color: var(--ui-bg); }
+.unity-scroller .unity-base-slider__dragger { background-color: var(--ui-border-strong); border-width: 0; }
+.unity-scroller .unity-base-slider__dragger:hover { background-color: var(--ui-muted); }
+.unity-scroll-view__vertical-scroller { width: 12px; min-width: 12px; }
+.unity-scroll-view__horizontal-scroller { height: 12px; min-height: 12px; }
+
+/* Unity reserves space for the two stepper buttons on the slider itself. */
+.unity-scroller--vertical .unity-scroller__slider {
+    width: 12px; min-width: 0; margin: 0; top: 0; bottom: 0;
+}
+.unity-scroller--horizontal .unity-scroller__slider {
+    height: 12px; min-height: 0; margin: 0; left: 0; right: 0;
+}
+.unity-scroller--vertical .unity-base-slider__dragger { width: 8px; min-width: 0; left: 2px; }
+.unity-scroller--horizontal .unity-base-slider__dragger { height: 8px; min-height: 0; top: 2px; }

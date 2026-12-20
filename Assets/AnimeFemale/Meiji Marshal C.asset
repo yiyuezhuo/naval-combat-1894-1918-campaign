@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: Meiji Marshal C
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Anime Female
+    Wardrobe:
+    - MeijiMarshalBellDress_Wardrobe
+    - MeijiMarshalBob_Wardrobe
+    - AustrianGeneralTights_Wardrobe
+    - BlackBuckledShoes_Wardrobe
+    - MeijiMarshalTiltCap_Wardrobe
+    - AdmiralGloves_Wardrobe
+    Colors:
+    - name: Eyes
+      count: 2
+      channels:
+      - chan: 0
+        mCol: 4287779375
+        aCol: 0
+      shaderParms: []
+    Dna:
+    - Name: eyeStyle
+      val: 6667
+    - Name: mouthClosed
+      val: 10000
+    - Name: mouthWidth
+      val: 2900
+    - Name: armWidth
+      val: 3300
+    - Name: legSeparation
+      val: 1900
+    - Name: lowerWeight
+      val: 2500
+    - Name: lowerMuscle
+      val: 2100
+    - Name: feetSize
+      val: 3800
+    - Name: headSize
+      val: 7200
+    - Name: headWidth
+      val: 5500
+    - Name: chinSize
+      val: 4300
+    - Name: jawWidth
+      val: 5200
+    - Name: lowerFaceTaper
+      val: 6200
+    - Name: shoulderWidth
+      val: 3400
+    - Name: waist
+      val: 2400
+    - Name: legsSize
+      val: 3100
+    - Name: eyeSize
+      val: 5000
+    - Name: eyeAspect
+      val: 4600
+    - Name: eyeTilt
+      val: 5600
+    - Name: eyeSpacing
+      val: 4700
+    - Name: armLength
+      val: 2150
+    - Name: breastSize
+      val: 700
+    - Name: handsSize
+      val: 3600
+    - Name: height
+      val: 4000
+  Icon: {fileID: 2800000, guid: b4f8b84a6b0fc0f47b877a49ca3bf02d, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: fe5204de8f8a767488ca88f81c9c6932, type: 2}
+  - {fileID: 11400000, guid: 512dc63f3e2c2314bbf97803ef7b01aa, type: 2}
+  - {fileID: 11400000, guid: 5434a3cb832fdaa4ea6118257a1e8f06, type: 2}
+  - {fileID: 11400000, guid: 71a2226915844e8498e76325eeeab7fc, type: 2}
+  - {fileID: 11400000, guid: 2de50cc6a4963bb4d8654983e7a29d29, type: 2}
+  - {fileID: 11400000, guid: 6877ed62e94426a4aa2744d04697903f, type: 2}

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "Lapeyrere",
+    "name": "Auguste Boué de Lapeyrère",
+    "uniform": "French Navy Service",
+    "brows": "Eyebrows_Bushy_Average",
+    "beards": [
+      "Beard_Trimmed_Bushy",
+      "Beard_Goatee_Bushy",
+      "Mustache_Full"
+    ],
+    "bareScalp": false,
+    "moustacheWing": 0,
+    "length": 0.019,
+    "taper": 0.17,
+    "hair": [
+      "858178",
+      "A69F91",
+      "C9C3B8"
+    ],
+    "browHair": [
+      "564F47",
+      "71685B",
+      "988D7B"
+    ],
+    "iris": "584C3F",
+    "dna": {
+      "headWidth": 0.57,
+      "foreheadSize": 0.59,
+      "EyePosition": 0.78,
+      "eyeSize": 0.43,
+      "eyeSpacing": 0.51,
+      "eyeDepth": 0.62,
+      "eyeRotation": 0.49,
+      "BrowPosition": 0.45,
+      "nosePosition": 0.4,
+      "noseSize": 0.63,
+      "noseWidth": 0.54,
+      "nosePronounced": 0.72,
+      "noseCurve": 0.56,
+      "cheekPosition": 0.57,
+      "cheekSize": 0.48,
+      "cheekWidth": 0.54,
+      "lowCheekPronounced": 0.56,
+      "jawsSize": 0.55,
+      "chinSize": 0.57,
+      "chinPronounced": 0.62,
+      "mouthSize": 0.52,
+      "lipsSize": 0.32
+    },
+    "shape": {
+      "ala": 0.55,
+      "bridge": 2.2,
+      "jaw": 0.9,
+      "chinDrop": 2.1,
+      "lid": 0.9
+    }
+  },
+  {
+    "id": "Guepratte",
+    "name": "Émile Paul Guépratte",
+    "uniform": "French Navy Service (White Cap)",
+    "brows": "Eyebrows_Arched_Bushy",
+    "beards": [],
+    "bareScalp": false,
+    "hair": [
+      "6C655E",
+      "999185",
+      "B5AEA3"
+    ],
+    "browHair": [
+      "413C37",
+      "595047",
+      "746A5E"
+    ],
+    "iris": "5A5146",
+    "dna": {
+      "headWidth": 0.485,
+      "foreheadSize": 0.63,
+      "EyePosition": 0.76,
+      "eyeSize": 0.435,
+      "eyeSpacing": 0.47,
+      "eyeDepth": 0.65,
+      "eyeRotation": 0.48,
+      "BrowPosition": 0.46,
+      "nosePosition": 0.4,
+      "noseSize": 0.64,
+      "noseWidth": 0.51,
+      "nosePronounced": 0.73,
+      "noseCurve": 0.57,
+      "cheekPosition": 0.65,
+      "cheekSize": 0.35,
+      "cheekWidth": 0.59,
+      "lowCheekPronounced": 0.7,
+      "jawsSize": 0.54,
+      "chinSize": 0.61,
+      "chinPronounced": 0.69,
+      "mouthSize": 0.57,
+      "lipsSize": 0.38,
+      "upperWeight": 0.47,
+      "waist": 0.47
+    },
+    "shape": {
+      "ala": -0.4,
+      "bridge": 2.1,
+      "jaw": 0.5,
+      "chinDrop": 1.8,
+      "lid": 0.8,
+      "mouthCornerDrop": 3.7
+    }
+  }
+]

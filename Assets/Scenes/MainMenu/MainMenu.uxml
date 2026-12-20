@@ -1,0 +1,31 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="MainMenu.uss" />
+    <ui:VisualElement name="cover">
+        <ui:VisualElement name="shade" picking-mode="Ignore" />
+        <ui:VisualElement name="commands">
+            <ui:Label name="title" text="Naval Combat" />
+            <ui:VisualElement class="era">
+                <ui:VisualElement class="rule" />
+                <ui:Label text="1894-1918" />
+                <ui:VisualElement class="rule" />
+            </ui:VisualElement>
+            <ui:Button name="Scenarios" text="Historical Scenarios" />
+            <ui:Button name="Continue" text="Continue Campaign" />
+            <ui:Button name="New" text="New Campaign" />
+            <ui:Button name="Editor" text="Ship Class Editor" />
+            <ui:Button name="Settings" text="Settings" />
+            <ui:Button name="Exit" text="Exit Game" />
+            <ui:Label name="credits" />
+        </ui:VisualElement>
+        <ui:VisualElement name="settingsBackdrop">
+            <ui:VisualElement name="settingsPanel" class="ui-panel">
+                <ui:Label name="settingsTitle" />
+                <ui:ScrollView name="settingsFields">
+                    <ui:Label name="languageTitle" />
+                    <ui:VisualElement name="languages" />
+                </ui:ScrollView>
+                <ui:Button name="Done" class="primary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

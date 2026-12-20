@@ -1,0 +1,168 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: Meiji Furisode (Early 20th C.)
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Human Female 3.0
+    Wardrobe:
+    - MeijiFurisode_Wardrobe
+    - TabiZori_Wardrobe
+    - KyudoFace_Recipe
+    - KyudoBrows_Recipe
+    - underwear_white_Recipe
+    - HumanFurisodeShimada_Wardrobe
+    - HumanFurisodeShimadaPins_Wardrobe
+    Colors:
+    - name: Hair
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4294967295
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      shaderParms:
+      - Color;#231C19FF;_RootColor
+      - Color;#241D22FF;_BaseColor
+      - Color;#483B33FF;_Tip_Color
+    - name: Eyes
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4282985506
+        aCol: 0
+      - chan: 1
+        mCol: 0
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      shaderParms: []
+    - name: Sclera
+      count: 1
+      channels:
+      - chan: 0
+        mCol: 4292463817
+        aCol: 0
+      shaderParms: []
+    - name: Skin
+      count: 14
+      channels:
+      - chan: 0
+        mCol: 4294967295
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      - chan: 3
+        mCol: 4294967295
+        aCol: 0
+      - chan: 4
+        mCol: 4294967295
+        aCol: 0
+      - chan: 5
+        mCol: 4294967295
+        aCol: 0
+      - chan: 6
+        mCol: 4294967295
+        aCol: 0
+      - chan: 7
+        mCol: 4294967295
+        aCol: 0
+      - chan: 8
+        mCol: 4294967295
+        aCol: 0
+      - chan: 9
+        mCol: 4294967295
+        aCol: 0
+      - chan: 10
+        mCol: 4294967295
+        aCol: 0
+      - chan: 11
+        mCol: 4294967295
+        aCol: 0
+      - chan: 12
+        mCol: 4294967295
+        aCol: 0
+      - chan: 13
+        mCol: 4294967295
+        aCol: 0
+      shaderParms:
+      - Color;#F2E8E8FF;_Base_Color
+      - Color;#FF847600;_SubsurfaceColor
+      - Float;0.5000;_SSSBlend
+      - Float;1.0000;_Skinmask_Amount
+    - name: Brows
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4284369473
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      shaderParms: []
+    Dna:
+    - Name: headWidth
+      val: 4600
+    - Name: neckThickness
+      val: 3800
+    - Name: eyeSize
+      val: 5500
+    - Name: eyeDepth
+      val: 3600
+    - Name: eyeSpacing
+      val: 5000
+    - Name: nosePronounced
+      val: 3200
+    - Name: noseWidth
+      val: 4400
+    - Name: cheekWidth
+      val: 5300
+    - Name: jawsSize
+      val: 3300
+    - Name: chinSize
+      val: 4100
+    - Name: lipsSize
+      val: 4200
+    - Name: mouthSize
+      val: 3900
+    - Name: shoulderWidth
+      val: 3900
+    - Name: height
+      val: 4100
+    - Name: breastSize
+      val: 3100
+    - Name: waist
+      val: 4000
+    - Name: legsSize
+      val: 4000
+  Icon: {fileID: 2800000, guid: 22fa350a36624d0438db19e208968d62, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: 782511a216d14504e89687c177ef9f79, type: 2}
+  - {fileID: 11400000, guid: 8911df9ba153a9f4ebdb1e347a1c8485, type: 2}
+  - {fileID: 11400000, guid: 4a3cb9d8f99d1974db04e85359d0f78e, type: 2}
+  - {fileID: 11400000, guid: 5599a5cbcd91c494a8170f2ea1359f14, type: 2}
+  - {fileID: 11400000, guid: 4abed756f16a55e478deb6c18b594722, type: 2}
+  - {fileID: 11400000, guid: e029c7dacfe5d1144a4f7788085e7f77, type: 2}
+  - {fileID: 11400000, guid: 304b5415093021e40b938ac58d8f6493, type: 2}

@@ -1,0 +1,1097 @@
+<?xml version='1.0' encoding='utf-8'?>
+<campaign>
+  <text en="Transport interception risk" zh-CN="运输船拦截风险" zh-TW="運輸船攔截風險" ja-JP="輸送船の迎撃リスク" />
+  <text en="Transports: {0} · One regiment is lost per transport sunk." zh-CN="运输船 {0} 艘 · 每损失一艘运输船就损失一个团。" zh-TW="運輸船 {0} 艘 · 每損失一艘運輸船就損失一個團。" ja-JP="輸送船 {0} 隻 · 輸送船を1隻失うごとに1個連隊を失います。" />
+  <text en="Defeat during retreat destroys the entire retreating force." zh-CN="撤退途中若战败，撤退部队将全军覆没。" zh-TW="撤退途中若戰敗，撤退部隊將全軍覆沒。" ja-JP="撤退中に敗北すると撤退部隊は全滅します。" />
+  <text en="Defeat cancels the move. Survivors return to their departure port." zh-CN="若战败，调动失败，幸存部队返回出发港。" zh-TW="若戰敗，調動失敗，倖存部隊返回出發港。" ja-JP="敗北すると移動は中止され、残存部隊は出発港に戻ります。" />
+  <text en="Departure" zh-CN="离港" zh-TW="離港" ja-JP="出港時" />
+  <text en="En route" zh-CN="途中" zh-TW="途中" ja-JP="航行中" />
+  <text en="Arrival" zh-CN="抵达" zh-TW="抵達" ja-JP="到着時" />
+  <text en="{0} · {1} · Sea control {2:P1}" zh-CN="{0} · {1} · 制海权 {2:P1}" zh-TW="{0} · {1} · 制海權 {2:P1}" ja-JP="{0} · {1} · 制海権 {2:P1}" />
+  <text en="No enemy ships available to intercept at present." zh-CN="当前没有可实施拦截的敌舰。" zh-TW="目前沒有可實施攔截的敵艦。" ja-JP="現在、迎撃可能な敵艦はいません。" />
+  <text en="{0} will intercept immediately on departure." zh-CN="{0}将在离港时立即拦截。" zh-TW="{0}將在離港時立即攔截。" ja-JP="出港直後に{0}の迎撃を受けます。" />
+  <text en="{0} can currently intercept here." zh-CN="{0}目前可在此拦截，届时按实际情况判定。" zh-TW="{0}目前可在此攔截，屆時依實際情況判定。" ja-JP="現在、{0}がここで迎撃可能です。通過時に再判定します。" />
+  <text en="Below 25% sea control, available enemy ships intercept once per region. Conditions may change before you reach it." zh-CN="制海权低于 25% 且有敌舰可出战时触发拦截。每次航程每个海域最多一次，实际风险可能随航行变化。" zh-TW="制海權低於 25% 且有敵艦可出戰時觸發攔截。每次航程每個海域最多一次，實際風險可能隨航行變化。" ja-JP="制海権が25%未満で出撃可能な敵艦がいる場合、航海ごとに各海域で最大1回迎撃を受けます。状況は航行中に変化します。" />
+  <text en="Cancel" zh-CN="取消" zh-TW="取消" ja-JP="キャンセル" />
+  <text en="Change course" zh-CN="更改航线" zh-TW="更改航線" ja-JP="航路を変更" />
+  <text en="Confirm departure" zh-CN="确认出航" zh-TW="確認出航" ja-JP="出港を確定" />
+  <text en="Troop transport interception" zh-CN="运兵船拦截战" zh-TW="運兵船攔截戰" ja-JP="兵員輸送船迎撃戦" />
+  <text en="Landing convoy interception" zh-CN="登陆方运输船拦截战" zh-TW="登陸方運輸船攔截戰" ja-JP="上陸側輸送船迎撃戦" />
+  <text en="Defender convoy interception" zh-CN="守方运输船拦截战" zh-TW="守方運輸船攔截戰" ja-JP="守備側輸送船迎撃戦" />
+  <text en="Transport {0}" zh-CN="运输船 {0}" zh-TW="運輸船 {0}" ja-JP="輸送船 {0}" />
+  <text en="Transports lost: {0} of {1}" zh-CN="损失运输船 {0}/{1} 艘" zh-TW="損失運輸船 {0}/{1} 艘" ja-JP="輸送船損失 {0}/{1} 隻" />
+  <text en="6 unescorted transports" zh-CN="6 艘无护航运输船" zh-TW="6 艘無護航運輸船" ja-JP="護衛なしの輸送船6隻" />
+  <text en="Transported force destroyed" zh-CN="运输部队全灭" zh-TW="運輸部隊全滅" ja-JP="輸送部隊は全滅" />
+  <text en="Movement failed: returned to {0}" zh-CN="移动失败，已返回{0}" zh-TW="移動失敗，已返回{0}" ja-JP="移動失敗、{0}に帰還" />
+  <text en="Landing firepower −{0}% for 60 days" zh-CN="登陆部队火力降低 {0}%，持续 60 天" zh-TW="登陸部隊火力降低 {0}%，持續 60 天" ja-JP="上陸部隊の火力が60日間 {0}% 低下" />
+  <text en="Transport losses · landing firepower −{0:P0}" zh-CN="运输船损失 · 登陆火力降低 {0:P0}" zh-TW="運輸船損失 · 登陸火力降低 {0:P0}" ja-JP="輸送船損失 · 上陸火力 −{0:P0}" />
+  <text en="Garrison recovery halted · daily strength −{0:P2}, organization −{1:P2}" zh-CN="驻军停止恢复 · 每日兵力 −{0:P2}、组织度 −{1:P2}" zh-TW="駐軍停止恢復 · 每日兵力 −{0:P2}、組織度 −{1:P2}" ja-JP="守備隊の回復停止 · 日ごとに兵力 −{0:P2}、組織率 −{1:P2}" />
+  <text en="Local sea control change · {0} {1:+0.#%;-0.#%;0%} / {2} {3:+0.#%;-0.#%;0%}" zh-CN="本海域制海权变化 · {0} {1:+0.#%;-0.#%;0%} / {2} {3:+0.#%;-0.#%;0%}" zh-TW="本海域制海權變化 · {0} {1:+0.#%;-0.#%;0%} / {2} {3:+0.#%;-0.#%;0%}" ja-JP="現地制海権の変化 · {0} {1:+0.#%;-0.#%;0%} / {2} {3:+0.#%;-0.#%;0%}" />
+  <text en="Campaign Prototype 3" zh-CN="战役原型 3" zh-TW="戰役原型 3" ja-JP="キャンペーン試作版 3" />
+  <text en="Loading the admiralty chart…" zh-CN="正在加载海图…" zh-TW="正在載入海圖…" ja-JP="海図を読み込み中…" />
+  <text en="National campaign" zh-CN="国家战役" zh-TW="國家戰役" ja-JP="国家キャンペーン" />
+  <text en="Starting date" zh-CN="开局日期" zh-TW="開局日期" ja-JP="開始日" />
+  <text en="Previous year" zh-CN="上一年" zh-TW="上一年" ja-JP="前年" />
+  <text en="Previous month" zh-CN="上个月" zh-TW="上個月" ja-JP="前月" />
+  <text en="Next month" zh-CN="下个月" zh-TW="下個月" ja-JP="翌月" />
+  <text en="Next year" zh-CN="下一年" zh-TW="下一年" ja-JP="翌年" />
+  <text en="MMM yyyy" zh-CN="yyyy年M月" zh-TW="yyyy年M月" ja-JP="yyyy年M月" />
+  <text en="Starting map" zh-CN="开局地图" zh-TW="開局地圖" ja-JP="開始時の地図" />
+  <text en="Historical" zh-CN="历史" zh-TW="歷史" ja-JP="史実" />
+  <text en="Random" zh-CN="随机" zh-TW="隨機" ja-JP="ランダム" />
+  <text en="Historical uses the port controllers on the selected date." zh-CN="各港口由所选日期的实际控制国管辖。" zh-TW="各港口由所選日期的實際控制國管轄。" ja-JP="選択した日の史実に基づき各港の支配国を設定します。" />
+  <text en="Initial officers" zh-CN="初始人物" zh-TW="初始人物" ja-JP="初期人材" />
+  <text en="Prefer historical" zh-CN="历史优先" zh-TW="歷史優先" ja-JP="史実優先" />
+  <text en="Draw officers from their historical country first, then fill vacancies from the remaining officer pool." zh-CN="优先抽取历史上属于本国的人物，缺额由剩余人物池补齐。" zh-TW="優先抽取歷史上屬於本國的人物，缺額由剩餘人物池補齊。" ja-JP="史実上の自国の人材を優先し、不足分は残りの候補から選びます。" />
+  <text en="Initial ship classes" zh-CN="初始舰级" zh-TW="初始艦級" ja-JP="初期艦級" />
+  <text en="All modes use configurations from the starting year and the preceding 10 years, including foreign classes.&#10;" zh-CN="所有模式只选用开局当年及此前 10 年的舰型配置，外国舰级也受此限制。&#10;" zh-TW="所有模式只選用開局當年及此前 10 年的艦型配置，外國艦級也受此限制。&#10;" ja-JP="すべてのモードで、外国艦級も含め、開始年の10年前から開始年までの仕様が対象です。&#10;" />
+  <text en="Full Historical" zh-CN="完全历史" zh-TW="完全歷史" ja-JP="完全史実" />
+  <text en="Prefer historical and Random unlock 1 BB, 1 CA, 2 CL and 1 DD when available. The 2 TB quota applies through {0} only.&#10;" zh-CN="历史优先和随机模式在有候选时解锁 1 种 BB、1 种 CA、2 种 CL 和 1 种 DD。2 种 TB 的配额仅适用于 {0} 年及以前。&#10;" zh-TW="歷史優先和隨機模式在有候選時解鎖 1 種 BB、1 種 CA、2 種 CL 和 1 種 DD。2 種 TB 的配額僅適用於 {0} 年及以前。&#10;" ja-JP="史実優先とランダムでは、候補があれば BB・CA・DD を各1種、CL を2種解放します。TB 2種の枠は {0} 年までです。&#10;" />
+  <text en="Variants of the same class share one draw weight.&#10;" zh-CN="同一舰级的各个配置合计占一份抽取权重。&#10;" zh-TW="同一艦級的各個配置合計占一份抽取權重。&#10;" ja-JP="同じ艦級の複数の仕様は、抽選時にまとめて1艦級として扱います。&#10;" />
+  <text en="Prefer historical draws domestic classes first and fills any shortfall from the global pool.&#10;" zh-CN="历史优先先抽取本国舰级，不足时从全球补齐。&#10;" zh-TW="歷史優先先抽取本國艦級，不足時從全球補齊。&#10;" ja-JP="史実優先では自国の艦級を優先し、不足分は世界中から選びます。&#10;" />
+  <text en="Full Historical unlocks all eligible domestic classes and adds one class per missing type listed above.&#10;" zh-CN="完全历史解锁所有符合条件的本国舰级，上述各类如有缺失，各补 1 种。&#10;" zh-TW="完全歷史解鎖所有符合條件的本國艦級，上述各類如有缺失，各補 1 種。&#10;" ja-JP="完全史実では条件を満たす自国の全艦級を解放し、上記の艦種がなければ各1種を追加します。&#10;" />
+  <text en="Starting ships draw from unlocked classes with weights of 20% BB/BC, 60% CA/CL/PG and 20% TB/DD." zh-CN="开局从已解锁舰级中抽取舰船，权重为 BB/BC 20%、CA/CL/PG 60%、TB/DD 20%。" zh-TW="開局從已解鎖艦級中抽取艦船，權重為 BB/BC 20%、CA/CL/PG 60%、TB/DD 20%。" ja-JP="初期艦艇は解放済み艦級から BB/BC 20%、CA/CL/PG 60%、TB/DD 20% の比率で抽選します。" />
+  <text en="Countries" zh-CN="国家数" zh-TW="國家數" ja-JP="国数" />
+  <text en="Overseas ports" zh-CN="海外港口" zh-TW="海外港口" ja-JP="海外港" />
+  <text en="Overseas ports · 0%" zh-CN="海外港口 · 0%" zh-TW="海外港口 · 0%" ja-JP="海外港 · 0%" />
+  <text en="Overseas ports · {0}%" zh-CN="海外港口 · {0}%" zh-TW="海外港口 · {0}%" ja-JP="海外港 · {0}%" />
+  <text en="World seed" zh-CN="世界种子" zh-TW="世界種子" ja-JP="乱数シード" />
+  <text en="Prefer predefined officer appearances" zh-CN="优先使用预设人物外观" zh-TW="優先使用預設人物外觀" ja-JP="既定の人物外見を優先" />
+  <text en="Random 3D appearances" zh-CN="随机生成 3D 形象" zh-TW="隨機產生 3D 形象" ja-JP="3D 外見のランダム生成" />
+  <text en="Human Male" zh-CN="人类男性" zh-TW="人類男性" ja-JP="人間男性" />
+  <text en="Human Female" zh-CN="人类女性" zh-TW="人類女性" ja-JP="人間女性" />
+  <text en="Anime Female" zh-CN="动漫女性" zh-TW="動漫女性" ja-JP="アニメ調の女性" />
+  <text en="Include Non-historically" zh-CN="包含非史实服装" zh-TW="包含非史實服裝" ja-JP="史実に沿わない衣装を含める" />
+  <text en="Allow clothing tagged Non-historically for newly generated officers." zh-CN="允许新随机生成的军官穿着标记为「非史实」的服装。" zh-TW="允許隨機產生的新軍官穿著標記為「非史實」的服裝。" ja-JP="新たに生成する士官に、史実に沿わないとマークされた衣装を許可します。" />
+  <text en="Generate countries" zh-CN="生成国家" zh-TW="生成國家" ja-JP="国家を生成" />
+  <text en="Ports" zh-CN="港口" zh-TW="港口" ja-JP="港" />
+  <text en="Choose country" zh-CN="选择国家" zh-TW="選擇國家" ja-JP="国を選択" />
+  <text en="Load campaign" zh-CN="读取战役" zh-TW="讀取戰役" ja-JP="キャンペーンをロード" />
+  <text en="Choose your country" zh-CN="选择你的国家" zh-TW="選擇你的國家" ja-JP="プレイする国を選択" />
+  <text en="{0:yyyy-MM-dd} · {1} playable countries" zh-CN="{0:yyyy-MM-dd} · {1} 个可选国家" zh-TW="{0:yyyy-MM-dd} · {1} 個可選國家" ja-JP="{0:yyyy-MM-dd} · {1}か国から選択" />
+  <text en="{0} · {1} ports · {2} ships" zh-CN="{0} · {1} 港 · {2} 艘" zh-TW="{0} · {1} 港 · {2} 艘" ja-JP="{0} · {1}港 · {2}隻" />
+  <text en="Take command" zh-CN="开始指挥" zh-TW="開始指揮" ja-JP="指揮を開始" />
+  <text en="Back" zh-CN="返回" zh-TW="返回" ja-JP="戻る" />
+  <text en="Could not load campaign: " zh-CN="读取战役失败：" zh-TW="讀取戰役失敗：" ja-JP="ロード失敗：" />
+  <text en="Campaign loaded." zh-CN="已读取战役。" zh-TW="已讀取戰役。" ja-JP="ロードしました。" />
+  <text en="Construction and repairs" zh-CN="建造、征募与修理" zh-TW="建造、徵募與修理" ja-JP="建造・募集・修理" />
+  <text en="Resume" zh-CN="继续" zh-TW="繼續" ja-JP="再開" />
+  <text en="Pause or resume (Space)" zh-CN="暂停或继续（空格）" zh-TW="暫停或繼續（空白鍵）" ja-JP="一時停止・再開（スペース）" />
+  <text en="+1 day" zh-CN="+1 天" zh-TW="+1 天" ja-JP="+1日" />
+  <text en="Treasury" zh-CN="国库" zh-TW="國庫" ja-JP="国庫" />
+  <text en="Prestige" zh-CN="声望" zh-TW="聲望" ja-JP="威信" />
+  <text en="In service (including ships under repair)" zh-CN="现役（含修理中）" zh-TW="現役（含修理中）" ja-JP="就役中（修理中を含む）" />
+  <text en="Under construction" zh-CN="建造中" zh-TW="建造中" ja-JP="建造中" />
+  <text en="Fleet" zh-CN="舰队" zh-TW="艦隊" ja-JP="艦隊" />
+  <text en="Army" zh-CN="陆军" zh-TW="陸軍" ja-JP="陸軍" />
+  <text en="Government" zh-CN="政府" zh-TW="政府" ja-JP="政府" />
+  <text en="Diplomacy" zh-CN="外交" zh-TW="外交" ja-JP="外交" />
+  <text en="Journal" zh-CN="日志" zh-TW="日誌" ja-JP="日誌" />
+  <text en="Officer roster" zh-CN="人物名册" zh-TW="人物名冊" ja-JP="人物名簿" />
+  <text en="Ship register" zh-CN="舰船名册" zh-TW="艦船名冊" ja-JP="艦艇一覧" />
+  <text en="Show " zh-CN="显示" zh-TW="顯示" ja-JP="表示 · " />
+  <text en="Hide " zh-CN="隐藏" zh-TW="隱藏" ja-JP="非表示 · " />
+  <text en="sea regions by sailing time" zh-CN="按航行时间划分的海区" zh-TW="按航行時間劃分的海區" ja-JP="航行時間による海域" />
+  <text en="neighboring port links" zh-CN="邻港连线" zh-TW="鄰港連線" ja-JP="隣接港の接続線" />
+  <text en="dd MMM yyyy" zh-CN="yyyy年M月d日" zh-TW="yyyy年M月d日" ja-JP="yyyy年M月d日" />
+  <text en="Pause" zh-CN="暂停" zh-TW="暫停" ja-JP="一時停止" />
+  <text en="Treasury · projected change on {0:yyyy-MM-dd}" zh-CN="国库 · {0:yyyy-MM-dd} 预计变动" zh-TW="國庫 · {0:yyyy-MM-dd} 預計變動" ja-JP="国庫 · {0:yyyy-MM-dd}の予想収支" />
+  <text en="{0:N0} ships · {1:N0} t" zh-CN="{0:N0} 艘 · {1:N0} 吨" zh-TW="{0:N0} 艘 · {1:N0} 噸" ja-JP="{0:N0}隻 · {1:N0} t" />
+  <text en="Continue" zh-CN="继续" zh-TW="繼續" ja-JP="続ける" />
+  <text en="Cancel order" zh-CN="取消命令" zh-TW="取消命令" ja-JP="命令を取り消す" />
+  <text en="Campaign complete" zh-CN="战役结束" zh-TW="戰役結束" ja-JP="キャンペーン終了" />
+  <text en="View map" zh-CN="查看地图" zh-TW="查看地圖" ja-JP="地図を見る" />
+  <text en="Your country was defeated" zh-CN="你的国家已战败" zh-TW="你的國家已戰敗" ja-JP="自国が敗北しました" />
+  <text en="Campaign journal" zh-CN="战役日志" zh-TW="戰役日誌" ja-JP="キャンペーン日誌" />
+  <text en="Campaign menu" zh-CN="战役菜单" zh-TW="戰役選單" ja-JP="キャンペーンメニュー" />
+  <text en="Save campaign" zh-CN="保存战役" zh-TW="儲存戰役" ja-JP="キャンペーンを保存" />
+  <text en="Campaign saved." zh-CN="已保存战役。" zh-TW="已儲存戰役。" ja-JP="保存しました。" />
+  <text en="Could not save campaign: " zh-CN="保存战役失败：" zh-TW="儲存戰役失敗：" ja-JP="保存失敗：" />
+  <text en="Settings" zh-CN="设置" zh-TW="設定" ja-JP="設定" />
+  <text en="Return to game" zh-CN="返回游戏" zh-TW="返回遊戲" ja-JP="ゲームに戻る" />
+  <text en="Return to campaign start" zh-CN="返回战役开始界面" zh-TW="返回戰役開始畫面" ja-JP="キャンペーン開始画面へ" />
+  <text en="Return to campaign start?" zh-CN="返回战役开始界面？" zh-TW="返回戰役開始畫面？" ja-JP="キャンペーン開始画面に戻りますか？" />
+  <text en="Progress since your last save will be lost." zh-CN="上次保存后的进度将会丢失。" zh-TW="上次儲存後的進度將會丟失。" ja-JP="最後の保存以降の進行状況は失われます。" />
+  <text en="Stay in campaign" zh-CN="留在战役中" zh-TW="留在戰役中" ja-JP="キャンペーンを続ける" />
+  <text en="Return to start" zh-CN="返回开始界面" zh-TW="返回開始畫面" ja-JP="開始画面へ" />
+  <text en="Officer portraits" zh-CN="人物头像" zh-TW="人物肖像" ja-JP="肖像" />
+  <text en="Prefer 2D" zh-CN="优先 2D" zh-TW="優先 2D" ja-JP="2D 優先" />
+  <text en="Prefer 3D" zh-CN="优先 3D" zh-TW="優先 3D" ja-JP="3D 優先" />
+  <text en="2D only" zh-CN="仅 2D" zh-TW="僅 2D" ja-JP="2D のみ" />
+  <text en="3D only" zh-CN="仅 3D" zh-TW="僅 3D" ja-JP="3D のみ" />
+  <text en="Historical officer pool · {0} of {1}" zh-CN="历史人物池 · {0} / {1}" zh-TW="歷史人物池 · {0} / {1}" ja-JP="史実の人材候補 · {0} / {1}" />
+  <text en="Collection" zh-CN="人物批次" zh-TW="人物批次" ja-JP="収録グループ" />
+  <text en="Base collection" zh-CN="基础人物库" zh-TW="基礎人物庫" ja-JP="基本人材" />
+  <text en="Royal Navy (1894–1918)" zh-CN="英国皇家海军（1894–1918）" zh-TW="英國皇家海軍（1894–1918）" ja-JP="英国海軍（1894–1918）" />
+  <text en="Meiji Japan · Statesmen and officers" zh-CN="明治日本 · 政治家与军官" zh-TW="明治日本 · 政治家與軍官" ja-JP="明治日本 · 政治家と軍人" />
+  <text en="Unspecified collection" zh-CN="未指定批次" zh-TW="未指定批次" ja-JP="グループ未指定" />
+  <text en="Historical background" zh-CN="历史身份" zh-TW="歷史身份" ja-JP="史実上の経歴" />
+  <text en="Unclassified" zh-CN="未分类" zh-TW="未分類" ja-JP="未分類" />
+  <text en="Portrait" zh-CN="头像" zh-TW="肖像" ja-JP="肖像" />
+  <text en="Require a 2D portrait" zh-CN="必须有 2D 照片" zh-TW="須有 2D 照片" ja-JP="2D 写真がある人物のみ" />
+  <text en="Choose a highlighted destination." zh-CN="请选择高亮的目的地。" zh-TW="請選擇醒目標示的的目的地。" ja-JP="強調表示された目的地を選択してください。" />
+  <text en="Order issued to " zh-CN="已下令前往" zh-TW="已下令前往" ja-JP="移動先：" />
+  <text en="Formation is not ready or no sea route is available." zh-CN="部队尚未就绪或无可用航线。" zh-TW="部隊尚未就緒或無可用航線。" ja-JP="部隊が未準備か、航路がありません。" />
+  <text en="Pick on chart" zh-CN="在海图上选择" zh-TW="在海圖上選擇" ja-JP="海図で選択" />
+  <text en="Select a highlighted port to " zh-CN="请选择高亮港口 · " zh-TW="請選擇醒目標示的港口 · " ja-JP="強調表示された港を選択 · " />
+  <text en="Find a destination" zh-CN="查找目的地" zh-TW="查找目的地" ja-JP="目的地を検索" />
+  <text en="Close" zh-CN="关闭" zh-TW="關閉" ja-JP="閉じる" />
+  <text en="No matches." zh-CN="无匹配项。" zh-TW="無匹配項。" ja-JP="該当なし。" />
+  <text en="Division" zh-CN="分队" zh-TW="分隊" ja-JP="戦隊" />
+  <text en=" · Captain" zh-CN=" · 舰长" zh-TW=" · 艦長" ja-JP=" · 艦長" />
+  <text en="Marine Force" zh-CN="陆战队" zh-TW="陸戰隊" ja-JP="陸戦隊" />
+  <text en="Regiment" zh-CN="团" zh-TW="團" ja-JP="連隊" />
+  <text en="Army headquarters" zh-CN="陆军司令部" zh-TW="陸軍司令部" ja-JP="陸軍司令部" />
+  <text en="Shipyards" zh-CN="造舰" zh-TW="造艦" ja-JP="造船" />
+  <text en="Naval design" zh-CN="舰型设计" zh-TW="艦型設計" ja-JP="艦艇設計" />
+  <text en="Head of state" zh-CN="国家元首" zh-TW="國家元首" ja-JP="国家元首" />
+  <text en="Reserve" zh-CN="待命" zh-TW="待命" ja-JP="待機" />
+  <text en="Vacant" zh-CN="空缺" zh-TW="空缺" ja-JP="空席" />
+  <text en="Select " zh-CN="选择" zh-TW="選擇" ja-JP="選択 · " />
+  <text en="Search officers" zh-CN="搜索人物" zh-TW="搜尋人物" ja-JP="人物を検索" />
+  <text en="Include serving" zh-CN="包括在任人物" zh-TW="包括在任人物" ja-JP="在任者を含む" />
+  <text en="Incumbent · " zh-CN="现任 · " zh-TW="現任 · " ja-JP="現任 · " />
+  <text en="Appoint and vacate " zh-CN="任命并解除原职 · " zh-TW="任命並解除原職 · " ja-JP="任命して現職を解く · " />
+  <text en="Appoint " zh-CN="任命" zh-TW="任命" ja-JP="任命 · " />
+  <text en="Detail" zh-CN="详情" zh-TW="詳情" ja-JP="詳細" />
+  <text en="No eligible officers match." zh-CN="无符合条件的人物。" zh-TW="無符合條件的人物。" ja-JP="該当する候補はいません。" />
+  <text en="Sort by name" zh-CN="按姓名排序" zh-TW="按姓名排序" ja-JP="氏名順" />
+  <text en="Sort by ability" zh-CN="按能力排序" zh-TW="按能力排序" ja-JP="能力順" />
+  <text en="Land abilities" zh-CN="陆战能力" zh-TW="陸戰能力" ja-JP="陸戦能力" />
+  <text en="Naval abilities" zh-CN="海战能力" zh-TW="海戰能力" ja-JP="海戦能力" />
+  <text en="Relieve incumbent" zh-CN="解除现任者职务" zh-TW="解除現任者職務" ja-JP="現任者を解任" />
+  <text en="Vacant command" zh-CN="司令空缺" zh-TW="司令空缺" ja-JP="司令官不在" />
+  <text en=" ship" zh-CN="艘" zh-TW="艘" ja-JP="隻" />
+  <text en=" ships" zh-CN="艘" zh-TW="艘" ja-JP="隻" />
+  <text en="{0:N0} t" zh-CN="{0:N0} 吨" zh-TW="{0:N0} 噸" ja-JP="{0:N0} t" />
+  <text en=" R" zh-CN="团" zh-TW="團" ja-JP="連隊" />
+  <text en="Collapse " zh-CN="收起" zh-TW="收起" ja-JP="折りたたむ · " />
+  <text en="Expand " zh-CN="展开" zh-TW="展開" ja-JP="展開 · " />
+  <text en="Auto-merge at port" zh-CN="自动合并本港编制" zh-TW="自動合併本港編制" ja-JP="港内の部隊を自動統合" />
+  <text en="Split fleet" zh-CN="拆分舰队" zh-TW="拆分艦隊" ja-JP="艦隊を分割" />
+  <text en="Right-click a port to move. Right-click a fleet or division to merge or reassign." zh-CN="右键港口可移动，右键舰队或分队可合并或改编。" zh-TW="右鍵點選港口可移動，右鍵點選艦隊或分隊可合併或改編。" ja-JP="港を右クリックして移動。艦隊や戦隊を右クリックして統合または所属変更。" />
+  <text en="Select a fleet in the same port." zh-CN="请选择同一港口的舰队。" zh-TW="請選擇同一港口的艦隊。" ja-JP="同じ港の艦隊を選択してください。" />
+  <text en="Only ready ships can change divisions." zh-CN="只有已就绪的舰船可以改编到其他分队。" zh-TW="只有已就緒的艦船可以改編到其他分隊。" ja-JP="戦隊を変更できるのは出動可能な艦のみです。" />
+  <text en="Some units could not join. Check ship type, readiness and the six-ship limit." zh-CN="部分单位未能编入。请检查舰种、就绪状态和每分队六艘的上限。" zh-TW="部分單位未能編入。請檢查艦種、就緒狀態和每分隊六艘的上限。" ja-JP="一部の部隊を編入できません。艦種、出動可否、戦隊の上限6隻を確認してください。" />
+  <text en="Detach" zh-CN="解除隶属" zh-TW="解除隸屬" ja-JP="所属を解除" />
+  <text en="Create Division" zh-CN="新建分队" zh-TW="新建分隊" ja-JP="戦隊を新編" />
+  <text en="Create Fleet" zh-CN="新建舰队" zh-TW="新建艦隊" ja-JP="艦隊を新編" />
+  <text en="Scrap" zh-CN="拆解" zh-TW="拆解" ja-JP="解体" />
+  <text en="Confirm scrapping" zh-CN="确认拆解舰船" zh-TW="確認拆解艦船" ja-JP="艦艇の解体を確認" />
+  <text en="Captain" zh-CN="舰长" zh-TW="艦長" ja-JP="艦長" />
+  <text en="{0}   ·   {1:N0} t" zh-CN="{0} · {1:N0} 吨" zh-TW="{0} · {1:N0} 噸" ja-JP="{0} · {1:N0} t" />
+  <text en="Fleet commander" zh-CN="舰队司令" zh-TW="艦隊司令" ja-JP="艦隊司令官" />
+  <text en="Unassigned Divisions" zh-CN="未编入舰队的分队" zh-TW="未編入艦隊的分隊" ja-JP="艦隊未所属の戦隊" />
+  <text en="Division commander" zh-CN="分队司令" zh-TW="分隊司令" ja-JP="戦隊司令官" />
+  <text en="Unassigned Ships" zh-CN="未编入分队的舰船" zh-TW="未編入分隊的艦船" ja-JP="戦隊未所属の艦艇" />
+  <text en="Merge into division" zh-CN="并入分队" zh-TW="併入分隊" ja-JP="戦隊に統合" />
+  <text en="Find division" zh-CN="查找分队" zh-TW="查找分隊" ja-JP="戦隊を検索" />
+  <text en="{0} ships · " zh-CN="{0} 艘 · " zh-TW="{0} 艘 · " ja-JP="{0}隻 · " />
+  <text en="Unassigned Division" zh-CN="未编入舰队" zh-TW="未編入艦隊" ja-JP="艦隊未所属" />
+  <text en="Transfer division" zh-CN="调动分队" zh-TW="調動分隊" ja-JP="戦隊を移動" />
+  <text en="Form new fleet" zh-CN="组建新舰队" zh-TW="組建新艦隊" ja-JP="艦隊を新編" />
+  <text en="Leave fleet" zh-CN="脱离舰队" zh-TW="脫離艦隊" ja-JP="艦隊を離脱" />
+  <text en="Join fleet" zh-CN="编入舰队" zh-TW="編入艦隊" ja-JP="艦隊に編入" />
+  <text en="Transfer fleet" zh-CN="调动舰队" zh-TW="調動艦隊" ja-JP="艦隊を移動" />
+  <text en="Merge into fleet" zh-CN="并入舰队" zh-TW="併入艦隊" ja-JP="艦隊に統合" />
+  <text en="Select fleet" zh-CN="选择舰队" zh-TW="選擇艦隊" ja-JP="艦隊を選択" />
+  <text en="Find fleet" zh-CN="查找舰队" zh-TW="查找艦隊" ja-JP="艦隊を検索" />
+  <text en="{0} ships · {1:N0} t" zh-CN="{0} 艘 · {1:N0} 吨" zh-TW="{0} 艘 · {1:N0} 噸" ja-JP="{0}隻 · {1:N0} t" />
+  <text en="Moving to " zh-CN="正在前往" zh-TW="正在前往" ja-JP="移動先 · " />
+  <text en="Preparing invasion of " zh-CN="正在准备入侵" zh-TW="正在準備入侵" ja-JP="上陸準備 · " />
+  <text en="Sea Control" zh-CN="制海权" zh-TW="制海權" ja-JP="制海権" />
+  <text en="Coastal bombardment · Less than 1 day" zh-CN="海岸炮轰持续不足 1 天" zh-TW="海岸砲轟持續不足 1 天" ja-JP="沿岸砲撃 · 1 日未満" />
+  <text en="Coastal bombardment · 1 day" zh-CN="海岸炮轰已持续 1 天" zh-TW="海岸砲轟已持續 1 天" ja-JP="沿岸砲撃 · 1 日経過" />
+  <text en="Coastal bombardment · {0} days" zh-CN="海岸炮轰已持续 {0} 天" zh-TW="海岸砲轟已持續 {0} 天" ja-JP="沿岸砲撃 · {0} 日経過" />
+  <text en="Detach all ships under repair at this port" zh-CN="将本港所有维修中的舰艇移出编制" zh-TW="將本港所有維修中的艦艇移出編制" ja-JP="この港で修理中の全艦を編成から外す" />
+  <text en="Detach ships under repair?" zh-CN="将维修中的舰艇移出编制？" zh-TW="將維修中的艦艇移出編制？" ja-JP="修理中の艦を編成から外しますか？" />
+  <text en="Leave these ships at {0} for repairs and send the remaining ships to {1}?" zh-CN="将以下舰艇留在{0}继续维修，其余舰艇驶往{1}？" zh-TW="將以下艦艇留在{0}繼續維修，其餘艦艇駛往{1}？" ja-JP="以下の艦を{0}に残して修理を続け、残りの艦を{1}へ移動させますか？" />
+  <text en="Detach and move" zh-CN="移出编制并出航" zh-TW="移出編制並出航" ja-JP="編成から外して出航" />
+  <text en="All ships are under repair." zh-CN="所有舰艇都在维修中。" zh-TW="所有艦艇都在維修中。" ja-JP="全艦が修理中です。" />
+  <text en="No sea route to this port." zh-CN="找不到通往该港口的航线。" zh-TW="找不到通往該港口的航線。" ja-JP="この港への航路がありません。" />
+  <text en="Choose a different port." zh-CN="请选择其他港口。" zh-TW="請選擇其他港口。" ja-JP="別の港を選んでください。" />
+  <text en="No permission to station units at this port." zh-CN="没有在该港口驻扎的权限。" zh-TW="沒有在該港口駐紮的權限。" ja-JP="この港への駐留は許可されていません。" />
+  <text en="Retreating units cannot change course." zh-CN="撤退中的部队无法改变航向。" zh-TW="撤退中的部隊無法改變航向。" ja-JP="撤退中の部隊は進路を変更できません。" />
+  <text en="Units in combat cannot move." zh-CN="交战中的部队无法移动。" zh-TW="交戰中的部隊無法移動。" ja-JP="戦闘中の部隊は移動できません。" />
+  <text en="Ships can only be scrapped in a home port." zh-CN="只能在本国港口拆解舰艇。" zh-TW="只能在本國港口拆解艦艇。" ja-JP="解体は自国の港でのみ可能です。" />
+  <text en="Right-click a friendly port to move or an adjacent foreign port to prepare an invasion. Right-click a marine force to merge or reassign." zh-CN="右键友方港口可移动，右键相邻的外国港口可准备入侵。右键陆战队可合并或改编。" zh-TW="右鍵點選友方港口可移動，右鍵點選相鄰的外國港口可準備入侵。右鍵點選陸戰隊可合併或改編。" ja-JP="味方の港を右クリックして移動、隣接する他国の港を右クリックして上陸準備。陸戦隊を右クリックして統合または所属変更。" />
+  <text en="Invasions must start from an adjacent port." zh-CN="只能向相邻港口发起入侵。" zh-TW="只能向相鄰港口發起入侵。" ja-JP="侵攻できるのは隣接する港のみです。" />
+  <text en="Add a regiment before preparing an invasion." zh-CN="请先为陆战队编入至少一个团。" zh-TW="請先為陸戰隊編入至少一個團。" ja-JP="上陸準備には少なくとも1個連隊が必要です。" />
+  <text en="Assign a commander before preparing an invasion." zh-CN="请先为陆战队任命指挥官。" zh-TW="請先為陸戰隊任命指揮官。" ja-JP="上陸準備の前に陸戦隊指揮官を任命してください。" />
+  <text en="Diplomatic restrictions prevent an invasion from this port." zh-CN="当前外交关系不允许从本港入侵目标港口。" zh-TW="目前外交關係不允許從本港入侵目標港口。" ja-JP="現在の外交関係では、この港から目標港へ侵攻できません。" />
+  <text en="Select a marine force to invade. Individual regiments cannot invade." zh-CN="请选择陆战队发起入侵，单独的团无法入侵。" zh-TW="請選擇陸戰隊發起入侵，單獨的團無法入侵。" ja-JP="上陸には陸戦隊を選択してください。連隊単独では侵攻できません。" />
+  <text en="Compare with " zh-CN="对比 · " zh-TW="對比 · " ja-JP="比較 · " />
+  <text en="Compare sea control" zh-CN="对比制海权" zh-TW="對比制海權" ja-JP="制海権を比較" />
+  <text en="Find country" zh-CN="查找国家" zh-TW="查找國家" ja-JP="国を検索" />
+  <text en="{0:P1} friendly control" zh-CN="己方制海权 {0:P1}" zh-TW="己方制海權 {0:P1}" ja-JP="自国の制海権 {0:P1}" />
+  <text en="{0}   {1:P1}   ·   {2:N0} t/day" zh-CN="{0} {1:P1} · {2:N0} 吨/日" zh-TW="{0} {1:P1} · {2:N0} 噸/日" ja-JP="{0} {1:P1} · {2:N0} t/日" />
+  <text en="{0} port   ·   2,500 t/day" zh-CN="{0}港 · 2,500 吨/日" zh-TW="{0}港 · 2,500 噸/日" ja-JP="{0}港 · 2,500 t/日" />
+  <text en="{0} · {1} · {2:N0} t/day" zh-CN="{0} · {1} · {2:N0} 吨/日" zh-TW="{0} · {1} · {2:N0} 噸/日" ja-JP="{0} · {1} · {2:N0} t/日" />
+  <text en="At campaign start · {0} · {1}" zh-CN="开局时 · {0} · {1}" zh-TW="開局時 · {0} · {1}" ja-JP="開始時 · {0} · {1}" />
+  <text en="Naval encounter · {0:0.#}% of {1} days" zh-CN="海战进度 · {0:0.#}%（共 {1} 天）" zh-TW="海戰進度 · {0:0.#}%（共 {1} 天）" ja-JP="海戦まで · {0:0.#}%（全{1}日）" />
+  <text en="Fleet · {0} ships · {1:N0} t" zh-CN="舰队 · {0} 艘 · {1:N0} 吨" zh-TW="艦隊 · {0} 艘 · {1:N0} 噸" ja-JP="艦隊 · {0}隻 · {1:N0} t" />
+  <text en="Unassigned ships · {0}" zh-CN="未编组舰船 · {0}" zh-TW="未編組艦船 · {0}" ja-JP="未所属艦艇 · {0}" />
+  <text en="Army · {0} regiments" zh-CN="陆军 · {0} 个团" zh-TW="陸軍 · {0} 個團" ja-JP="陸軍 · {0}連隊" />
+  <text en="View fleet" zh-CN="查看舰队" zh-TW="查看艦隊" ja-JP="艦隊を見る" />
+  <text en="Sea control" zh-CN="制海权" zh-TW="制海權" ja-JP="制海権" />
+  <text en="Sea control {0:P1} · sortie budget {1:+0%;-0%;0%}" zh-CN="制海权 {0:P1} · 出战兵力预算 {1:+0%;-0%;0%}" zh-TW="制海權 {0:P1} · 出戰兵力預算 {1:+0%;-0%;0%}" ja-JP="制海権 {0:P1} · 出撃戦力枠 {1:+0%;-0%;0%}" />
+  <text en="Naval strategy difference · sortie budget {0:+0%;-0%;0%}" zh-CN="海军战略能力差 · 出战兵力预算 {0:+0%;-0%;0%}" zh-TW="海軍戰略能力差 · 出戰兵力預算 {0:+0%;-0%;0%}" ja-JP="海軍戦略能力差 · 出撃戦力枠 {0:+0%;-0%;0%}" />
+  <text en="Original sortie modifiers unavailable. Estimates use current sea control and naval strategy." zh-CN="旧存档未记录出战修正，以下按当前制海权和海军战略能力估算。" zh-TW="舊存檔未記錄出戰修正，以下按目前制海權和海軍戰略能力估算。" ja-JP="出撃時の補正が記録されていないため、現在の制海権と海軍戦略能力から推定しています。" />
+  <text en="View army" zh-CN="查看陆军" zh-TW="查看陸軍" ja-JP="陸軍を見る" />
+  <text en="Location overview" zh-CN="地点概览" zh-TW="地點概覽" ja-JP="港の概要" />
+  <text en="Inbound · {0} from {1}" zh-CN="即将抵港 · {0} 来自{1}" zh-TW="即將抵港 · {0} 來自{1}" ja-JP="入港予定 · {1}発 {0}" />
+  <text en="{0} · {1} ships" zh-CN="{0} · {1} 艘" zh-TW="{0} · {1} 艘" ja-JP="{0} · {1}隻" />
+  <text en="Right-click a friendly port to change course." zh-CN="右键点击己方港口可改航。" zh-TW="右鍵點選己方港口可改航。" ja-JP="自国の港を右クリックして針路を変更。" />
+  <text en="{0}   ·   {1:N0} t   ·   {2:N0} points" zh-CN="{0} · {1:N0} 吨 · {2:N0} 点" zh-TW="{0} · {1:N0} 噸 · {2:N0} 點" ja-JP="{0} · {1:N0} t · {2:N0}点" />
+  <text en="Leave division" zh-CN="脱离分队" zh-TW="脫離分隊" ja-JP="戦隊を離脱" />
+  <text en="Transfer ship" zh-CN="调动舰船" zh-TW="調動艦船" ja-JP="艦艇を移動" />
+  <text en="Reassign ship" zh-CN="调整编组" zh-TW="調整編組" ja-JP="所属を変更" />
+  <text en="Reassign " zh-CN="调整编组 · " zh-TW="調整編組 · " ja-JP="所属変更 · " />
+  <text en="{0} / 6 ships" zh-CN="{0} / 6 艘" zh-TW="{0} / 6 艘" ja-JP="{0} / 6隻" />
+  <text en="Form new division" zh-CN="组建新分队" zh-TW="組建新分隊" ja-JP="戦隊を新編" />
+  <text en=" · Marines" zh-CN=" · 陆战队" zh-TW=" · 陸戰隊" ja-JP=" · 陸戦隊" />
+  <text en="{0} landing   ·   {1:+0.0;-0.0;0}%" zh-CN="{0}登陆 · {1:+0.0;-0.0;0}%" zh-TW="{0}登陸 · {1:+0.0;-0.0;0}%" ja-JP="{0}上陸 · {1:+0.0;-0.0;0}%" />
+  <text en="Marine forces · {0}" zh-CN="陆战队 · {0}" zh-TW="陸戰隊 · {0}" ja-JP="陸戦隊 · {0}" />
+  <text en="{0}   ·   {1} R" zh-CN="{0} · {1} 团" zh-TW="{0} · {1} 團" ja-JP="{0} · {1}連隊" />
+  <text en="Force commander" zh-CN="陆战队司令" zh-TW="陸戰隊司令" ja-JP="陸戦隊司令官" />
+  <text en="In combat" zh-CN="交战中" zh-TW="交戰中" ja-JP="戦闘中" />
+  <text en="At sea" zh-CN="航行中" zh-TW="航行中" ja-JP="航行中" />
+  <text en="Preparing · {0}/30 days" zh-CN="准备中 · {0}/30 天" zh-TW="準備中 · {0}/30 天" ja-JP="準備中 · {0}/30日" />
+  <text en="Sea control · departure {0:P1} · target {1:P1}" zh-CN="制海权 · 出发地 {0:P1} · 目标 {1:P1}" zh-TW="制海權 · 出發地 {0:P1} · 目標 {1:P1}" ja-JP="制海権 · 出発地 {0:P1} · 目標 {1:P1}" />
+  <text en="Add regiments ({0})" zh-CN="编入团（{0}）" zh-TW="編入團（{0}）" ja-JP="連隊を編入（{0}）" />
+  <text en="Appoint a commander to invade." zh-CN="任命司令后才能登陆作战。" zh-TW="任命司令後才能登陸作戰。" ja-JP="上陸作戦には司令官が必要です。" />
+  <text en="Prepare invasion" zh-CN="准备入侵" zh-TW="準備入侵" ja-JP="上陸準備" />
+  <text en="Transfer force" zh-CN="调动陆战队" zh-TW="調動陸戰隊" ja-JP="陸戦隊を移動" />
+  <text en="Cancel preparation" zh-CN="取消准备" zh-TW="取消準備" ja-JP="準備を中止" />
+  <text en="Unassigned regiments · {0}" zh-CN="未编组的团 · {0}" zh-TW="未編組的團 · {0}" ja-JP="未所属の連隊 · {0}" />
+  <text en="Create marine force" zh-CN="组建陆战队" zh-TW="組建陸戰隊" ja-JP="陸戦隊を新編" />
+  <text en="Choose an available marine force in the same port." zh-CN="请选择同一港口内可以改编的陆战队。" zh-TW="請選擇同一港口內可以改編的陸戰隊。" ja-JP="同じ港で再編可能な陸戦隊を選択してください。" />
+  <text en="Some units could not join. Check their port and combat status." zh-CN="部分单位未能编入。请检查所在港口和交战状态。" zh-TW="部分單位未能編入。請檢查所在港口和交戰狀態。" ja-JP="一部の部隊を編入できません。所在港と交戦状況を確認してください。" />
+  <text en="Some units could not carry out the order." zh-CN="部分单位无法执行此命令。" zh-TW="部分單位無法執行此命令。" ja-JP="一部の部隊が命令を実行できませんでした。" />
+  <text en="Move units" zh-CN="调动部队" zh-TW="調動部隊" ja-JP="部隊を移動" />
+  <text en="Disband" zh-CN="解散" zh-TW="解散" ja-JP="解散" />
+  <text en="Confirm disbandment" zh-CN="确认解散部队" zh-TW="確認解散部隊" ja-JP="部隊の解散を確認" />
+  <text en="{0} · {1:N0} men" zh-CN="{0} · 兵力 {1:N0} 人" zh-TW="{0} · 兵力 {1:N0} 人" ja-JP="{0} · 兵員 {1:N0} 人" />
+  <text en="Add regiments · " zh-CN="编入团 · " zh-TW="編入團 · " ja-JP="連隊を編入 · " />
+  <text en="Select all" zh-CN="全选" zh-TW="全選" ja-JP="すべて選択" />
+  <text en="Add selected ({0})" zh-CN="编入所选团（{0}）" zh-TW="編入所選團（{0}）" ja-JP="選択した連隊を編入（{0}）" />
+  <text en="Colonel" zh-CN="团长" zh-TW="團長" ja-JP="連隊長" />
+  <text en="Assign…" zh-CN="编入…" zh-TW="編入…" ja-JP="編入…" />
+  <text en="Reassign to another force…" zh-CN="转入其他陆战队…" zh-TW="轉入其他陸戰隊…" ja-JP="別の陸戦隊へ…" />
+  <text en="Leave marine force" zh-CN="脱离陆战队" zh-TW="脫離陸戰隊" ja-JP="陸戦隊を離脱" />
+  <text en="Right-click a friendly port to move this regiment." zh-CN="右键点击己方港口可调动该团。" zh-TW="右鍵點選己方港口可調動該團。" ja-JP="自国の港を右クリックして連隊を移動。" />
+  <text en="Assign " zh-CN="编组 · " zh-TW="編組 · " ja-JP="編入 · " />
+  <text en=" · Marine forces" zh-CN=" · 陆战队" zh-TW=" · 陸戰隊" ja-JP=" · 陸戦隊" />
+  <text en="Join " zh-CN="加入" zh-TW="加入" ja-JP="編入先 · " />
+  <text en="{0} regiments · {1}" zh-CN="{0} 团 · {1}" zh-TW="{0} 團 · {1}" ja-JP="{0}連隊 · {1}" />
+  <text en="No commander" zh-CN="司令空缺" zh-TW="司令空缺" ja-JP="司令官不在" />
+  <text en="No other marine force available at this port." zh-CN="本港无其他可选陆战队。" zh-TW="本港無其他可選陸戰隊。" ja-JP="この港に他の陸戦隊はありません。" />
+  <text en="Create and join a new force" zh-CN="组建并加入新陆战队" zh-TW="組建並加入新陸戰隊" ja-JP="新たな陸戦隊を編成して加入" />
+  <text en="National treasury" zh-CN="国家财政" zh-TW="國家財政" ja-JP="国家財政" />
+  <text en="Cash   {0:N0}   ·   Prestige   {1}" zh-CN="资金 {0:N0} · 声望 {1}" zh-TW="資金 {0:N0} · 聲望 {1}" ja-JP="資金 {0:N0} · 威信 {1}" />
+  <text en="Next settlement · {0:yyyy-MM-dd}" zh-CN="下次结算 · {0:yyyy-MM-dd}" zh-TW="下次結算 · {0:yyyy-MM-dd}" ja-JP="次回決算 · {0:yyyy-MM-dd}" />
+  <text en="Income {0:N0} − expenses {1:N0} = {2:+#,0;−#,0;0}" zh-CN="收入 {0:N0} − 支出 {1:N0} = {2:+#,0;−#,0;0}" zh-TW="收入 {0:N0} − 支出 {1:N0} = {2:+#,0;−#,0;0}" ja-JP="収入 {0:N0} − 支出 {1:N0} = {2:+#,0;−#,0;0}" />
+  <text en="Forecast assumes current ports, orders and ongoing land battles continue." zh-CN="预测假设港口、订单和陆战状态不变。" zh-TW="預測假設港口、訂單和陸戰狀態不變。" ja-JP="港の保有状況、発注、陸戦が変わらない場合の予測です。" />
+  <text en="Income · {0:N0}" zh-CN="收入 · {0:N0}" zh-TW="收入 · {0:N0}" ja-JP="収入 · {0:N0}" />
+  <text en="Initial fleet upkeep {0:N0} × {1:0.0} = {2:N0} base" zh-CN="初始舰队维护费 {0:N0} × {1:0.0} = 基础收入 {2:N0}" zh-TW="初始艦隊維護費 {0:N0} × {1:0.0} = 基礎收入 {2:N0}" ja-JP="初期艦隊維持費 {0:N0} × {1:0.0} = 基礎収入 {2:N0}" />
+  <text en="{0:N0} × {1:0.00} economy × {2:0.00} ports × {3:0.00} growth" zh-CN="{0:N0} × 经济 {1:0.00} × 港口 {2:0.00} × 增长 {3:0.00}" zh-TW="{0:N0} × 經濟 {1:0.00} × 港口 {2:0.00} × 增長 {3:0.00}" ja-JP="{0:N0} × 景気 {1:0.00} × 港 {2:0.00} × 成長 {3:0.00}" />
+  <text en="{0} ports and {1} completed years, +1% each. Boom +10% ({2} months left), slump −10% ({3} months left)." zh-CN="{0} 个港口、已过 {1} 整年，每港和每年各加 1%。繁荣 +10%（剩 {2} 月），衰退 −10%（剩 {3} 月）。" zh-TW="{0} 個港口、已過 {1} 整年，每港和每年各加 1%。繁榮 +10%（剩 {2} 月），衰退 −10%（剩 {3} 月）。" ja-JP="{0}港、{1}年経過。1港・1年につき各+1%。好況 +10%（残り{2}か月）、不況 −10%（残り{3}か月）。" />
+  <text en="Expenses · {0:N0}" zh-CN="支出 · {0:N0}" zh-TW="支出 · {0:N0}" ja-JP="支出 · {0:N0}" />
+  <text en="Ship upkeep · {0:N0}&#10;Ship points ÷ 50" zh-CN="舰船维护 · {0:N0}&#10;舰船点数 ÷ 50" zh-TW="艦船維護 · {0:N0}&#10;艦船點數 ÷ 50" ja-JP="艦艇維持 · {0:N0}&#10;艦艇点数 ÷ 50" />
+  <text en="Repairs · {0:N0}&#10;Repairing ships’ points ÷ 50 × 3" zh-CN="修理 · {0:N0}&#10;修理中舰船点数 ÷ 50 × 3" zh-TW="修理 · {0:N0}&#10;修理中艦船點數 ÷ 50 × 3" ja-JP="修理 · {0:N0}&#10;修理中の艦艇点数 ÷ 50 × 3" />
+  <text en="Shipbuilding · {0:N0}&#10;Ship points ÷ standard build days per day worked. The final day is prorated." zh-CN="造舰 · {0:N0}&#10;每日费用为舰船点数 ÷ 标准建造天数，最后一天按实际进度折算。" zh-TW="造艦 · {0:N0}&#10;每日費用為艦船點數 ÷ 標準建造天數，最後一天按實際進度折算。" ja-JP="造船 · {0:N0}&#10;作業日ごとに艦艇点数 ÷ 標準建造日数。最終日は進捗に応じて按分。" />
+  <text en="Raising regiments · {0:N0}&#10;10,000 ÷ {1} per regiment per training day" zh-CN="征募 · {0:N0}&#10;每团每日训练费为 10,000 ÷ {1}" zh-TW="徵募 · {0:N0}&#10;每團每日訓練費為 10,000 ÷ {1}" ja-JP="連隊募集 · {0:N0}&#10;1連隊の訓練日あたり 10,000 ÷ {1}" />
+  <text en="Army upkeep · {0:N0}&#10;200 per regiment × {1:0.##} headquarters factor. Combat days cost {2}×, prorated over the month." zh-CN="陆军维护 · {0:N0}&#10;每团 200 × 司令部系数 {1:0.##}。交战日费用为 {2} 倍，按月内天数折算。" zh-TW="陸軍維護 · {0:N0}&#10;每團 200 × 司令部係數 {1:0.##}。交戰日費用為 {2} 倍，按月內天數折算。" ja-JP="陸軍維持 · {0:N0}&#10;1連隊 200 × 司令部補正 {1:0.##}。戦闘日は{2}倍、月内の日数で按分。" />
+  <text en="Naval design · {0:N0}&#10;5% of monthly income per active slot × design factor, prorated by funded days." zh-CN="舰型设计 · {0:N0}&#10;每槽为月收入的 5% × 设计系数，按资助天数折算。" zh-TW="艦型設計 · {0:N0}&#10;每槽為月收入的 5% × 設計系數，按資助天數折算。" ja-JP="艦艇設計 · {0:N0}&#10;1枠につき月収の5% × 設計補正。稼働日数で按分。" />
+  <text en="Last settlement   +{0:N0} / −{1:N0}" zh-CN="上次结算 +{0:N0} / −{1:N0}" zh-TW="上次結算 +{0:N0} / −{1:N0}" ja-JP="前回決算 +{0:N0} / −{1:N0}" />
+  <text en="Design slots   {0}/{1}" zh-CN="设计槽 {0}/{1}" zh-TW="設計槽 {0}/{1}" ja-JP="設計枠 {0}/{1}" />
+  <text en="Design slot {0}" zh-CN="设计槽 {0}" zh-TW="設計槽 {0}" ja-JP="設計枠 {0}" />
+  <text en="Choose ship type" zh-CN="选择舰种" zh-TW="選擇艦種" ja-JP="艦種を選択" />
+  <text en="Automatic design" zh-CN="自动设计" zh-TW="自動設計" ja-JP="自動設計" />
+  <text en="Manual design" zh-CN="手动设计" zh-TW="手動設計" ja-JP="手動設計" />
+  <text en="Coming soon" zh-CN="即将推出" zh-TW="即將推出" ja-JP="近日公開" />
+  <text en="Randomly selects a historical ship class of this type from the current year or the preceding 10 years." zh-CN="从历史舰型库中随机抽取该舰种的一个舰型，年代范围为当年及此前 10 年。" zh-TW="從歷史艦型庫中隨機抽取該艦種的一個艦型，年代範圍為當年及此前 10 年。" ja-JP="現在の年とその前の10年間に該当する史実の艦級を、選択した艦種から無作為に抽出します。" />
+  <text en="{0}/{1} days · Due {2:yyyy-MM-dd}" zh-CN="{0}/{1} 天 · {2:yyyy-MM-dd} 完成" zh-TW="{0}/{1} 天 · {2:yyyy-MM-dd} 完成" ja-JP="{0}/{1}日 · {2:yyyy-MM-dd}完成" />
+  <text en="Abandon design" zh-CN="放弃设计" zh-TW="放棄設計" ja-JP="設計を中止" />
+  <text en="Fund a design slot · {0} days" zh-CN="资助设计 · {0} 天" zh-TW="資助設計 · {0} 天" ja-JP="設計に出資 · {0}日" />
+  <text en="Construction" zh-CN="建造" zh-TW="建造" ja-JP="建造" />
+  <text en="Order warship" zh-CN="订造军舰" zh-TW="訂造軍艦" ja-JP="軍艦を発注" />
+  <text en="Raise regiment · 10,000 · {0} days" zh-CN="征募一个团 · 10,000 · {0} 天" zh-TW="徵募一個團 · 10,000 · {0} 天" ja-JP="連隊募集 · 10,000 · {0}日" />
+  <text en="Insufficient treasury for first installment." zh-CN="资金不足以支付首期费用。" zh-TW="資金不足以支付首期費用。" ja-JP="初回の支払いに必要な資金が不足しています。" />
+  <text en="{0} · {1} days left · Due {2:yyyy-MM-dd}" zh-CN="{0} · 剩 {1} 天 · {2:yyyy-MM-dd} 完成" zh-TW="{0} · 剩 {1} 天 · {2:yyyy-MM-dd} 完成" ja-JP="{0} · 残り{1}日 · {2:yyyy-MM-dd}完成" />
+  <text en="Political ability determines the monthly chance that each prisoner joins your country.&#10;Home country survives: {0:0.##%}&#10;Home country eliminated: {1:0.##%}" zh-CN="政治能力决定每位俘虏每月归顺的概率。&#10;原国家尚存：{0:0.##%}&#10;原国家灭亡：{1:0.##%}" zh-TW="政治能力決定每位俘虜每月歸順的概率。&#10;原國家尚存：{0:0.##%}&#10;原國家滅亡：{1:0.##%}" ja-JP="政治能力で捕虜が毎月帰順する確率が決まります。&#10;母国存続時：{0:0.##%}&#10;母国滅亡時：{1:0.##%}" />
+  <text en="Naval strategy affects ship construction time and total cost.&#10;Current time and cost: {0:0.##%} of base&#10;Completion dates use the current shipyard rate." zh-CN="海军战略影响造舰时间和总费用。&#10;当前时间及费用为基础值的 {0:0.##%}。&#10;完工日期按当前造舰速度计算。" zh-TW="海軍戰略影響造艦時間和總費用。&#10;當前時間及費用為基礎值的 {0:0.##%}。&#10;完工日期按當前造艦速度計算。" ja-JP="海軍戦略は建造期間と総費用に影響します。&#10;現在の期間・費用は基準の{0:0.##%}。&#10;完成日は現在の建造速度から算出。" />
+  <text en="Naval strategy affects the monthly cost of funded design slots.&#10;Current cost per slot: {0:0.##%} of income ({1:0.##%} of base cost)" zh-CN="海军战略影响设计槽月费。&#10;每槽为月收入的 {0:0.##%}（基础费用的 {1:0.##%}）。" zh-TW="海軍戰略影響設計槽月費。&#10;每槽為月收入的 {0:0.##%}（基礎費用的 {1:0.##%}）。" ja-JP="海軍戦略は設計枠の月額費用に影響します。&#10;現在1枠は収入の{0:0.##%}（基本費用の{1:0.##%}）。" />
+  <text en="Land strategy affects regiment upkeep, including combat days.&#10;Current upkeep: {0:0.##%} of base" zh-CN="陆军战略影响团维护费，包括交战日。&#10;当前为基础值的 {0:0.##%}。" zh-TW="陸軍戰略影響團維護費，包括交戰日。&#10;當前為基礎值的 {0:0.##%}。" ja-JP="陸軍戦略は戦闘日を含む連隊維持費に影響します。&#10;現在は基準の{0:0.##%}。" />
+  <text en="View officer details" zh-CN="查看人物详情" zh-TW="查看人物詳情" ja-JP="人物の詳細を見る" />
+  <text en="At campaign start · " zh-CN="开局时 · " zh-TW="開局時 · " ja-JP="開始時 · " />
+  <text en="Capital · {0}" zh-CN="首都 · {0}" zh-TW="首都 · {0}" ja-JP="首都 · {0}" />
+  <text en="Fleets" zh-CN="舰队" zh-TW="艦隊" ja-JP="艦隊" />
+  <text en="Regiments" zh-CN="团" zh-TW="團" ja-JP="連隊" />
+  <text en="Income   {0:N0}&#10;Expenses   {1:N0}&#10;Expected change   {2:+#,0;−#,0;0}" zh-CN="收入 {0:N0}&#10;支出 {1:N0}&#10;预计变动 {2:+#,0;−#,0;0}" zh-TW="收入 {0:N0}&#10;支出 {1:N0}&#10;預計變動 {2:+#,0;−#,0;0}" ja-JP="収入 {0:N0}&#10;支出 {1:N0}&#10;予想収支 {2:+#,0;−#,0;0}" />
+  <text en="View officers" zh-CN="查看人物" zh-TW="查看人物" ja-JP="人物を見る" />
+  <text en="View ships" zh-CN="查看舰船" zh-TW="查看艦船" ja-JP="艦艇を見る" />
+  <text en="At war with your country" zh-CN="与我国交战" zh-TW="與我國交戰" ja-JP="自国と交戦中" />
+  <text en="At peace with your country" zh-CN="与我国和平" zh-TW="與我國和平" ja-JP="自国と平和" />
+  <text en="Declare war" zh-CN="宣战" zh-TW="宣戰" ja-JP="宣戦布告" />
+  <text en="No current wars" zh-CN="当前无战争" zh-TW="當前無戰爭" ja-JP="交戦国なし" />
+  <text en="At war with" zh-CN="交战国" zh-TW="交戰國" ja-JP="交戦国" />
+  <text en="Ship register · " zh-CN="舰船名册 · " zh-TW="艦船名冊 · " ja-JP="艦艇一覧 · " />
+  <text en="{0} ships · {1} in service · {2} under construction" zh-CN="共 {0} 艘 · 现役 {1} 艘 · 在建 {2} 艘" zh-TW="共 {0} 艘 · 現役 {1} 艘 · 在建 {2} 艘" ja-JP="全{0}隻 · 就役{1}隻 · 建造中{2}隻" />
+  <text en="Search ships" zh-CN="搜索舰船" zh-TW="搜尋艦船" ja-JP="艦艇を検索" />
+  <text en="{0} · {1} class · {2:N0} t" zh-CN="{0} · {1}级 · {2:N0} 吨" zh-TW="{0} · {1}級 · {2:N0} 噸" ja-JP="{0} · {1}級 · {2:N0} t" />
+  <text en="No ships." zh-CN="无舰船。" zh-TW="無艦船。" ja-JP="艦艇なし。" />
+  <text en="No ships match." zh-CN="无匹配的舰船。" zh-TW="無匹配的艦船。" ja-JP="該当する艦艇はありません。" />
+  <text en="Foreign relations" zh-CN="外交关系" zh-TW="外交關係" ja-JP="外交関係" />
+  <text en="{0}   ·   {1} ports   ·   Prestige {2}" zh-CN="{0} · {1} 港 · 声望 {2}" zh-TW="{0} · {1} 港 · 聲望 {2}" ja-JP="{0} · {1}港 · 威信 {2}" />
+  <text en="War" zh-CN="战争" zh-TW="戰爭" ja-JP="戦争" />
+  <text en="Peace" zh-CN="和平" zh-TW="和平" ja-JP="平和" />
+  <text en="Waters off {0} · {1:dd MMM yyyy}" zh-CN="{0}近海 · {1:yyyy年M月d日}" zh-TW="{0}近海 · {1:yyyy年M月d日}" ja-JP="{0}沖 · {1:yyyy年M月d日}" />
+  <text en="Enter naval battle" zh-CN="进入海战" zh-TW="進入海戰" ja-JP="海戦開始" />
+  <text en="Resume naval battle" zh-CN="继续海战" zh-TW="繼續海戰" ja-JP="海戦再開" />
+  <text en="Delegate battle" zh-CN="委托指挥" zh-TW="委託指揮" ja-JP="戦闘を委任" />
+  <text en="Captured officers" zh-CN="被俘人物" zh-TW="被俘人物" ja-JP="捕虜" />
+  <text en="Released" zh-CN="已获释" zh-TW="已獲釋" ja-JP="解放済み" />
+  <text en="Captured by " zh-CN="羁押国 · " zh-TW="羈押國 · " ja-JP="拘束国 · " />
+  <text en="{0} ships   ·   {1:N0} t   ·   {2:P1}" zh-CN="{0} 艘 · {1:N0} 吨 · {2:P1}" zh-TW="{0} 艘 · {1:N0} 噸 · {2:P1}" ja-JP="{0}隻 · {1:N0} t · {2:P1}" />
+  <text en="Share of total tonnage at the start of the battle" zh-CN="开战时占双方总吨位的比例" zh-TW="開戰時佔雙方總噸位的比例" ja-JP="開戦時の両軍総トン数に占める割合" />
+  <text en="Planning &amp; command" zh-CN="筹划与指挥" zh-TW="籌劃與指揮" ja-JP="立案・指揮" />
+  <text en="Planning" zh-CN="筹划" zh-TW="籌劃" ja-JP="立案" />
+  <text en="Command" zh-CN="指挥" zh-TW="指揮" ja-JP="指揮" />
+  <text en="the officer" zh-CN="该军官" zh-TW="該軍官" ja-JP="当該将校" />
+  <text en="the candidate" zh-CN="该候选人" zh-TW="該候選人" ja-JP="候補者" />
+  <text en="A challenger" zh-CN="一位挑战者" zh-TW="一位挑戰者" ja-JP="挑戦者" />
+  <text en=" is challenging the head of state." zh-CN="正在挑战国家元首。" zh-TW="正在挑戰國家元首。" ja-JP="が国家元首に挑戦しています。" />
+  <text en="Monthly income rises by 10% for 12 months." zh-CN="月收入增加 10%，持续 12 个月。" zh-TW="月收入增加 10%，持續 12 個月。" ja-JP="月収が12か月間10%増加します。" />
+  <text en="Monthly income falls by 10% for 12 months." zh-CN="月收入减少 10%，持续 12 个月。" zh-TW="月收入減少 10%，持續 12 個月。" ja-JP="月収が12か月間10%減少します。" />
+  <text en="a vessel" zh-CN="一艘舰船" zh-TW="一艘艦船" ja-JP="艦艇" />
+  <text en="Challenger" zh-CN="挑战者" zh-TW="挑戰者" ja-JP="挑戦者" />
+  <text en="Candidate" zh-CN="候选人" zh-TW="候選人" ja-JP="候補者" />
+  <text en="Incumbent at the time" zh-CN="事发时的元首" zh-TW="事發時的元首" ja-JP="当時の元首" />
+  <text en="Captive officer" zh-CN="被俘军官" zh-TW="被俘軍官" ja-JP="捕虜の将校" />
+  <text en="Target officer" zh-CN="目标人物" zh-TW="目標人物" ja-JP="対象者" />
+  <text en=" · Outcome" zh-CN=" · 结果" zh-TW=" · 結果" ja-JP=" · 結果" />
+  <text en="Authorize · {0:N0}" zh-CN="批准 · {0:N0}" zh-TW="批准 · {0:N0}" ja-JP="承認 · {0:N0}" />
+  <text en="Support" zh-CN="支持" zh-TW="支持" ja-JP="支持" />
+  <text en="Decline" zh-CN="拒绝" zh-TW="拒絕" ja-JP="断る" />
+  <text en="Acknowledge" zh-CN="确认" zh-TW="確認" ja-JP="確認" />
+  <text en="Naval tactics" zh-CN="海军战术" zh-TW="海軍戰術" ja-JP="海軍戦術" />
+  <text en="Naval operations" zh-CN="海军战役" zh-TW="海軍戰役" ja-JP="海軍作戦" />
+  <text en="Naval strategy" zh-CN="海军战略" zh-TW="海軍戰略" ja-JP="海軍戦略" />
+  <text en="Land tactics" zh-CN="陆军战术" zh-TW="陸軍戰術" ja-JP="陸軍戦術" />
+  <text en="Land operations" zh-CN="陆军战役" zh-TW="陸軍戰役" ja-JP="陸軍作戦" />
+  <text en="Land strategy" zh-CN="陆军战略" zh-TW="陸軍戰略" ja-JP="陸軍戦略" />
+  <text en="Political" zh-CN="政治" zh-TW="政治" ja-JP="政治" />
+  <text en="{0} · {1} ({2}/5)&#10;Experience: {3:0.#} XP" zh-CN="{0} · {1}（{2}/5）&#10;经验值：{3:0.#}" zh-TW="{0} · {1}（{2}/5）&#10;經驗值：{3:0.#}" ja-JP="{0} · {1}（{2}/5）&#10;経験値：{3:0.#}" />
+  <text en="Drag to rotate · Scroll to zoom" zh-CN="拖动旋转 · 滚轮缩放" zh-TW="拖動旋轉 · 滾輪縮放" ja-JP="ドラッグで回転 · ホイールで拡大縮小" />
+  <text en="Prisoner of " zh-CN="羁押国 · " zh-TW="羈押國 · " ja-JP="拘束国 · " />
+  <text en="Seniority" zh-CN="资历" zh-TW="資歷" ja-JP="年功" />
+  <text en="Abilities and experience" zh-CN="能力与经验" zh-TW="能力與經驗" ja-JP="能力と経験" />
+  <text en="{0:0.#} / {1} XP" zh-CN="经验 {0:0.#} / {1}" zh-TW="經驗 {0:0.#} / {1}" ja-JP="経験値 {0:0.#} / {1}" />
+  <text en="{0:0.#} XP" zh-CN="经验 {0:0.#}" zh-TW="經驗 {0:0.#}" ja-JP="経験値 {0:0.#}" />
+  <text en="Combat history" zh-CN="战史" zh-TW="戰史" ja-JP="戦歴" />
+  <text en="No recorded engagements." zh-CN="暂无交战记录。" zh-TW="暫無交戰記錄。" ja-JP="戦闘記録なし。" />
+  <text en="Officer roster · " zh-CN="人物名册 · " zh-TW="人物名冊 · " ja-JP="人物名簿 · " />
+  <text en="Change country" zh-CN="切换国家" zh-TW="切換國家" ja-JP="国を変更" />
+  <text en="Select country" zh-CN="选择国家" zh-TW="選擇國家" ja-JP="国を選択" />
+  <text en="Recruit new officer" zh-CN="征募新人物" zh-TW="徵募新人物" ja-JP="人材を募集" />
+  <text en="Release to reserve" zh-CN="撤职待命" zh-TW="卸任待命" ja-JP="解任して待機" />
+  <text en="No officers match." zh-CN="无匹配的人物。" zh-TW="無匹配的人物。" ja-JP="該当する人物はありません。" />
+  <text en="Recruiting · {0:0}% · Due {1:yyyy-MM-dd}" zh-CN="征募 {0:0}% · {1:yyyy-MM-dd} 完成" zh-TW="徵募 {0:0}% · {1:yyyy-MM-dd} 完成" ja-JP="募集 {0:0}% · {1:yyyy-MM-dd}完了" />
+  <text en=" · At sea" zh-CN=" · 航行中" zh-TW=" · 航行中" ja-JP=" · 航行中" />
+  <text en="Unassigned ship" zh-CN="未编组舰船" zh-TW="未編組艦船" ja-JP="未所属艦艇" />
+  <text en="In service" zh-CN="现役" zh-TW="現役" ja-JP="就役中" />
+  <text en="At sea · {0} → {1}" zh-CN="航行中 · {0} → {1}" zh-TW="航行中 · {0} → {1}" ja-JP="航行中 · {0} → {1}" />
+  <text en="{0} · {1} · {2:N0} t" zh-CN="{0} · {1} · {2:N0} 吨" zh-TW="{0} · {1} · {2:N0} 噸" ja-JP="{0} · {1} · {2:N0} t" />
+  <text en="{0} class · View design" zh-CN="{0}级 · 查看舰型" zh-TW="{0}級 · 查看艦型" ja-JP="{0}級 · 設計を見る" />
+  <text en="Captain · " zh-CN="舰长 · " zh-TW="艦長 · " ja-JP="艦長 · " />
+  <text en="Damage · {0:P1}     Ship points · {1:N0}" zh-CN="损伤 {0:P1} · 舰船点数 {1:N0}" zh-TW="損傷 {0:P1} · 艦船點數 {1:N0}" ja-JP="損傷 {0:P1} · 艦艇点数 {1:N0}" />
+  <text en="Order a warship at " zh-CN="订造军舰 · " zh-TW="訂造軍艦 · " ja-JP="軍艦発注 · " />
+  <text en="Find class or type" zh-CN="搜索舰级或类型" zh-TW="搜尋艦級或類型" ja-JP="艦級・艦種を検索" />
+  <text en="{0} · {1} {2} · {3:N0} t" zh-CN="{0} · {1} {2} · {3:N0} 吨" zh-TW="{0} · {1} {2} · {3:N0} 噸" ja-JP="{0} · {1} {2} · {3:N0} t" />
+  <text en="{0} days · Due {1:yyyy-MM-dd}" zh-CN="{0} 天 · {1:yyyy-MM-dd} 完工" zh-TW="{0} 天 · {1:yyyy-MM-dd} 完工" ja-JP="{0}日 · {1:yyyy-MM-dd}完成" />
+  <text en="Build at " zh-CN="建造地点 · " zh-TW="建造地點 · " ja-JP="建造地 · " />
+  <text en="Remove from favorites" zh-CN="取消收藏" zh-TW="取消收藏" ja-JP="お気に入りから削除" />
+  <text en="Add to favorites" zh-CN="收藏" zh-TW="收藏" ja-JP="お気に入りに追加" />
+  <text en="No matching designs." zh-CN="无匹配的舰型。" zh-TW="無匹配的艦型。" ja-JP="該当する設計はありません。" />
+  <text en="War council · {0}" zh-CN="军议 · {0}" zh-TW="軍議 · {0}" ja-JP="軍議 · {0}" />
+  <text en="Convene the annual war council for 5 prestige? The head of state will hear proposals from up to five officers." zh-CN="是否花费 5 声望召开年度军议？国家元首将听取最多五人的提案。" zh-TW="是否花費 5 聲望召開年度軍議？國家元首將聽取最多五人的提案。" ja-JP="威信を5消費して年次軍議を開きますか？国家元首が最大5人の提案を聞きます。" />
+  <text en="Current prestige · {0:N0}" zh-CN="当前声望 · {0:N0}" zh-TW="當前聲望 · {0:N0}" ja-JP="現在の威信 · {0:N0}" />
+  <text en="The council needs a head of state, an available delegate and 5 prestige." zh-CN="召开军议需要国家元首、一位可出席的代表和 5 声望。" zh-TW="召開軍議需要國家元首、一位可出席的代表和 5 聲望。" ja-JP="軍議には国家元首、出席可能な代表1人、威信5が必要です。" />
+  <text en="Convene · −5 prestige" zh-CN="召开 · −5 声望" zh-TW="召開 · −5 聲望" ja-JP="開催 · 威信−5" />
+  <text en="Presiding · {0}" zh-CN="主持 · {0}" zh-TW="主持 · {0}" ja-JP="議長 · {0}" />
+  <text en="Prestige {0:+0;-0}" zh-CN="声望 {0:+0;-0}" zh-TW="聲望 {0:+0;-0}" ja-JP="威信 {0:+0;-0}" />
+  <text en="Accept" zh-CN="接受" zh-TW="接受" ja-JP="採用" />
+  <text en="Reject" zh-CN="否决" zh-TW="否決" ja-JP="却下" />
+  <text en="Adjourn" zh-CN="散会" zh-TW="散會" ja-JP="散会" />
+  <text en="Next speaker" zh-CN="下一位发言人" zh-TW="下一位發言人" ja-JP="次の発言者" />
+  <text en="Land battle · {0}&#10;Attack progress {1:+0;−0;0}%" zh-CN="陆战 · {0}&#10;进攻进度 {1:+0;−0;0}%" zh-TW="陸戰 · {0}&#10;進攻進度 {1:+0;−0;0}%" ja-JP="陸戦 · {0}&#10;攻撃進捗 {1:+0;−0;0}%" />
+  <text en="Capital ship action" zh-CN="主力舰战斗" zh-TW="主力艦戰鬥" ja-JP="主力艦戦" />
+  <text en=" off " zh-CN=" · 近海：" zh-TW=" · 近海：" ja-JP=" · 海域：" />
+  <text en="{0} · Prestige {1:+0;-0;0}" zh-CN="{0} · 声望 {1:+0;-0;0}" zh-TW="{0} · 聲望 {1:+0;-0;0}" ja-JP="{0} · 威信 {1:+0;-0;0}" />
+  <text en="Abandoned after the action" zh-CN="战后弃舰" zh-TW="戰後棄艦" ja-JP="戦闘後に放棄" />
+  <text en="Sunk" zh-CN="沉没" zh-TW="沉沒" ja-JP="沈没" />
+  <text en="Damaged ({0:P0})" zh-CN="受损（{0:P0}）" zh-TW="受損（{0:P0}）" ja-JP="損傷（{0:P0}）" />
+  <text en="Undamaged" zh-CN="无损" zh-TW="無損" ja-JP="無傷" />
+  <text en="{0:yyyy-MM-dd} · {1} off {2} vs {3} · {4}" zh-CN="{0:yyyy-MM-dd} · {2}近海 · {1} · 对阵{3} · {4}" zh-TW="{0:yyyy-MM-dd} · {2}近海 · {1} · 對陣{3} · {4}" ja-JP="{0:yyyy-MM-dd} · {2}沖 · {1} · 対{3} · {4}" />
+  <text en="&#10;Planned the operation." zh-CN="&#10;筹划了本次作战。" zh-TW="&#10;籌劃了本次作戰。" ja-JP="&#10;作戦を立案。" />
+  <text en="{0}&#10;{1} aboard {2} · " zh-CN="{0}&#10;{1} · 座舰{2} · " zh-TW="{0}&#10;{1} · 座艦{2} · " ja-JP="{0}&#10;{1} · 乗艦{2} · " />
+  <text en=" (sunk)" zh-CN="（沉没）" zh-TW="（沉沒）" ja-JP="（沈没）" />
+  <text en=" (abandoned after the action)" zh-CN="（战后弃舰）" zh-TW="（戰後棄艦）" ja-JP="（戦闘後に放棄）" />
+  <text en=" ({0:P0} damage)" zh-CN="（损伤 {0:P0}）" zh-TW="（損傷 {0:P0}）" ja-JP="（損傷 {0:P0}）" />
+  <text en="&#10;Shots fired: {0} · Hits scored: {1} · Hits received: {2}" zh-CN="&#10;发射 {0} · 命中 {1} · 中弹 {2}" zh-TW="&#10;發射 {0} · 命中 {1} · 中彈 {2}" ja-JP="&#10;発射 {0} · 命中 {1} · 被弾 {2}" />
+  <text en=" captured" zh-CN="被俘" zh-TW="被俘" ja-JP="が捕虜に" />
+  <text en=" · Captured" zh-CN=" · 被俘" zh-TW=" · 被俘" ja-JP=" · 捕虜" />
+  <text en=" sunk" zh-CN="沉没" zh-TW="沉沒" ja-JP="沈没" />
+  <text en=" damaged" zh-CN="受损" zh-TW="受損" ja-JP="損傷" />
+  <text en=" vs " zh-CN=" 对 " zh-TW=" 對 " ja-JP=" 対 " />
+  <text en=" · Prestige " zh-CN=" · 声望 " zh-TW=" · 聲望 " ja-JP=" · 威信 " />
+  <text en="&#10;Abandoned after the action: " zh-CN="&#10;战后弃舰：" zh-TW="&#10;戰後棄艦：" ja-JP="&#10;戦闘後に放棄：" />
+  <text en="Naval battle result" zh-CN="海战结果" zh-TW="海戰結果" ja-JP="海戦結果" />
+  <text en="{0} off {1} · {2:dd MMM yyyy}" zh-CN="{1}近海 · {0} · {2:yyyy年M月d日}" zh-TW="{1}近海 · {0} · {2:yyyy年M月d日}" ja-JP="{1}沖 · {0} · {2:yyyy年M月d日}" />
+  <text en="Annual war council declined." zh-CN="未召开年度军议。" zh-TW="未召開年度軍議。" ja-JP="年次軍議を見送った。" />
+  <text en="Annual war council convened. Prestige −5." zh-CN="已召开年度军议，声望 −5。" zh-TW="已召開年度軍議，聲望 −5。" ja-JP="年次軍議を開催。威信−5。" />
+  <text en="The annual war council adjourned." zh-CN="年度军议结束。" zh-TW="年度軍議結束。" ja-JP="年次軍議が閉会した。" />
+  <text en="I propose issuing war bonds. I can raise 1,000–6,000 for the treasury." zh-CN="我提议发行战争债券，可为国库筹得 1,000～6,000。" zh-TW="我提議發行戰爭債券，可為國庫籌得 1,000～6,000。" ja-JP="戦時国債の発行を提案します。1,000～6,000を調達できます。" />
+  <text en="I ask for a higher war tax. I expect it to bring in 2,000–12,000." zh-CN="我请求提高战争税，预计可增收 2,000～12,000。" zh-TW="我請求提高戰爭稅，預計可增收 2,000～12,000。" ja-JP="戦時増税を求めます。2,000～12,000の増収を見込めます。" />
+  <text en="I will appeal for public donations. I expect to collect 1,000–3,000." zh-CN="我愿号召民众捐款，预计可募集 1,000～3,000。" zh-TW="我願號召民眾捐款，預計可募集 1,000～3,000。" ja-JP="私が国民に寄付を呼びかけます。1,000～3,000を集められるでしょう。" />
+  <text en="I propose expanding mobilization to raise another 2,000–12,000." zh-CN="我提议扩大动员，再筹集 2,000～12,000。" zh-TW="我提議擴大動員，再籌集 2,000～12,000。" ja-JP="動員を拡大し、さらに2,000～12,000を調達することを提案します。" />
+  <text en="I would spend 1,000 on a monument to those who served." zh-CN="我提议拨款 1,000，为服役将士建一座纪念碑。" zh-TW="我提議撥款 1,000，為服役將士建一座紀念碑。" ja-JP="将兵を称える記念碑の建設に1,000を投じたいと考えます。" />
+  <text en="I ask for a pay increase. It will cost the treasury 500." zh-CN="我请求加薪，需国库拨款 500。" zh-TW="我請求加薪，需國庫撥款 500。" ja-JP="昇給を求めます。国庫の負担は500です。" />
+  <text en="I recommend promoting two junior officers into our officer corps." zh-CN="我建议破格提拔两名初级军官。" zh-TW="我建議破格提拔兩名初級軍官。" ja-JP="若手将校2名の抜擢を進言します。" />
+  <text en="I propose making peace with {0}." zh-CN="我提议与{0}议和。" zh-TW="我提議與{0}議和。" ja-JP="{0}との講和を提案します。" />
+  <text en="I urge us to declare war on {0}." zh-CN="我主张向{0}宣战。" zh-TW="我主張向{0}宣戰。" ja-JP="{0}への宣戦布告を進言します。" />
+  <text en="I can bring {0} home from {1} in exchange for {2}." zh-CN="我可以用{2}交换，让{0}从{1}回国。" zh-TW="我可以用{2}交換，讓{0}從{1}回國。" ja-JP="{2}と引き換えに、{1}から{0}を帰国させられます。" />
+  <text en="I ask for 2,000 to secure {0}’s release from {1}." zh-CN="我请求拨款 2,000，从{1}赎回{0}。" zh-TW="我請求撥款 2,000，從{1}贖回{0}。" ja-JP="{1}から{0}を取り戻すため、2,000を求めます。" />
+  <text en="I would return {0} to {1} for 2,000." zh-CN="我建议收取 2,000 赎金，将{0}送回{1}。" zh-TW="我建議收取 2,000 贖金，將{0}送回{1}。" ja-JP="身代金2,000で{0}を{1}に返したいと考えます。" />
+  <text en="I will personally persuade {0} to enter our service." zh-CN="我愿亲自劝说{0}为我国效力。" zh-TW="我願親自勸說{0}為我國效力。" ja-JP="私が直接{0}に帰順を勧めます。" />
+  <text en="I propose selling {0} ({1}) for {2:N0}." zh-CN="我建议以 {2:N0} 出售{0}（{1} 年）。" zh-TW="我建議以 {2:N0} 出售{0}（{1} 年）。" ja-JP="{0}（{1}年）を{2:N0}で売却するよう提案します。" />
+  <text en="I can buy {0} ({1}) from {2} for {3:N0}." zh-CN="我可以花 {3:N0} 从{2}购入{0}（{1} 年）。" zh-TW="我可以花 {3:N0} 從{2}購入{0}（{1} 年）。" ja-JP="{2}から{0}（{1}年）を{3:N0}で購入できます。" />
+  <text en="I will muster two militia regiments at {0}." zh-CN="我将在{0}动员两个民兵团。" zh-TW="我將在{0}動員兩個民兵團。" ja-JP="私は{0}で民兵2連隊を動員します。" />
+  <text en="I can obtain the {0} design ({1}) for 2,000." zh-CN="我可以花 2,000 购得{0}级（{1} 年）的设计。" zh-TW="我可以花 2,000 購得{0}級（{1} 年）的設計。" ja-JP="{0}級（{1}年）の設計を2,000で入手できます。" />
+  <text en="I will mobilize dockworkers to advance every ship under construction by 30 days." zh-CN="我愿动员船厂工人，让所有在建舰船的进度提前 30 天。" zh-TW="我願動員船廠工人，讓所有在建艦船的進度提前 30 天。" ja-JP="造船所の工員を動員して全艦の建造を30日分進めます。" />
+  <text en="I propose sending {0} against {1} ({2}). The odds are even: we lose our ship or they lose theirs." zh-CN="我提议派{0}突袭{2}的{1}。我舰或敌舰损失的概率各半。" zh-TW="我提議派{0}突襲{2}的{1}。我艦或敵艦損失的概率各半。" ja-JP="{0}による{2}の{1}への奇襲を提案します。自艦か敵艦を失う確率は五分五分です。" />
+  <text en="Proposal declined." zh-CN="提案被否决。" zh-TW="提案被否決。" ja-JP="提案を却下した。" />
+  <text en="War council · {0}: {1} {2}" zh-CN="军议 · {0}：{1} {2}" zh-TW="軍議 · {0}：{1} {2}" ja-JP="軍議 · {0}：{1} {2}" />
+  <text en="Treasury {0:+#,0;-#,0;0}" zh-CN="国库 {0:+#,0;-#,0;0}" zh-TW="國庫 {0:+#,0;-#,0;0}" ja-JP="国庫 {0:+#,0;-#,0;0}" />
+  <text en="Prestige {0:+0;-0;0}" zh-CN="声望 {0:+0;-0;0}" zh-TW="聲望 {0:+0;-0;0}" ja-JP="威信 {0:+0;-0;0}" />
+  <text en="New officers: " zh-CN="新任军官：" zh-TW="新任軍官：" ja-JP="新任将校：" />
+  <text en="We are now at {0} with {1}." zh-CN="我国与{1}现处于{0}状态。" zh-TW="我國與{1}現處於{0}狀態。" ja-JP="{1}との関係は{0}となった。" />
+  <text en="war" zh-CN="战争" zh-TW="戰爭" ja-JP="戦争" />
+  <text en="peace" zh-CN="和平" zh-TW="和平" ja-JP="平和" />
+  <text en="{0} and {1} returned home." zh-CN="{0}与{1}各自回国。" zh-TW="{0}與{1}各自回國。" ja-JP="{0}と{1}がそれぞれ帰国。" />
+  <text en="{0} returned home." zh-CN="{0}已回国。" zh-TW="{0}已回國。" ja-JP="{0}が帰国。" />
+  <text en="{0} joined our reserve." zh-CN="{0}已归顺，现待命。" zh-TW="{0}已歸順，現待命。" ja-JP="{0}が帰順し待機中。" />
+  <text en="{0} sold." zh-CN="已出售{0}。" zh-TW="已出售{0}。" ja-JP="{0}を売却。" />
+  <text en="{0} delivered to {1}." zh-CN="{0}已交付至{1}。" zh-TW="{0}已交付至{1}。" ja-JP="{1}で{0}を受領。" />
+  <text en="Two regiments assembled at {0}." zh-CN="两个团已在{0}集结。" zh-TW="兩個團已在{0}集結。" ja-JP="{0}に2連隊が集結。" />
+  <text en="{0} is available to build." zh-CN="现在可以建造{0}级。" zh-TW="現在可以建造{0}級。" ja-JP="{0}級が建造可能に。" />
+  <text en="Construction advanced on {0} ships. Completed: {1}." zh-CN="{0} 艘舰船建造进度提前，其中 {1} 艘完工。" zh-TW="{0} 艘艦船建造進度提前，其中 {1} 艘完工。" ja-JP="{0}隻の建造が進み、{1}隻が完成。" />
+  <text en="{0} ({1}) was lost in the raid." zh-CN="{1}的{0}在突袭中损失。" zh-TW="{1}的{0}在突襲中損失。" ja-JP="奇襲で{1}の{0}を喪失。" />
+  <text en="Withdrawn" zh-CN="撤退" zh-TW="撤退" ja-JP="撤退" />
+  <text en="Victory" zh-CN="胜利" zh-TW="勝利" ja-JP="勝利" />
+  <text en="Defeat" zh-CN="战败" zh-TW="戰敗" ja-JP="敗北" />
+  <text en="{0:yyyy-MM-dd} · {1} {2} vs {3} · {4}" zh-CN="{0:yyyy-MM-dd} · {1}{2} · 对阵{3} · {4}" zh-TW="{0:yyyy-MM-dd} · {1}{2} · 對陣{3} · {4}" ja-JP="{0:yyyy-MM-dd} · {2}{1} · 対{3} · {4}" />
+  <text en="Assault on" zh-CN="进攻" zh-TW="進攻" ja-JP="攻略" />
+  <text en="Defense of" zh-CN="防守" zh-TW="防守" ja-JP="防衛" />
+  <text en=" was eliminated." zh-CN="灭亡。" zh-TW="滅亡。" ja-JP="が滅亡。" />
+  <text en="{0} · {1:0}% · Due {2:yyyy-MM-dd}" zh-CN="{0} · {1:0}% · {2:yyyy-MM-dd} 完成" zh-TW="{0} · {1:0}% · {2:yyyy-MM-dd} 完成" ja-JP="{0} · {1:0}% · {2:yyyy-MM-dd}完成" />
+  <text en="Building" zh-CN="建造中" zh-TW="建造中" ja-JP="建造中" />
+  <text en="Repairing" zh-CN="修理中" zh-TW="修理中" ja-JP="修理中" />
+  <text en="Recruitment complete" zh-CN="征募完成" zh-TW="徵募完成" ja-JP="募集完了" />
+  <text en="{0} {1} entered service.&#10;" zh-CN="{0} {1}开始服役。&#10;" zh-TW="{0} {1}開始服役。&#10;" ja-JP="{0}{1}が就役。&#10;" />
+  <text en="regiment" zh-CN="个团" zh-TW="個團" ja-JP="個連隊" />
+  <text en="regiments" zh-CN="个团" zh-TW="個團" ja-JP="個連隊" />
+  <text en="Construction complete" zh-CN="建造完成" zh-TW="建造完成" ja-JP="建造完了" />
+  <text en="ship" zh-CN="艘舰船" zh-TW="艘艦船" ja-JP="隻" />
+  <text en="ships" zh-CN="艘舰船" zh-TW="艘艦船" ja-JP="隻" />
+  <text en=" changed allegiance." zh-CN="已改换效忠国家。" zh-TW="已改換效忠國家。" ja-JP="が他国に帰順。" />
+  <text en="Rescue" zh-CN="营救" zh-TW="營救" ja-JP="救出" />
+  <text en="Abduction" zh-CN="绑架" zh-TW="綁架" ja-JP="誘拐" />
+  <text en="{0} of {1} declined. No funds spent." zh-CN="已拒绝{0}{1}，未花费资金。" zh-TW="已拒絕{0}{1}，未花費資金。" ja-JP="{1}の{0}を見送った。支出なし。" />
+  <text en="{0} called off: {1} is no longer an eligible target. No funds spent." zh-CN="已取消{0}，{1}已不符合条件。未花费资金。" zh-TW="已取消{0}，{1}已不符合條件。未花費資金。" ja-JP="{1}が対象外となり{0}を中止。支出なし。" />
+  <text en="{0} of {1} could not proceed: insufficient funds. No funds spent." zh-CN="资金不足，无法{0}{1}。未花费资金。" zh-TW="資金不足，無法{0}{1}。未花費資金。" ja-JP="資金不足で{1}の{0}を中止。支出なし。" />
+  <text en="{0} was rescued and returned to reserve." zh-CN="{0}已获救，现待命。" zh-TW="{0}已獲救，現待命。" ja-JP="{0}を救出。現在待機中。" />
+  <text en="{0} was captured by {1}." zh-CN="{0}被{1}俘获。" zh-TW="{0}被{1}俘獲。" ja-JP="{0}が{1}の捕虜となった。" />
+  <text en="Rescue failed. {0} remains in captivity." zh-CN="营救失败，{0}仍被关押。" zh-TW="營救失敗，{0}仍被關押。" ja-JP="救出失敗。{0}は依然拘束中。" />
+  <text en="Abduction failed. {0} evaded capture." zh-CN="绑架失败，{0}逃脱。" zh-TW="綁架失敗，{0}逃脫。" ja-JP="誘拐失敗。{0}は逃れた。" />
+  <text en=" Operation cost: {0:N0}." zh-CN="行动费用：{0:N0}。" zh-TW="行動費用：{0:N0}。" ja-JP="作戦費用：{0:N0}。" />
+  <text en="An economic boom adds 10% of base income for 12 months." zh-CN="经济繁荣，基础收入增加 10%，持续 12 个月。" zh-TW="經濟繁榮，基礎收入增加 10%，持續 12 個月。" ja-JP="好況で基礎収入が12か月間10%増加。" />
+  <text en="An economic slump reduces base income by 10% for 12 months." zh-CN="经济衰退，基础收入减少 10%，持续 12 个月。" zh-TW="經濟衰退，基礎收入減少 10%，持續 12 個月。" ja-JP="不況で基礎収入が12か月間10%減少。" />
+  <text en="Support granted." zh-CN="已支持。" zh-TW="已支持。" ja-JP="支持した。" />
+  <text en="Support declined." zh-CN="已拒绝支持。" zh-TW="已拒絕支持。" ja-JP="支持を断った。" />
+  <text en="{0} {1} became head of state" zh-CN="{0}{1}成为国家元首" zh-TW="{0}{1}成為國家元首" ja-JP="{0}{1}が国家元首に就任" />
+  <text en=", replacing {0}." zh-CN="，接替了{0}。" zh-TW="，接替了{0}。" ja-JP="（前任：{0}）。" />
+  <text en="{0} {1} did not take power. " zh-CN="{0}{1}未能掌权。" zh-TW="{0}{1}未能掌權。" ja-JP="{0}{1}は政権を握れなかった。" />
+  <text en="The candidate" zh-CN="该候选人" zh-TW="該候選人" ja-JP="候補者" />
+  <text en="The office remains vacant." zh-CN="元首之位仍空缺。" zh-TW="元首之位仍空缺。" ja-JP="元首は引き続き空席。" />
+  <text en="{0} remains head of state." zh-CN="{0}仍任国家元首。" zh-TW="{0}仍任國家元首。" ja-JP="{0}が国家元首に留任。" />
+  <text en="{0} and {1} are now at war." zh-CN="{0}与{1}开战。" zh-TW="{0}與{1}開戰。" ja-JP="{0}と{1}が開戦。" />
+  <text en="The targeted ship was already lost. No further damage occurred." zh-CN="目标舰已损失，未造成其他损伤。" zh-TW="目標艦已損失，未造成其他損傷。" ja-JP="対象艦は既に喪失。追加被害なし。" />
+  <text en="{0} struck a mine and sank." zh-CN="{0}触雷沉没。" zh-TW="{0}觸雷沉沒。" ja-JP="{0}が触雷し沈没。" />
+  <text en="{0} survived the mine strike. Repairs due {1:yyyy-MM-dd} ({2} days)." zh-CN="{0}触雷受损，预计 {1:yyyy-MM-dd} 修复（{2} 天）。" zh-TW="{0}觸雷受損，預計 {1:yyyy-MM-dd} 修復（{2} 天）。" ja-JP="{0}が触雷し損傷。修理完了は{1:yyyy-MM-dd}（{2}日後）。" />
+  <text en="{0} · {1:N0} t · Control {2:N0} ({3:P1})&#10;{4}" zh-CN="{0} · {1:N0} 吨 · 制海权 {2:N0}（{3:P1}）&#10;{4}" zh-TW="{0} · {1:N0} 噸 · 制海權 {2:N0}（{3:P1}）&#10;{4}" ja-JP="{0} · {1:N0} t · 制海権 {2:N0}（{3:P1}）&#10;{4}" />
+  <text en="War declared on your country" zh-CN="他国向我国宣战" zh-TW="他國向我國宣戰" ja-JP="自国への宣戦布告" />
+  <text en="Unsupported campaign save." zh-CN="不支持此战役存档。" zh-TW="不支持此戰役存檔。" ja-JP="非対応のセーブデータです。" />
+  <text en="No navigable battle deployment." zh-CN="无可航行的战斗部署地点。" zh-TW="無可航行的戰鬥部署地點。" ja-JP="航行可能な配置地点がありません。" />
+  <text en="Save and return to campaign" zh-CN="保存并返回战役" zh-TW="儲存並返回戰役" ja-JP="保存してキャンペーンに戻る" />
+  <text en="Navy" zh-CN="海军" zh-TW="海軍" ja-JP="海軍" />
+  <text en="Politics" zh-CN="政治" zh-TW="政治" ja-JP="政治" />
+  <text en="MTWTFSS" zh-CN="一二三四五六日" zh-TW="一二三四五六日" ja-JP="月火水木金土日" />
+  <text en="Coup" zh-CN="政变" zh-TW="政變" ja-JP="クーデター" />
+  <text en="Faction" zh-CN="扶持派系" zh-TW="扶持派系" ja-JP="派閥支援" />
+  <text en="Boom" zh-CN="经济繁荣" zh-TW="經濟繁榮" ja-JP="好況" />
+  <text en="Slump" zh-CN="经济衰退" zh-TW="經濟衰退" ja-JP="不況" />
+  <text en="FriendlyMine" zh-CN="己方触雷" zh-TW="己方觸雷" ja-JP="自艦の触雷" />
+  <text en="EnemyMine" zh-CN="敌方触雷" zh-TW="敵方觸雷" ja-JP="敵艦の触雷" />
+  <text en="Border" zh-CN="边境冲突" zh-TW="邊境衝突" ja-JP="国境紛争" />
+  <text en="Destroyer action" zh-CN="驱逐舰战斗" zh-TW="驅逐艦戰鬥" ja-JP="駆逐艦戦" />
+  <text en="Cruiser action" zh-CN="巡洋舰战斗" zh-TW="巡洋艦戰鬥" ja-JP="巡洋艦戦" />
+  <text en="Battlecruiser action" zh-CN="战列巡洋舰战斗" zh-TW="戰列巡洋艦戰鬥" ja-JP="巡洋戦艦戦" />
+  <text en="Decisive action" zh-CN="决战" zh-TW="決戰" ja-JP="決戦" />
+  <text en="Night torpedo raid" zh-CN="夜间鱼雷突袭" zh-TW="夜間魚雷突襲" ja-JP="夜間水雷襲撃" />
+  <text en="Naval leader rules" zh-CN="海军将领能力规则" zh-TW="海軍將領能力規則" ja-JP="海軍指揮官能力ルール" />
+  <text en="Raiders: {0} · Local time {1:00}:{2:00} · {3} minutes" zh-CN="突袭方：{0} · 当地时间 {1:00}:{2:00} · {3} 分钟" zh-TW="突襲方：{0} · 當地時間 {1:00}:{2:00} · {3} 分鐘" ja-JP="襲撃側：{0} · 現地時刻 {1:00}:{2:00} · {3} 分間" />
+  <text en="Attempt to rescue {0} from captivity?" zh-CN="是否尝试营救被俘的{0}？" zh-TW="是否嘗試營救被俘的{0}？" ja-JP="捕虜となった{0}の救出を試みますか？" />
+  <text en="Attempt to capture {0}?" zh-CN="是否尝试绑架{0}？" zh-TW="是否嘗試綁架{0}？" ja-JP="{0}の誘拐を試みますか？" />
+  <text en="Back {0} for head of state?" zh-CN="是否支持{0}出任国家元首？" zh-TW="是否支持{0}出任國家元首？" ja-JP="国家元首として{0}を支持しますか？" />
+  <text en="A border clash has brought your country to war with {0}." zh-CN="边境冲突导致我国与{0}开战。" zh-TW="邊境衝突導致我國與{0}開戰。" ja-JP="国境紛争により{0}と開戦しました。" />
+  <text en="A mine has struck {0}." zh-CN="{0}触雷了。" zh-TW="{0}觸雷了。" ja-JP="{0}が触雷しました。" />
+  <text en="{0} declared war on {1}" zh-CN="{0}向{1}宣战" zh-TW="{0}向{1}宣戰" ja-JP="{0}が{1}に宣戦布告" />
+  <text en="{0} made peace with {1}" zh-CN="{0}与{1}议和" zh-TW="{0}與{1}議和" ja-JP="{0}が{1}と講和" />
+  <text en="{0} captured {1}" zh-CN="{0}占领了{1}" zh-TW="{0}佔領了{1}" ja-JP="{0}が{1}を占領" />
+  <text en="{0} unlocked {1}" zh-CN="{0}解锁了{1}" zh-TW="{0}解鎖了{1}" ja-JP="{0}が{1}を解放" />
+  <text en="Kingdom of {0}" zh-CN="{0}王国" zh-TW="{0}王國" ja-JP="{0}王国" />
+  <text en="Republic of {0}" zh-CN="{0}共和国" zh-TW="{0}共和國" ja-JP="{0}共和国" />
+  <text en="Federation of {0}" zh-CN="{0}联邦" zh-TW="{0}聯邦" ja-JP="{0}連邦" />
+  <text en="Empire of {0}" zh-CN="{0}帝国" zh-TW="{0}帝國" ja-JP="{0}帝国" />
+  <text en="Fleet {0}" zh-CN="第{0}舰队" zh-TW="第{0}艦隊" ja-JP="第{0}艦隊" />
+  <text en="Regiment {0}" zh-CN="第{0}团" zh-TW="第{0}團" ja-JP="第{0}連隊" />
+  <text en="Marine Force {0}" zh-CN="第{0}陆战队" zh-TW="第{0}陸戰隊" ja-JP="第{0}陸戦隊" />
+  <text en="{0} Div {1}" zh-CN="{0} 第{1}分队" zh-TW="{0} 第{1}分隊" ja-JP="{0} 第{1}戦隊" />
+  <text en="British Empire" zh-CN="大英帝国" zh-TW="大英帝國" ja-JP="大英帝国" />
+  <text en="Kingdom of Spain" zh-CN="西班牙王国" zh-TW="西班牙王國" ja-JP="スペイン王国" />
+  <text en="French Republic" zh-CN="法兰西共和国" zh-TW="法蘭西共和國" ja-JP="フランス共和国" />
+  <text en="Russian Empire" zh-CN="俄罗斯帝国" zh-TW="俄羅斯帝國" ja-JP="ロシア帝国" />
+  <text en="Russian Provisional Government" zh-CN="俄国临时政府" zh-TW="俄國臨時政府" ja-JP="ロシア臨時政府" />
+  <text en="Russian Republic" zh-CN="俄罗斯共和国" zh-TW="俄羅斯共和國" ja-JP="ロシア共和国" />
+  <text en="Russian Regional Administrations" zh-CN="俄国地方政权" zh-TW="俄國地方政權" ja-JP="ロシア地方政権" />
+  <text en="Kingdom of the Netherlands" zh-CN="荷兰王国" zh-TW="荷蘭王國" ja-JP="オランダ王国" />
+  <text en="Kingdom of Italy" zh-CN="意大利王国" zh-TW="義大利王國" ja-JP="イタリア王国" />
+  <text en="German Empire" zh-CN="德意志帝国" zh-TW="德意志帝國" ja-JP="ドイツ帝国" />
+  <text en="German Republic" zh-CN="德意志共和国" zh-TW="德意志共和國" ja-JP="ドイツ共和国" />
+  <text en="Kingdom of Portugal" zh-CN="葡萄牙王国" zh-TW="葡萄牙王國" ja-JP="ポルトガル王国" />
+  <text en="Portuguese Republic" zh-CN="葡萄牙共和国" zh-TW="葡萄牙共和國" ja-JP="ポルトガル共和国" />
+  <text en="Kingdom of Denmark" zh-CN="丹麦王国" zh-TW="丹麥王國" ja-JP="デンマーク王国" />
+  <text en="United Kingdoms of Sweden and Norway" zh-CN="瑞典与挪威联合王国" zh-TW="瑞典與挪威聯合王國" ja-JP="スウェーデン＝ノルウェー連合王国" />
+  <text en="Kingdom of Sweden" zh-CN="瑞典王国" zh-TW="瑞典王國" ja-JP="スウェーデン王国" />
+  <text en="Austria-Hungary" zh-CN="奥匈帝国" zh-TW="奧匈帝國" ja-JP="オーストリア＝ハンガリー帝国" />
+  <text en="Kingdom of Greece" zh-CN="希腊王国" zh-TW="希臘王國" ja-JP="ギリシャ王国" />
+  <text en="Qing Empire" zh-CN="大清帝国" zh-TW="大清帝國" ja-JP="清国" />
+  <text en="Republic of China" zh-CN="中华民国" zh-TW="中華民國" ja-JP="中華民国" />
+  <text en="Empire of Japan" zh-CN="日本帝国" zh-TW="日本帝國" ja-JP="大日本帝国" />
+  <text en="Kingdom of Joseon" zh-CN="朝鲜王国" zh-TW="朝鮮王國" ja-JP="朝鮮王国" />
+  <text en="Korean Empire" zh-CN="大韩帝国" zh-TW="大韓帝國" ja-JP="大韓帝国" />
+  <text en="Ottoman Empire" zh-CN="奥斯曼帝国" zh-TW="奧斯曼帝國" ja-JP="オスマン帝国" />
+  <text en="Sultanate of Morocco" zh-CN="摩洛哥苏丹国" zh-TW="摩洛哥蘇丹國" ja-JP="モロッコ・スルタン国" />
+  <text en="Sultanate of Muscat and Oman" zh-CN="马斯喀特和阿曼苏丹国" zh-TW="馬斯喀特和阿曼蘇丹國" ja-JP="マスカット・オマーン・スルタン国" />
+  <text en="United States" zh-CN="美利坚合众国" zh-TW="美利堅合眾國" ja-JP="アメリカ合衆国" />
+  <text en="Republic of Brazil" zh-CN="巴西共和国" zh-TW="巴西共和國" ja-JP="ブラジル共和国" />
+  <text en="United Mexican States" zh-CN="墨西哥合众国" zh-TW="墨西哥合眾國" ja-JP="メキシコ合衆国" />
+  <text en="Republic of Chile" zh-CN="智利共和国" zh-TW="智利共和國" ja-JP="チリ共和国" />
+  <text en="Republic of Colombia" zh-CN="哥伦比亚共和国" zh-TW="哥倫比亞共和國" ja-JP="コロンビア共和国" />
+  <text en="Argentine Republic" zh-CN="阿根廷共和国" zh-TW="阿根廷共和國" ja-JP="アルゼンチン共和国" />
+  <text en="Oriental Republic of Uruguay" zh-CN="乌拉圭东岸共和国" zh-TW="烏拉圭東岸共和國" ja-JP="ウルグアイ東方共和国" />
+  <text en="Republic of Peru" zh-CN="秘鲁共和国" zh-TW="秘魯共和國" ja-JP="ペルー共和国" />
+  <text en="Republic of Ecuador" zh-CN="厄瓜多尔共和国" zh-TW="厄瓜多爾共和國" ja-JP="エクアドル共和国" />
+  <text en="United States of Venezuela" zh-CN="委内瑞拉合众国" zh-TW="委內瑞拉合眾國" ja-JP="ベネズエラ合衆国" />
+  <text en="Provisional Government of Hawaii" zh-CN="夏威夷临时政府" zh-TW="夏威夷臨時政府" ja-JP="ハワイ臨時政府" />
+  <text en="Republic of Hawaii" zh-CN="夏威夷共和国" zh-TW="夏威夷共和國" ja-JP="ハワイ共和国" />
+  <text en="Kingdom of Samoa" zh-CN="萨摩亚王国" zh-TW="薩摩亞王國" ja-JP="サモア王国" />
+  <text en="Republic of Cuba" zh-CN="古巴共和国" zh-TW="古巴共和國" ja-JP="キューバ共和国" />
+  <text en="Republic of Panama" zh-CN="巴拿马共和国" zh-TW="巴拿馬共和國" ja-JP="パナマ共和国" />
+  <text en="Kingdom of Norway" zh-CN="挪威王国" zh-TW="挪威王國" ja-JP="ノルウェー王国" />
+  <text en="Finland" zh-CN="芬兰" zh-TW="芬蘭" ja-JP="フィンランド" />
+  <text en="Kingdom of Iceland" zh-CN="冰岛王国" zh-TW="冰島王國" ja-JP="アイスランド王国" />
+  <text en="Cretan State" zh-CN="克里特国" zh-TW="克里特國" ja-JP="クレタ自治国" />
+  <text en="Republic of Formosa" zh-CN="台湾民主国" zh-TW="臺灣民主國" ja-JP="台湾民主国" />
+  <text en="Philippine Revolutionary Government" zh-CN="菲律宾革命政府" zh-TW="菲律賓革命政府" ja-JP="フィリピン革命政府" />
+  <text en="First Philippine Republic" zh-CN="菲律宾第一共和国" zh-TW="菲律賓第一共和國" ja-JP="フィリピン第一共和国" />
+  <text en="Soviet Russia" zh-CN="苏维埃俄国" zh-TW="蘇維埃俄國" ja-JP="ソビエト・ロシア" />
+  <text en="Anti-Bolshevik Russia" zh-CN="俄国反布尔什维克政权" zh-TW="俄國反布爾什維克政權" ja-JP="ロシア反ボリシェヴィキ政権" />
+  <text en="Ukrainian People's Republic" zh-CN="乌克兰人民共和国" zh-TW="烏克蘭人民共和國" ja-JP="ウクライナ人民共和国" />
+  <text en="Ukrainian State" zh-CN="乌克兰国" zh-TW="烏克蘭國" ja-JP="ウクライナ国" />
+  <text en="Red Finland" zh-CN="红色芬兰" zh-TW="紅色芬蘭" ja-JP="赤色フィンランド" />
+  <text en="Tientsin Provisional Government" zh-CN="天津都统衙门" zh-TW="天津都統衙門" ja-JP="天津都統衙門" />
+  <text en="Allied Occupation Command" zh-CN="协约国占领司令部" zh-TW="協約國佔領司令部" ja-JP="連合国占領司令部" />
+  <text en="Chinese Revolutionary Governments" zh-CN="中国革命政权" zh-TW="中國革命政權" ja-JP="中国革命政権" />
+  <text en="British military occupation" zh-CN="英国军事占领" zh-TW="英國軍事佔領" ja-JP="英国軍占領下" />
+  <text en="British protectorate" zh-CN="英国保护国" zh-TW="英國保護國" ja-JP="英国の保護国" />
+  <text en="Leased coastal strip under British administration" zh-CN="英国管辖的沿海租借地" zh-TW="英國管轄的沿海租借地" ja-JP="英国統治下の沿岸租借地" />
+  <text en="British administration of Cyprus" zh-CN="英国管辖塞浦路斯" zh-TW="英國管轄塞浦路斯" ja-JP="英国統治下のキプロス" />
+  <text en="Autonomous grand duchy of the Russian Empire" zh-CN="俄罗斯帝国的自治大公国" zh-TW="俄羅斯帝國的自治大公國" ja-JP="ロシア帝国内の自治大公国" />
+  <text en="French protectorate" zh-CN="法国保护国" zh-TW="法國保護國" ja-JP="フランスの保護国" />
+  <text en="Japanese military occupation" zh-CN="日本军事占领" zh-TW="日本軍事佔領" ja-JP="日本軍占領下" />
+  <text en="Local resistance after the cession of Taiwan" zh-CN="台湾割让后的地方抵抗" zh-TW="臺灣割讓後的地方抵抗" ja-JP="台湾割譲後の現地抵抗勢力" />
+  <text en="British sector of the international intervention" zh-CN="列国干涉中的英国辖区" zh-TW="列國干涉中的英國轄區" ja-JP="列国干渉下の英国管区" />
+  <text en="German military occupation" zh-CN="德国军事占领" zh-TW="德國軍事佔領" ja-JP="ドイツ軍占領下" />
+  <text en="Russian naval occupation" zh-CN="俄国海军占领" zh-TW="俄國海軍佔領" ja-JP="ロシア海軍占領下" />
+  <text en="German leasehold" zh-CN="德国租借地" zh-TW="德國租借地" ja-JP="ドイツ租借地" />
+  <text en="Russian leasehold" zh-CN="俄国租借地" zh-TW="俄國租借地" ja-JP="ロシア租借地" />
+  <text en="British administration" zh-CN="英国管辖" zh-TW="英國管轄" ja-JP="英国統治下" />
+  <text en="US military occupation" zh-CN="美国军事占领" zh-TW="美國軍事佔領" ja-JP="米軍占領下" />
+  <text en="Autonomous Cretan State under Ottoman suzerainty" zh-CN="奥斯曼帝国宗主权下的克里特自治国" zh-TW="奧斯曼帝國宗主權下的克里特自治國" ja-JP="オスマン帝国宗主権下のクレタ自治国" />
+  <text en="Philippine Islands under US administration" zh-CN="美国管辖菲律宾群岛" zh-TW="美國管轄菲律賓群島" ja-JP="米国統治下のフィリピン諸島" />
+  <text en="International military occupation" zh-CN="多国军事占领" zh-TW="多國軍事佔領" ja-JP="多国籍軍占領下" />
+  <text en="Japanese protectorate" zh-CN="日本保护国" zh-TW="日本保護國" ja-JP="日本の保護国" />
+  <text en="Japanese leasehold" zh-CN="日本租借地" zh-TW="日本租借地" ja-JP="日本租借地" />
+  <text en="US provisional government" zh-CN="美国临时政府" zh-TW="美國臨時政府" ja-JP="米国臨時政府" />
+  <text en="French military occupation" zh-CN="法国军事占领" zh-TW="法國軍事佔領" ja-JP="フランス軍占領下" />
+  <text en="Japanese administration of Korea" zh-CN="日本统治朝鲜" zh-TW="日本統治朝鮮" ja-JP="日本統治下の朝鮮" />
+  <text en="Italian military occupation" zh-CN="意大利军事占领" zh-TW="義大利軍事佔領" ja-JP="イタリア軍占領下" />
+  <text en="French protectorate in Morocco" zh-CN="法属摩洛哥保护国" zh-TW="法屬摩洛哥保護國" ja-JP="フランス保護領モロッコ" />
+  <text en="Special status reserved under the protectorate treaties" zh-CN="保护条约保留的特殊地位" zh-TW="保護條約保留的特殊地位" ja-JP="保護条約により特別な地位を保持" />
+  <text en="Italian administration of Libya" zh-CN="意大利管辖利比亚" zh-TW="義大利管轄利比亞" ja-JP="イタリア統治下のリビア" />
+  <text en="Under the Greek governor-general" zh-CN="希腊总督管辖" zh-TW="希臘總督管轄" ja-JP="ギリシャ総督の管轄下" />
+  <text en="Australian military administration" zh-CN="澳大利亚军政管辖" zh-TW="澳洲軍政管轄" ja-JP="オーストラリア軍政下" />
+  <text en="Japanese naval administration" zh-CN="日本海军管辖" zh-TW="日本海軍管轄" ja-JP="日本海軍の統治下" />
+  <text en="Cyprus under British annexation" zh-CN="英国吞并塞浦路斯" zh-TW="英國吞併塞浦路斯" ja-JP="英国がキプロスを併合" />
+  <text en="Japanese occupation of the German leasehold" zh-CN="日本占领德国租借地" zh-TW="日本佔領德國租借地" ja-JP="日本がドイツ租借地を占領" />
+  <text en="Ukrainian People's Republic claimed authority in the city" zh-CN="乌克兰人民共和国宣称管辖该市" zh-TW="烏克蘭人民共和國宣稱管轄該市" ja-JP="ウクライナ人民共和国が市の管轄権を主張" />
+  <text en="Sevastopol Soviet and Black Sea Fleet" zh-CN="塞瓦斯托波尔苏维埃与黑海舰队" zh-TW="塞瓦斯托波爾蘇維埃與黑海艦隊" ja-JP="セヴァストポリ・ソビエトと黒海艦隊" />
+  <text en="Finnish People's Delegation" zh-CN="芬兰人民代表团" zh-TW="芬蘭人民代表團" ja-JP="フィンランド人民代表団" />
+  <text en="Local Soviet administration" zh-CN="地方苏维埃管辖" zh-TW="地方蘇維埃管轄" ja-JP="地方ソビエトによる統治" />
+  <text en="Kamchatka regional Soviet" zh-CN="堪察加地方苏维埃" zh-TW="堪察加地方蘇維埃" ja-JP="カムチャツカ地方ソビエト" />
+  <text en="Austro-German occupation; Austrian command at Odessa" zh-CN="奥德联军占领，敖德萨由奥军指挥" zh-TW="奧德聯軍佔領，敖德薩由奧軍指揮" ja-JP="独墺軍の占領下、オデッサは墺軍指揮下" />
+  <text en="German Baltic Sea Division in support of the Finnish Senate" zh-CN="德国波罗的海师支援芬兰元老院" zh-TW="德國波羅的海師支援芬蘭元老院" ja-JP="ドイツのバルト海師団がフィンランド元老院を支援" />
+  <text en="Czechoslovak Legion and municipal authorities" zh-CN="捷克斯洛伐克军团与市政当局" zh-TW="捷克斯洛伐克軍團與市政當局" ja-JP="チェコスロヴァキア軍団と市当局" />
+  <text en="Local administration under Allied military protection" zh-CN="协约国军事保护下的地方政府" zh-TW="協約國軍事保護下的地方政府" ja-JP="連合軍保護下の地方政府" />
+  <text en="Kamchatka Regional Committee" zh-CN="堪察加地区委员会" zh-TW="堪察加地區委員會" ja-JP="カムチャツカ地方委員会" />
+  <text en="Italian military occupation of the former Austro-Hungarian port" zh-CN="意大利军队占领原奥匈港口" zh-TW="義大利軍隊佔領原奧匈港口" ja-JP="イタリア軍が旧オーストリア＝ハンガリー領の港を占領" />
+  <text en="Withdrawal of the Central Powers" zh-CN="同盟国撤军" zh-TW="同盟國撤軍" ja-JP="中央同盟国の撤退" />
+  <text en="Allied naval occupation; Ottoman government remains in the city" zh-CN="协约国海军占领，奥斯曼政府仍驻城内" zh-TW="協約國海軍佔領，奧斯曼政府仍駐城內" ja-JP="連合国海軍が占領、オスマン政府は市内に残留" />
+  <text en="Anti-Bolshevik Siberian administration" zh-CN="西伯利亚反布尔什维克政权" zh-TW="西伯利亞反布爾什維克政權" ja-JP="シベリア反ボリシェヴィキ政権" />
+  <text en="Allied Black Sea squadron" zh-CN="协约国黑海分舰队" zh-TW="協約國黑海分艦隊" ja-JP="連合国黒海艦隊" />
+  <text en="Sovereign kingdom in personal union with Denmark" zh-CN="与丹麦共主的独立王国" zh-TW="與丹麥共主的獨立王國" ja-JP="デンマークと同君連合を結ぶ主権王国" />
+  <text en="French-led Allied intervention" zh-CN="法国主导的协约国干涉" zh-TW="法國主導的協約國干涉" ja-JP="フランス主導の連合国干渉" />
+  <text en="Khedivate of Egypt" zh-CN="埃及赫迪夫国" zh-TW="埃及赫迪夫國" ja-JP="エジプト副王国" />
+  <text en="Sultanate of Zanzibar" zh-CN="桑给巴尔苏丹国" zh-TW="桑給巴爾蘇丹國" ja-JP="ザンジバル・スルタン国" />
+  <text en="Grand Duchy of Finland" zh-CN="芬兰大公国" zh-TW="芬蘭大公國" ja-JP="フィンランド大公国" />
+  <text en="Beylik of Tunis" zh-CN="突尼斯贝伊国" zh-TW="突尼斯貝伊國" ja-JP="チュニス侯国" />
+  <text en="Cuba" zh-CN="古巴" zh-TW="古巴" ja-JP="キューバ" />
+  <text en="Philippines" zh-CN="菲律宾" zh-TW="菲律賓" ja-JP="フィリピン" />
+  <text en="German New Guinea" zh-CN="德属新几内亚" zh-TW="德屬新幾內亞" ja-JP="ドイツ領ニューギニア" />
+  <text en="German Micronesia" zh-CN="德属密克罗尼西亚" zh-TW="德屬密克羅尼西亞" ja-JP="ドイツ領ミクロネシア" />
+  <text en="Sultanate of Egypt" zh-CN="埃及苏丹国" zh-TW="埃及蘇丹國" ja-JP="エジプト・スルタン国" />
+  <text en="German East Africa" zh-CN="德属东非" zh-TW="德屬東非" ja-JP="ドイツ領東アフリカ" />
+  <text en="Odessa Soviet Republic" zh-CN="敖德萨苏维埃共和国" zh-TW="敖德薩蘇維埃共和國" ja-JP="オデッサ・ソビエト共和国" />
+  <text en="Crimea" zh-CN="克里米亚" zh-TW="克里米亞" ja-JP="クリミア" />
+  <text en="Crimean Regional Government" zh-CN="克里米亚地方政府" zh-TW="克里米亞地方政府" ja-JP="クリミア地方政府" />
+  <text en="Ukraine" zh-CN="乌克兰" zh-TW="烏克蘭" ja-JP="ウクライナ" />
+  <text en="Sasebo" zh-CN="佐世保" zh-TW="佐世保" ja-JP="佐世保" />
+  <text en="Yokosuka" zh-CN="横须贺" zh-TW="橫須賀" ja-JP="横須賀" />
+  <text en="Kure" zh-CN="吴" zh-TW="吳" ja-JP="呉" />
+  <text en="Maizuru" zh-CN="舞鹤" zh-TW="舞鶴" ja-JP="舞鶴" />
+  <text en="Weihaiwei" zh-CN="威海卫" zh-TW="威海衛" ja-JP="威海衛" />
+  <text en="Port Arthur (Lushun)" zh-CN="旅顺" zh-TW="旅順" ja-JP="旅順" />
+  <text en="Tientsin (Tianjin)" zh-CN="天津" zh-TW="天津" ja-JP="天津" />
+  <text en="Chemulpo (Incheon)" zh-CN="仁川" zh-TW="仁川" ja-JP="仁川" />
+  <text en="Vladivostok" zh-CN="海参崴" zh-TW="海參崴" ja-JP="ウラジオストク" />
+  <text en="Fusan (Busan)" zh-CN="釜山" zh-TW="釜山" ja-JP="釜山" />
+  <text en="Kiaochow Bay" zh-CN="胶州湾" zh-TW="膠州灣" ja-JP="膠州湾" />
+  <text en="Shanghai" zh-CN="上海" zh-TW="上海" ja-JP="上海" />
+  <text en="Foochow (Fuzhou)" zh-CN="福州" zh-TW="福州" ja-JP="福州" />
+  <text en="Taipei (Tamsui)" zh-CN="台北（淡水）" zh-TW="臺北（淡水）" ja-JP="台北（淡水）" />
+  <text en="Takao (Kaohsiung)" zh-CN="高雄" zh-TW="高雄" ja-JP="高雄（打狗）" />
+  <text en="Hong Kong" zh-CN="香港" zh-TW="香港" ja-JP="香港" />
+  <text en="Manila" zh-CN="马尼拉" zh-TW="馬尼拉" ja-JP="マニラ" />
+  <text en="Nagasaki" zh-CN="长崎" zh-TW="長崎" ja-JP="長崎" />
+  <text en="Kobe" zh-CN="神户" zh-TW="神戶" ja-JP="神戸" />
+  <text en="Hakodate" zh-CN="函馆" zh-TW="函館" ja-JP="函館" />
+  <text en="Amoy" zh-CN="厦门" zh-TW="廈門" ja-JP="厦門" />
+  <text en="Swatow" zh-CN="汕头" zh-TW="汕頭" ja-JP="汕頭" />
+  <text en="Cebu" zh-CN="宿务" zh-TW="宿務" ja-JP="セブ" />
+  <text en="Iloilo" zh-CN="伊洛伊洛" zh-TW="伊洛伊洛" ja-JP="イロイロ" />
+  <text en="Saigon" zh-CN="西贡" zh-TW="西貢" ja-JP="サイゴン" />
+  <text en="Haiphong" zh-CN="海防" zh-TW="海防" ja-JP="ハイフォン" />
+  <text en="Singapore" zh-CN="新加坡" zh-TW="新加坡" ja-JP="シンガポール" />
+  <text en="Penang" zh-CN="槟城" zh-TW="檳城" ja-JP="ペナン" />
+  <text en="Batavia" zh-CN="巴达维亚" zh-TW="巴達維亞" ja-JP="バタヴィア" />
+  <text en="Surabaya" zh-CN="泗水" zh-TW="泗水" ja-JP="スラバヤ" />
+  <text en="Macassar" zh-CN="望加锡" zh-TW="望加錫" ja-JP="マカッサル" />
+  <text en="Rangoon" zh-CN="仰光" zh-TW="仰光" ja-JP="ラングーン" />
+  <text en="Calcutta" zh-CN="加尔各答" zh-TW="加爾各答" ja-JP="カルカッタ" />
+  <text en="Madras" zh-CN="马德拉斯" zh-TW="馬德拉斯" ja-JP="マドラス" />
+  <text en="Trincomalee" zh-CN="亭可马里" zh-TW="亭可馬裡" ja-JP="トリンコマリー" />
+  <text en="Colombo" zh-CN="科伦坡" zh-TW="科倫坡" ja-JP="コロンボ" />
+  <text en="Bombay" zh-CN="孟买" zh-TW="孟買" ja-JP="ボンベイ" />
+  <text en="Karachi" zh-CN="卡拉奇" zh-TW="卡拉奇" ja-JP="カラチ" />
+  <text en="Muscat" zh-CN="马斯喀特" zh-TW="馬斯喀特" ja-JP="マスカット" />
+  <text en="Aden" zh-CN="亚丁" zh-TW="亞丁" ja-JP="アデン" />
+  <text en="Suez" zh-CN="苏伊士" zh-TW="蘇伊士" ja-JP="スエズ" />
+  <text en="Alexandria" zh-CN="亚历山大" zh-TW="亞歷山大" ja-JP="アレクサンドリア" />
+  <text en="Port Said" zh-CN="塞得港" zh-TW="塞得港" ja-JP="ポートサイド" />
+  <text en="Malta" zh-CN="马耳他" zh-TW="馬耳他" ja-JP="マルタ" />
+  <text en="Piraeus" zh-CN="比雷埃夫斯" zh-TW="比雷埃夫斯" ja-JP="ピレウス" />
+  <text en="Smyrna" zh-CN="士麦那" zh-TW="士麥那" ja-JP="スミルナ" />
+  <text en="Constantinople" zh-CN="君士坦丁堡" zh-TW="君士坦丁堡" ja-JP="コンスタンティノープル" />
+  <text en="Odessa" zh-CN="敖德萨" zh-TW="敖德薩" ja-JP="オデッサ" />
+  <text en="Sevastopol" zh-CN="塞瓦斯托波尔" zh-TW="塞瓦斯托波爾" ja-JP="セヴァストポリ" />
+  <text en="Trieste" zh-CN="的里雅斯特" zh-TW="的裡雅斯特" ja-JP="トリエステ" />
+  <text en="Venice" zh-CN="威尼斯" zh-TW="威尼斯" ja-JP="ヴェネツィア" />
+  <text en="Taranto" zh-CN="塔兰托" zh-TW="塔蘭託" ja-JP="タラント" />
+  <text en="Naples" zh-CN="那不勒斯" zh-TW="那不勒斯" ja-JP="ナポリ" />
+  <text en="Genoa" zh-CN="热那亚" zh-TW="熱那亞" ja-JP="ジェノヴァ" />
+  <text en="Toulon" zh-CN="土伦" zh-TW="土倫" ja-JP="トゥーロン" />
+  <text en="Marseille" zh-CN="马赛" zh-TW="馬賽" ja-JP="マルセイユ" />
+  <text en="Barcelona" zh-CN="巴塞罗那" zh-TW="巴塞羅那" ja-JP="バルセロナ" />
+  <text en="Cartagena" zh-CN="卡塔赫纳" zh-TW="卡塔赫納" ja-JP="カルタヘナ" />
+  <text en="Gibraltar" zh-CN="直布罗陀" zh-TW="直布羅陀" ja-JP="ジブラルタル" />
+  <text en="Cadiz" zh-CN="加的斯" zh-TW="加的斯" ja-JP="カディス" />
+  <text en="Lisbon" zh-CN="里斯本" zh-TW="里斯本" ja-JP="リスボン" />
+  <text en="Ferrol" zh-CN="费罗尔" zh-TW="費羅爾" ja-JP="フェロル" />
+  <text en="Brest" zh-CN="布雷斯特" zh-TW="佈雷斯特" ja-JP="ブレスト" />
+  <text en="Cherbourg" zh-CN="瑟堡" zh-TW="瑟堡" ja-JP="シェルブール" />
+  <text en="Portsmouth" zh-CN="朴次茅斯" zh-TW="樸次茅斯" ja-JP="ポーツマス" />
+  <text en="Plymouth" zh-CN="普利茅斯" zh-TW="普利茅斯" ja-JP="プリマス" />
+  <text en="Dover" zh-CN="多佛" zh-TW="多佛" ja-JP="ドーバー" />
+  <text en="Queenstown" zh-CN="女王镇" zh-TW="女王鎮" ja-JP="クイーンズタウン" />
+  <text en="Liverpool" zh-CN="利物浦" zh-TW="利物浦" ja-JP="リヴァプール" />
+  <text en="Scapa Flow" zh-CN="斯卡帕湾" zh-TW="斯卡帕灣" ja-JP="スカパ・フロー" />
+  <text en="Bergen" zh-CN="卑尔根" zh-TW="卑爾根" ja-JP="ベルゲン" />
+  <text en="Copenhagen" zh-CN="哥本哈根" zh-TW="哥本哈根" ja-JP="コペンハーゲン" />
+  <text en="Kiel" zh-CN="基尔" zh-TW="基爾" ja-JP="キール" />
+  <text en="Wilhelmshaven" zh-CN="威廉港" zh-TW="威廉港" ja-JP="ヴィルヘルムスハーフェン" />
+  <text en="Rotterdam" zh-CN="鹿特丹" zh-TW="鹿特丹" ja-JP="ロッテルダム" />
+  <text en="Kronstadt" zh-CN="喀琅施塔得" zh-TW="喀琅施塔得" ja-JP="クロンシュタット" />
+  <text en="Helsingfors" zh-CN="赫尔辛基" zh-TW="赫爾辛基" ja-JP="ヘルシンキ" />
+  <text en="Stockholm" zh-CN="斯德哥尔摩" zh-TW="斯德哥爾摩" ja-JP="ストックホルム" />
+  <text en="Algiers" zh-CN="阿尔及尔" zh-TW="阿爾及爾" ja-JP="アルジェ" />
+  <text en="Bizerte" zh-CN="比塞大" zh-TW="比塞大" ja-JP="ビゼルト" />
+  <text en="Oran" zh-CN="奥兰" zh-TW="奧蘭" ja-JP="オラン" />
+  <text en="Tangier" zh-CN="丹吉尔" zh-TW="丹吉爾" ja-JP="タンジール" />
+  <text en="Dakar" zh-CN="达喀尔" zh-TW="達喀爾" ja-JP="ダカール" />
+  <text en="Freetown" zh-CN="弗里敦" zh-TW="弗里敦" ja-JP="フリータウン" />
+  <text en="Lagos" zh-CN="拉各斯" zh-TW="拉各斯" ja-JP="ラゴス" />
+  <text en="Luanda" zh-CN="罗安达" zh-TW="羅安達" ja-JP="ルアンダ" />
+  <text en="Cape Town" zh-CN="开普敦" zh-TW="開普敦" ja-JP="ケープタウン" />
+  <text en="Simon's Town" zh-CN="西蒙镇" zh-TW="西蒙鎮" ja-JP="サイモンズタウン" />
+  <text en="Durban" zh-CN="德班" zh-TW="德班" ja-JP="ダーバン" />
+  <text en="Lourenco Marques" zh-CN="洛伦索马贵斯" zh-TW="洛倫索馬貴斯" ja-JP="ロレンソ・マルケス" />
+  <text en="Zanzibar" zh-CN="桑给巴尔" zh-TW="桑給巴爾" ja-JP="ザンジバル" />
+  <text en="Mombasa" zh-CN="蒙巴萨" zh-TW="蒙巴薩" ja-JP="モンバサ" />
+  <text en="Dar es Salaam" zh-CN="达累斯萨拉姆" zh-TW="達累斯薩拉姆" ja-JP="ダルエスサラーム" />
+  <text en="Diego Suarez" zh-CN="迭戈苏亚雷斯" zh-TW="迭戈蘇亞雷斯" ja-JP="ディエゴ・スアレス" />
+  <text en="Port Louis" zh-CN="路易港" zh-TW="路易港" ja-JP="ポートルイス" />
+  <text en="Halifax" zh-CN="哈利法克斯" zh-TW="哈利法克斯" ja-JP="ハリファックス" />
+  <text en="St John's" zh-CN="圣约翰斯" zh-TW="聖約翰斯" ja-JP="セントジョンズ" />
+  <text en="Boston" zh-CN="波士顿" zh-TW="波士頓" ja-JP="ボストン" />
+  <text en="New York" zh-CN="纽约" zh-TW="紐約" ja-JP="ニューヨーク" />
+  <text en="Philadelphia" zh-CN="费城" zh-TW="費城" ja-JP="フィラデルフィア" />
+  <text en="Norfolk" zh-CN="诺福克" zh-TW="諾福克" ja-JP="ノーフォーク" />
+  <text en="Charleston" zh-CN="查尔斯顿" zh-TW="查爾斯頓" ja-JP="チャールストン" />
+  <text en="Key West" zh-CN="基韦斯特" zh-TW="基韋斯特" ja-JP="キーウェスト" />
+  <text en="Pensacola" zh-CN="彭萨科拉" zh-TW="彭薩科拉" ja-JP="ペンサコーラ" />
+  <text en="New Orleans" zh-CN="新奥尔良" zh-TW="新奧爾良" ja-JP="ニューオーリンズ" />
+  <text en="Havana" zh-CN="哈瓦那" zh-TW="哈瓦那" ja-JP="ハバナ" />
+  <text en="Santiago de Cuba" zh-CN="古巴圣地亚哥" zh-TW="古巴聖地亞哥" ja-JP="サンティアゴ・デ・クーバ" />
+  <text en="Kingston" zh-CN="金斯敦" zh-TW="金斯敦" ja-JP="キングストン" />
+  <text en="San Juan" zh-CN="圣胡安" zh-TW="聖胡安" ja-JP="サンフアン" />
+  <text en="Bridgetown" zh-CN="布里奇敦" zh-TW="布里奇敦" ja-JP="ブリッジタウン" />
+  <text en="Veracruz" zh-CN="韦拉克鲁斯" zh-TW="韋拉克魯斯" ja-JP="ベラクルス" />
+  <text en="Cartagena de Indias" zh-CN="卡塔赫纳（哥伦比亚）" zh-TW="卡塔赫納（哥倫比亞）" ja-JP="カルタヘナ・デ・インディアス" />
+  <text en="La Guaira" zh-CN="拉瓜伊拉" zh-TW="拉瓜伊拉" ja-JP="ラグアイラ" />
+  <text en="Para" zh-CN="帕拉" zh-TW="帕拉" ja-JP="パラ" />
+  <text en="Recife" zh-CN="累西腓" zh-TW="累西腓" ja-JP="レシフェ" />
+  <text en="Salvador" zh-CN="萨尔瓦多" zh-TW="薩爾瓦多" ja-JP="サルヴァドール" />
+  <text en="Rio de Janeiro" zh-CN="里约热内卢" zh-TW="里約熱內盧" ja-JP="リオデジャネイロ" />
+  <text en="Santos" zh-CN="桑托斯" zh-TW="桑托斯" ja-JP="サントス" />
+  <text en="Montevideo" zh-CN="蒙得维的亚" zh-TW="蒙得維的亞" ja-JP="モンテビデオ" />
+  <text en="Buenos Aires" zh-CN="布宜诺斯艾利斯" zh-TW="布宜諾斯艾利斯" ja-JP="ブエノスアイレス" />
+  <text en="Punta Arenas" zh-CN="蓬塔阿雷纳斯" zh-TW="蓬塔阿雷納斯" ja-JP="プンタアレナス" />
+  <text en="Valparaiso" zh-CN="瓦尔帕莱索" zh-TW="瓦爾帕萊索" ja-JP="バルパライソ" />
+  <text en="Talcahuano" zh-CN="塔尔卡瓦诺" zh-TW="塔爾卡瓦諾" ja-JP="タルカワノ" />
+  <text en="Callao" zh-CN="卡亚俄" zh-TW="卡亞俄" ja-JP="カヤオ" />
+  <text en="Guayaquil" zh-CN="瓜亚基尔" zh-TW="瓜亞基爾" ja-JP="グアヤキル" />
+  <text en="Panama City" zh-CN="巴拿马城" zh-TW="巴拿馬城" ja-JP="パナマシティ" />
+  <text en="Acapulco" zh-CN="阿卡普尔科" zh-TW="阿卡普爾科" ja-JP="アカプルコ" />
+  <text en="Mazatlan" zh-CN="马萨特兰" zh-TW="馬薩特蘭" ja-JP="マサトラン" />
+  <text en="San Diego" zh-CN="圣迭戈" zh-TW="聖迭戈" ja-JP="サンディエゴ" />
+  <text en="San Francisco" zh-CN="旧金山" zh-TW="舊金山" ja-JP="サンフランシスコ" />
+  <text en="Esquimalt" zh-CN="埃斯奎莫尔特" zh-TW="埃斯奎莫爾特" ja-JP="エスカイモルト" />
+  <text en="Sitka" zh-CN="锡特卡" zh-TW="錫特卡" ja-JP="シトカ" />
+  <text en="Honolulu" zh-CN="檀香山" zh-TW="檀香山" ja-JP="ホノルル" />
+  <text en="Pago Pago" zh-CN="帕果帕果" zh-TW="帕果帕果" ja-JP="パゴパゴ" />
+  <text en="Suva" zh-CN="苏瓦" zh-TW="蘇瓦" ja-JP="スバ" />
+  <text en="Noumea" zh-CN="努美阿" zh-TW="努美阿" ja-JP="ヌメア" />
+  <text en="Auckland" zh-CN="奥克兰" zh-TW="奧克蘭" ja-JP="オークランド" />
+  <text en="Wellington" zh-CN="惠灵顿" zh-TW="惠靈頓" ja-JP="ウェリントン" />
+  <text en="Lyttelton" zh-CN="利特尔顿" zh-TW="利特爾頓" ja-JP="リトルトン" />
+  <text en="Sydney" zh-CN="悉尼" zh-TW="雪梨" ja-JP="シドニー" />
+  <text en="Melbourne" zh-CN="墨尔本" zh-TW="墨爾本" ja-JP="メルボルン" />
+  <text en="Hobart" zh-CN="霍巴特" zh-TW="霍巴特" ja-JP="ホバート" />
+  <text en="Brisbane" zh-CN="布里斯班" zh-TW="布里斯班" ja-JP="ブリスベン" />
+  <text en="Fremantle" zh-CN="弗里曼特尔" zh-TW="弗里曼特爾" ja-JP="フリーマントル" />
+  <text en="Albany" zh-CN="奥尔巴尼" zh-TW="奧爾巴尼" ja-JP="アルバニー" />
+  <text en="Dutch Harbor" zh-CN="荷兰港" zh-TW="荷蘭港" ja-JP="ダッチハーバー" />
+  <text en="Petropavlovsk" zh-CN="彼得罗巴甫洛夫斯克" zh-TW="彼得羅巴甫洛夫斯克" ja-JP="ペトロパブロフスク" />
+  <text en="Midway" zh-CN="中途岛" zh-TW="中途島" ja-JP="ミッドウェー" />
+  <text en="Truk" zh-CN="特鲁克" zh-TW="特魯克" ja-JP="トラック" />
+  <text en="Guam" zh-CN="关岛" zh-TW="關島" ja-JP="グアム" />
+  <text en="Guadalcanal" zh-CN="瓜达尔卡纳尔" zh-TW="瓜達爾卡納爾" ja-JP="ガダルカナル" />
+  <text en="Moresby" zh-CN="莫尔兹比港" zh-TW="莫爾茲比港" ja-JP="ポートモレスビー" />
+  <text en="Rabaul" zh-CN="拉包尔" zh-TW="拉包爾" ja-JP="ラバウル" />
+  <text en="Amboina" zh-CN="安汶" zh-TW="安汶" ja-JP="アンボン" />
+  <text en="Balikpapan" zh-CN="巴厘巴板" zh-TW="巴釐巴板" ja-JP="バリクパパン" />
+  <text en="Stanley" zh-CN="斯坦利" zh-TW="斯坦利" ja-JP="スタンリー" />
+  <text en="Reykjavik" zh-CN="雷克雅未克" zh-TW="雷克雅未克" ja-JP="レイキャビク" />
+  <text en="Limassol" zh-CN="利马索尔" zh-TW="利馬索爾" ja-JP="リマソール" />
+  <text en="Heraklion" zh-CN="伊拉克利翁" zh-TW="伊拉克利翁" ja-JP="イラクリオン" />
+  <text en="Tobruk" zh-CN="托布鲁克" zh-TW="託布魯克" ja-JP="トブルク" />
+  <text en="Benghazi" zh-CN="班加西" zh-TW="班加西" ja-JP="ベンガジ" />
+  <text en="Tripoli" zh-CN="的黎波里" zh-TW="的黎波里" ja-JP="トリポリ" />
+  <text en="Casablanca" zh-CN="卡萨布兰卡" zh-TW="卡薩布蘭卡" ja-JP="カサブランカ" />
+  <text en="Darwin" zh-CN="达尔文" zh-TW="達爾文" ja-JP="ダーウィン" />
+  <text en="Tarawa" zh-CN="塔拉瓦" zh-TW="塔拉瓦" ja-JP="タラワ" />
+  <text en="Papeete" zh-CN="帕皮提" zh-TW="帕皮提" ja-JP="パペーテ" />
+  <text en="Palau" zh-CN="帕劳" zh-TW="帕勞" ja-JP="パラオ" />
+  <text en="Massaua" zh-CN="马萨瓦" zh-TW="馬薩瓦" ja-JP="マッサワ" />
+  <text en="George Dewey" zh-CN="乔治·杜威" zh-TW="喬治·杜威" ja-JP="ジョージ・デューイ" />
+  <text en="Edwardian Blouse and Skirt 1900s" zh-CN="爱德华时代衬衫与长裙（1900 年代）" zh-TW="愛德華時代襯衫與長裙（1900 年代）" ja-JP="エドワード朝のブラウスとスカート（1900年代）" />
+  <text en="Japanese Admiral A" zh-CN="日本海军提督 A" zh-TW="日本海軍提督 A" ja-JP="日本海軍提督 A" />
+  <text en="View battle forecast" zh-CN="查看战况与预测" zh-TW="查看戰況與預測" ja-JP="戦況と予測を表示" />
+  <text en="Naval forecast" zh-CN="海战预测" zh-TW="海戰預測" ja-JP="海戦予測" />
+  <text en="Expected encounter · {0:yyyy-MM-dd}" zh-CN="预计交战 · {0:yyyy-MM-dd}" zh-TW="預計交戰 · {0:yyyy-MM-dd}" ja-JP="交戦予定 · {0:yyyy-MM-dd}" />
+  <text en="Sea control and tonnage (ours vs all opponents)" zh-CN="制海权与吨位（我方对所有敌方）" zh-TW="制海權與噸位（我方對所有敵方）" ja-JP="制海権と総トン数（自国対全敵国）" />
+  <text en="Show on map" zh-CN="在地图上定位" zh-TW="在地圖上定位" ja-JP="地図で表示" />
+  <text en="vs" zh-CN="对" zh-TW="對" ja-JP="対" />
+  <text en="Started {0:yyyy-MM-dd} · Day {1}" zh-CN="开战日期 {0:yyyy-MM-dd} · 第 {1} 天" zh-TW="開戰日期 {0:yyyy-MM-dd} · 第 {1} 天" ja-JP="開戦日 {0:yyyy-MM-dd} · {1}日目" />
+  <text en="Our side" zh-CN="我方" zh-TW="我方" ja-JP="自軍" />
+  <text en="Opposing side" zh-CN="敌方" zh-TW="敵方" ja-JP="敵軍" />
+  <text en="War leader" zh-CN="主导国" zh-TW="主導國" ja-JP="主導国" />
+  <text en="Occupied ports" zh-CN="占领港口" zh-TW="佔領港口" ja-JP="占領港" />
+  <text en="Encounter {0:0.0}% · {1}/{2} days" zh-CN="海战进度 {0:0.0}% · {1}/{2} 天" zh-TW="海戰進度 {0:0.0}% · {1}/{2} 天" ja-JP="海戦まで {0:0.0}% · {1}/{2}日" />
+  <text en="Sea control {0:N0} · {1:P1}" zh-CN="制海权 {0:N0} · {1:P1}" zh-TW="制海權 {0:N0} · {1:P1}" ja-JP="制海権 {0:N0} · {1:P1}" />
+  <text en="Battle type for this pair" zh-CN="双方交战时的战斗类型概率" zh-TW="雙方交戰時的戰鬥類型機率" ja-JP="両国交戦時の戦闘種別の確率" />
+  <text en="Pair chance {0:P1} · {1} of {2} possible pairs involve your country." zh-CN="本组合被选中的概率为 {0:P1}。本区共 {2} 对交战国，其中 {1} 对涉及我国。" zh-TW="本組合被選中的機率為 {0:P1}。本區共 {2} 對交戰國，其中 {1} 對涉及我國。" ja-JP="この組み合わせの確率は{0:P1}。全{2}組のうち{1}組に自国が関与します。" />
+  <text en="Eligible ships" zh-CN="可能参战的舰船" zh-TW="可能參戰的艦船" ja-JP="参戦候補艦" />
+  <text en="Planning uses the largest active fleet by tonnage. Ships and command are drawn at battle start. Other battles that day may limit availability." zh-CN="由本区活跃吨位最多的舰队司令筹划。开战时抽取舰船并确定指挥官，当天其他战斗可能占用部分兵力。" zh-TW="由本區活躍噸位最多的艦隊司令籌劃。開戰時抽取艦船並確定指揮官，當天其他戰鬥可能佔用部分兵力。" ja-JP="この海域で活動トン数が最大の艦隊の司令官が立案します。開戦時に艦艇を抽選し指揮官を決定します。同日の他の戦闘で候補が減る場合があります。" />
+  <text en="Land battle" zh-CN="陆战" zh-TW="陸戰" ja-JP="陸戦" />
+  <text en="Attack progress {0:+0.0;-0.0;0}%" zh-CN="进攻进度 {0:+0.0;-0.0;0}%" zh-TW="進攻進度 {0:+0.0;-0.0;0}%" ja-JP="攻撃進捗 {0:+0.0;-0.0;0}%" />
+  <text en="Attacker" zh-CN="攻方" zh-TW="攻方" ja-JP="攻撃側" />
+  <text en="Defender" zh-CN="守方" zh-TW="守方" ja-JP="防御側" />
+  <text en="{0} · {1} regiments · strength {2:0.#}" zh-CN="{0} · {1} 个团 · 战力 {2:0.#}" zh-TW="{0} · {1} 個團 · 戰力 {2:0.#}" ja-JP="{0} · {1}連隊 · 戦力 {2:0.#}" />
+  <text en="Next day's attack progress" zh-CN="次日进攻进度变化" zh-TW="次日進攻進度變化" ja-JP="翌日の攻撃進捗" />
+  <text en="Forecast assumes unchanged forces. It includes daily control changes and officer experience." zh-CN="按当前兵力预测，计入次日制海权变化与军官经验。" zh-TW="按當前兵力預測，計入次日制海權變化與軍官經驗。" ja-JP="現在の兵力を前提に、翌日の制海権の変動と将校の経験値を反映します。" />
+  <text en="Strength ratio · {0:0.#} ÷ {1:0.#} = {2:0.###} : 1" zh-CN="攻守战力比 · {0:0.#} ÷ {1:0.#} = {2:0.###} : 1" zh-TW="攻守戰力比 · {0:0.#} ÷ {1:0.#} = {2:0.###} : 1" ja-JP="攻守の戦力比 · {0:0.#} ÷ {1:0.#} = {2:0.###} : 1" />
+  <text en="Operations · {0} − {1} = {2:+0;-0;0} tiers · {3:0.###} : 1 → {4:0.###} : 1" zh-CN="陆军战役能力 · {0} − {1} = {2:+0;-0;0} 档 · {3:0.###} : 1 → {4:0.###} : 1" zh-TW="陸軍戰役能力 · {0} − {1} = {2:+0;-0;0} 檔 · {3:0.###} : 1 → {4:0.###} : 1" ja-JP="陸軍作戦能力 · {0} − {1} = {2:+0;-0;0}段階 · {3:0.###} : 1 → {4:0.###} : 1" />
+  <text en="Projected attacker control · best friendly departure {0:P2} · target {1:P2}" zh-CN="攻方预计制海权 · 己方出发港最高 {0:P2} · 目标港 {1:P2}" zh-TW="攻方預計制海權 · 己方出發港最高 {0:P2} · 目標港 {1:P2}" ja-JP="攻撃側の予想制海権 · 自国出発港の最高値 {0:P2} · 目標港 {1:P2}" />
+  <text en="Uniform change · {0:+0;-0;0} to {1:+0;-0;0} pp · mean {2:+0.#;-0.#;0} pp" zh-CN="均匀分布 · {0:+0;-0;0} 至 {1:+0;-0;0} 个百分点 · 平均 {2:+0.#;-0.#;0} 个百分点" zh-TW="均勻分佈 · {0:+0;-0;0} 至 {1:+0;-0;0} 個百分點 · 平均 {2:+0.#;-0.#;0} 個百分點" ja-JP="一様分布 · {0:+0;-0;0}～{1:+0;-0;0}ポイント · 平均 {2:+0.#;-0.#;0}ポイント" />
+  <text en="Supply cut · both waters require 75% control. Fixed change −10 pp." zh-CN="补给中断 · 两个海区均需至少 75% 制海权。进度固定减少 10 个百分点。" zh-TW="補給中斷 · 兩個海區均需至少 75% 制海權。進度固定減少 10 個百分點。" ja-JP="補給途絶 · 両海域で75%以上の制海権が必要。進捗は必ず10ポイント減少します。" />
+  <text en="Attack advances" zh-CN="攻方推进" zh-TW="攻方推進" ja-JP="攻撃側が前進" />
+  <text en="Attack loses ground" zh-CN="攻方后退" zh-TW="攻方後退" ja-JP="攻撃側が後退" />
+  <text en="Victory at +100%" zh-CN="攻方获胜 +100%" zh-TW="攻方獲勝 +100%" ja-JP="攻撃側勝利 +100%" />
+  <text en="Defeat at −100%" zh-CN="攻方战败 −100%" zh-TW="攻方戰敗 −100%" ja-JP="攻撃側敗北 −100%" />
+  <text en="Regiments in combat" zh-CN="参战团" zh-TW="參戰團" ja-JP="参戦連隊" />
+  <text en="Port defense · +{0} strength" zh-CN="港口守备 · 战力 +{0}" zh-TW="港口守備 · 戰力 +{0}" ja-JP="港の守備 · 戦力 +{0}" />
+  <text en="Unassigned" zh-CN="未编组" zh-TW="未編組" ja-JP="未所属" />
+  <text en="Acting colonel" zh-CN="代理团长" zh-TW="代理團長" ja-JP="連隊長代理" />
+  <text en="Production and repairs" zh-CN="设计、建造、征募与修理" zh-TW="設計、建造、徵募與修理" ja-JP="設計・建造・募集・修理" />
+  <text en="Ship class unlocked" zh-CN="新舰级已解锁" zh-TW="新艦級已解鎖" ja-JP="新たな艦級を解放" />
+  <text en="Cost per slot · {0:0.##%} of monthly income" zh-CN="每槽费用 · 月收入的 {0:0.##%}" zh-TW="每個設計欄位費用 · 月收入的 {0:0.##%}" ja-JP="1枠の費用 · 月収の{0:0.##%}" />
+  <text en="1 day left" zh-CN="剩余 1 天" zh-TW="剩餘 1 天" ja-JP="残り1日" />
+  <text en="{0} days left" zh-CN="剩余 {0} 天" zh-TW="剩餘 {0} 天" ja-JP="残り{0}日" />
+  <text en="No eligible designs remain." zh-CN="目前没有可解锁的舰级。" zh-TW="目前沒有可解鎖的艦級。" ja-JP="現在解放できる艦級はありません。" />
+  <text en="Design {0} · {1}" zh-CN="设计 {0} · {1}" zh-TW="設計 {0} · {1}" ja-JP="設計 {0} · {1}" />
+  <text en="{0:0}% · Due {1:yyyy-MM-dd}" zh-CN="{0:0}% · {1:yyyy-MM-dd} 完成" zh-TW="{0:0}% · {1:yyyy-MM-dd} 完成" ja-JP="{0:0}% · {1:yyyy-MM-dd}完成" />
+  <text en="{0} · {1:N0} t · {2:0.##} kn" zh-CN="{0} · {1:N0} 吨 · {2:0.##} 节" zh-TW="{0} · {1:N0} 噸 · {2:0.##} 節" ja-JP="{0} · {1:N0} t · {2:0.##} kt" />
+  <text en="{0}   ·   {1:N0} t   ·   {2:0.##} kn   ·   {3:N0} points" zh-CN="{0} · {1:N0} 吨 · {2:0.##} 节 · {3:N0} 点" zh-TW="{0} · {1:N0} 噸 · {2:0.##} 節 · {3:N0} 點" ja-JP="{0} · {1:N0} t · {2:0.##} kt · {3:N0}点" />
+  <text en="Displacement" zh-CN="排水量" zh-TW="排水量" ja-JP="排水量" />
+  <text en="Design speed" zh-CN="设计航速" zh-TW="設計航速" ja-JP="計画速力" />
+  <text en="{0:0.##} kn" zh-CN="{0:0.##} 节" zh-TW="{0:0.##} 節" ja-JP="{0:0.##} kt" />
+  <text en="Armament" zh-CN="武备" zh-TW="武備" ja-JP="兵装" />
+  <text en="Torpedo tubes" zh-CN="鱼雷发射管" zh-TW="魚雷發射管" ja-JP="魚雷発射管" />
+  <text en="Armor thickness" zh-CN="装甲厚度" zh-TW="裝甲厚度" ja-JP="装甲厚" />
+  <text en="Unarmored" zh-CN="无装甲" zh-TW="無裝甲" ja-JP="装甲なし" />
+  <text en="Day" zh-CN="天" zh-TW="天" ja-JP="日" />
+  <text en="Landing" zh-CN="登陆中" zh-TW="登陸中" ja-JP="上陸中" />
+  <text en="Frontline" zh-CN="前线" zh-TW="前線" ja-JP="前線" />
+  <text en="Battle reserve" zh-CN="后备" zh-TW="後備" ja-JP="予備" />
+  <text en="Port garrison" zh-CN="港口守军" zh-TW="港口守軍" ja-JP="港湾守備隊" />
+  <text en="Port garrison {0}" zh-CN="港口守军第{0}团" zh-TW="港口守軍第{0}團" ja-JP="港湾守備隊第{0}連隊" />
+  <text en="Edit appearance" zh-CN="编辑形象" zh-TW="編輯形象" ja-JP="容姿を編集" />
+  <text en="Out of service" zh-CN="已退出服役" zh-TW="已退出服役" ja-JP="除籍" />
+  <text en="Crew" zh-CN="舰员" zh-TW="艦員" ja-JP="乗組員" />
+  <text en="Day {0} · Sea control needs 75% at both ports" zh-CN="第 {0} 天 · 出发港和目标港均需 75% 制海权" zh-TW="第 {0} 天 · 出發港和目標港均需 75% 制海權" ja-JP="{0} 日目 · 両港で制海権 75% が必要" />
+  <text en="Attacker sea control · best departure {0:P1} · {1} {2:P1}" zh-CN="攻方制海权 · 最佳出发港 {0:P1} · {1} {2:P1}" zh-TW="攻方制海權 · 最佳出發港 {0:P1} · {1} {2:P1}" ja-JP="攻撃側制海権 · 最良の出発港 {0:P1} · {1} {2:P1}" />
+  <text en="Landing paused · attacker firepower reduced by 90%" zh-CN="登陆暂停 · 攻方火力降低 90%" zh-TW="登陸暫停 · 攻方火力降低 90%" ja-JP="上陸停止中 · 攻撃側火力 −90%" />
+  <text en="{0} · Frontline {1}/{2}" zh-CN="{0} · 前线 {1}/{2} 个团" zh-TW="{0} · 前線 {1}/{2} 個團" ja-JP="{0} · 前線 {1}/{2} 個連隊" />
+  <text en=" · {0} days left" zh-CN=" · 剩余 {0} 天" zh-TW=" · 剩餘 {0} 天" ja-JP=" · 残り {0} 日" />
+  <text en="{0:N0} men · {1:0.#}% organization" zh-CN="兵力 {0:N0} 人 · 组织度 {1:0.#}%" zh-TW="兵力 {0:N0} 人 · 組織度 {1:0.#}%" ja-JP="兵員 {0:N0} 人 · 組織率 {1:0.#}%" />
+  <text en="{0} · Firepower {1:0.##}" zh-CN="{0} · 火力 {1:0.##}" zh-TW="{0} · 火力 {1:0.##}" ja-JP="{0} · 火力 {1:0.##}" />
+  <text en="Withdraw from battle" zh-CN="撤出陆战" zh-TW="撤出陸戰" ja-JP="陸戦から撤退" />
+  <text en="{0} · Departure: {1} ({2:P1})" zh-CN="{0} · 出发港：{1}（{2:P1}）" zh-TW="{0} · 出發港：{1}（{2:P1}）" ja-JP="{0} · 出発港：{1}（{2:P1}）" />
+  <text en="{0} · Target ({1:P1})" zh-CN="{0} · 目标港（{1:P1}）" zh-TW="{0} · 目標港（{1:P1}）" ja-JP="{0} · 目標港（{1:P1}）" />
+  <text en="Restore sea control to 75% or withdraw the marines. Attacker firepower −90%." zh-CN="请将制海权恢复到 75%，或撤回陆战队。当前攻方火力降低 90%。" zh-TW="請將制海權恢復到 75%，或撤回陸戰隊。目前攻方火力降低 90%。" ja-JP="制海権を 75% に回復するか、陸戦隊を撤退させてください。攻撃側火力 −90%。" />
+  <text en="Undercrewed · {0:N0}/{1:N0}" zh-CN="舰员不足 · {0:N0}/{1:N0}" zh-TW="艦員不足 · {0:N0}/{1:N0}" ja-JP="乗組員不足 · {0:N0}/{1:N0}" />
+  <text en="Crew · {0:N0}/{1:N0} ({2:P0})" zh-CN="舰员 · {0:N0}/{1:N0}（{2:P0}）" zh-TW="艦員 · {0:N0}/{1:N0}（{2:P0}）" ja-JP="乗組員 · {0:N0}/{1:N0}（{2:P0}）" />
+  <text en="Cancel ship order" zh-CN="取消造舰" zh-TW="取消造艦" ja-JP="建造中止" />
+  <text en="Scrap ship" zh-CN="拆解军舰" zh-TW="拆解軍艦" ja-JP="艦を解体" />
+  <text en="Disband empty marine force" zh-CN="解散空陆战队" zh-TW="解散空陸戰隊" ja-JP="空の陸戦隊を解散" />
+  <text en="Disband regiment" zh-CN="解散陆军团" zh-TW="解散陸軍團" ja-JP="連隊を解散" />
+  <text en="Cancel recruitment" zh-CN="取消征募" zh-TW="取消徵募" ja-JP="募集中止" />
+  <text en="{0:N0}/{1:N0} men · {2:0.#}% organization" zh-CN="兵力 {0:N0}/{1:N0} 人 · 组织度 {2:0.#}%" zh-TW="兵力 {0:N0}/{1:N0} 人 · 組織度 {2:0.#}%" ja-JP="兵員 {0:N0}/{1:N0} 人 · 組織率 {2:0.#}%" />
+  <text en="Port revenue {0:N0} × {1:0.00} economy × {2:0.00} growth" zh-CN="港口收入 {0:N0} × 经济系数 {1:0.00} × 增长系数 {2:0.00}" zh-TW="港口收入 {0:N0} × 經濟係數 {1:0.00} × 成長係數 {2:0.00}" ja-JP="港湾収入 {0:N0} × 経済係数 {1:0.00} × 成長係数 {2:0.00}" />
+  <text en="Reserve manpower" zh-CN="后备人力" zh-TW="後備人力" ja-JP="予備人員" />
+  <text en="Reserve manpower · {0:N0} / {1:N0} · +{2:N1} per month" zh-CN="后备人力 · {0:N0} / {1:N0} · 每月 +{2:N1}" zh-TW="後備人力 · {0:N0} / {1:N0} · 每月 +{2:N1}" ja-JP="予備人員 · {0:N0} / {1:N0} · 毎月 +{2:N1}" />
+  <text en="Occupied ports yield no funds or manpower. Ceded foreign ports yield 25%." zh-CN="军事占领的港口不提供资金和人力。割让的外国港口提供 25% 的产出。" zh-TW="軍事佔領的港口不提供資金和人力。割讓的外國港口提供 25% 的產出。" ja-JP="軍事占領中の港から資金・人員は得られません。割譲された外国港の産出は25%です。" />
+  <text en="Monthly port income · {0:N0} funds · {1:N1} manpower · {2:P0} yield" zh-CN="港口月收入 · 资金 {0:N0} · 人力 {1:N1} · 征收比例 {2:P0}" zh-TW="港口月收入 · 資金 {0:N0} · 人力 {1:N1} · 徵收比例 {2:P0}" ja-JP="港湾月収 · 資金 {0:N0} · 人員 {1:N1} · 徴収率 {2:P0}" />
+  <text en="Insufficient funds or reserve manpower." zh-CN="资金或后备人力不足。" zh-TW="資金或後備人力不足。" ja-JP="資金または予備人員が不足しています。" />
+  <text en="{0} · {1:N0} crew lost" zh-CN="{0} · 损失舰员 {1:N0} 人" zh-TW="{0} · 損失艦員 {1:N0} 人" ja-JP="{0} · 乗組員 {1:N0} 人喪失" />
+  <text en=" · {0:N0} crew lost" zh-CN=" · 损失舰员 {0:N0} 人" zh-TW=" · 損失艦員 {0:N0} 人" ja-JP=" · 乗組員 {0:N0} 人喪失" />
+  <text en="{0} withdrew from {1}" zh-CN="{0} 已从 {1} 撤退" zh-TW="{0} 已從 {1} 撤退" ja-JP="{0} は {1} から撤退" />
+  <text en="Day {0}" zh-CN="第 {0} 天" zh-TW="第 {0} 天" ja-JP="{0} 日目" />
+  <text en="{0} landing · Day {1}" zh-CN="{0} 登陆 · 第 {1} 天" zh-TW="{0} 登陸 · 第 {1} 天" ja-JP="{0} 上陸 · {1} 日目" />
+  <text en="Organization {0:0.#}% · Strength {1:N0}/{2:N0}" zh-CN="组织度 {0:0.#}% · 兵力 {1:N0}/{2:N0}" zh-TW="組織度 {0:0.#}% · 兵力 {1:N0}/{2:N0}" ja-JP="組織率 {0:0.#}% · 兵員 {1:N0}/{2:N0}" />
+  <text en="Prisoners held here ({0})" zh-CN="本国扣押的俘虏（{0}）" zh-TW="本國扣押的俘虜（{0}）" ja-JP="自国で拘束中の捕虜（{0}）" />
+  <text en="New officer" zh-CN="新军官报到" zh-TW="新軍官報到" ja-JP="新任将校の着任" />
+  <text en="{0} entered service." zh-CN="{0} 已加入本国服役。" zh-TW="{0} 已加入本國服役。" ja-JP="{0} が自国に着任しました。" />
+  <text en="Prisoners joined your country" zh-CN="俘虏归顺本国" zh-TW="俘虜歸順本國" ja-JP="捕虜が自国に帰順" />
+  <text en="Displaced officers joined your country" zh-CN="流亡军官加入本国" zh-TW="流亡軍官加入本國" ja-JP="亡命将校が自国に加入" />
+  <text en="{0} from {1} joined your country." zh-CN="来自{1}的{0}已加入本国。" zh-TW="來自{1}的{0}已加入本國。" ja-JP="{1}出身の{0}が自国に加入しました。" />
+  <text en="Total crew lost · {0:N0}" zh-CN="双方舰员损失合计 · {0:N0} 人" zh-TW="雙方艦員損失合計 · {0:N0} 人" ja-JP="両軍の乗組員損失合計 · {0:N0} 人" />
+  <text en="Crew lost · {0:N0}" zh-CN="舰员损失 · {0:N0} 人" zh-TW="艦員損失 · {0:N0} 人" ja-JP="乗組員損失 · {0:N0} 人" />
+  <text en="Land battle result" zh-CN="陆战战报" zh-TW="陸戰戰報" ja-JP="陸戦結果" />
+  <text en="{0} held {1}" zh-CN="{0}守住了{1}" zh-TW="{0}守住了{1}" ja-JP="{0}が{1}を防衛" />
+  <text en="Fighting ended at {0}" zh-CN="{0}的战斗已停止" zh-TW="{0}的戰鬥已停止" ja-JP="{0}での戦闘が終了" />
+  <text en="{0} · {1} days" zh-CN="{0} · 交战 {1} 天" zh-TW="{0} · 交戰 {1} 天" ja-JP="{0} · 戦闘日数 {1} 日" />
+  <text en="Total land losses · {0:N0} men" zh-CN="双方兵力损失合计 · {0:N0} 人" zh-TW="雙方兵力損失合計 · {0:N0} 人" ja-JP="両軍の兵員損失合計 · {0:N0} 人" />
+  <text en="Losses counted from the first recorded day." zh-CN="本场战斗在更新前已开始，损失从首次记录起统计。" zh-TW="本場戰鬥在更新前已開始，損失從首次記錄起統計。" ja-JP="更新前に始まった戦闘のため、損失は記録開始時からの集計です。" />
+  <text en="{0} regiments · {1:N0} men committed" zh-CN="{0} 个团 · 累计投入 {1:N0} 人" zh-TW="{0} 個團 · 累計投入 {1:N0} 人" ja-JP="{0} 個連隊 · 投入兵員 {1:N0} 人" />
+  <text en="Personnel lost · {0:N0}" zh-CN="兵力损失 · {0:N0} 人" zh-TW="兵力損失 · {0:N0} 人" ja-JP="兵員損失 · {0:N0} 人" />
+  <text en="{0:N0}/{1:N0} men · {2:N0} lost" zh-CN="剩余 {0:N0}/{1:N0} 人 · 损失 {2:N0} 人" zh-TW="剩餘 {0:N0}/{1:N0} 人 · 損失 {2:N0} 人" ja-JP="残存 {0:N0}/{1:N0} 人 · 損失 {2:N0} 人" />
+  <text en="Under repair" zh-CN="维修中" zh-TW="維修中" ja-JP="修理中" />
+  <text en="No decision" zh-CN="未分胜负" zh-TW="未分勝負" ja-JP="決着なし" />
+  <text en="{0} · Annihilated" zh-CN="{0} · 全军覆没" zh-TW="{0} · 全軍覆沒" ja-JP="{0} · 全滅" />
+  <text en="Enemy landing" zh-CN="敌军登陆" zh-TW="敵軍登陸" ja-JP="敵軍上陸" />
+  <text en="{0} is landing troops at {1}." zh-CN="{0}的部队正在{1}登陆。" zh-TW="{0}的部隊正在{1}登陸。" ja-JP="{0}の部隊が{1}に上陸しています。" />
+  <text en="Active land battles" zh-CN="进行中的陆战" zh-TW="進行中的陸戰" ja-JP="進行中の陸戦" />
+  <text en="Attacking · {0}" zh-CN="我方进攻 · 对手：{0}" zh-TW="我方進攻 · 對手：{0}" ja-JP="自軍が攻撃中 · 相手：{0}" />
+  <text en="Defending · {0}" zh-CN="我方防守 · 对手：{0}" zh-TW="我方防守 · 對手：{0}" ja-JP="自軍が防衛中 · 相手：{0}" />
+  <text en="{0} days left · Due {1:yyyy-MM-dd}" zh-CN="剩余 {0} 天 · {1:yyyy-MM-dd} 完成" zh-TW="剩餘 {0} 天 · {1:yyyy-MM-dd} 完成" ja-JP="残り {0} 日 · {1:yyyy-MM-dd} 完了予定" />
+  <text en="Peace treaty signed" zh-CN="和约已签署" zh-TW="和約已簽署" ja-JP="講和条約を締結" />
+  <text en="War points {0:+0.#;-0.#;0} · Naval {1:+0.#;-0.#;0} · Occupation {2:+0.#;-0.#;0}" zh-CN="战争胜利点 {0:+0.#;-0.#;0} · 海战 {1:+0.#;-0.#;0} · 占领 {2:+0.#;-0.#;0}" zh-TW="戰爭勝利點 {0:+0.#;-0.#;0} · 海戰 {1:+0.#;-0.#;0} · 佔領 {2:+0.#;-0.#;0}" ja-JP="戦勝点 {0:+0.#;-0.#;0} · 海戦 {1:+0.#;-0.#;0} · 占領 {2:+0.#;-0.#;0}" />
+  <text en="War points · {0:+0.##;-0.##;0}" zh-CN="战争胜利点 · {0:+0.##;-0.##;0}" zh-TW="戰爭勝利點 · {0:+0.##;-0.##;0}" ja-JP="戦勝点 · {0:+0.##;-0.##;0}" />
+  <text en="Occupation points · {0} {1:+0.#;-0.#;0}" zh-CN="占领胜利点 · {0} {1:+0.#;-0.#;0}" zh-TW="佔領勝利點 · {0} {1:+0.#;-0.#;0}" ja-JP="占領点 · {0} {1:+0.#;-0.#;0}" />
+  <text en="Negotiate peace" zh-CN="谈判议和" zh-TW="談判議和" ja-JP="講和を交渉" />
+  <text en="Truce until {0:yyyy-MM-dd}" zh-CN="停战至 {0:yyyy-MM-dd}" zh-TW="停戰至 {0:yyyy-MM-dd}" ja-JP="停戦期限 {0:yyyy-MM-dd}" />
+  <text en="{0} pays {1}% of port revenue through {2:yyyy-MM-dd}." zh-CN="{0}每月支付港口收入的 {1}%，最后一期为 {2:yyyy-MM-dd}。" zh-TW="{0}每月支付港口收入的 {1}%，最後一期為 {2:yyyy-MM-dd}。" ja-JP="{0}は {2:yyyy-MM-dd} まで毎月港湾収入の {1}% を支払う。" />
+  <text en="Peace negotiations" zh-CN="和谈" zh-TW="和談" ja-JP="講和交渉" />
+  <text en="Demands by {0} on {1}" zh-CN="{0}向{1}提出的条件" zh-TW="{0}向{1}提出的條件" ja-JP="{0}から{1}への要求" />
+  <text en="Offer concessions instead" zh-CN="改为向对方让步" zh-TW="改為向對方讓步" ja-JP="譲歩を申し出る" />
+  <text en="Make demands instead" zh-CN="改为向对方索取" zh-TW="改為向對方索取" ja-JP="要求を提示する" />
+  <text en="Cede occupied ports" zh-CN="割让已被占领的港口" zh-TW="割讓已被佔領的港口" ja-JP="占領された港の割譲" />
+  <text en="No eligible occupied ports." zh-CN="没有可割让的占领港。" zh-TW="沒有可割讓的佔領港。" ja-JP="割譲できる占領港はありません。" />
+  <text en="{0} · {1} points" zh-CN="{0} · {1} 点" zh-TW="{0} · {1} 點" ja-JP="{0} · {1} 点" />
+  <text en="Monthly war reparations" zh-CN="每月战争赔款" zh-TW="每月戰爭賠款" ja-JP="毎月の賠償金" />
+  <text en="{0} months" zh-CN="{0} 个月" zh-TW="{0} 個月" ja-JP="{0} か月" />
+  <text en="Incoming peace offer" zh-CN="对方提出和谈条件" zh-TW="對方提出和談條件" ja-JP="相手国からの講和提案" />
+  <text en="Estimated monthly payment · {0:N0}" zh-CN="预计每月赔款 · {0:N0}" zh-TW="預計每月賠款 · {0:N0}" ja-JP="毎月の予想賠償金 · {0:N0}" />
+  <text en="Total terms cost · {0} points" zh-CN="条款总要价 · {0} 点" zh-TW="條款總要價 · {0} 點" ja-JP="講和条件の合計 · {0} 点" />
+  <text en="All other ports occupied by either signatory from the other return to their sovereign." zh-CN="双方占领的对方港口，除列入割让条款者外，均归还主权国。" zh-TW="雙方佔領的對方港口，除列入割讓條款者外，均歸還主權國。" ja-JP="両国が互いに占領している港は、割譲対象を除いて主権国に返還されます。" />
+  <text en="They will accept." zh-CN="对方愿意接受。" zh-TW="對方願意接受。" ja-JP="相手国は受諾する見込みです。" />
+  <text en="They will refuse." zh-CN="对方将拒绝。" zh-TW="對方將拒絕。" ja-JP="相手国は拒否する見込みです。" />
+  <text en="Willingness to concede · War points {0:+0.#;-0.#;0} · War duration {1:+0.#;-0.#;0} · Fleet balance {2:+0.#;-0.#;0} · Treasury {3:+0.#;-0.#;0} · Manpower {4:+0.#;-0.#;0}" zh-CN="对方让步意愿 · 战局 {0:+0.#;-0.#;0} · 战争时长 {1:+0.#;-0.#;0} · 舰队实力 {2:+0.#;-0.#;0} · 财政 {3:+0.#;-0.#;0} · 人力 {4:+0.#;-0.#;0}" zh-TW="對方讓步意願 · 戰局 {0:+0.#;-0.#;0} · 戰爭時長 {1:+0.#;-0.#;0} · 艦隊實力 {2:+0.#;-0.#;0} · 財政 {3:+0.#;-0.#;0} · 人力 {4:+0.#;-0.#;0}" ja-JP="相手国の譲歩意欲 · 戦況 {0:+0.#;-0.#;0} · 戦争期間 {1:+0.#;-0.#;0} · 海軍力 {2:+0.#;-0.#;0} · 財政 {3:+0.#;-0.#;0} · 人員 {4:+0.#;-0.#;0}" />
+  <text en="Send peace offer" zh-CN="提交和约" zh-TW="提交和約" ja-JP="講和を提案" />
+  <text en="{0} receives {1}" zh-CN="{0}获得港口：{1}" zh-TW="{0}獲得港口：{1}" ja-JP="{0}が獲得する港：{1}" />
+  <text en="{0} pays {1}% of port revenue for {2} months." zh-CN="{0}每月支付港口收入的 {1}%，持续 {2} 个月。" zh-TW="{0}每月支付港口收入的 {1}%，持續 {2} 個月。" ja-JP="{0}は {2} か月間、毎月港湾収入の {1}% を支払う。" />
+  <text en="White peace" zh-CN="白和平" zh-TW="白和平" ja-JP="無条件の原状回復" />
+  <text en="Occupied by {0} · Sovereignty: {1}" zh-CN="控制方：{0} · 主权国：{1}" zh-TW="控制方：{0} · 主權國：{1}" ja-JP="統治：{0} · 主権：{1}" />
+  <text en="Reparations · Receivable {0:N0} · Payable {1:N0}" zh-CN="战争赔款 · 应收 {0:N0} · 应付 {1:N0}" zh-TW="戰爭賠款 · 應收 {0:N0} · 應付 {1:N0}" ja-JP="賠償金 · 受取 {0:N0} · 支払 {1:N0}" />
+  <text en="Tribute from vassals · {0:N0}" zh-CN="附庸上贡收入 · {0:N0}" zh-TW="附庸上貢收入 · {0:N0}" ja-JP="属国からの貢納金 · {0:N0}" />
+  <text en="Tribute to {0} · {1:N0}" zh-CN="向{0}上贡 · {1:N0}" zh-TW="向{0}上貢 · {1:N0}" ja-JP="{0}への貢納金 · {1:N0}" />
+  <text en="A declaration of war is unavailable." zh-CN="目前无法宣战。" zh-TW="目前無法宣戰。" ja-JP="現在は宣戦できません。" />
+  <text en="The border incident ended without a declaration of war." zh-CN="边境事件平息，双方未宣战。" zh-TW="邊境事件平息，雙方未宣戰。" ja-JP="国境事件は宣戦に至らず終結しました。" />
+  <text en="Peace talks will open after the council adjourns." zh-CN="军议结束后将开启和谈。" zh-TW="軍議結束後將開啟和談。" ja-JP="軍議終了後、講和交渉を開始します。" />
+  <text en="AI aggression" zh-CN="AI 侵略性" zh-TW="AI 侵略性" ja-JP="AIの好戦性" />
+  <text en="Foreign affairs" zh-CN="外交交涉" zh-TW="外交交涉" ja-JP="外交交渉" />
+  <text en="Defensive alliance" zh-CN="防御同盟" zh-TW="防禦同盟" ja-JP="防衛同盟" />
+  <text en="Defensive allies" zh-CN="防御同盟国" zh-TW="防禦同盟國" ja-JP="防衛同盟国" />
+  <text en="Overlord" zh-CN="宗主国" zh-TW="宗主國" ja-JP="宗主国" />
+  <text en="Vassals" zh-CN="附庸国" zh-TW="附庸國" ja-JP="属国" />
+  <text en="May station forces in" zh-CN="本国可驻军的国家" zh-TW="本國可駐軍的國家" ja-JP="自国軍が駐留できる国" />
+  <text en="Grants port access to" zh-CN="可在本国驻军的国家" zh-TW="可在本國駐軍的國家" ja-JP="自国に駐留できる外国軍" />
+  <text en="XP +{0} · Merit +{1:0.#}" zh-CN="经验 +{0} · 资历 +{1:0.#}" zh-TW="經驗 +{0} · 資歷 +{1:0.#}" ja-JP="経験値 +{0} · 年功 +{1:0.#}" />
+  <text en="Financial aid" zh-CN="财政援助" zh-TW="財政援助" ja-JP="資金援助" />
+  <text en="Military access granted" zh-CN="授予军事通行权" zh-TW="授予軍事通行權" ja-JP="軍事通行権を付与" />
+  <text en="Military access revoked" zh-CN="撤销军事通行权" zh-TW="撤銷軍事通行權" ja-JP="軍事通行権を撤回" />
+  <text en="Alliance dissolved" zh-CN="解除同盟" zh-TW="解除同盟" ja-JP="同盟を破棄" />
+  <text en="Forced vassalage" zh-CN="强迫附庸" zh-TW="強迫附庸" ja-JP="従属を強要" />
+  <text en="Accepted protection" zh-CN="接受保护" zh-TW="接受保護" ja-JP="保護を受諾" />
+  <text en="Independence restored" zh-CN="恢复独立" zh-TW="恢復獨立" ja-JP="独立を回復" />
+  <text en="Defensive call refused" zh-CN="拒绝防御召集" zh-TW="拒絕防禦召集" ja-JP="防衛要請を拒否" />
+  <text en="Answered call to arms" zh-CN="响应参战召集" zh-TW="響應參戰召集" ja-JP="参戦要請に応じた" />
+  <text en="Declared war" zh-CN="对本国宣战" zh-TW="對本國宣戰" ja-JP="自国に宣戦" />
+  <text en="At war" zh-CN="交战中" zh-TW="交戰中" ja-JP="交戦中" />
+  <text en="Territorial cession" zh-CN="割让领土" zh-TW="割讓領土" ja-JP="領土割譲" />
+  <text en="War reparations" zh-CN="战争赔款" zh-TW="戰爭賠款" ja-JP="戦争賠償" />
+  <text en="Forced disarmament" zh-CN="强迫裁军" zh-TW="強迫裁軍" ja-JP="軍縮を強制" />
+  <text en="Commissioning held by treaty" zh-CN="因裁军条约暂缓服役" zh-TW="因裁軍條約暫緩服役" ja-JP="軍縮条約により就役を保留" />
+  <text en="The army treaty limit prevents recruitment." zh-CN="条约规定的团数上限限制了征募。" zh-TW="條約規定的團數上限限制了徵募。" ja-JP="条約の連隊数上限により募集できません。" />
+  <text en="The naval treaty limit prevents this order." zh-CN="此订单将超出条约规定的舰队吨位上限。" zh-TW="此訂單將超出條約規定的艦隊噸位上限。" ja-JP="この発注は条約の艦隊トン数上限を超えます。" />
+  <text en="Their opinion {0:+0;-0;0}" zh-CN="对方态度 {0:+0;-0;0}" zh-TW="對方態度 {0:+0;-0;0}" ja-JP="相手国の態度 {0:+0;-0;0}" />
+  <text en="Vassal of {0}" zh-CN="{0}的附庸" zh-TW="{0}的附庸" ja-JP="{0}の従属国" />
+  <text en="Military access" zh-CN="军事通行权" zh-TW="軍事通行權" ja-JP="軍事通行権" />
+  <text en="Peace negotiations are led by {0}." zh-CN="本方由{0}主谈。" zh-TW="本方由{0}主談。" ja-JP="自陣営の講和交渉は{0}が主導します。" />
+  <text en="Naval disarmament" zh-CN="海军裁军" zh-TW="海軍裁軍" ja-JP="海軍軍縮" />
+  <text en="Army disarmament" zh-CN="陆军裁军" zh-TW="陸軍裁軍" ja-JP="陸軍軍縮" />
+  <text en="Retain {0}%" zh-CN="保留 {0}%" zh-TW="保留 {0}%" ja-JP="{0}% を保有" />
+  <text en="Force vassalage · 80 points" zh-CN="强迫附庸 · 80 点" zh-TW="強迫附庸 · 80 點" ja-JP="従属国化 · 80 点" />
+  <text en="Requires an independent ruler and subject, and occupation of the original wartime capital or a majority of the subject’s ports." zh-CN="双方须独立，败方须保有主权港且没有附庸。我方须占领其开战时的首都或过半港口。" zh-TW="雙方須獨立，敗方須保有主權港且沒有附庸。我方須佔領其開戰時的首都或過半港口。" ja-JP="両国は独立し、相手国には主権港が残り、従属国がないこと。開戦時の首都か過半数の港の占領が必要です。" />
+  <text en="Propose a defensive alliance" zh-CN="缔结防御同盟" zh-TW="締結防禦同盟" ja-JP="防衛同盟を提案" />
+  <text en="Request military access" zh-CN="请求军事通行权" zh-TW="請求軍事通行權" ja-JP="軍事通行権を要請" />
+  <text en="Become their vassal" zh-CN="请求成为对方附庸" zh-TW="請求成為對方附庸" ja-JP="相手国の保護下に入る" />
+  <text en="Call to arms" zh-CN="召集参战" zh-TW="召集參戰" ja-JP="参戦を要請" />
+  <text en="Dissolve alliance" zh-CN="解除同盟" zh-TW="解除同盟" ja-JP="同盟を解消" />
+  <text en="Grant military access" zh-CN="授予对方军事通行权" zh-TW="授予對方軍事通行權" ja-JP="相手国に軍事通行権を付与" />
+  <text en="Revoke military access" zh-CN="撤销对方军事通行权" zh-TW="撤銷對方軍事通行權" ja-JP="相手国の軍事通行権を撤回" />
+  <text en="Release vassal" zh-CN="准许附庸独立" zh-TW="准許附庸獨立" ja-JP="従属国の独立を承認" />
+  <text en="Refusing a defensive call ends the alliance." zh-CN="拒绝这次防御召集将解除同盟。" zh-TW="拒絕這次防禦召集將解除同盟。" ja-JP="この防衛要請を断ると同盟は解消されます。" />
+  <text en="Review disarmament" zh-CN="查看并裁撤部队" zh-TW="查看並裁撤部隊" ja-JP="軍縮対象の部隊を確認" />
+  <text en="Send financial aid · {0:N0}" zh-CN="提供财政援助 · {0:N0}" zh-TW="提供財政援助 · {0:N0}" ja-JP="資金援助 · {0:N0}" />
+  <text en="{0} is a vassal of {1}." zh-CN="{0}是{1}的附庸。" zh-TW="{0}是{1}的附庸。" ja-JP="{0}は{1}の従属国です。" />
+  <text en="{0} may station forces in the ports of {1}." zh-CN="{0}可在{1}的港口驻军。" zh-TW="{0}可在{1}的港口駐軍。" ja-JP="{0}は{1}の港に部隊を駐留できます。" />
+  <text en="{0} must leave the ports of {1} by {2:yyyy-MM-dd}." zh-CN="{0}须于 {2:yyyy-MM-dd} 前撤离{1}的港口。" zh-TW="{0}須於 {2:yyyy-MM-dd} 前撤離{1}的港口。" ja-JP="{0}は {2:yyyy-MM-dd} までに{1}の港から撤退します。" />
+  <text en="{0} proposes a defensive alliance." zh-CN="{0}提议缔结防御同盟。" zh-TW="{0}提議締結防禦同盟。" ja-JP="{0}が防衛同盟を提案しています。" />
+  <text en="{0} requests permission to station forces in your ports." zh-CN="{0}请求在本国港口驻军。" zh-TW="{0}請求在本國港口駐軍。" ja-JP="{0}が自国の港への駐留を求めています。" />
+  <text en="{0} offers to become your vassal." zh-CN="{0}请求成为本国附庸。" zh-TW="{0}請求成為本國附庸。" ja-JP="{0}が自国の従属国になることを申し出ました。" />
+  <text en="{0} asks you to join its war against {1}." zh-CN="{0}请求本国加入对{1}的战争。" zh-TW="{0}請求本國加入對{1}的戰爭。" ja-JP="{0}が{1}との戦争への参戦を要請しています。" />
+  <text en="Disarmament · Compliance by {0:yyyy-MM-dd} · Expires {1:yyyy-MM-dd}" zh-CN="裁军 · 达标期限 {0:yyyy-MM-dd} · 条约到期 {1:yyyy-MM-dd}" zh-TW="裁軍 · 達標期限 {0:yyyy-MM-dd} · 條約到期 {1:yyyy-MM-dd}" ja-JP="軍縮 · 履行期限 {0:yyyy-MM-dd} · 満了 {1:yyyy-MM-dd}" />
+  <text en="Fleet tonnage: {0:N0} / {1:N0} t" zh-CN="现役舰队吨位：{0:N0} / {1:N0} 吨" zh-TW="現役艦隊噸位：{0:N0} / {1:N0} 噸" ja-JP="現役艦隊：{0:N0} / {1:N0} t" />
+  <text en="Standing regiments: {0} / {1}" zh-CN="常备团：{0} / {1}" zh-TW="常備團：{0} / {1}" ja-JP="常備連隊：{0} / {1}" />
+  <text en="Retire {0} · {1:N0} t" zh-CN="退役 {0} · {1:N0} 吨" zh-TW="退役 {0} · {1:N0} 噸" ja-JP="{0}を退役 · {1:N0} t" />
+  <text en="Disband {0}" zh-CN="解散{0}" zh-TW="解散{0}" ja-JP="{0}を解散" />
+  <text en="{0} becomes a vassal of {1}." zh-CN="{0}成为{1}的附庸。" zh-TW="{0}成為{1}的附庸。" ja-JP="{0}は{1}の従属国になります。" />
+  <text en="Fleet limit: {0:N0} t ({1}% retained)." zh-CN="现役舰队上限 {0:N0} 吨（保留 {1}%）。" zh-TW="現役艦隊上限 {0:N0} 噸（保留 {1}%）。" ja-JP="現役艦隊の上限 {0:N0} t（{1}% を保有）。" />
+  <text en="Army limit: {0} regiments ({1}% retained)." zh-CN="常备陆军上限 {0} 个团（保留 {1}%）。" zh-TW="常備陸軍上限 {0} 個團（保留 {1}%）。" ja-JP="常備陸軍の上限 {0} 個連隊（{1}% を保有）。" />
+  <text en="Reduce forces by {0:yyyy-MM-dd}. Limits expire on {1:yyyy-MM-dd}." zh-CN="须于 {0:yyyy-MM-dd} 前完成裁军，上限于 {1:yyyy-MM-dd} 到期。" zh-TW="須於 {0:yyyy-MM-dd} 前完成裁軍，上限於 {1:yyyy-MM-dd} 到期。" ja-JP="軍縮履行期限は {0:yyyy-MM-dd}、制限の満了日は {1:yyyy-MM-dd} です。" />
+  <text en="{0} retired the following units under the peace treaty: {1}" zh-CN="{0}已按和约裁撤：{1}" zh-TW="{0}已按和約裁撤：{1}" ja-JP="{0}が講和条約に従い部隊を削減：{1}" />
+  <text en="{0} sent {1:N0} in aid to {2}." zh-CN="{0}向{2}提供了 {1:N0} 资金援助。" zh-TW="{0}向{2}提供了 {1:N0} 資金援助。" ja-JP="{0}が{2}に {1:N0} の資金を援助しました。" />
+  <text en="{0} granted port access to {1}." zh-CN="{0}向{1}授予了军事通行权。" zh-TW="{0}向{1}授予了軍事通行權。" ja-JP="{0}が{1}に軍事通行権を付与しました。" />
+  <text en="{0} and {1} formed a defensive alliance." zh-CN="{0}和{1}缔结了防御同盟。" zh-TW="{0}和{1}締結了防禦同盟。" ja-JP="{0}と{1}が防衛同盟を締結しました。" />
+  <text en="The alliance between {0} and {1} ended." zh-CN="{0}与{1}的同盟已解除。" zh-TW="{0}與{1}的同盟已解除。" ja-JP="{0}と{1}の同盟が解消されました。" />
+  <text en="{0} became a vassal of {1}." zh-CN="{0}成为了{1}的附庸。" zh-TW="{0}成為了{1}的附庸。" ja-JP="{0}が{1}の従属国になりました。" />
+  <text en="{0} regained independence." zh-CN="{0}恢复了独立。" zh-TW="{0}恢復了獨立。" ja-JP="{0}が独立を回復しました。" />
+  <text en="{0} declined the proposal." zh-CN="{0}拒绝了提案。" zh-TW="{0}拒絕了提案。" ja-JP="{0}が提案を拒否しました。" />
+  <text en="{0} entered the war on the side of {1}." zh-CN="{0}响应{1}的召集参战。" zh-TW="{0}響應{1}的召集參戰。" ja-JP="{0}が{1}側で参戦しました。" />
+  <text en="Deployment held by treaty" zh-CN="因裁军条约暂缓入列" zh-TW="因裁軍條約暫緩入列" ja-JP="軍縮条約により配備を保留" />
+  <text en="{0} is exempt from the defensive call under a truce until {1:yyyy-MM-dd}." zh-CN="{0}因停战协议免于本次防御召集；停战至 {1:yyyy-MM-dd}。" zh-TW="{0}因停戰協議免於本次防禦召集；停戰至 {1:yyyy-MM-dd}。" ja-JP="{0}は {1:yyyy-MM-dd} までの停戦条約により今回の防衛義務を免除されます。" />
+  <text en="Next aid shipment available on {0:yyyy-MM-dd}." zh-CN="可于 {0:yyyy-MM-dd} 再次提供援助。" zh-TW="可於 {0:yyyy-MM-dd} 再次提供援助。" ja-JP="次の援助は {0:yyyy-MM-dd} から可能です。" />
+  <text en="Shift-click for a range at the same level. Ctrl-click to toggle any unit." zh-CN="Shift 点击可连续选择同级单位，Ctrl 点击可混选或取消选择。" zh-TW="Shift 點選可連續選取同級單位，Ctrl 點選可混選或取消選取。" ja-JP="Shift で同じ階層の範囲を選択、Ctrl で任意の部隊を追加・解除します。" />
+  <text en="Form division · {0} ships" zh-CN="组建分队 · {0} 艘" zh-TW="組建分隊 · {0} 艘" ja-JP="分隊を編成 · {0} 隻" />
+  <text en="Form fleet · {0} ships" zh-CN="组建舰队 · {0} 艘" zh-TW="組建艦隊 · {0} 艘" ja-JP="艦隊を編成 · {0} 隻" />
+  <text en="Only ready ships can move. Forming a command requires all selected ships to be ready." zh-CN="仅调动可出动的舰艇。编组须等所选舰艇全部就绪。" zh-TW="僅調動可出動的艦艇。編組須等所選艦艇全部就緒。" ja-JP="移動できるのは出動可能な艦のみです。編成には選択した全艦の準備が必要です。" />
+  <text en="Divisions will be formed by ship type, up to six ships each." zh-CN="将按舰种编成分队，每队最多六艘。" zh-TW="將按艦種編成分隊，每隊最多六艘。" ja-JP="艦種別に、最大6隻ずつの分隊を編成します。" />
+  <text en="Transfer independently · {0} ships" zh-CN="独立调动 · {0} 艘" zh-TW="獨立調動 · {0} 艘" ja-JP="個別に移動 · {0} 隻" />
+  <text en="Frontline and reserve firepower (ours : theirs)" zh-CN="前线与后备火力（我方 : 敌方）" zh-TW="前線與後備火力（我方 : 敵方）" ja-JP="前線・予備の火力（自軍 : 敵軍）" />
+</campaign>

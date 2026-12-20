@@ -1,0 +1,12 @@
+{
+  "name": "NavalCombat.Unity",
+  "references": [
+    "NavalCombat.Core",
+    "NavalCombat.Application",
+    "Unity.InputSystem",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "CharacterAnimations.Playback",
+    "UMA_Core"
+  ],
+  "autoReferenced": true
+}

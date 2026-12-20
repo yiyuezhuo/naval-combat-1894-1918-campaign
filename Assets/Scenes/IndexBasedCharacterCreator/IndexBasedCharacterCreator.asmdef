@@ -1,0 +1,1 @@
+{"name":"IndexBasedCharacterCreator","references":["NavalCombat.Unity","NavalCombat.Core","CharacterAnimations.Playback","UMA_Core","Unity.InputSystem","Unity.Addressables","Unity.ResourceManager"]}

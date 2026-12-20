@@ -1,0 +1,84 @@
+.unity-base-field__label, .unity-toggle__text { color: var(--ui-secondary); }
+.unity-base-text-field__input, .unity-base-popup-field__input {
+    color: var(--ui-text);
+    background-color: var(--ui-bg);
+    border-color: var(--ui-border);
+    border-width: 1px;
+    border-radius: var(--ui-radius);
+    padding: 3px 9px;
+    min-height: var(--ui-control-height);
+    --unity-cursor-color: var(--ui-text);
+    --unity-selection-color: #275574;
+}
+.unity-base-popup-field__text, .unity-text-element--inner-input-field-component { color: var(--ui-text); }
+.unity-base-popup-field__arrow { -unity-background-image-tint-color: var(--ui-secondary); }
+.unity-base-text-field__input:hover, .unity-base-popup-field__input:hover {
+    border-color: var(--ui-border-strong);
+}
+.unity-base-text-field:focus > .unity-base-text-field__input,
+.unity-base-text-field__input:focus, .unity-base-popup-field:focus > .unity-base-popup-field__input {
+    border-color: var(--ui-accent);
+}
+
+.unity-toggle__checkmark {
+    background-color: var(--ui-bg);
+    border-width: 1px;
+    border-color: var(--ui-border-strong);
+    border-radius: var(--ui-radius-sm);
+    width: 17px;
+    height: 17px;
+}
+.unity-toggle__input:checked > .unity-toggle__checkmark {
+    background-color: var(--ui-accent);
+    -unity-background-image-tint-color: var(--ui-on-accent);
+    border-color: var(--ui-accent);
+}
+.unity-toggle:hover .unity-toggle__checkmark, .unity-toggle:focus .unity-toggle__checkmark {
+    border-color: var(--ui-accent-hover);
+}
+/* Foldout and tree toggles use their own arrow glyphs. */
+.unity-foldout__toggle .unity-toggle__input > .unity-toggle__checkmark,
+.unity-tree-view__item-toggle .unity-toggle__input > .unity-toggle__checkmark {
+    background-color: transparent;
+    border-width: 0;
+    -unity-background-image-tint-color: var(--ui-text);
+}
+.unity-foldout__toggle .unity-toggle__text { color: var(--ui-text); }
+.unity-radio-button__checkmark-background {
+    width: 18px;
+    height: 18px;
+    margin-right: 5px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    border-width: 1px;
+    background-color: var(--ui-bg);
+    border-color: var(--ui-border-strong);
+}
+.unity-radio-button:hover .unity-radio-button__checkmark-background,
+.unity-radio-button:checked .unity-radio-button__checkmark-background { border-color: var(--ui-accent); }
+.unity-radio-button .unity-radio-button__checkmark { width: 10px; height: 10px; background-color: var(--ui-accent); }
+.unity-base-slider__tracker {
+    background-color: var(--ui-border-strong);
+    border-width: 0;
+    border-radius: var(--ui-radius-sm);
+}
+.unity-base-slider__dragger {
+    background-color: var(--ui-text);
+    border-color: var(--ui-bg);
+    border-width: 1px;
+    border-radius: var(--ui-radius-sm);
+}
+.unity-base-slider__dragger:hover, .unity-base-slider__dragger:active {
+    background-color: var(--ui-accent);
+}
+.unity-progress-bar__background {
+    background-color: var(--ui-bg);
+    border-color: var(--ui-border);
+    border-radius: var(--ui-radius-sm);
+}
+.unity-progress-bar__progress {
+    background-color: var(--ui-accent-soft);
+    border-right-color: var(--ui-accent);
+}
+.unity-progress-bar__title { color: var(--ui-text); }

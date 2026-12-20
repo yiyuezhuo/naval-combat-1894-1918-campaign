@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: Ivory Nocturne
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Anime Female
+    Wardrobe:
+    - GalleryNocturneOutfit_Wardrobe
+    - GalleryNocturneHair_Wardrobe
+    - LongBlackRibbonPair_Wardrobe
+    - WarmIvoryStockings_Wardrobe
+    - JetBlackMaryJanes_Wardrobe
+    Colors:
+    - name: Eyes
+      count: 2
+      channels:
+      - chan: 0
+        mCol: 4294949168
+        aCol: 0
+      shaderParms: []
+    Dna:
+    - Name: eyeStyle
+      val: 4167
+    - Name: headSize
+      val: 10000
+    - Name: headWidth
+      val: 6500
+    - Name: chinSize
+      val: 1800
+    - Name: lowerFaceTaper
+      val: 3200
+    - Name: jawWidth
+      val: 5400
+    - Name: eyeSize
+      val: 6350
+    - Name: eyeAspect
+      val: 7130
+    - Name: eyeTilt
+      val: 5080
+    - Name: eyeSpacing
+      val: 4880
+    - Name: mouthClosed
+      val: 10000
+    - Name: mouthWidth
+      val: 3100
+    - Name: shoulderWidth
+      val: 1450
+    - Name: waist
+      val: 3960
+    - Name: armWidth
+      val: 3100
+    - Name: legsSize
+      val: 3150
+    - Name: legSeparation
+      val: 2400
+    - Name: lowerWeight
+      val: 2580
+    - Name: feetSize
+      val: 3890
+    - Name: height
+      val: 1420
+    - Name: breastSize
+      val: 950
+    - Name: upperWeight
+      val: 2860
+    - Name: handsSize
+      val: 3450
+    - Name: armLength
+      val: 3700
+  Icon: {fileID: 2800000, guid: 20c70d760f2994d49baba1405e9fe103, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: 8ef5a4e6a5aaa054eb69183e0988bc50, type: 2}
+  - {fileID: 11400000, guid: 465b32bdfce07664aa6b96781bfd2a71, type: 2}
+  - {fileID: 11400000, guid: a5f9ceeca399142468bf021d9046e6ef, type: 2}
+  - {fileID: 11400000, guid: 6be341640cfc0e046aca5ad8716eb340, type: 2}
+  - {fileID: 11400000, guid: d38a7776ca7082545a5119dcb5f51454, type: 2}

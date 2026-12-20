@@ -1,0 +1,11 @@
+{
+  "Durumagi": ["Korean Gentleman 1904","M",[["IvoryDurumagi","Chest","White Durumagi"],["WhiteBaji","Legs","Gathered White Baji"],["HorsehairGat","Helmet","Black Gat with Beaded Strings"]],["bb_Male_Military_Hair_Recipe","ClothShoes_Wardrobe"]],
+  "Chima": ["Korean Lady 1904","F",[["JadeHanbok","Chest","Jade Jeogori and Plum Chima"],["NapeKnot","Hair","Centre-Parted Low Knot"],["JadeBinyeo","Helmet","Jade Binyeo Hairpin"]],["ClothShoes_Wardrobe"]],
+  "Stamboul": ["Ottoman Gentleman (Late 19th C.)","M",[["StamboulCoat","Chest","Ink Blue Ottoman Frock Coat"],["BosporusTrousers","Legs","Full-Cut Ottoman Trousers"],["TasselFez","Helmet","Crimson Fez"]],["bb_Male_Military_Hair_Recipe","PeriodInfantryBootsMale_Recipe"]],
+  "Bindalli": ["Ottoman Bindalli (Late 19th C.)","F",[["VelvetBindalli","Chest","Gold Embroidered Velvet Bindalli"],["CoinDiadem","Helmet","Gold Filigree Headdress"]],["NapeKnot","SilkSlippers_Wardrobe"]],
+  "Barong": ["Filipino Gentleman (19th C.)","M",[["PinaBarong","Chest","Embroidered Barong Tagalog"],["ManilaTrousers","Legs","Dark Linen Trousers"],["BambooSalakot","Helmet","Woven Salakot"]],["bb_Male_Military_Hair_Recipe","PeriodInfantryBootsMale_Recipe"]],
+  "Maria": ["Filipina Maria Clara 1899","F",[["PanueloDress","Chest","Panuelo and Striped Saya"],["ManilaComb","Helmet","Tortoiseshell Comb and Jasmine"]],["CloudBun_Wardrobe","SilkSlippers_Wardrobe"]],
+  "Kurta": ["Indian Gentleman c.1900","M",[["CottonKurta","Chest","Ivory Kurta with Woven Stole"],["CottonPajama","Legs","Cotton Pajama Trousers"],["SaffronPagri","Helmet","Saffron Wrapped Turban"]],["bb_Male_Military_Hair_Recipe","ClothShoes_Wardrobe"]],
+  "Sari": ["Indian Sari (19th C.)","F",[["RubySari","Chest","Ruby Sari and Green Choli"],["JasmineCirclet","Helmet","Jasmine Garland and Gold Tikka"]],["NapeKnot","SilkSlippers_Wardrobe"]],
+  "Nurse": ["Meiji Hospital Nurse 1895","F",[["HospitalPinafore","Chest","Hospital Dress and White Pinafore"],["LinenNurseCap","Helmet","Folded Linen Nurse Cap"]],["NapeKnot","PeriodLaceBoots_Wardrobe"]]
+}

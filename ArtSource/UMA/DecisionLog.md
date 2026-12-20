@@ -1,0 +1,43 @@
+# UMA design decisions
+
+Use this log to understand a choice before revisiting it. The links lead to the current implementation and checks. Keep IDs stable. If a decision changes, link the old and new entries and record the evidence that changed the choice. Individual asset revisions belong in the corresponding series record.
+
+## D-001 — A shared illustrated head
+
+The first Shiona experiment (predecessor) coupled a particular face to its hair. Swapping hair, tuning ears and changing expressions exposed the limits of that combination. Anime Female gives the shared illustrated head a race, its own controls and independently wearable hair. Reuse compatible female body garments across races. A photographic likeness can usually stay on Human Female. Before introducing a new race, identify what is incompatible across the proposed family of heads, expressions and wearables. [Check the uncovered head](CharacterDesign.md#compare-at-controlled-angles), then put the hair and collar back.
+
+## D-002 — Separate choices from shape changes
+
+Two portrait sliders made eye artwork look like a pair of independent continuous features. A single `eyeStyle` selection makes each choice explicit. In contrast, the lower cheek and chin change smoothly, so `lowerFaceTaper` is available beyond the Cameo and Sakura presets. Test intermediate shapes, eye selection, random generation and reload independently. [Check the control mapping](CharacterDesign.md#pick-a-control-that-matches-the-feature) before adding a style or migrating presets.
+
+## D-003 — A hand slot is a wearable
+
+A book on `Hands` could occupy a glove slot and follow the character into unrelated poses. C1, C2 and Azure Reader were corrected for this reason. Keep hand clothing available. Use a [pose prop](../../Assets/CharacterAnimations/Playback/CharacterClipSettings.cs) for an object specific to a clip, or equipment for gameplay. Confirm it disappears when switching actions and that changing gloves preserves the intended behavior.
+
+## D-004 — Test a hanging panel away from the T-pose
+
+Straightening Vesper's front in the rest mesh improved the T-pose but made the panel lift farther in idle and lying poses. On Licy, correcting only the center left the sides raised. On split skirts, following both thighs could stretch the front sideways. Use the [panel and outer skirt rig](FitAndMotion.md#hanging-panels-skirts-and-sleeves) for cloth that should hang independently. Decide which sections need separate control at the belt. Compare the neutral pose, idle, both strides, seated and reclining profiles before accepting a new clearance or weight change.
+
+## D-005 — Preserve what an opening reveals
+
+A front view can conceal a missing upper thigh behind a Chapel panel. Recheck from low and oblique angles while changing layers. Inspect the [target triangles and suppressed categories](FitAndMotion.md#coverage-and-layering) independently. Keep skin or lining continuous where the opening moves. Recheck the uncovered character after removal.
+
+## D-006 — Let each shoe define its own coverage
+
+Random footwear combinations exposed sock toes through closed boots. A separate authored mask for every shoe and stocking would multiply assets. Fixed coverage classes would also pressure future shoes to use existing cuts. [Runtime projection](../../Assets/ImportedWardrobe/Runtime/FootwearCoverage.cs) uses the shoe's validated body mask and respects explicit sock coverage. Recheck Brown Laced Cuff Boots with and without stockings and after switching to a lower shoe. A gap at the calf in a pigeon-toed stance calls for [an animation and skinning comparison](../../Assets/CharacterAnimations/README.md#diagnosing-foot-problems).
+
+## D-007 — Fit headwear to the current hair
+
+A race-specific Plumed Velvet Hat could float over a short bob because the original fit allowed room for an updo. Prefer one selectable design with a fit that responds to the active head and hair. Retain distinct designs when the silhouette genuinely changes. [Compare a bob, a chignon and removal](../Wardrobe/Civilians/README.md) on the same character before changing the permanent brim height.
+
+## D-008 — Treat period suitability and distribution separately
+
+The stylized military variants were intended for period play. A new skirt cut alone is no reason to exclude one. Conversely, the Ran Nanjou (predecessor) brief restricted the preset and dedicated items while keeping generic shared items reusable. Check each recipe and dependency against [both criteria](DesignPrinciples.md#two-separate-classification-decisions) and inspect the release exclusions. Preserve specific rights notes alongside the source.
+
+## D-009 — Verify what the Creator offers
+
+A new preset can exist on disk while the user still sees the old grid. Check the actual Creator scene, preset definition, dependencies and visible result. Once the outfit is registered, regenerate its original pairings. Those preferences, allowed combinations and release filtering have different effects. [Follow the integration checks](WardrobePipeline.md#integration-and-release) before editing a random pool to fix a missing preset.
+
+## D-010 — Editor examples and historical builds
+
+Keep the UMA example scenes and tagged UMA wardrobe items available in Edit Mode. The historical player inventory filters both custom and UMA labels. Restore the full UMA lookup tables after each release operation. Reimporting the serialized list alone left the in-memory wardrobe at 922 recipes instead of 973 during the migration check. See the [migration record](../../MIGRATION.md) for selection and verification details.

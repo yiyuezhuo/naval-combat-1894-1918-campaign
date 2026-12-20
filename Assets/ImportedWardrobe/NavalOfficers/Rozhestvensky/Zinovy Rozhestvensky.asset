@@ -1,0 +1,153 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: Zinovy Rozhestvensky
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Human Male 3.0
+    Wardrobe:
+    - RussianNavyUniformMale_Recipe
+    - RussianNavyTrousersMale_Recipe
+    - JapaneseNavyShoesMale_Recipe
+    - bb_Male_Military_Hair_Recipe
+    - RussianNavyCapMale_Recipe
+    - RozhestvenskyFace_Recipe
+    - RozhestvenskyBeard_Recipe
+    - Eyebrows_Bushy_Average
+    Colors:
+    - name: Skin
+      count: 6
+      channels:
+      - chan: 0
+        mCol: 4294967295
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      - chan: 3
+        mCol: 4294967295
+        aCol: 0
+      - chan: 4
+        mCol: 4294967295
+        aCol: 0
+      - chan: 5
+        mCol: 4294967295
+        aCol: 0
+      shaderParms:
+      - Color;#F2E8E8FF;_Base_Color
+      - Color;#FF847600;_SubsurfaceColor
+      - Float;0.5000;_SSSBlend
+      - Float;1.0000;_Skinmask_Amount
+      - Vector;0.10,0.35,0,0;_Smoothness_Remap
+      - Float;0.07;_OilLobeWeight
+    - name: Hair
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4294967295
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      shaderParms:
+      - Color;#423B35FF;_RootColor
+      - Color;#62584FFF;_BaseColor
+      - Color;#998B7BFF;_Tip_Color
+    - name: Eyes
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4284568650
+        aCol: 0
+      - chan: 1
+        mCol: 0
+        aCol: 0
+      shaderParms: []
+    - name: Brows
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4284635215
+        aCol: 0
+      shaderParms:
+      - Color;#423B35FF;_RootColor
+      - Color;#62584FFF;_BaseColor
+      - Color;#998B7BFF;_Tip_Color
+    Dna:
+    - Name: armLength
+      val: 5020
+    - Name: legsSize
+      val: 4460
+    - Name: upperMuscle
+      val: 6550
+    - Name: upperWeight
+      val: 6580
+    - Name: headWidth
+      val: 5300
+    - Name: foreheadSize
+      val: 6100
+    - Name: EyePosition
+      val: 6000
+    - Name: eyeSize
+      val: 4100
+    - Name: eyeSpacing
+      val: 4700
+    - Name: eyeDepth
+      val: 6500
+    - Name: eyeRotation
+      val: 5200
+    - Name: BrowPosition
+      val: 4300
+    - Name: nosePosition
+      val: 3900
+    - Name: noseSize
+      val: 6700
+    - Name: noseWidth
+      val: 5500
+    - Name: nosePronounced
+      val: 6800
+    - Name: noseCurve
+      val: 5700
+    - Name: cheekPosition
+      val: 6100
+    - Name: cheekSize
+      val: 4100
+    - Name: cheekWidth
+      val: 5200
+    - Name: lowCheekPronounced
+      val: 6400
+    - Name: jawsSize
+      val: 6000
+    - Name: chinSize
+      val: 5800
+    - Name: chinPronounced
+      val: 6800
+    - Name: mouthSize
+      val: 5800
+    - Name: lipsSize
+      val: 3200
+  Icon: {fileID: 2800000, guid: a316bd72c1b0b4741b01aa46e6ea1676, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: a3c1c1e42c4a21f4a91eaca61d67cc4c, type: 2}
+  - {fileID: 11400000, guid: c5433a372f20ee74089dd51f7ac8953d, type: 2}
+  - {fileID: 11400000, guid: d97374725b9e1124583c7dd51cad2449, type: 2}
+  - {fileID: 11400000, guid: 0e9919e9aa10fa04e9ad86d565261678, type: 2}
+  - {fileID: 11400000, guid: 0e2e6fbce1d91b341b3581026b2f9a56, type: 2}
+  - {fileID: 11400000, guid: e86d0aa5c1f351346965f09d8257de78, type: 2}
+  - {fileID: 11400000, guid: b1317eb84b4c79d479e4f8025306ad48, type: 2}
+  - {fileID: 11400000, guid: 6e29fcfe1fb38be4286a570da83a48ad, type: 2}

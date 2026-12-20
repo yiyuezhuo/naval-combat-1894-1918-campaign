@@ -1,0 +1,37 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="Shipyard.uss" />
+  <ui:VisualElement name="shipyardRoot" class="yard-root">
+    <ui:VisualElement class="yard-columns">
+      <ui:VisualElement name="previewColumn" class="yard-preview">
+        <ui:Label name="yardTitle" class="yard-title" />
+        <ui:Image name="shipPlan" class="yard-plan" scale-mode="ScaleToFit" />
+        <ui:Image name="shipViewport" class="yard-viewport" scale-mode="StretchToFill" />
+        <ui:VisualElement name="mountTools" class="yard-row yard-toolbar yard-hidden">
+          <ui:Button name="addGrid" />
+          <ui:Button name="addExact" />
+          <ui:Toggle name="symmetric" value="true" />
+          <ui:Button name="stopPlacement" />
+        </ui:VisualElement>
+        <ui:VisualElement class="yard-row yard-toolbar"><ui:Button name="resetView" /><ui:Button name="topView" /></ui:VisualElement>
+        <ui:Label name="viewHint" class="yard-caption" />
+      </ui:VisualElement>
+      <ui:VisualElement name="editorColumn" class="yard-editor ui-panel">
+        <ui:VisualElement class="yard-row yard-toolbar"><ui:Label name="classTitle" class="yard-title yard-grow" /><ui:DropdownField name="yardLanguage" class="yard-language" /></ui:VisualElement>
+        <ui:VisualElement class="yard-row yard-toolbar">
+          <ui:Button name="saveClass" class="primary" /><ui:Button name="saveAs" />
+          <ui:Button name="newClass" /><ui:Button name="openClass" />
+        </ui:VisualElement>
+        <ui:TabView name="parameterTabs" class="yard-tabs" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:Label name="status" class="yard-status" />
+    <ui:VisualElement name="modal" class="yard-modal yard-hidden">
+      <ui:VisualElement class="yard-dialog ui-panel">
+        <ui:Label name="modalTitle" class="yard-title" />
+        <ui:VisualElement name="modalBody" class="yard-modal-body" />
+        <ui:Label name="modalError" class="yard-error" />
+        <ui:VisualElement name="modalActions" class="yard-row yard-dialog-actions" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

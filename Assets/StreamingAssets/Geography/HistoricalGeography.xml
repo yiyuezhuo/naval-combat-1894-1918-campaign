@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Opening snapshots, Gregorian civil dates inclusive. Seats designate a campaign base on this map.
+     An assignment is a full replacement. Named polities without a controlled port are not spawned.
+     Britain includes the dominions. Regional anti-Bolshevik authorities and Visayan revolutionary
+     administrations are grouped for play. Joint commands use an original two-anchor map symbol. -->
+<historicalGeography>
+  <countries>
+    <country id="GB" name="British Empire" flag="GB" color="C44851" seats="Portsmouth|Plymouth" />
+    <country id="ES" name="Kingdom of Spain" flag="ES" color="E9AF37" seats="Cadiz|Ferrol" />
+    <country id="FR" name="French Republic" flag="FR" color="4D79BF" seats="Brest|Toulon" />
+    <country id="RU" name="Russian Empire" flag="RU" color="5F9B69" seats="Kronstadt|Sevastopol|Vladivostok">
+      <change from="1917-03-15" name="Russian Provisional Government" />
+      <change from="1917-09-14" name="Russian Republic" />
+      <change from="1917-11-07" name="Russian Regional Administrations" />
+    </country>
+    <country id="NL" name="Kingdom of the Netherlands" flag="NL" color="D98649" seats="Rotterdam" />
+    <country id="IT" name="Kingdom of Italy" flag="IT" color="4A9763" seats="Naples|Taranto" />
+    <country id="DE" name="German Empire" flag="DE" color="777E85" seats="Kiel|Wilhelmshaven">
+      <change from="1918-11-09" name="German Republic" />
+    </country>
+    <country id="PT" name="Kingdom of Portugal" flag="PT" color="599D91" seats="Lisbon">
+      <change from="1910-10-05" name="Portuguese Republic" flag="PTrep" />
+    </country>
+    <country id="DK" name="Kingdom of Denmark" flag="DK" color="B6465A" seats="Copenhagen" />
+    <country id="SE" name="United Kingdoms of Sweden and Norway" flag="SEunion" color="5D91C4" seats="Stockholm">
+      <change from="1905-06-07" name="Kingdom of Sweden" flag="SE" />
+    </country>
+    <country id="AH" name="Austria-Hungary" flag="AH" color="BAA154" seats="Trieste" />
+    <country id="GR" name="Kingdom of Greece" flag="GR" color="5288B2" seats="Piraeus" />
+    <country id="CN" name="Qing Empire" flag="CN" color="D9AF47" seats="Tientsin (Tianjin)|Shanghai|Foochow (Fuzhou)">
+      <change from="1912-02-12" name="Republic of China" flag="CNrep" />
+    </country>
+    <country id="JP" name="Empire of Japan" flag="JP" color="CE6268" seats="Yokosuka|Kure" />
+    <country id="KR" name="Kingdom of Joseon" flag="KR" color="81A6C1" seats="Chemulpo (Incheon)">
+      <change from="1897-10-12" name="Korean Empire" flag="KRemp" />
+      <change from="1905-11-17" name="Korean Empire" status="Japanese protectorate" />
+    </country>
+    <country id="TR" name="Ottoman Empire" flag="TR" color="B95B56" seats="Constantinople|Smyrna" />
+    <country id="MA" name="Sultanate of Morocco" flag="MA" color="AC514B" seats="Tangier">
+      <change from="1915-11-17" flag="MAstar" />
+    </country>
+    <country id="OM" name="Sultanate of Muscat and Oman" flag="OM" color="9C524D" seats="Muscat" />
+    <country id="US" name="United States" flag="US" color="577BA7" seats="Norfolk|New York">
+      <change from="1896-07-04" flag="US45" />
+      <change from="1908-07-04" flag="US46" />
+      <change from="1912-07-04" flag="US48" />
+    </country>
+    <country id="BR" name="Republic of Brazil" flag="BR" color="68A461" seats="Rio de Janeiro" />
+    <country id="MX" name="United Mexican States" flag="MX" color="69966D" seats="Veracruz|Acapulco">
+      <change from="1916-09-20" flag="MXrev" />
+    </country>
+    <country id="CL" name="Republic of Chile" flag="CL" color="A85A69" seats="Valparaiso" />
+    <country id="CO" name="Republic of Colombia" flag="CO" color="C2A855" seats="Cartagena de Indias" />
+    <country id="AR" name="Argentine Republic" flag="AR" color="8BB5CA" seats="Buenos Aires" />
+    <country id="UY" name="Oriental Republic of Uruguay" flag="UY" color="78A5C7" seats="Montevideo" />
+    <country id="PE" name="Republic of Peru" flag="PE" color="BE615C" seats="Callao" />
+    <country id="EC" name="Republic of Ecuador" flag="EC" color="C9A74F" seats="Guayaquil">
+      <change from="1900-10-31" flag="ECrep" />
+    </country>
+    <country id="VE" name="United States of Venezuela" flag="VE" color="CE9951" seats="La Guaira">
+      <change from="1905-03-28" flag="VEnew" />
+    </country>
+    <country id="HI" name="Provisional Government of Hawaii" flag="HI" color="927AB5" seats="Honolulu">
+      <change from="1894-07-04" name="Republic of Hawaii" />
+    </country>
+    <country id="WS" name="Kingdom of Samoa" flag="WS" color="976C85" seats="Pago Pago" />
+    <country id="CU" name="Republic of Cuba" flag="CU" color="6F94B0" seats="Havana|Santiago de Cuba" />
+    <country id="PA" name="Republic of Panama" flag="PA" color="7094B3" seats="Panama City" />
+    <country id="NO" name="Kingdom of Norway" flag="NO" color="A66977" seats="Bergen" />
+    <country id="FI" name="Finland" flag="FI" color="75A5B7" seats="Helsingfors">
+      <change from="1918-05-29" flag="FIblue" />
+    </country>
+    <country id="IS" name="Kingdom of Iceland" flag="IS" color="6C91BB" seats="Reykjavik" />
+    <country id="CRE" name="Cretan State" flag="CRE" color="588ABD" seats="Heraklion" />
+    <country id="TW" name="Republic of Formosa" flag="TW" color="4788AF" seats="Taipei (Tamsui)|Takao (Kaohsiung)" />
+    <country id="PH" name="Philippine Revolutionary Government" flag="PH" color="7389BE" seats="Iloilo|Cebu">
+      <change from="1899-01-23" name="First Philippine Republic" />
+    </country>
+    <country id="SOV" name="Soviet Russia" flag="RED" color="B04B4E" seats="Kronstadt|Sevastopol">
+      <change from="1918-07-10" flag="SOV" />
+    </country>
+    <country id="WHITE" name="Anti-Bolshevik Russia" flag="RU" color="8DACC4" seats="Vladivostok|Petropavlovsk" />
+    <country id="UA" name="Ukrainian People's Republic" flag="UA" color="7BA9C7" seats="Odessa">
+      <change from="1918-04-29" name="Ukrainian State" />
+      <change from="1918-12-14" name="Ukrainian People's Republic" />
+    </country>
+    <country id="REDFI" name="Red Finland" flag="RED" color="A6545B" seats="Helsingfors" />
+    <country id="TJ" name="Tientsin Provisional Government" flag="JOINT" color="8799A6" seats="Tientsin (Tianjin)" />
+    <country id="ALLIES" name="Allied Occupation Command" flag="JOINT" color="778A9D" seats="Constantinople|Sevastopol" />
+    <country id="REV" name="Chinese Revolutionary Governments" flag="CNrep" color="B98351" seats="Shanghai|Foochow (Fuzhou)">
+      <change from="1912-01-01" name="Republic of China" />
+    </country>
+  </countries>
+  <ports>
+    <assignment from="1894-01-01" controller="GB">Portsmouth|Plymouth|Dover|Queenstown|Liverpool|Scapa Flow</assignment>
+    <assignment from="1894-01-01" controller="GB" overseas="true">Hong Kong|Singapore|Penang|Rangoon|Calcutta|Madras|Trincomalee|Colombo|Bombay|Karachi|Aden|Malta|Gibraltar|Freetown|Lagos|Cape Town|Simon's Town|Durban|Port Louis|Halifax|St John's|Kingston|Bridgetown|Esquimalt|Suva|Auckland|Wellington|Lyttelton|Sydney|Melbourne|Hobart|Brisbane|Fremantle|Albany|Guadalcanal|Moresby|Stanley|Darwin|Tarawa</assignment>
+    <assignment from="1894-01-01" controller="GB" overseas="true" polity="Khedivate of Egypt" administration="British military occupation">Suez|Alexandria|Port Said</assignment>
+    <assignment from="1894-01-01" controller="GB" overseas="true" polity="Sultanate of Zanzibar" administration="British protectorate">Zanzibar</assignment>
+    <assignment from="1894-01-01" controller="GB" overseas="true" polity="Sultanate of Zanzibar" administration="Leased coastal strip under British administration">Mombasa</assignment>
+    <assignment from="1894-01-01" controller="GB" overseas="true" polity="TR" administration="British administration of Cyprus">Limassol</assignment>
+    <assignment from="1894-01-01" controller="JP">Sasebo|Yokosuka|Kure|Maizuru|Nagasaki|Kobe|Hakodate</assignment>
+    <assignment from="1894-01-01" controller="CN">Weihaiwei|Port Arthur (Lushun)|Tientsin (Tianjin)|Kiaochow Bay|Shanghai|Foochow (Fuzhou)|Taipei (Tamsui)|Takao (Kaohsiung)|Amoy|Swatow</assignment>
+    <assignment from="1894-01-01" controller="KR">Chemulpo (Incheon)|Fusan (Busan)</assignment>
+    <assignment from="1894-01-01" controller="RU">Vladivostok|Odessa|Sevastopol|Kronstadt|Petropavlovsk</assignment>
+    <assignment from="1894-01-01" controller="RU" polity="Grand Duchy of Finland" administration="Autonomous grand duchy of the Russian Empire">Helsingfors</assignment>
+    <assignment from="1894-01-01" controller="ES">Barcelona|Cartagena|Cadiz|Ferrol</assignment>
+    <assignment from="1894-01-01" controller="ES" overseas="true">Manila|Cebu|Iloilo|Havana|Santiago de Cuba|San Juan|Truk|Guam|Palau</assignment>
+    <assignment from="1894-01-01" controller="FR">Toulon|Marseille|Brest|Cherbourg</assignment>
+    <assignment from="1894-01-01" controller="FR" overseas="true">Saigon|Haiphong|Algiers|Oran|Dakar|Diego Suarez|Noumea|Papeete</assignment>
+    <assignment from="1894-01-01" controller="FR" overseas="true" polity="Beylik of Tunis" administration="French protectorate">Bizerte</assignment>
+    <assignment from="1894-01-01" controller="NL">Rotterdam</assignment>
+    <assignment from="1894-01-01" controller="NL" overseas="true">Batavia|Surabaya|Macassar|Amboina|Balikpapan</assignment>
+    <assignment from="1894-01-01" controller="OM">Muscat</assignment>
+    <assignment from="1894-01-01" controller="GR">Piraeus</assignment>
+    <assignment from="1894-01-01" controller="TR">Smyrna|Constantinople|Heraklion|Tobruk|Benghazi|Tripoli</assignment>
+    <assignment from="1894-01-01" controller="AH">Trieste</assignment>
+    <assignment from="1894-01-01" controller="IT">Venice|Taranto|Naples|Genoa</assignment>
+    <assignment from="1894-01-01" controller="IT" overseas="true">Massaua</assignment>
+    <assignment from="1894-01-01" controller="PT">Lisbon</assignment>
+    <assignment from="1894-01-01" controller="PT" overseas="true">Luanda|Lourenco Marques</assignment>
+    <assignment from="1894-01-01" controller="SE">Bergen|Stockholm</assignment>
+    <assignment from="1894-01-01" controller="DK">Copenhagen|Reykjavik</assignment>
+    <assignment from="1894-01-01" controller="DE">Kiel|Wilhelmshaven</assignment>
+    <assignment from="1894-01-01" controller="DE" overseas="true">Dar es Salaam|Rabaul</assignment>
+    <assignment from="1894-01-01" controller="MA">Tangier|Casablanca</assignment>
+    <assignment from="1894-01-01" controller="US">Boston|New York|Philadelphia|Norfolk|Charleston|Key West|Pensacola|New Orleans|San Diego|San Francisco|Sitka|Dutch Harbor</assignment>
+    <assignment from="1894-01-01" controller="US" overseas="true">Midway</assignment>
+    <assignment from="1894-01-01" controller="MX">Veracruz|Acapulco|Mazatlan</assignment>
+    <assignment from="1894-01-01" controller="CO">Cartagena de Indias|Panama City</assignment>
+    <assignment from="1894-01-01" controller="VE">La Guaira</assignment>
+    <assignment from="1894-01-01" controller="BR">Para|Recife|Salvador|Rio de Janeiro|Santos</assignment>
+    <assignment from="1894-01-01" controller="UY">Montevideo</assignment>
+    <assignment from="1894-01-01" controller="AR">Buenos Aires</assignment>
+    <assignment from="1894-01-01" controller="CL">Punta Arenas|Valparaiso|Talcahuano</assignment>
+    <assignment from="1894-01-01" controller="PE">Callao</assignment>
+    <assignment from="1894-01-01" controller="EC">Guayaquil</assignment>
+    <assignment from="1894-01-01" controller="HI">Honolulu</assignment>
+    <assignment from="1894-01-01" controller="WS">Pago Pago</assignment>
+    <!-- Handover references and conventions:
+         Port Arthur uses the completion of the Liaodong evacuation (1895-12-27).
+         https://www.jica.go.jp/Resource/jomm/outline/ku57pq00000lx6bt-att/kiyo16.pdf
+         https://www.jacar.go.jp/exhibition/glossary/gaichitonaichi/table/history2.html
+         Heraklion uses the reported British landing, then the arrival of the Greek governor (Gregorian).
+         https://api.parliament.uk/historic-hansard/commons/1897/mar/29/crete
+         https://www.crete-modernhistory.gr/en/timeline/
+         Truk and Palau use the eastern and western Caroline district handovers in 1899.
+         https://www.bundesarchiv.de/themen-entdecken/online-entdecken/geschichtsgalerien/aufruhr-auf-ponape/
+         https://marshall.csu.edu.au/CNMI/CNMIBIB/Administration.html
+         The two Visayan governments share a playable revolutionary faction.
+         https://history.army.mil/Research/Reference-Topics/Army-Campaigns/Brief-Summaries/Philippine-Insurrection/
+         https://history.state.gov/historicaldocuments/frus1906p1/d436
+         https://history.state.gov/historicaldocuments/frus1919Parisv04/d7
+         Russian Civil War dates use regional turnovers where the port changed hands in stages.
+         Joint control in the Black Sea is represented by a single command. Odessa uses the
+         Austrian evacuation reported by November 3 and French entry on December 18.
+         https://history.state.gov/historicaldocuments/frus1918Russiav02/papers
+         https://history.state.gov/historicaldocuments/frus1918Russiav02/d304
+         https://paperspast.natlib.govt.nz/newspapers/HBTRIB19181104.2.27
+         https://www.knigakamchatka.ru/document/petropavlovsk-kamchatskii-istoriya-goroda.html -->
+    <assignment from="1894-11-21" controller="JP" overseas="true" polity="CN" administration="Japanese military occupation">Port Arthur (Lushun)</assignment>
+    <assignment from="1895-02-17" controller="JP" overseas="true" polity="CN" administration="Japanese military occupation">Weihaiwei</assignment>
+    <assignment from="1895-05-25" controller="TW" administration="Local resistance after the cession of Taiwan">Taipei (Tamsui)|Takao (Kaohsiung)</assignment>
+    <assignment from="1895-06-09" controller="JP" overseas="true">Taipei (Tamsui)</assignment>
+    <assignment from="1895-10-15" controller="JP" overseas="true">Takao (Kaohsiung)</assignment>
+    <assignment from="1895-12-27" controller="CN">Port Arthur (Lushun)</assignment>
+    <assignment from="1897-03-26" controller="GB" overseas="true" polity="TR" administration="British sector of the international intervention">Heraklion</assignment>
+    <assignment from="1897-11-14" controller="DE" overseas="true" polity="CN" administration="German military occupation">Kiaochow Bay</assignment>
+    <assignment from="1897-12-14" controller="RU" overseas="true" polity="CN" administration="Russian naval occupation">Port Arthur (Lushun)</assignment>
+    <assignment from="1898-03-06" controller="DE" overseas="true" polity="CN" administration="German leasehold">Kiaochow Bay</assignment>
+    <assignment from="1898-03-27" controller="RU" overseas="true" polity="CN" administration="Russian leasehold">Port Arthur (Lushun)</assignment>
+    <assignment from="1898-05-21" controller="CN">Weihaiwei</assignment>
+    <assignment from="1898-05-24" controller="GB" overseas="true" polity="CN" administration="British administration">Weihaiwei</assignment>
+    <assignment from="1898-06-21" controller="US" overseas="true">Guam</assignment>
+    <assignment from="1898-07-17" controller="US" overseas="true" polity="Cuba" administration="US military occupation">Santiago de Cuba</assignment>
+    <assignment from="1898-08-12" controller="US" overseas="true">Honolulu</assignment>
+    <assignment from="1898-08-13" controller="US" overseas="true" polity="Philippines" administration="US military occupation">Manila</assignment>
+    <assignment from="1898-10-18" controller="US" overseas="true">San Juan</assignment>
+    <assignment from="1898-12-21" controller="CRE" administration="Autonomous Cretan State under Ottoman suzerainty">Heraklion</assignment>
+    <assignment from="1898-12-24" controller="PH">Cebu</assignment>
+    <assignment from="1898-12-25" controller="PH">Iloilo</assignment>
+    <assignment from="1899-01-01" controller="US" overseas="true" polity="Cuba" administration="US military occupation">Havana</assignment>
+    <assignment from="1899-02-11" controller="US" overseas="true" polity="Philippines" administration="US military occupation">Iloilo</assignment>
+    <assignment from="1899-02-26" controller="US" overseas="true" polity="Philippines" administration="US military occupation">Cebu</assignment>
+    <assignment from="1899-04-11" controller="US" overseas="true" administration="Philippine Islands under US administration">Manila|Iloilo|Cebu</assignment>
+    <assignment from="1899-10-12" controller="DE" overseas="true">Truk</assignment>
+    <assignment from="1899-11-04" controller="DE" overseas="true">Palau</assignment>
+    <assignment from="1900-04-17" controller="US" overseas="true">Pago Pago</assignment>
+    <assignment from="1900-07-14" controller="TJ" polity="CN" administration="International military occupation">Tientsin (Tianjin)</assignment>
+    <assignment from="1902-05-20" controller="CU">Havana|Santiago de Cuba</assignment>
+    <assignment from="1902-08-15" controller="CN">Tientsin (Tianjin)</assignment>
+    <assignment from="1903-11-03" controller="PA">Panama City</assignment>
+    <assignment from="1905-01-02" controller="JP" overseas="true" polity="CN" administration="Japanese military occupation">Port Arthur (Lushun)</assignment>
+    <assignment from="1905-06-07" controller="NO">Bergen</assignment>
+    <assignment from="1905-11-17" controller="KR" administration="Japanese protectorate">Chemulpo (Incheon)|Fusan (Busan)</assignment>
+    <assignment from="1905-12-22" controller="JP" overseas="true" polity="CN" administration="Japanese leasehold">Port Arthur (Lushun)</assignment>
+    <assignment from="1906-09-29" controller="US" overseas="true" polity="CU" administration="US provisional government">Havana|Santiago de Cuba</assignment>
+    <assignment from="1907-08-07" controller="FR" overseas="true" polity="MA" administration="French military occupation">Casablanca</assignment>
+    <assignment from="1909-01-28" controller="CU">Havana|Santiago de Cuba</assignment>
+    <assignment from="1910-08-29" controller="JP" overseas="true" administration="Japanese administration of Korea">Chemulpo (Incheon)|Fusan (Busan)</assignment>
+    <assignment from="1911-10-04" controller="IT" overseas="true" polity="TR" administration="Italian military occupation">Tobruk</assignment>
+    <assignment from="1911-10-05" controller="IT" overseas="true" polity="TR" administration="Italian military occupation">Tripoli</assignment>
+    <assignment from="1911-10-20" controller="IT" overseas="true" polity="TR" administration="Italian military occupation">Benghazi</assignment>
+    <assignment from="1911-11-04" controller="REV">Shanghai</assignment>
+    <assignment from="1911-11-09" controller="REV">Foochow (Fuzhou)</assignment>
+    <assignment from="1911-11-10" controller="REV">Swatow</assignment>
+    <assignment from="1911-11-14" controller="REV">Amoy</assignment>
+    <assignment from="1912-02-12" controller="CN">Shanghai|Foochow (Fuzhou)|Swatow|Amoy</assignment>
+    <assignment from="1912-03-30" controller="FR" overseas="true" polity="MA" administration="French protectorate in Morocco">Casablanca</assignment>
+    <assignment from="1912-03-30" controller="MA" administration="Special status reserved under the protectorate treaties">Tangier</assignment>
+    <assignment from="1912-10-18" controller="IT" overseas="true" administration="Italian administration of Libya">Tobruk|Tripoli|Benghazi</assignment>
+    <assignment from="1912-10-25" controller="GR" administration="Under the Greek governor-general">Heraklion</assignment>
+    <assignment from="1913-12-01" controller="GR">Heraklion</assignment>
+    <assignment from="1914-04-21" controller="US" overseas="true" polity="MX" administration="US military occupation">Veracruz</assignment>
+    <assignment from="1914-09-12" controller="GB" overseas="true" polity="German New Guinea" administration="Australian military administration">Rabaul</assignment>
+    <assignment from="1914-10-08" controller="JP" overseas="true" polity="German Micronesia" administration="Japanese naval administration">Palau</assignment>
+    <assignment from="1914-10-12" controller="JP" overseas="true" polity="German Micronesia" administration="Japanese naval administration">Truk</assignment>
+    <assignment from="1914-11-05" controller="GB" overseas="true" administration="Cyprus under British annexation">Limassol</assignment>
+    <assignment from="1914-11-07" controller="JP" overseas="true" polity="CN" administration="Japanese occupation of the German leasehold">Kiaochow Bay</assignment>
+    <assignment from="1914-11-23" controller="MX">Veracruz</assignment>
+    <assignment from="1914-12-18" controller="GB" overseas="true" polity="Sultanate of Egypt" administration="British protectorate">Suez|Alexandria|Port Said</assignment>
+    <assignment from="1916-09-04" controller="GB" overseas="true" polity="German East Africa" administration="British military occupation">Dar es Salaam</assignment>
+    <assignment from="1917-11-07" controller="SOV">Kronstadt</assignment>
+    <assignment from="1917-11-20" controller="UA" administration="Ukrainian People's Republic claimed authority in the city">Odessa</assignment>
+    <assignment from="1917-12-06" controller="FI">Helsingfors</assignment>
+    <assignment from="1917-12-27" controller="SOV">Vladivostok</assignment>
+    <assignment from="1917-12-29" controller="SOV" administration="Sevastopol Soviet and Black Sea Fleet">Sevastopol</assignment>
+    <assignment from="1918-01-28" controller="REDFI" polity="FI" administration="Finnish People's Delegation">Helsingfors</assignment>
+    <assignment from="1918-01-31" controller="SOV" polity="Odessa Soviet Republic" administration="Local Soviet administration">Odessa</assignment>
+    <assignment from="1918-03-01" controller="SOV" administration="Kamchatka regional Soviet">Petropavlovsk</assignment>
+    <assignment from="1918-03-13" controller="AH" overseas="true" polity="UA" administration="Austro-German occupation; Austrian command at Odessa">Odessa</assignment>
+    <assignment from="1918-04-13" controller="FI" administration="German Baltic Sea Division in support of the Finnish Senate">Helsingfors</assignment>
+    <assignment from="1918-05-01" controller="DE" overseas="true" polity="Crimea" administration="German military occupation">Sevastopol</assignment>
+    <assignment from="1918-06-29" controller="WHITE" administration="Czechoslovak Legion and municipal authorities">Vladivostok</assignment>
+    <assignment from="1918-07-06" controller="WHITE" administration="Local administration under Allied military protection">Vladivostok</assignment>
+    <assignment from="1918-07-12" controller="WHITE" administration="Kamchatka Regional Committee">Petropavlovsk</assignment>
+    <assignment from="1918-11-03" controller="IT" administration="Italian military occupation of the former Austro-Hungarian port">Trieste</assignment>
+    <assignment from="1918-11-03" controller="UA" administration="Withdrawal of the Central Powers">Odessa</assignment>
+    <assignment from="1918-11-13" controller="ALLIES" overseas="true" polity="TR" administration="Allied naval occupation; Ottoman government remains in the city">Constantinople</assignment>
+    <assignment from="1918-11-18" controller="WHITE" administration="Anti-Bolshevik Siberian administration">Petropavlovsk</assignment>
+    <assignment from="1918-11-26" controller="ALLIES" overseas="true" polity="Crimean Regional Government" administration="Allied Black Sea squadron">Sevastopol</assignment>
+    <assignment from="1918-12-01" controller="IS" administration="Sovereign kingdom in personal union with Denmark">Reykjavik</assignment>
+    <assignment from="1918-12-18" controller="FR" overseas="true" polity="Ukraine" administration="French-led Allied intervention">Odessa</assignment>
+  </ports>
+</historicalGeography>

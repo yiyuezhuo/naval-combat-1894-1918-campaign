@@ -1,0 +1,4822 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3022e3cc0dfedfb46969c949a86882f3, type: 3}
+  m_Name: WhiteHighPriestSmile
+  m_EditorClassIdentifier: UMA_Core::UMA.MeshModifier
+  splitDiagnostics: 'Split diagnostics:
+
+    - Editor stacks: 1
+
+    - Stacks using Modifier.SlotName: 0
+
+    - Stacks using adjustment.slotName fallback: 0
+
+    - Editor adjustments total: 0
+
+    - Stacks skipped (null/missing adjustments): 0
+
+    - Adjustments null: 0
+
+    - Adjustments missing slotName: 0
+
+    - Adjustments added to runtime: 0
+
+    - Runtime stacks created: 1
+
+'
+  runtimeModifiers:
+  - ModifierName: White High Priest resting smile
+    isTemporary: 0
+    manuallyModified: 1
+    keepAsIs: 1
+    SlotName: KyudoHumanHead
+    DNAName: 
+    Scale: 1
+    adjustments:
+      rid: 6035873580225135782
+  editorModifiers:
+  - ModifierName: White High Priest resting smile
+    isTemporary: 0
+    manuallyModified: 1
+    keepAsIs: 1
+    SlotName: KyudoHumanHead
+    DNAName: 
+    Scale: 1
+    adjustments:
+      rid: 6035873580225135782
+  references:
+    version: 2
+    RefIds:
+    - rid: 6035873580225135782
+      type: {class: VertexDeltaAdjustmentCollection, ns: UMA, asm: UMA_Core}
+      data:
+        vertexAdjustments:
+        - rid: 6035873580225135783
+        - rid: 6035873580225135784
+        - rid: 6035873580225135785
+        - rid: 6035873580225135786
+        - rid: 6035873580225135787
+        - rid: 6035873580225135788
+        - rid: 6035873580225135789
+        - rid: 6035873580225135790
+        - rid: 6035873580225135791
+        - rid: 6035873580225135792
+        - rid: 6035873580225135793
+        - rid: 6035873580225135794
+        - rid: 6035873580225135795
+        - rid: 6035873580225135796
+        - rid: 6035873580225135797
+        - rid: 6035873580225135798
+        - rid: 6035873580225135799
+        - rid: 6035873580225135800
+        - rid: 6035873580225135801
+        - rid: 6035873580225135802
+        - rid: 6035873580225135803
+        - rid: 6035873580225135804
+        - rid: 6035873580225135805
+        - rid: 6035873580225135806
+        - rid: 6035873580225135807
+        - rid: 6035873580225135808
+        - rid: 6035873580225135809
+        - rid: 6035873580225135810
+        - rid: 6035873580225135811
+        - rid: 6035873580225135812
+        - rid: 6035873580225135813
+        - rid: 6035873580225135814
+        - rid: 6035873580225135815
+        - rid: 6035873580225135816
+        - rid: 6035873580225135817
+        - rid: 6035873580225135818
+        - rid: 6035873580225135819
+        - rid: 6035873580225135820
+        - rid: 6035873580225135821
+        - rid: 6035873580225135822
+        - rid: 6035873580225135823
+        - rid: 6035873580225135824
+        - rid: 6035873580225135825
+        - rid: 6035873580225135826
+        - rid: 6035873580225135827
+        - rid: 6035873580225135828
+        - rid: 6035873580225135829
+        - rid: 6035873580225135830
+        - rid: 6035873580225135831
+        - rid: 6035873580225135832
+        - rid: 6035873580225135833
+        - rid: 6035873580225135834
+        - rid: 6035873580225135835
+        - rid: 6035873580225135836
+        - rid: 6035873580225135837
+        - rid: 6035873580225135838
+        - rid: 6035873580225135839
+        - rid: 6035873580225135840
+        - rid: 6035873580225135841
+        - rid: 6035873580225135842
+        - rid: 6035873580225135843
+        - rid: 6035873580225135844
+        - rid: 6035873580225135845
+        - rid: 6035873580225135846
+        - rid: 6035873580225135847
+        - rid: 6035873580225135848
+        - rid: 6035873580225135849
+        - rid: 6035873580225135850
+        - rid: 6035873580225135851
+        - rid: 6035873580225135852
+        - rid: 6035873580225135853
+        - rid: 6035873580225135854
+        - rid: 6035873580225135855
+        - rid: 6035873580225135856
+        - rid: 6035873580225135857
+        - rid: 6035873580225135858
+        - rid: 6035873580225135859
+        - rid: 6035873580225135860
+        - rid: 6035873580225135861
+        - rid: 6035873580225135862
+        - rid: 6035873580225135863
+        - rid: 6035873580225135864
+        - rid: 6035873580225135865
+        - rid: 6035873580225135866
+        - rid: 6035873580225135867
+        - rid: 6035873580225135868
+        - rid: 6035873580225135869
+        - rid: 6035873580225135870
+        - rid: 6035873580225135871
+        - rid: 6035873580225135872
+        - rid: 6035873580225135873
+        - rid: 6035873580225135874
+        - rid: 6035873580225135875
+        - rid: 6035873580225135876
+        - rid: 6035873580225135877
+        - rid: 6035873580225135878
+        - rid: 6035873580225135879
+        - rid: 6035873580225135880
+        - rid: 6035873580225135881
+        - rid: 6035873580225135882
+        - rid: 6035873580225135883
+        - rid: 6035873580225135884
+        - rid: 6035873580225135885
+        - rid: 6035873580225135886
+        - rid: 6035873580225135887
+        - rid: 6035873580225135888
+        - rid: 6035873580225135889
+        - rid: 6035873580225135890
+        - rid: 6035873580225135891
+        - rid: 6035873580225135892
+        - rid: 6035873580225135893
+        - rid: 6035873580225135894
+        - rid: 6035873580225135895
+        - rid: 6035873580225135896
+        - rid: 6035873580225135897
+        - rid: 6035873580225135898
+        - rid: 6035873580225135899
+        - rid: 6035873580225135900
+        - rid: 6035873580225135901
+        - rid: 6035873580225135902
+        - rid: 6035873580225135903
+        - rid: 6035873580225135904
+        - rid: 6035873580225135905
+        - rid: 6035873580225135906
+        - rid: 6035873580225135907
+        - rid: 6035873580225135908
+        - rid: 6035873580225135909
+        - rid: 6035873580225135910
+        - rid: 6035873580225135911
+        - rid: 6035873580225135912
+        - rid: 6035873580225135913
+        - rid: 6035873580225135914
+        - rid: 6035873580225135915
+        - rid: 6035873580225135916
+        - rid: 6035873580225135917
+        - rid: 6035873580225135918
+        - rid: 6035873580225135919
+        - rid: 6035873580225135920
+        - rid: 6035873580225135921
+        - rid: 6035873580225135922
+        - rid: 6035873580225135923
+        - rid: 6035873580225135924
+        - rid: 6035873580225135925
+        - rid: 6035873580225135926
+        - rid: 6035873580225135927
+        - rid: 6035873580225135928
+        - rid: 6035873580225135929
+        - rid: 6035873580225135930
+        - rid: 6035873580225135931
+        - rid: 6035873580225135932
+        - rid: 6035873580225135933
+        - rid: 6035873580225135934
+        - rid: 6035873580225135935
+        - rid: 6035873580225135936
+        - rid: 6035873580225135937
+        - rid: 6035873580225135938
+        - rid: 6035873580225135939
+        - rid: 6035873580225135940
+        - rid: 6035873580225135941
+        - rid: 6035873580225135942
+        - rid: 6035873580225135943
+        - rid: 6035873580225135944
+        - rid: 6035873580225135945
+        - rid: 6035873580225135946
+        - rid: 6035873580225135947
+        - rid: 6035873580225135948
+        - rid: 6035873580225135949
+        - rid: 6035873580225135950
+        - rid: 6035873580225135951
+        - rid: 6035873580225135952
+        - rid: 6035873580225135953
+        - rid: 6035873580225135954
+        - rid: 6035873580225135955
+        - rid: 6035873580225135956
+        - rid: 6035873580225135957
+        - rid: 6035873580225135958
+        - rid: 6035873580225135959
+        - rid: 6035873580225135960
+        - rid: 6035873580225135961
+        - rid: 6035873580225135962
+        - rid: 6035873580225135963
+        - rid: 6035873580225135964
+        - rid: 6035873580225135965
+        - rid: 6035873580225135966
+        - rid: 6035873580225135967
+        - rid: 6035873580225135968
+        - rid: 6035873580225135969
+        - rid: 6035873580225135970
+        - rid: 6035873580225135971
+        - rid: 6035873580225135972
+        - rid: 6035873580225135973
+        - rid: 6035873580225135974
+        - rid: 6035873580225135975
+        - rid: 6035873580225135976
+        - rid: 6035873580225135977
+        - rid: 6035873580225135978
+        - rid: 6035873580225135979
+        - rid: 6035873580225135980
+        - rid: 6035873580225135981
+        - rid: 6035873580225135982
+        - rid: 6035873580225135983
+        - rid: 6035873580225135984
+        - rid: 6035873580225135985
+        - rid: 6035873580225135986
+        - rid: 6035873580225135987
+        - rid: 6035873580225135988
+        - rid: 6035873580225135989
+        - rid: 6035873580225135990
+        - rid: 6035873580225135991
+        - rid: 6035873580225135992
+        - rid: 6035873580225135993
+        - rid: 6035873580225135994
+        - rid: 6035873580225135995
+        - rid: 6035873580225135996
+        - rid: 6035873580225135997
+        - rid: 6035873580225135998
+        - rid: 6035873580225135999
+        - rid: 6035873580225136000
+        - rid: 6035873580225136001
+        - rid: 6035873580225136002
+        - rid: 6035873580225136003
+        - rid: 6035873580225136004
+        - rid: 6035873580225136005
+        - rid: 6035873580225136006
+        - rid: 6035873580225136007
+        - rid: 6035873580225136008
+        - rid: 6035873580225136009
+        - rid: 6035873580225136010
+        - rid: 6035873580225136011
+        - rid: 6035873580225136012
+        - rid: 6035873580225136013
+        - rid: 6035873580225136014
+        - rid: 6035873580225136015
+        - rid: 6035873580225136016
+        - rid: 6035873580225136017
+        - rid: 6035873580225136018
+        - rid: 6035873580225136019
+        - rid: 6035873580225136020
+        - rid: 6035873580225136021
+        - rid: 6035873580225136022
+        - rid: 6035873580225136023
+        - rid: 6035873580225136024
+        - rid: 6035873580225136025
+        - rid: 6035873580225136026
+        - rid: 6035873580225136027
+        - rid: 6035873580225136028
+        - rid: 6035873580225136029
+        - rid: 6035873580225136030
+        - rid: 6035873580225136031
+        - rid: 6035873580225136032
+        - rid: 6035873580225136033
+        - rid: 6035873580225136034
+        - rid: 6035873580225136035
+        - rid: 6035873580225136036
+        - rid: 6035873580225136037
+        - rid: 6035873580225136038
+        - rid: 6035873580225136039
+        - rid: 6035873580225136040
+        - rid: 6035873580225136041
+        - rid: 6035873580225136042
+        - rid: 6035873580225136043
+        - rid: 6035873580225136044
+        - rid: 6035873580225136045
+        - rid: 6035873580225136046
+        - rid: 6035873580225136047
+        - rid: 6035873580225136048
+        - rid: 6035873580225136049
+        - rid: 6035873580225136050
+        - rid: 6035873580225136051
+        - rid: 6035873580225136052
+        - rid: 6035873580225136053
+        - rid: 6035873580225136054
+        - rid: 6035873580225136055
+        - rid: 6035873580225136056
+        - rid: 6035873580225136057
+        - rid: 6035873580225136058
+        - rid: 6035873580225136059
+        - rid: 6035873580225136060
+        - rid: 6035873580225136061
+        - rid: 6035873580225136062
+        - rid: 6035873580225136063
+        - rid: 6035873580225136064
+        - rid: 6035873580225136065
+        - rid: 6035873580225136066
+        - rid: 6035873580225136067
+        - rid: 6035873580225136068
+        - rid: 6035873580225136069
+        - rid: 6035873580225136070
+        - rid: 6035873580225136071
+        - rid: 6035873580225136072
+        - rid: 6035873580225136073
+        - rid: 6035873580225136074
+        - rid: 6035873580225136075
+        - rid: 6035873580225136076
+        - rid: 6035873580225136077
+        - rid: 6035873580225136078
+        - rid: 6035873580225136079
+        - rid: 6035873580225136080
+        - rid: 6035873580225136081
+        - rid: 6035873580225136082
+        - rid: 6035873580225136083
+        - rid: 6035873580225136084
+        - rid: 6035873580225136085
+        - rid: 6035873580225136086
+        - rid: 6035873580225136087
+        - rid: 6035873580225136088
+        - rid: 6035873580225136089
+        - rid: 6035873580225136090
+        - rid: 6035873580225136091
+        - rid: 6035873580225136092
+        - rid: 6035873580225136093
+        - rid: 6035873580225136094
+        - rid: 6035873580225136095
+        - rid: 6035873580225136096
+        - rid: 6035873580225136097
+        - rid: 6035873580225136098
+        - rid: 6035873580225136099
+        - rid: 6035873580225136100
+        - rid: 6035873580225136101
+        - rid: 6035873580225136102
+        - rid: 6035873580225136103
+        - rid: 6035873580225136104
+        - rid: 6035873580225136105
+        - rid: 6035873580225136106
+        - rid: 6035873580225136107
+        - rid: 6035873580225136108
+        - rid: 6035873580225136109
+        - rid: 6035873580225136110
+        - rid: 6035873580225136111
+        - rid: 6035873580225136112
+        - rid: 6035873580225136113
+        - rid: 6035873580225136114
+        - rid: 6035873580225136115
+        - rid: 6035873580225136116
+        - rid: 6035873580225136117
+        - rid: 6035873580225136118
+        - rid: 6035873580225136119
+        - rid: 6035873580225136120
+        - rid: 6035873580225136121
+        - rid: 6035873580225136122
+        - rid: 6035873580225136123
+        - rid: 6035873580225136124
+        - rid: 6035873580225136125
+        - rid: 6035873580225136126
+        - rid: 6035873580225136127
+        - rid: 6035873580225136128
+        - rid: 6035873580225136129
+        - rid: 6035873580225136130
+        - rid: 6035873580225136131
+        - rid: 6035873580225136132
+        - rid: 6035873580225136133
+        - rid: 6035873580225136134
+        - rid: 6035873580225136135
+        - rid: 6035873580225136136
+        - rid: 6035873580225136137
+        - rid: 6035873580225136138
+        - rid: 6035873580225136139
+        - rid: 6035873580225136140
+        - rid: 6035873580225136141
+        - rid: 6035873580225136142
+        - rid: 6035873580225136143
+        - rid: 6035873580225136144
+        - rid: 6035873580225136145
+        - rid: 6035873580225136146
+        - rid: 6035873580225136147
+        - rid: 6035873580225136148
+        - rid: 6035873580225136149
+        - rid: 6035873580225136150
+        - rid: 6035873580225136151
+        - rid: 6035873580225136152
+        - rid: 6035873580225136153
+        - rid: 6035873580225136154
+        - rid: 6035873580225136155
+        - rid: 6035873580225136156
+        - rid: 6035873580225136157
+        - rid: 6035873580225136158
+        - rid: 6035873580225136159
+        - rid: 6035873580225136160
+        - rid: 6035873580225136161
+        - rid: 6035873580225136162
+        - rid: 6035873580225136163
+        - rid: 6035873580225136164
+        - rid: 6035873580225136165
+        - rid: 6035873580225136166
+        - rid: 6035873580225136167
+        - rid: 6035873580225136168
+        - rid: 6035873580225136169
+        - rid: 6035873580225136170
+        - rid: 6035873580225136171
+        - rid: 6035873580225136172
+        - rid: 6035873580225136173
+        - rid: 6035873580225136174
+        - rid: 6035873580225136175
+        - rid: 6035873580225136176
+        - rid: 6035873580225136177
+        - rid: 6035873580225136178
+        - rid: 6035873580225136179
+        - rid: 6035873580225136180
+        - rid: 6035873580225136181
+        - rid: 6035873580225136182
+        - rid: 6035873580225136183
+        - rid: 6035873580225136184
+        - rid: 6035873580225136185
+        - rid: 6035873580225136186
+        - rid: 6035873580225136187
+        - rid: 6035873580225136188
+        - rid: 6035873580225136189
+        - rid: 6035873580225136190
+        - rid: 6035873580225136191
+        - rid: 6035873580225136192
+        - rid: 6035873580225136193
+        - rid: 6035873580225136194
+        - rid: 6035873580225136195
+        - rid: 6035873580225136196
+        - rid: 6035873580225136197
+        - rid: 6035873580225136198
+        - rid: 6035873580225136199
+        - rid: 6035873580225136200
+        - rid: 6035873580225136201
+        - rid: 6035873580225136202
+        - rid: 6035873580225136203
+        - rid: 6035873580225136204
+        - rid: 6035873580225136205
+        - rid: 6035873580225136206
+        - rid: 6035873580225136207
+        - rid: 6035873580225136208
+        - rid: 6035873580225136209
+        - rid: 6035873580225136210
+        - rid: 6035873580225136211
+        - rid: 6035873580225136212
+        - rid: 6035873580225136213
+        - rid: 6035873580225136214
+        - rid: 6035873580225136215
+        - rid: 6035873580225136216
+        - rid: 6035873580225136217
+        - rid: 6035873580225136218
+        - rid: 6035873580225136219
+        - rid: 6035873580225136220
+        - rid: 6035873580225136221
+        - rid: 6035873580225136222
+        - rid: 6035873580225136223
+        - rid: 6035873580225136224
+        - rid: 6035873580225136225
+        - rid: 6035873580225136226
+        - rid: 6035873580225136227
+        - rid: 6035873580225136228
+        - rid: 6035873580225136229
+        - rid: 6035873580225136230
+        - rid: 6035873580225136231
+        - rid: 6035873580225136232
+        - rid: 6035873580225136233
+        - rid: 6035873580225136234
+        - rid: 6035873580225136235
+        - rid: 6035873580225136236
+        - rid: 6035873580225136237
+        - rid: 6035873580225136238
+        - rid: 6035873580225136239
+        - rid: 6035873580225136240
+        - rid: 6035873580225136241
+        - rid: 6035873580225136242
+        - rid: 6035873580225136243
+        - rid: 6035873580225136244
+        - rid: 6035873580225136245
+        - rid: 6035873580225136246
+        - rid: 6035873580225136247
+        - rid: 6035873580225136248
+        - rid: 6035873580225136249
+        - rid: 6035873580225136250
+        - rid: 6035873580225136251
+        - rid: 6035873580225136252
+        - rid: 6035873580225136253
+        - rid: 6035873580225136254
+        - rid: 6035873580225136255
+        - rid: 6035873580225136256
+        - rid: 6035873580225136257
+        - rid: 6035873580225136258
+    - rid: 6035873580225135783
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 32
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0000025055565, y: 0, z: 0.000005011113}
+    - rid: 6035873580225135784
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 33
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000008324167, y: 0, z: 0.000016648333}
+    - rid: 6035873580225135785
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 34
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0000019018777, y: 0, z: 0.0000038037554}
+    - rid: 6035873580225135786
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 35
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0000040301475, y: 0, z: 0.000008060295}
+    - rid: 6035873580225135787
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 36
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000035440484, y: 0, z: 0.00007088097}
+    - rid: 6035873580225135788
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 37
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00017936186, y: 0, z: 0.00035872372}
+    - rid: 6035873580225135789
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 38
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000057338646, y: 0, z: 0.00011467729}
+    - rid: 6035873580225135790
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 39
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00021050188, y: 0, z: 0.00042100376}
+    - rid: 6035873580225135791
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 42
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00052105304, y: 0, z: 0.0010421061}
+    - rid: 6035873580225135792
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 43
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00051643804, y: 0, z: 0.0010328761}
+    - rid: 6035873580225135793
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 44
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00087189995, y: 0, z: 0.0017437999}
+    - rid: 6035873580225135794
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 45
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00044808575, y: 0, z: 0.0008961715}
+    - rid: 6035873580225135795
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 46
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00083443813, y: 0, z: 0.0016688763}
+    - rid: 6035873580225135796
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 47
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00019137019, y: 0, z: 0.00038274037}
+    - rid: 6035873580225135797
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 48
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00021050188, y: 0, z: 0.00042100376}
+    - rid: 6035873580225135798
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 49
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00074867124, y: 0, z: 0.0014698331}
+    - rid: 6035873580225135799
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 50
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0011168156, y: 0, z: 0.0022041774}
+    - rid: 6035873580225135800
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 51
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00087189995, y: 0, z: 0.0017437999}
+    - rid: 6035873580225135801
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 52
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0013268089, y: 0, z: 0.0026298575}
+    - rid: 6035873580225135802
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 53
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0008423136, y: 0, z: 0.0016045872}
+    - rid: 6035873580225135803
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 54
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00040389012, y: 0, z: 0.00080778025}
+    - rid: 6035873580225135804
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 55
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00011935449, y: 0, z: 0.00023870898}
+    - rid: 6035873580225135805
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 56
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000035440484, y: 0, z: 0.00007088097}
+    - rid: 6035873580225135806
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 57
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000008324167, y: 0, z: 0.000016648333}
+    - rid: 6035873580225135807
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 58
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00030365304, y: 0, z: 0.0004624585}
+    - rid: 6035873580225135808
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 59
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00007661012, y: 0, z: -0.000030314091}
+    - rid: 6035873580225135809
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 60
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000027632917, y: 0, z: 0.000049560233}
+    - rid: 6035873580225135810
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 61
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000007786143, y: 0, z: 0.0000058004307}
+    - rid: 6035873580225135811
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 62
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0000025055565, y: 0, z: 0.000005011113}
+    - rid: 6035873580225135812
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 63
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00060341746, y: 0, z: 0.0007215749}
+    - rid: 6035873580225135813
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 64
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.001365562, y: 0, z: 0.0025284847}
+    - rid: 6035873580225135814
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 65
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0015831097, y: 0, z: 0.0028565342}
+    - rid: 6035873580225135815
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 66
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0000023211048, y: 0, z: -0.000010827243}
+    - rid: 6035873580225135816
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 68
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00000066517384, y: 0, z: -0.00001580627}
+    - rid: 6035873580225135817
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 70
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000005660838, y: 0, z: -0.00013320243}
+    - rid: 6035873580225135818
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 71
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00000066517384, y: 0, z: -0.00001580627}
+    - rid: 6035873580225135819
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 72
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0000015763753, y: 0, z: -0.00014839464}
+    - rid: 6035873580225135820
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 73
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000029330924, y: 0, z: -0.0005042879}
+    - rid: 6035873580225135821
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 74
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000010369457, y: 0, z: -0.00045648738}
+    - rid: 6035873580225135822
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 75
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00001898118, y: 0, z: -0.0001002313}
+    - rid: 6035873580225135823
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 76
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0000367394, y: 0, z: -0.000446772}
+    - rid: 6035873580225135824
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 77
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000016096143, y: 0, z: -0.00085140124}
+    - rid: 6035873580225135825
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 78
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000029330924, y: 0, z: -0.0005042879}
+    - rid: 6035873580225135826
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 79
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000048649154, y: 0, z: -0.0010311514}
+    - rid: 6035873580225135827
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 80
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000061547544, y: 0, z: -0.0013010153}
+    - rid: 6035873580225135828
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 81
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000023016368, y: 0, z: -0.0011220246}
+    - rid: 6035873580225135829
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 82
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00014961806, y: 0, z: -0.00033279776}
+    - rid: 6035873580225135830
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 83
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0009734205, y: 0, z: 0.00088447786}
+    - rid: 6035873580225135831
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 84
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00019527912, y: 0, z: -0.00067908096}
+    - rid: 6035873580225135832
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 85
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000048605107, y: 0, z: -0.00076451316}
+    - rid: 6035873580225135833
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 86
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000063616186, y: 0, z: -0.0009811583}
+    - rid: 6035873580225135834
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 87
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00022057231, y: 0, z: -0.0007835603}
+    - rid: 6035873580225135835
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 88
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0011024007, y: 0, z: 0.0010556307}
+    - rid: 6035873580225135836
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 89
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0016647922, y: 0, z: 0.003005413}
+    - rid: 6035873580225135837
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 90
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0015615765, y: 0, z: 0.003123153}
+    - rid: 6035873580225135838
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 91
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0015022304, y: 0, z: 0.0030044608}
+    - rid: 6035873580225135839
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 92
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0010521982, y: 0, z: 0.0021043965}
+    - rid: 6035873580225135840
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 93
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0013055091, y: 0, z: 0.0026110183}
+    - rid: 6035873580225135841
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 94
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0015615765, y: 0, z: 0.003123153}
+    - rid: 6035873580225135842
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 95
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0014678848, y: 0, z: 0.0029645993}
+    - rid: 6035873580225135843
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 96
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0014900713, y: 0, z: 0.0030521369}
+    - rid: 6035873580225135844
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 97
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0013378897, y: 0, z: 0.002734821}
+    - rid: 6035873580225135845
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 98
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00072229863, y: 0, z: 0.0014445973}
+    - rid: 6035873580225135846
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 99
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0010547943, y: 0, z: 0.0021403795}
+    - rid: 6035873580225135847
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 100
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0012948456, y: 0, z: 0.0028253177}
+    - rid: 6035873580225135848
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 101
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0014900713, y: 0, z: 0.0030521369}
+    - rid: 6035873580225135849
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 102
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0010130955, y: 0, z: 0.002116136}
+    - rid: 6035873580225135850
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 103
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0007254345, y: 0, z: 0.001450869}
+    - rid: 6035873580225135851
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 104
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00052926043, y: 0, z: 0.0012472485}
+    - rid: 6035873580225135852
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 105
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00037255208, y: 0, z: 0.00074510416}
+    - rid: 6035873580225135853
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 106
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00038888145, y: 0, z: 0.0007777629}
+    - rid: 6035873580225135854
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 107
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00012277869, y: 0, z: 0.00024555737}
+    - rid: 6035873580225135855
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 108
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000095203715, y: 0, z: 0.00019040743}
+    - rid: 6035873580225135856
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 109
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000006731071, y: 0, z: 0.000013462142}
+    - rid: 6035873580225135857
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 110
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00015630579, y: 0, z: 0.00031261158}
+    - rid: 6035873580225135858
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 111
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000012850862, y: 0, z: 0.000025701724}
+    - rid: 6035873580225135859
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 113
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00001692343, y: 0, z: 0.00003384686}
+    - rid: 6035873580225135860
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 114
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000024336734, y: 0, z: 0.000048673468}
+    - rid: 6035873580225135861
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 116
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00009158815, y: 0, z: 0.0001831763}
+    - rid: 6035873580225135862
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 117
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000012545189, y: 0, z: 0.000025090378}
+    - rid: 6035873580225135863
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 118
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000011535434, y: 0, z: 0.000023070868}
+    - rid: 6035873580225135864
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 121
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00002530129, y: 0, z: 0.00005060258}
+    - rid: 6035873580225135865
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 122
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0000018210222, y: 0, z: 0.0000036420445}
+    - rid: 6035873580225135866
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 123
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000020562682, y: 0, z: 0.000041125364}
+    - rid: 6035873580225135867
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 124
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000057338646, y: 0, z: 0.00011467729}
+    - rid: 6035873580225135868
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 125
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0000040301475, y: 0, z: 0.000008060295}
+    - rid: 6035873580225135869
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 126
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0000039277534, y: 0, z: 0.000007855507}
+    - rid: 6035873580225135870
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 139
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0000015902366, y: 0, z: 0.0000031804732}
+    - rid: 6035873580225135871
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 154
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0000040301475, y: 0, z: 0.000008060295}
+    - rid: 6035873580225135872
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 178
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000007954558, y: 0, z: 0.000015909116}
+    - rid: 6035873580225135873
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 179
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000004430257, y: 0, z: 0.000008860514}
+    - rid: 6035873580225135874
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 389
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0000019018777, y: 0, z: 0.0000038037554}
+    - rid: 6035873580225135875
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 514
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00000066517384, y: 0, z: -0.00001580627}
+    - rid: 6035873580225135876
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 516
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000023200944, y: 0, z: -0.000010660712}
+    - rid: 6035873580225135877
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 517
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000007771017, y: 0, z: 0.0000058781575}
+    - rid: 6035873580225135878
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 518
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000024260228, y: 0, z: 0.0000048520455}
+    - rid: 6035873580225135879
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 519
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000056089134, y: 0, z: -0.00013286012}
+    - rid: 6035873580225135880
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 520
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00000066517384, y: 0, z: -0.00001580627}
+    - rid: 6035873580225135881
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 521
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0000015763753, y: 0, z: -0.00014839464}
+    - rid: 6035873580225135882
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 522
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000010420214, y: 0, z: -0.00045412924}
+    - rid: 6035873580225135883
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 523
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000029330924, y: 0, z: -0.0005042879}
+    - rid: 6035873580225135884
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 524
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000027448748, y: 0, z: 0.000049244685}
+    - rid: 6035873580225135885
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 525
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00007633738, y: 0, z: -0.000030079915}
+    - rid: 6035873580225135886
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 526
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000008144923, y: 0, z: 0.000016289847}
+    - rid: 6035873580225135887
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 527
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00001884556, y: 0, z: -0.00009941576}
+    - rid: 6035873580225135888
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 528
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000036570204, y: 0, z: -0.00044485225}
+    - rid: 6035873580225135889
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 529
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000016078615, y: 0, z: -0.0008497614}
+    - rid: 6035873580225135890
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 530
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000029330924, y: 0, z: -0.0005042879}
+    - rid: 6035873580225135891
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 531
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000048649154, y: 0, z: -0.0010311514}
+    - rid: 6035873580225135892
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 532
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000061547544, y: 0, z: -0.0013010153}
+    - rid: 6035873580225135893
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 533
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000022996488, y: 0, z: -0.0011204145}
+    - rid: 6035873580225135894
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 534
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000119345976, y: 0, z: 0.00023869195}
+    - rid: 6035873580225135895
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 535
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000035131467, y: 0, z: 0.00007026293}
+    - rid: 6035873580225135896
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 536
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00017898243, y: 0, z: 0.00035796486}
+    - rid: 6035873580225135897
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 537
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000635001, y: 0, z: -0.0009747911}
+    - rid: 6035873580225135898
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 538
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000048006223, y: 0, z: -0.0007633045}
+    - rid: 6035873580225135899
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 539
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00022075103, y: 0, z: -0.00078687334}
+    - rid: 6035873580225135900
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 540
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00019305052, y: 0, z: -0.0006803946}
+    - rid: 6035873580225135901
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 541
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0011082786, y: 0, z: 0.0010672149}
+    - rid: 6035873580225135902
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 542
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00015059533, y: 0, z: -0.00033153273}
+    - rid: 6035873580225135903
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 543
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0006043129, y: 0, z: 0.00072272745}
+    - rid: 6035873580225135904
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 544
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00030368936, y: 0, z: 0.00046251592}
+    - rid: 6035873580225135905
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 545
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00097105297, y: 0, z: 0.00088097254}
+    - rid: 6035873580225135906
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 546
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.001582958, y: 0, z: 0.002856201}
+    - rid: 6035873580225135907
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 547
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0016639809, y: 0, z: 0.0030038522}
+    - rid: 6035873580225135908
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 548
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0016095375, y: 0, z: 0.003219075}
+    - rid: 6035873580225135909
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 549
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0015471377, y: 0, z: 0.0030942755}
+    - rid: 6035873580225135910
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 550
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0013243936, y: 0, z: 0.002625075}
+    - rid: 6035873580225135911
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 551
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00040388442, y: 0, z: 0.00080776884}
+    - rid: 6035873580225135912
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 552
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0008423498, y: 0, z: 0.0016046633}
+    - rid: 6035873580225135913
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 553
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0013655173, y: 0, z: 0.0025284172}
+    - rid: 6035873580225135914
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 554
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0007486698, y: 0, z: 0.0014698303}
+    - rid: 6035873580225135915
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 555
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0011167807, y: 0, z: 0.0022041094}
+    - rid: 6035873580225135916
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 556
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0005210538, y: 0, z: 0.0010421076}
+    - rid: 6035873580225135917
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 557
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0008717744, y: 0, z: 0.0017435488}
+    - rid: 6035873580225135918
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 558
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0010518546, y: 0, z: 0.0021037092}
+    - rid: 6035873580225135919
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 559
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00083318964, y: 0, z: 0.0016663793}
+    - rid: 6035873580225135920
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 560
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0013378483, y: 0, z: 0.0026756965}
+    - rid: 6035873580225135921
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 561
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0016095375, y: 0, z: 0.003219075}
+    - rid: 6035873580225135922
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 562
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0002104787, y: 0, z: 0.0004209574}
+    - rid: 6035873580225135923
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 563
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000564676, y: 0, z: 0.0001129352}
+    - rid: 6035873580225135924
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 564
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00051639316, y: 0, z: 0.0010327863}
+    - rid: 6035873580225135925
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 565
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000003881231, y: 0, z: 0.000007762462}
+    - rid: 6035873580225135926
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 566
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000035131467, y: 0, z: 0.00007026293}
+    - rid: 6035873580225135927
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 567
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000018782267, y: 0, z: 0.0000037564535}
+    - rid: 6035873580225135928
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 569
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000024260228, y: 0, z: 0.0000048520455}
+    - rid: 6035873580225135929
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 572
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00044739782, y: 0, z: 0.00089479564}
+    - rid: 6035873580225135930
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 573
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00019098411, y: 0, z: 0.00038196822}
+    - rid: 6035873580225135931
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 574
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0002104787, y: 0, z: 0.0004209574}
+    - rid: 6035873580225135932
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 690
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000003881231, y: 0, z: 0.000007762462}
+    - rid: 6035873580225135933
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 696
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000018782267, y: 0, z: 0.0000037564535}
+    - rid: 6035873580225135934
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 720
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00000173437, y: 0, z: 0.00000346874}
+    - rid: 6035873580225135935
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 725
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000003881231, y: 0, z: 0.000007762462}
+    - rid: 6035873580225135936
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 726
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000037712114, y: 0, z: 0.0000075424227}
+    - rid: 6035873580225135937
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 727
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000020163936, y: 0, z: 0.000040327872}
+    - rid: 6035873580225135938
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 728
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000564676, y: 0, z: 0.0001129352}
+    - rid: 6035873580225135939
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 733
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000024723884, y: 0, z: 0.000049447768}
+    - rid: 6035873580225135940
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 734
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000012539915, y: 0, z: 0.00002507983}
+    - rid: 6035873580225135941
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 741
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000090519796, y: 0, z: 0.00018103959}
+    - rid: 6035873580225135942
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 742
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000011492565, y: 0, z: 0.00002298513}
+    - rid: 6035873580225135943
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 746
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00000158953, y: 0, z: 0.00000317906}
+    - rid: 6035873580225135944
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1074
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000016936661, y: 0, z: 0.000033873323}
+    - rid: 6035873580225135945
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1104
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00000674636, y: 0, z: 0.00001349272}
+    - rid: 6035873580225135946
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1111
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000137439365, y: 0, z: 0.000027487873}
+    - rid: 6035873580225135947
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1112
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000122034675, y: 0, z: 0.00024406935}
+    - rid: 6035873580225135948
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1113
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000007944221, y: 0, z: 0.000015888441}
+    - rid: 6035873580225135949
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1114
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00009520201, y: 0, z: 0.00019040403}
+    - rid: 6035873580225135950
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1115
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000044269477, y: 0, z: 0.000008853895}
+    - rid: 6035873580225135951
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1149
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000027496144, y: 0, z: 0.000005499229}
+    - rid: 6035873580225135952
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1150
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000014205107, y: 0, z: 0.0000028410213}
+    - rid: 6035873580225135953
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1161
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0000014188014, y: 0, z: 0.0000028376028}
+    - rid: 6035873580225135954
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1177
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0000027497388, y: 0, z: 0.0000054994775}
+    - rid: 6035873580225135955
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1217
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0015512906, y: 0, z: 0.0031407366}
+    - rid: 6035873580225135956
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1218
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0014678848, y: 0, z: 0.0029645993}
+    - rid: 6035873580225135957
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1219
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0015615765, y: 0, z: 0.003123153}
+    - rid: 6035873580225135958
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1220
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.001609579, y: 0, z: 0.003219158}
+    - rid: 6035873580225135959
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1221
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0016647922, y: 0, z: 0.003005413}
+    - rid: 6035873580225135960
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1222
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0017234782, y: 0, z: 0.0031082537}
+    - rid: 6035873580225135961
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1223
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0011024007, y: 0, z: 0.0010556307}
+    - rid: 6035873580225135962
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1224
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.001144497, y: 0, z: 0.0010199699}
+    - rid: 6035873580225135963
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1225
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00022057231, y: 0, z: -0.0007835603}
+    - rid: 6035873580225135964
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1226
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0011765048, y: 0, z: 0.0009936271}
+    - rid: 6035873580225135965
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1227
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0017368114, y: 0, z: 0.0031306162}
+    - rid: 6035873580225135966
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1228
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0017232505, y: 0, z: 0.0030903288}
+    - rid: 6035873580225135967
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1229
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.001609579, y: 0, z: 0.003219158}
+    - rid: 6035873580225135968
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1230
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0016351475, y: 0, z: 0.003270295}
+    - rid: 6035873580225135969
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1231
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0015512906, y: 0, z: 0.0031407366}
+    - rid: 6035873580225135970
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1232
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0015979583, y: 0, z: 0.0032588553}
+    - rid: 6035873580225135971
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1233
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0016424031, y: 0, z: 0.0033230416}
+    - rid: 6035873580225135972
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1234
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0016500036, y: 0, z: 0.0033000072}
+    - rid: 6035873580225135973
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1235
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0016080339, y: 0, z: 0.003244978}
+    - rid: 6035873580225135974
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1236
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0016424031, y: 0, z: 0.0033230416}
+    - rid: 6035873580225135975
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1237
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0016500036, y: 0, z: 0.0033000072}
+    - rid: 6035873580225135976
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1238
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0016344568, y: 0, z: 0.0032689136}
+    - rid: 6035873580225135977
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1239
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.001615208, y: 0, z: 0.003312061}
+    - rid: 6035873580225135978
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1240
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0003320588, y: 0, z: -0.001141461}
+    - rid: 6035873580225135979
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1241
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00027138836, y: 0, z: -0.001030418}
+    - rid: 6035873580225135980
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1242
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00009342831, y: 0, z: -0.0013737419}
+    - rid: 6035873580225135981
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1243
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000063616186, y: 0, z: -0.0009811583}
+    - rid: 6035873580225135982
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1244
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000034661723, y: 0, z: -0.00164038}
+    - rid: 6035873580225135983
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1245
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000061547544, y: 0, z: -0.0013010153}
+    - rid: 6035873580225135984
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1246
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00013044638, y: 0, z: -0.0018229753}
+    - rid: 6035873580225135985
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1247
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00043210795, y: 0, z: -0.0012659678}
+    - rid: 6035873580225135986
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1248
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00016279383, y: 0, z: -0.0021914167}
+    - rid: 6035873580225135987
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1249
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0011679482, y: 0, z: 0.0008408609}
+    - rid: 6035873580225135988
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1250
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0011631596, y: 0, z: 0.00073837483}
+    - rid: 6035873580225135989
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1251
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0016736977, y: 0, z: 0.0029743644}
+    - rid: 6035873580225135990
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1252
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0015866917, y: 0, z: 0.0027752086}
+    - rid: 6035873580225135991
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1253
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0015669507, y: 0, z: 0.0031339014}
+    - rid: 6035873580225135992
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1254
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0014365069, y: 0, z: 0.0024849263}
+    - rid: 6035873580225135993
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1255
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0012250522, y: 0, z: 0.0024501043}
+    - rid: 6035873580225135994
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1256
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0010694875, y: 0, z: 0.00059649936}
+    - rid: 6035873580225135995
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1257
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0013443991, y: 0, z: 0.0012151835}
+    - rid: 6035873580225135996
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1258
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00050850236, y: 0, z: -0.0013813697}
+    - rid: 6035873580225135997
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1259
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0005290763, y: 0, z: -0.0013214778}
+    - rid: 6035873580225135998
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1260
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00020415428, y: 0, z: -0.002473085}
+    - rid: 6035873580225135999
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1261
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00048998574, y: 0, z: -0.0013314912}
+    - rid: 6035873580225136000
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1262
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000182178, y: 0, z: -0.0023699861}
+    - rid: 6035873580225136001
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1263
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00018867732, y: 0, z: -0.0025066794}
+    - rid: 6035873580225136002
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1264
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000059302587, y: 0, z: -0.00288382}
+    - rid: 6035873580225136003
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1265
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000062227016, y: 0, z: -0.0029034785}
+    - rid: 6035873580225136004
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1266
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000014135052, y: 0, z: -0.0030414169}
+    - rid: 6035873580225136005
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1267
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00005580839, y: 0, z: -0.002724462}
+    - rid: 6035873580225136006
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1268
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00005042695, y: 0, z: -0.0025016814}
+    - rid: 6035873580225136007
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1269
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000013183424, y: 0, z: -0.002834531}
+    - rid: 6035873580225136008
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1270
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000013969874, y: 0, z: -0.0030058408}
+    - rid: 6035873580225136009
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1271
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000059304566, y: 0, z: -0.0028838355}
+    - rid: 6035873580225136010
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1272
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00006222728, y: 0, z: -0.0029034994}
+    - rid: 6035873580225136011
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1273
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000205795, y: 0, z: -0.0024677322}
+    - rid: 6035873580225136012
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1274
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00004264391, y: 0, z: -0.0020752794}
+    - rid: 6035873580225136013
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1275
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000010083108, y: 0, z: -0.0021695339}
+    - rid: 6035873580225136014
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1276
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0000120598625, y: 0, z: -0.002592927}
+    - rid: 6035873580225136015
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1277
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000055907043, y: 0, z: -0.0027240182}
+    - rid: 6035873580225136016
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1278
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00018984145, y: 0, z: -0.0025028535}
+    - rid: 6035873580225136017
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1279
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0005133265, y: 0, z: -0.0013678346}
+    - rid: 6035873580225136018
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1280
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00005038474, y: 0, z: -0.0025021}
+    - rid: 6035873580225136019
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1281
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0001823824, y: 0, z: -0.0023696588}
+    - rid: 6035873580225136020
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1282
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0005327256, y: 0, z: -0.0013112059}
+    - rid: 6035873580225136021
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1283
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0010775924, y: 0, z: 0.0006169444}
+    - rid: 6035873580225136022
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1284
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0013500956, y: 0, z: 0.0012303243}
+    - rid: 6035873580225136023
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1285
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0014384215, y: 0, z: 0.002490387}
+    - rid: 6035873580225136024
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1286
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00049295364, y: 0, z: -0.0013240151}
+    - rid: 6035873580225136025
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1287
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0001626982, y: 0, z: -0.002189606}
+    - rid: 6035873580225136026
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1288
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0015875561, y: 0, z: 0.0027784363}
+    - rid: 6035873580225136027
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1289
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0011686661, y: 0, z: 0.000752678}
+    - rid: 6035873580225136028
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1290
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0004347223, y: 0, z: -0.0012617504}
+    - rid: 6035873580225136029
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1291
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00013026714, y: 0, z: -0.0018133542}
+    - rid: 6035873580225136030
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1292
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0015658495, y: 0, z: 0.003131699}
+    - rid: 6035873580225136031
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1293
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0012265756, y: 0, z: 0.0024531512}
+    - rid: 6035873580225136032
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1294
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0016122711, y: 0, z: 0.0032245421}
+    - rid: 6035873580225136033
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1295
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0016725908, y: 0, z: 0.0029736469}
+    - rid: 6035873580225136034
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1296
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0017229518, y: 0, z: 0.0030910824}
+    - rid: 6035873580225136035
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1297
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0016292176, y: 0, z: 0.0032814117}
+    - rid: 6035873580225136036
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1298
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0016323037, y: 0, z: 0.0032646074}
+    - rid: 6035873580225136037
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1299
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00004264207, y: 0, z: -0.002075017}
+    - rid: 6035873580225136038
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1300
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00003465909, y: 0, z: -0.001638879}
+    - rid: 6035873580225136039
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1301
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0011734957, y: 0, z: 0.0008549434}
+    - rid: 6035873580225136040
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1302
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0011816351, y: 0, z: 0.0010064637}
+    - rid: 6035873580225136041
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1303
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00033488864, y: 0, z: -0.0011470056}
+    - rid: 6035873580225136042
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1304
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0017364799, y: 0, z: 0.0031312434}
+    - rid: 6035873580225136043
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1305
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000008241616, y: 0, z: -0.0017733045}
+    - rid: 6035873580225136044
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1306
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000635001, y: 0, z: -0.0009747911}
+    - rid: 6035873580225136045
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1307
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00009329367, y: 0, z: -0.0013538863}
+    - rid: 6035873580225136046
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1308
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00027291838, y: 0, z: -0.0010454361}
+    - rid: 6035873580225136047
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1309
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00022075103, y: 0, z: -0.00078687334}
+    - rid: 6035873580225136048
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1310
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.001148021, y: 0, z: 0.0010308932}
+    - rid: 6035873580225136049
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1311
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0011082786, y: 0, z: 0.0010672149}
+    - rid: 6035873580225136050
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1312
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0016639809, y: 0, z: 0.0030038522}
+    - rid: 6035873580225136051
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1313
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0017251673, y: 0, z: 0.003112846}
+    - rid: 6035873580225136052
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1314
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0016243927, y: 0, z: 0.0032487854}
+    - rid: 6035873580225136053
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1315
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0016243927, y: 0, z: 0.0032487854}
+    - rid: 6035873580225136054
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1316
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.001529605, y: 0, z: 0.0030826933}
+    - rid: 6035873580225136055
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1317
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.001529605, y: 0, z: 0.0030826933}
+    - rid: 6035873580225136056
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1318
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0014596885, y: 0, z: 0.0029374426}
+    - rid: 6035873580225136057
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1319
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0015692638, y: 0, z: 0.0032266483}
+    - rid: 6035873580225136058
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1320
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0015521038, y: 0, z: 0.0031624695}
+    - rid: 6035873580225136059
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1321
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0014783813, y: 0, z: 0.0030245136}
+    - rid: 6035873580225136060
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1322
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0015644755, y: 0, z: 0.0031962846}
+    - rid: 6035873580225136061
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1323
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0016292176, y: 0, z: 0.0032814117}
+    - rid: 6035873580225136062
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1324
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0016122711, y: 0, z: 0.0032245421}
+    - rid: 6035873580225136063
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1325
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0015969706, y: 0, z: 0.0031939412}
+    - rid: 6035873580225136064
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1326
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0015999508, y: 0, z: 0.003277328}
+    - rid: 6035873580225136065
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1327
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0015969706, y: 0, z: 0.0031939412}
+    - rid: 6035873580225136066
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1328
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0016899299, y: 0, z: 0.0037622435}
+    - rid: 6035873580225136067
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1329
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.001632364, y: 0, z: 0.0036096822}
+    - rid: 6035873580225136068
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1330
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0016840675, y: 0, z: 0.0037342533}
+    - rid: 6035873580225136069
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1331
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0016840675, y: 0, z: 0.0037342533}
+    - rid: 6035873580225136070
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1332
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0013193192, y: 0, z: 0.0039451867}
+    - rid: 6035873580225136071
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1333
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0015756586, y: 0, z: 0.003502269}
+    - rid: 6035873580225136072
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1334
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.001295056, y: 0, z: 0.0028595773}
+    - rid: 6035873580225136073
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1335
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0011810232, y: 0, z: 0.0035959564}
+    - rid: 6035873580225136074
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1336
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0003627657, y: 0, z: 0.0020757993}
+    - rid: 6035873580225136075
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1337
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0010172847, y: 0, z: 0.0031182999}
+    - rid: 6035873580225136076
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1338
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0013345118, y: 0, z: 0.0027115045}
+    - rid: 6035873580225136077
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1339
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.001054837, y: 0, z: 0.0021246567}
+    - rid: 6035873580225136078
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1340
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0007282169, y: 0, z: 0.0014564338}
+    - rid: 6035873580225136079
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1341
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0010125734, y: 0, z: 0.002115189}
+    - rid: 6035873580225136080
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1342
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00072577817, y: 0, z: 0.0014515563}
+    - rid: 6035873580225136081
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1343
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0005281541, y: 0, z: 0.0012408937}
+    - rid: 6035873580225136082
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1344
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00037264245, y: 0, z: 0.0007452849}
+    - rid: 6035873580225136083
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1345
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0007898879, y: 0, z: 0.0020988318}
+    - rid: 6035873580225136084
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1346
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00024307898, y: 0, z: 0.0009897748}
+    - rid: 6035873580225136085
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1347
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00017408947, y: 0, z: 0.0005155227}
+    - rid: 6035873580225136086
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1348
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000047393907, y: 0, z: 0.00025252168}
+    - rid: 6035873580225136087
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1349
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00027668598, y: 0, z: 0.0015627805}
+    - rid: 6035873580225136088
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1350
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00009430257, y: 0, z: 0.0011611409}
+    - rid: 6035873580225136089
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1351
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000704219, y: 0, z: 0.0005952959}
+    - rid: 6035873580225136090
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1352
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00001614299, y: 0, z: 0.0004580907}
+    - rid: 6035873580225136091
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1353
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000010273417, y: 0, z: 0.00016076786}
+    - rid: 6035873580225136092
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1354
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000027652863, y: 0, z: 0.0010177908}
+    - rid: 6035873580225136093
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1355
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00013095028, y: 0, z: 0.00162443}
+    - rid: 6035873580225136094
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1356
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00003618681, y: 0, z: 0.001394498}
+    - rid: 6035873580225136095
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1357
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000002498807, y: 0, z: 0.0004007945}
+    - rid: 6035873580225136096
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1358
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000014581027, y: 0, z: 0.0001342553}
+    - rid: 6035873580225136097
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1359
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000040923583, y: 0, z: 0.00095217454}
+    - rid: 6035873580225136098
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1360
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000016200029, y: 0, z: 0.0004567098}
+    - rid: 6035873580225136099
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1361
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00018819598, y: 0, z: 0.0021685818}
+    - rid: 6035873580225136100
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1362
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000049438928, y: 0, z: 0.0018270095}
+    - rid: 6035873580225136101
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1363
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0000055283467, y: 0, z: 0.0013073395}
+    - rid: 6035873580225136102
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1364
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000007079449, y: 0, z: 0.0016845909}
+    - rid: 6035873580225136103
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1365
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000036470756, y: 0, z: 0.0013919872}
+    - rid: 6035873580225136104
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1366
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00004880749, y: 0, z: 0.0018244646}
+    - rid: 6035873580225136105
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1367
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00002732263, y: 0, z: 0.0010206603}
+    - rid: 6035873580225136106
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1368
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00013098007, y: 0, z: 0.0016249502}
+    - rid: 6035873580225136107
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1369
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00018815574, y: 0, z: 0.0021689532}
+    - rid: 6035873580225136108
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1370
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000094383504, y: 0, z: 0.0011593669}
+    - rid: 6035873580225136109
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1371
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0004953368, y: 0, z: 0.0026215636}
+    - rid: 6035873580225136110
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1372
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0014292216, y: 0, z: 0.004191454}
+    - rid: 6035873580225136111
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1373
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000070401824, y: 0, z: 0.00058894587}
+    - rid: 6035873580225136112
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1374
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00036220334, y: 0, z: 0.002082069}
+    - rid: 6035873580225136113
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1375
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00064814, y: 0, z: 0.0032195128}
+    - rid: 6035873580225136114
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1376
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0014644472, y: 0, z: 0.0042877086}
+    - rid: 6035873580225136115
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1377
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0016759604, y: 0, z: 0.0037530134}
+    - rid: 6035873580225136116
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1378
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.001544239, y: 0, z: 0.0036373998}
+    - rid: 6035873580225136117
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1379
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0013500062, y: 0, z: 0.0041325833}
+    - rid: 6035873580225136118
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1380
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0006175586, y: 0, z: 0.0035558916}
+    - rid: 6035873580225136119
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1381
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0007043892, y: 0, z: 0.003534523}
+    - rid: 6035873580225136120
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1382
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00026403024, y: 0, z: 0.0031525956}
+    - rid: 6035873580225136121
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1383
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00023546326, y: 0, z: 0.0033995388}
+    - rid: 6035873580225136122
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1384
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00006915461, y: 0, z: 0.0032135}
+    - rid: 6035873580225136123
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1385
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0002519773, y: 0, z: 0.0027140402}
+    - rid: 6035873580225136124
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1386
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000072152434, y: 0, z: 0.0029693241}
+    - rid: 6035873580225136125
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1387
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00006647688, y: 0, z: 0.0023775485}
+    - rid: 6035873580225136126
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1388
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000049438928, y: 0, z: 0.0018270095}
+    - rid: 6035873580225136127
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1389
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000007079449, y: 0, z: 0.0016845909}
+    - rid: 6035873580225136128
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1390
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000011967399, y: 0, z: 0.0028227603}
+    - rid: 6035873580225136129
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1391
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000012867859, y: 0, z: 0.0030977195}
+    - rid: 6035873580225136130
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1392
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00006910202, y: 0, z: 0.0032135472}
+    - rid: 6035873580225136131
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1393
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000009035471, y: 0, z: 0.002174227}
+    - rid: 6035873580225136132
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1394
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00006634084, y: 0, z: 0.0023675968}
+    - rid: 6035873580225136133
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1395
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00004880749, y: 0, z: 0.0018244646}
+    - rid: 6035873580225136134
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1396
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00007200636, y: 0, z: 0.0029664985}
+    - rid: 6035873580225136135
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1397
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00026402564, y: 0, z: 0.003152478}
+    - rid: 6035873580225136136
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1398
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0002338118, y: 0, z: 0.0033983078}
+    - rid: 6035873580225136137
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1399
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00061355275, y: 0, z: 0.003551043}
+    - rid: 6035873580225136138
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1400
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00025194846, y: 0, z: 0.0027135944}
+    - rid: 6035873580225136139
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1401
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00064404897, y: 0, z: 0.0032100305}
+    - rid: 6035873580225136140
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1402
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0007010975, y: 0, z: 0.0035298234}
+    - rid: 6035873580225136141
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1403
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0014597351, y: 0, z: 0.00428158}
+    - rid: 6035873580225136142
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1404
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0013455672, y: 0, z: 0.0041275043}
+    - rid: 6035873580225136143
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1405
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0004923362, y: 0, z: 0.0026238295}
+    - rid: 6035873580225136144
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1406
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0013159433, y: 0, z: 0.003938341}
+    - rid: 6035873580225136145
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1407
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0011742129, y: 0, z: 0.0035890602}
+    - rid: 6035873580225136146
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1408
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0016503423, y: 0, z: 0.0036579825}
+    - rid: 6035873580225136147
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1409
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000275851, y: 0, z: 0.0015519891}
+    - rid: 6035873580225136148
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1410
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0010176155, y: 0, z: 0.0031194477}
+    - rid: 6035873580225136149
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1411
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00024224899, y: 0, z: 0.0009798876}
+    - rid: 6035873580225136150
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1412
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0014251124, y: 0, z: 0.0041855266}
+    - rid: 6035873580225136151
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1413
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0017041462, y: 0, z: 0.0038021184}
+    - rid: 6035873580225136152
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1414
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.001615208, y: 0, z: 0.003312061}
+    - rid: 6035873580225136153
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1415
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0017096313, y: 0, z: 0.0038260464}
+    - rid: 6035873580225136154
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1416
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0017041462, y: 0, z: 0.0038021184}
+    - rid: 6035873580225136155
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1417
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.001615208, y: 0, z: 0.003312061}
+    - rid: 6035873580225136156
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1418
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0016344568, y: 0, z: 0.0032689136}
+    - rid: 6035873580225136157
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1419
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0016952693, y: 0, z: 0.003813027}
+    - rid: 6035873580225136158
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1420
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0015710209, y: 0, z: 0.0037275418}
+    - rid: 6035873580225136159
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1421
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0015674895, y: 0, z: 0.003200195}
+    - rid: 6035873580225136160
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1422
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0015512906, y: 0, z: 0.0031407366}
+    - rid: 6035873580225136161
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1423
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0013031012, y: 0, z: 0.003057296}
+    - rid: 6035873580225136162
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1424
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0012250522, y: 0, z: 0.0024501043}
+    - rid: 6035873580225136163
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1425
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0015669507, y: 0, z: 0.0031339014}
+    - rid: 6035873580225136164
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1426
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0009740192, y: 0, z: 0.0035118184}
+    - rid: 6035873580225136165
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1427
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00061355275, y: 0, z: 0.003551043}
+    - rid: 6035873580225136166
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1428
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00051921385, y: 0, z: 0.0034314082}
+    - rid: 6035873580225136167
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1429
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0002338118, y: 0, z: 0.0033983078}
+    - rid: 6035873580225136168
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1430
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00020592252, y: 0, z: 0.0032600944}
+    - rid: 6035873580225136169
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1431
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00006910202, y: 0, z: 0.0032135472}
+    - rid: 6035873580225136170
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1432
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000063560605, y: 0, z: 0.0030766798}
+    - rid: 6035873580225136171
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1433
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000012867859, y: 0, z: 0.0030977195}
+    - rid: 6035873580225136172
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1434
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000012552717, y: 0, z: 0.0029495768}
+    - rid: 6035873580225136173
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1435
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00006915461, y: 0, z: 0.0032135}
+    - rid: 6035873580225136174
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1436
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000634724, y: 0, z: 0.0030770462}
+    - rid: 6035873580225136175
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1437
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00023546326, y: 0, z: 0.0033995388}
+    - rid: 6035873580225136176
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1438
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00020690801, y: 0, z: 0.003262096}
+    - rid: 6035873580225136177
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1439
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0006175586, y: 0, z: 0.0035558916}
+    - rid: 6035873580225136178
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1440
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0005226036, y: 0, z: 0.0034350152}
+    - rid: 6035873580225136179
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1441
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0009792756, y: 0, z: 0.0035191502}
+    - rid: 6035873580225136180
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1442
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0013500062, y: 0, z: 0.0041325833}
+    - rid: 6035873580225136181
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1443
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.001544239, y: 0, z: 0.0036373998}
+    - rid: 6035873580225136182
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1444
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.001304393, y: 0, z: 0.0030586005}
+    - rid: 6035873580225136183
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1445
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0015658495, y: 0, z: 0.003131699}
+    - rid: 6035873580225136184
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1446
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0012265756, y: 0, z: 0.0024531512}
+    - rid: 6035873580225136185
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1447
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0014678848, y: 0, z: 0.0029645993}
+    - rid: 6035873580225136186
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1448
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0015512906, y: 0, z: 0.0031407366}
+    - rid: 6035873580225136187
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1449
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0015674895, y: 0, z: 0.003200195}
+    - rid: 6035873580225136188
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1450
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0015813714, y: 0, z: 0.0035338933}
+    - rid: 6035873580225136189
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1451
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0007913805, y: 0, z: 0.00216842}
+    - rid: 6035873580225136190
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1452
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00017461182, y: 0, z: 0.0005139889}
+    - rid: 6035873580225136191
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1453
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000047077236, y: 0, z: 0.00025450997}
+    - rid: 6035873580225136192
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1454
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00011258965, y: 0, z: 0.00026143252}
+    - rid: 6035873580225136193
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1455
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00052926043, y: 0, z: 0.0012472485}
+    - rid: 6035873580225136194
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1456
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0000099787685, y: 0, z: 0.00016337392}
+    - rid: 6035873580225136195
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1457
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000032772197, y: 0, z: 0.00010662981}
+    - rid: 6035873580225136196
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1458
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000006505935, y: 0, z: 0.000050033093}
+    - rid: 6035873580225136197
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1459
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00001796522, y: 0, z: 0.00003593044}
+    - rid: 6035873580225136198
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1460
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00000085923034, y: 0, z: 0.000033803346}
+    - rid: 6035873580225136199
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1461
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000063994135, y: 0, z: 0.000050705585}
+    - rid: 6035873580225136200
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1462
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000047393907, y: 0, z: 0.00025252168}
+    - rid: 6035873580225136201
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1463
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00003239215, y: 0, z: 0.000108000204}
+    - rid: 6035873580225136202
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1464
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00017408947, y: 0, z: 0.0005155227}
+    - rid: 6035873580225136203
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1465
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0003348951, y: 0, z: 0.00072266546}
+    - rid: 6035873580225136204
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1466
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00063824264, y: 0, z: 0.0013056288}
+    - rid: 6035873580225136205
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1467
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0010130955, y: 0, z: 0.002116136}
+    - rid: 6035873580225136206
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1468
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0010547943, y: 0, z: 0.0021403795}
+    - rid: 6035873580225136207
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1469
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0007254345, y: 0, z: 0.001450869}
+    - rid: 6035873580225136208
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1470
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00038888145, y: 0, z: 0.0007777629}
+    - rid: 6035873580225136209
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1471
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000056872406, y: 0, z: 0.00011374481}
+    - rid: 6035873580225136210
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1472
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000016786013, y: 0, z: 0.000033572025}
+    - rid: 6035873580225136211
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1473
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00014905847, y: 0, z: 0.00029811694}
+    - rid: 6035873580225136212
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1474
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00029257173, y: 0, z: 0.00058514345}
+    - rid: 6035873580225136213
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1475
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.00008260059, y: 0, z: 0.00016520119}
+    - rid: 6035873580225136214
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1476
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000095203715, y: 0, z: 0.00019040743}
+    - rid: 6035873580225136215
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1477
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000041311177, y: 0, z: 0.000082622355}
+    - rid: 6035873580225136216
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1478
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000007954558, y: 0, z: 0.000015909116}
+    - rid: 6035873580225136217
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1479
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000006731071, y: 0, z: 0.000013462142}
+    - rid: 6035873580225136218
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1480
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000004430257, y: 0, z: 0.000008860514}
+    - rid: 6035873580225136219
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1481
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0000027497388, y: 0, z: 0.0000054994775}
+    - rid: 6035873580225136220
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1482
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0000014188014, y: 0, z: 0.0000028376028}
+    - rid: 6035873580225136221
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1483
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000006150823, y: 0, z: 0.000012301646}
+    - rid: 6035873580225136222
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1485
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.000003532491, y: 0, z: 0.000007064982}
+    - rid: 6035873580225136223
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1491
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000014205107, y: 0, z: 0.0000028410213}
+    - rid: 6035873580225136224
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1492
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000036383942, y: 0, z: 0.0000072767884}
+    - rid: 6035873580225136225
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1493
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000017936203, y: 0, z: 0.000035872406}
+    - rid: 6035873580225136226
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1494
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000062127983, y: 0, z: 0.000012425597}
+    - rid: 6035873580225136227
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1495
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000016777843, y: 0, z: 0.000033555687}
+    - rid: 6035873580225136228
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1496
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0000027496144, y: 0, z: 0.000005499229}
+    - rid: 6035873580225136229
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1497
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000056071367, y: 0, z: 0.000112142734}
+    - rid: 6035873580225136230
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1498
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00004104873, y: 0, z: 0.00008209746}
+    - rid: 6035873580225136231
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1499
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000007944221, y: 0, z: 0.000015888441}
+    - rid: 6035873580225136232
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1500
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00011325099, y: 0, z: 0.0002644408}
+    - rid: 6035873580225136233
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1501
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00014738733, y: 0, z: 0.00029477465}
+    - rid: 6035873580225136234
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1502
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00033279383, y: 0, z: 0.00071746175}
+    - rid: 6035873580225136235
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1503
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0006374338, y: 0, z: 0.0013039059}
+    - rid: 6035873580225136236
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1504
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0005281541, y: 0, z: 0.0012408937}
+    - rid: 6035873580225136237
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1505
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0010125734, y: 0, z: 0.002115189}
+    - rid: 6035873580225136238
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1506
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.001054837, y: 0, z: 0.0021246567}
+    - rid: 6035873580225136239
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1507
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00029748926, y: 0, z: 0.0005949785}
+    - rid: 6035873580225136240
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1508
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00038925034, y: 0, z: 0.0007785007}
+    - rid: 6035873580225136241
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1509
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00008270915, y: 0, z: 0.0001654183}
+    - rid: 6035873580225136242
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1510
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00000674636, y: 0, z: 0.00001349272}
+    - rid: 6035873580225136243
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1511
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.00015013259, y: 0, z: 0.00030026518}
+    - rid: 6035873580225136244
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1512
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.000025103483, y: 0, z: 0.000050206967}
+    - rid: 6035873580225136245
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1911
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0015710209, y: 0, z: 0.0037275418}
+    - rid: 6035873580225136246
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1912
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0016500036, y: 0, z: 0.0033000072}
+    - rid: 6035873580225136247
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1913
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0015669507, y: 0, z: 0.0031339014}
+    - rid: 6035873580225136248
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1914
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0016952693, y: 0, z: 0.003813027}
+    - rid: 6035873580225136249
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1915
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0017096313, y: 0, z: 0.0038260464}
+    - rid: 6035873580225136250
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1916
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0016500036, y: 0, z: 0.0033000072}
+    - rid: 6035873580225136251
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1917
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: 0.0016344568, y: 0, z: 0.0032689136}
+    - rid: 6035873580225136252
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1918
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0016899299, y: 0, z: 0.0037622435}
+    - rid: 6035873580225136253
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1919
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0016122711, y: 0, z: 0.0032245421}
+    - rid: 6035873580225136254
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1920
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0015969706, y: 0, z: 0.0031939412}
+    - rid: 6035873580225136255
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1921
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0016759604, y: 0, z: 0.0037530134}
+    - rid: 6035873580225136256
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1922
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.001544239, y: 0, z: 0.0036373998}
+    - rid: 6035873580225136257
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1923
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0016122711, y: 0, z: 0.0032245421}
+    - rid: 6035873580225136258
+      type: {class: VertexDeltaAdjustment, ns: UMA, asm: UMA_Core}
+      data:
+        vertexIndex: 1924
+        weight: 1
+        _name: Delta Movement
+        active: 0
+        slotName: KyudoHumanHead
+        delta: {x: -0.0015658495, y: 0, z: 0.003131699}

@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: ROC Female
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Anime Female
+    Wardrobe:
+    - ROCFloralOutfit_Wardrobe
+    - ROCFloralHair_Wardrobe
+    - IvoryStrapPumps_Wardrobe
+    - IvoryChignonBlossom_Wardrobe
+    Colors:
+    - name: Eyes
+      count: 2
+      channels:
+      - chan: 0
+        mCol: 4285420635
+        aCol: 0
+      shaderParms: []
+    Dna:
+    - Name: eyeStyle
+      val: 10000
+    - Name: mouthClosed
+      val: 10000
+    - Name: eyeSize
+      val: 3900
+    - Name: eyeAspect
+      val: 5300
+    - Name: eyeSpacing
+      val: 5000
+    - Name: eyeTilt
+      val: 5500
+    - Name: headWidth
+      val: 4100
+    - Name: lowerFaceTaper
+      val: 7200
+    - Name: jawWidth
+      val: 3900
+    - Name: chinSize
+      val: 5200
+    - Name: mouthWidth
+      val: 4200
+    - Name: headSize
+      val: 5700
+    - Name: waist
+      val: 3700
+    - Name: shoulderWidth
+      val: 2700
+    - Name: legsSize
+      val: 4000
+    - Name: lowerWeight
+      val: 2600
+    - Name: armWidth
+      val: 4300
+    - Name: forearmWidth
+      val: 4300
+    - Name: feetSize
+      val: 4000
+    - Name: legSeparation
+      val: 2000
+  Icon: {fileID: 2800000, guid: 00a5a35ba7677cb40b76632f2530765d, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: 3b82738f24e45b94885e7230fc1565b8, type: 2}
+  - {fileID: 11400000, guid: ac6541118d2d3cc4db63795966281fb9, type: 2}
+  - {fileID: 11400000, guid: 38d92c479c4c07941b5a8f4ff26e4323, type: 2}
+  - {fileID: 11400000, guid: 7fe875c587e577246beff638c97dd00c, type: 2}

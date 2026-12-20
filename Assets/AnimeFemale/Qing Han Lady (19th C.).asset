@@ -1,0 +1,160 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: Qing Han Lady (19th C.)
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Human Female 3.0
+    Wardrobe:
+    - PeonyMamian_Wardrobe
+    - CloudBun_Wardrobe
+    - JadeHairpin_Wardrobe
+    - ClothShoes_Wardrobe
+    - KyudoFace_Recipe
+    - KyudoBrows_Recipe
+    - underwear_white_Recipe
+    Colors:
+    - name: Hair
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4294967295
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      shaderParms:
+      - Color;#231C19FF;_RootColor
+      - Color;#211D1AFF;_BaseColor
+      - Color;#483B33FF;_Tip_Color
+    - name: Eyes
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4282920480
+        aCol: 0
+      - chan: 1
+        mCol: 0
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      shaderParms: []
+    - name: Sclera
+      count: 1
+      channels:
+      - chan: 0
+        mCol: 4292463817
+        aCol: 0
+      shaderParms: []
+    - name: Skin
+      count: 14
+      channels:
+      - chan: 0
+        mCol: 4294967295
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      - chan: 3
+        mCol: 4294967295
+        aCol: 0
+      - chan: 4
+        mCol: 4294967295
+        aCol: 0
+      - chan: 5
+        mCol: 4294967295
+        aCol: 0
+      - chan: 6
+        mCol: 4294967295
+        aCol: 0
+      - chan: 7
+        mCol: 4294967295
+        aCol: 0
+      - chan: 8
+        mCol: 4294967295
+        aCol: 0
+      - chan: 9
+        mCol: 4294967295
+        aCol: 0
+      - chan: 10
+        mCol: 4294967295
+        aCol: 0
+      - chan: 11
+        mCol: 4294967295
+        aCol: 0
+      - chan: 12
+        mCol: 4294967295
+        aCol: 0
+      - chan: 13
+        mCol: 4294967295
+        aCol: 0
+      shaderParms:
+      - Color;#F2E8E8FF;_Base_Color
+      - Color;#FF847600;_SubsurfaceColor
+      - Float;0.5000;_SSSBlend
+      - Float;1.0000;_Skinmask_Amount
+    - name: Brows
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4284369473
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      shaderParms: []
+    Dna:
+    - Name: headWidth
+      val: 4800
+    - Name: jawsSize
+      val: 3600
+    - Name: eyeSize
+      val: 5100
+    - Name: eyeDepth
+      val: 3800
+    - Name: nosePronounced
+      val: 3200
+    - Name: cheekWidth
+      val: 5200
+    - Name: height
+      val: 4600
+    - Name: shoulderWidth
+      val: 4200
+    - Name: chinSize
+      val: 4200
+    - Name: noseWidth
+      val: 4100
+    - Name: lipsSize
+      val: 4500
+    - Name: breastSize
+      val: 3300
+    - Name: waist
+      val: 3800
+  Icon: {fileID: 2800000, guid: 088eefb69cec1db41b4fa3bf1f65a764, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: 5ffe57f4a232a6f4f9d79ff2b63c7bf8, type: 2}
+  - {fileID: 11400000, guid: afff9f96d3efdce4aace1f39675cf207, type: 2}
+  - {fileID: 11400000, guid: dee21c22fa225264ca70500c2314f49c, type: 2}
+  - {fileID: 11400000, guid: cb78fb192d2b11148ae45dc26e489547, type: 2}
+  - {fileID: 11400000, guid: 4a3cb9d8f99d1974db04e85359d0f78e, type: 2}
+  - {fileID: 11400000, guid: 5599a5cbcd91c494a8170f2ea1359f14, type: 2}
+  - {fileID: 11400000, guid: 4abed756f16a55e478deb6c18b594722, type: 2}

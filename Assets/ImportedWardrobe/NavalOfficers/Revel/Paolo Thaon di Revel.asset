@@ -1,0 +1,153 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: Paolo Thaon di Revel
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Human Male 3.0
+    Wardrobe:
+    - ItalianNavyServiceCoatMale_Recipe
+    - ItalianNavyPeakedCapMale_Recipe
+    - ItalianNavyServiceTrousersMale_Recipe
+    - RussianNavyShoesMale_Recipe
+    - bb_Male_Military_Hair_Recipe
+    - RevelFace_Recipe
+    - RevelBeard_Recipe
+    - Eyebrows_Bushy_Average
+    Colors:
+    - name: Skin
+      count: 6
+      channels:
+      - chan: 0
+        mCol: 4294967295
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      - chan: 3
+        mCol: 4294967295
+        aCol: 0
+      - chan: 4
+        mCol: 4294967295
+        aCol: 0
+      - chan: 5
+        mCol: 4294967295
+        aCol: 0
+      shaderParms:
+      - Color;#F2E8E8FF;_Base_Color
+      - Color;#FF847600;_SubsurfaceColor
+      - Float;0.5000;_SSSBlend
+      - Float;1.0000;_Skinmask_Amount
+      - Vector;0.10,0.35,0,0;_Smoothness_Remap
+      - Float;0.07;_OilLobeWeight
+    - name: Hair
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4294967295
+        aCol: 0
+      - chan: 1
+        mCol: 4294967295
+        aCol: 0
+      - chan: 2
+        mCol: 4294967295
+        aCol: 0
+      shaderParms:
+      - Color;#716960FF;_RootColor
+      - Color;#989185FF;_BaseColor
+      - Color;#BFB6AAFF;_Tip_Color
+    - name: Eyes
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4284041785
+        aCol: 0
+      - chan: 1
+        mCol: 0
+        aCol: 0
+      shaderParms: []
+    - name: Brows
+      count: 3
+      channels:
+      - chan: 0
+        mCol: 4284766284
+        aCol: 0
+      shaderParms:
+      - Color;#493F37FF;_RootColor
+      - Color;#64584CFF;_BaseColor
+      - Color;#84796CFF;_Tip_Color
+    Dna:
+    - Name: shoulderWidth
+      val: 5500
+    - Name: upperMuscle
+      val: 4900
+    - Name: headWidth
+      val: 5050
+    - Name: foreheadSize
+      val: 5400
+    - Name: EyePosition
+      val: 7600
+    - Name: eyeSize
+      val: 4700
+    - Name: eyeSpacing
+      val: 5000
+    - Name: eyeDepth
+      val: 5900
+    - Name: eyeRotation
+      val: 5000
+    - Name: BrowPosition
+      val: 4500
+    - Name: nosePosition
+      val: 3900
+    - Name: noseSize
+      val: 6200
+    - Name: noseWidth
+      val: 5500
+    - Name: nosePronounced
+      val: 6900
+    - Name: noseCurve
+      val: 5400
+    - Name: cheekPosition
+      val: 5800
+    - Name: cheekSize
+      val: 4700
+    - Name: cheekWidth
+      val: 5500
+    - Name: lowCheekPronounced
+      val: 5500
+    - Name: jawsSize
+      val: 5100
+    - Name: chinSize
+      val: 5400
+    - Name: chinPronounced
+      val: 6000
+    - Name: mouthSize
+      val: 5600
+    - Name: lipsSize
+      val: 3200
+    - Name: upperWeight
+      val: 5100
+    - Name: waist
+      val: 4900
+  Icon: {fileID: 2800000, guid: 4776b5855fd889b438336fa206ad7064, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: 2fc27d9c6ba8a0542be499703ae6ff29, type: 2}
+  - {fileID: 11400000, guid: 955cc4b95d597ae4ea397a014d4dab5b, type: 2}
+  - {fileID: 11400000, guid: 9828f21ca0ac3fc4a8494b9e332acce6, type: 2}
+  - {fileID: 11400000, guid: e50153a9fd00a1f4f87fd16707734f2c, type: 2}
+  - {fileID: 11400000, guid: 0e9919e9aa10fa04e9ad86d565261678, type: 2}
+  - {fileID: 11400000, guid: e899f700ef7aee64b8af019361759fd8, type: 2}
+  - {fileID: 11400000, guid: fc518fd5f757c5f4eaa9cefa579e2e29, type: 2}
+  - {fileID: 11400000, guid: 6e29fcfe1fb38be4286a570da83a48ad, type: 2}

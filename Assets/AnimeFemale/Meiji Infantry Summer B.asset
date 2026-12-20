@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: Meiji Infantry Summer B
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Anime Female
+    Wardrobe:
+    - MeijiSummerWaist_Wardrobe
+    - MeijiSummerHakama_Wardrobe
+    - MeijiBob_Wardrobe
+    - RedcoatHosiery_Wardrobe
+    - MeijiTallBoots_Wardrobe
+    - MeijiKepi_Wardrobe
+    Colors:
+    - name: Eyes
+      count: 2
+      channels:
+      - chan: 0
+        mCol: 4285875761
+        aCol: 0
+      shaderParms: []
+    Dna:
+    - Name: eyeStyle
+      val: 10000
+    - Name: mouthClosed
+      val: 10000
+    - Name: mouthWidth
+      val: 2900
+    - Name: armWidth
+      val: 3300
+    - Name: legSeparation
+      val: 1900
+    - Name: lowerWeight
+      val: 2500
+    - Name: lowerMuscle
+      val: 2100
+    - Name: feetSize
+      val: 3800
+    - Name: headSize
+      val: 8600
+    - Name: headWidth
+      val: 5500
+    - Name: chinSize
+      val: 3100
+    - Name: jawWidth
+      val: 5200
+    - Name: lowerFaceTaper
+      val: 4500
+    - Name: shoulderWidth
+      val: 2300
+    - Name: waist
+      val: 2600
+    - Name: legsSize
+      val: 3100
+    - Name: eyeSize
+      val: 6100
+    - Name: eyeAspect
+      val: 9200
+    - Name: eyeTilt
+      val: 3900
+    - Name: eyeSpacing
+      val: 4700
+    - Name: armLength
+      val: 3200
+    - Name: breastSize
+      val: 700
+    - Name: handsSize
+      val: 3600
+    - Name: height
+      val: 900
+  Icon: {fileID: 2800000, guid: 517acdbdb8610cc4c8ece3c6780d40b8, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: 8acb7f5444833cf41884c604bd71cb90, type: 2}
+  - {fileID: 11400000, guid: e09160fc3d80ebe42a44a0a9789958ce, type: 2}
+  - {fileID: 11400000, guid: b3428dc256afcf9468f05ccd71f0054f, type: 2}
+  - {fileID: 11400000, guid: b33bfff3a9d972043b45979972934de7, type: 2}
+  - {fileID: 11400000, guid: 89e6fedbfa7149f48a7c0ebfa5f24321, type: 2}
+  - {fileID: 11400000, guid: 13ad0a3130ab6a84fa02d0bd797d00f2, type: 2}

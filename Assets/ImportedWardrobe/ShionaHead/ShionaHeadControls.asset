@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d673bc65ad10234eb9b19dc2e770170, type: 3}
+  m_Name: ShionaHeadControls
+  m_EditorClassIdentifier: Assembly-CSharp::ShionaHeadControls
+  eyeStyleDefinition: {fileID: 11400000, guid: e5bbbcc52eb47dd409a32a327a30e921, type: 2}
+  lunaciaPortrait: {fileID: 2800000, guid: 72ffee270b00f614daaba2421af3567b, type: 3}
+  lunaciaRegions: {fileID: 2800000, guid: 7b98bf4391e998149b32351a83d00343, type: 3}
+  elysiaPortrait: {fileID: 2800000, guid: d992be4091e220847994bd019137fa34, type: 3}
+  elysiaRegions: {fileID: 2800000, guid: d8d70d7c36ab27040a166289b565d9d0, type: 3}
+  poppyPortrait: {fileID: 2800000, guid: de19e05aeae89ce448589bfe02f0abaa, type: 3}
+  poppyRegions: {fileID: 2800000, guid: 186553ca031dc76418da35c24c9828ab, type: 3}
+  nocturnePortrait: {fileID: 2800000, guid: 963bf1b09c1b9524d9f6255057af69c8, type: 3}
+  nocturneRegions: {fileID: 2800000, guid: 99c6d033bfe11114e919fa0f4d6deb0f, type: 3}
+  asterPortrait: {fileID: 2800000, guid: fefc09d5eb145054baeea40f27600d23, type: 3}
+  asterRegions: {fileID: 2800000, guid: 7139b2ec18302ee43ba98cb3d53d9284, type: 3}
+  celestePortrait: {fileID: 2800000, guid: 551705dcc3586b14a842313852606715, type: 3}
+  celesteRegions: {fileID: 2800000, guid: 750023914abb6514893b43b0185a1a3f, type: 3}
+  yukiPortrait: {fileID: 2800000, guid: 83a18325bc04c8247887d35a88c3f9ae, type: 3}
+  yukiRegions: {fileID: 2800000, guid: 316ce9644ccec2b4785682837017063e, type: 3}
+  quillPortrait: {fileID: 2800000, guid: cc9a7ca8ac0130b46928d6dd992f8fcc, type: 3}
+  quillRegions: {fileID: 2800000, guid: 49276d030fd52704685fbda2aeabaa60, type: 3}
+  camelliaPortrait: {fileID: 2800000, guid: abac24d6171552349a12097b522b2c18, type: 3}
+  camelliaRegions: {fileID: 2800000, guid: 64748e577b9ca2a4fac50f6270151bc3, type: 3}
+  paintedBody: {fileID: 11400000, guid: e7e20841b463b5341864de3a15a8f1b1, type: 2}
+  vesperPortrait: {fileID: 2800000, guid: 5a81b9e4c4314944399dd0dd8299f391, type: 3}
+  vesperRegions: {fileID: 2800000, guid: f39dd1cbceeda464d9bb39e09e0885a6, type: 3}
+  sakuraPortrait: {fileID: 2800000, guid: cf42a13fb9ee72a4b8250537cfc47870, type: 3}
+  sakuraRegions: {fileID: 2800000, guid: bafa320f0a65e2a4d9e252930f321159, type: 3}
+  cameoPortrait: {fileID: 2800000, guid: ef6934d30d121704db7d2dbb85821c4c, type: 3}
+  cameoRegions: {fileID: 2800000, guid: cfc72308228a1e24e91ceb99081c183e, type: 3}
+  heroPortrait: {fileID: 2800000, guid: 8a60c203963d0b24eaf50bbcf66414ee, type: 3}
+  heroRegions: {fileID: 2800000, guid: b441ba177196dc041977e0e05c8ead99, type: 3}
+  gmPortrait: {fileID: 2800000, guid: aa9427a57bdfe12448e6e2a0fb0d7a9a, type: 3}
+  gmRegions: {fileID: 2800000, guid: 607293eac8c7d6b498370b973b07175b, type: 3}
+  gtPortrait: {fileID: 2800000, guid: 5e8634a9e4eac8a4e831cea716630473, type: 3}
+  gtRegions: {fileID: 2800000, guid: ed215086cc23a9c4dab3ddfadc39ed11, type: 3}
