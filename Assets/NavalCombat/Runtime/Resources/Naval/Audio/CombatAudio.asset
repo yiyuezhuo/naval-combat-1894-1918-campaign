@@ -23,6 +23,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 43c9a7d501063cc498a9cdba3d2d5892, type: 3}
   - {fileID: 8300000, guid: 8118101abaf38934a8346e5a4c7b3a7b, type: 3}
   Torpedo: {fileID: 8300000, guid: 351456d9bb0e1ee4ebd5cc5546337711, type: 3}
+  LargeExplosion: {fileID: 8300000, guid: 86997e338c4abab49a59e1d9c5edc567, type: 3}
   EffectsGroup: {fileID: -5724136614052480099, guid: b29a7663ba9cd4045a9a2e098ca3bead, type: 2}
   MaximumVoices: 10
   ScheduleLeadSeconds: 0.05

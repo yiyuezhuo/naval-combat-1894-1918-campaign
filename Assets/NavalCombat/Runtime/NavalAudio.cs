@@ -103,7 +103,7 @@ public sealed class NavalAudio : MonoBehaviour
         music=gameObject.AddComponent<AudioSource>();music.volume=.14f;music.playOnAwake=false;
         config=Resources.Load<NavalAudioConfig>("Naval/Audio/CombatAudio");
         if(config==null){Debug.LogError("Missing Naval/Audio/CombatAudio configuration.");return;}
-        foreach(var clip in config.NearCannons.Concat(config.FarCannons).Append(config.Torpedo).Where(c=>c!=null).Distinct())
+        foreach(var clip in config.NearCannons.Concat(config.FarCannons).Append(config.Torpedo).Append(config.LargeExplosion).Where(c=>c!=null).Distinct())
         {
             var samples=new float[clip.samples*clip.channels];float peak=1;
             if(clip.GetData(samples,0)){peak=0;foreach(float sample in samples)peak=Mathf.Max(peak,Mathf.Abs(sample));}
@@ -128,19 +128,28 @@ public sealed class NavalAudio : MonoBehaviour
     {
         Detach();StopEffects();session=battle;shotWorld=visualWorld;
         shotWorld.ShotsPresented+=Shots;shotWorld.TorpedoesPresented+=Torpedoes;session.Changed+=StateChanged;
+        shotWorld.LargeExplosionPresented+=LargeExplosion;
     }
     void Detach()
     {
         if(session==null)return;
         shotWorld.ShotsPresented-=Shots;shotWorld.TorpedoesPresented-=Torpedoes;session.Changed-=StateChanged;
+        shotWorld.LargeExplosionPresented-=LargeExplosion;
         session=null;
     }
     void StateChanged(){if(!CanPlay)StopEffects();}
     bool OnScreen(double latitude,double longitude)
     {
         if(view==null||world==null)return false;
-        var p=view.WorldToViewportPoint(world.Project(latitude,longitude));
-        return p.z>view.nearClipPlane&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1;
+        return InViewport(view.WorldToViewportPoint(world.Project(latitude,longitude)));
+    }
+    bool InViewport(Vector3 p)=>p.z>view.nearClipPlane&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1;
+    void LargeExplosion(Vector3 origin)
+    {
+        if(!CanPlay||view==null)return;
+        var p=view.WorldToViewportPoint(origin);
+        float pan=p.z>view.nearClipPlane?Mathf.Clamp((p.x-.5f)*1.3f,-.65f,.65f):0;
+        Schedule(config.LargeExplosion,InViewport(p)?1:config.OffscreenGain,pan,false,AudioSettings.dspTime);
     }
     void Shots(IReadOnlyList<GunneryShotResolvedEvent> shots,SimulationSpeed speed)
     {
@@ -165,6 +174,11 @@ public sealed class NavalAudio : MonoBehaviour
     {
         if(clip==null||clip.loadState!=AudioDataLoadState.Loaded)return;
         var voice=voices.FirstOrDefault(v=>!v.Active||v.End<=now);
+        // A magazine or cargo blast takes priority over the oldest ordinary tail.
+        if(voice==null && clip==config.LargeExplosion)
+            foreach(var candidate in voices)
+                if(candidate.Source.clip!=clip && (voice==null||candidate.End<voice.End))
+                    voice=candidate;
         if(voice==null)return;
         voice.Source.Stop();voice.Source.clip=clip;voice.Source.panStereo=pan;voice.Source.pitch=1;
         voice.Start=now+Math.Max(.01,config.ScheduleLeadSeconds);voice.End=voice.Start+clip.length;

@@ -10,6 +10,7 @@ public sealed class NavalAudioConfig : ScriptableObject
     public AudioClip[] NearCannons=new AudioClip[4];
     public AudioClip[] FarCannons=new AudioClip[4];
     public AudioClip Torpedo;
+    public AudioClip LargeExplosion;
     public AudioMixerGroup EffectsGroup;
     [Range(1,10)] public int MaximumVoices=10;
     [Min(.01f)] public float ScheduleLeadSeconds=.05f;

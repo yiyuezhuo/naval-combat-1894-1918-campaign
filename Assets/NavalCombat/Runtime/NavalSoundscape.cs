@@ -30,9 +30,8 @@ public sealed class NavalSoundscape
             next[side]=now+(.5+random.NextDouble())/density;
             if(now-lastSound<.2)continue;
             lastSound=now;
-            int clip=random.Next(3);
-            if(previous[side]>=0 && clip>=previous[side])clip++;
-            if(previous[side]<0)clip=random.Next(4);
+            // Near and far cuts share an attack. Avoid the last take on either side.
+            int clip=ChooseCannon();
             previous[side]=clip;
             bool far=random.NextDouble()<.45+.17*energy;
             float gain=(float)(far?.24+random.NextDouble()*.18:.58+random.NextDouble()*.27);
@@ -40,6 +39,14 @@ public sealed class NavalSoundscape
             float pan=(float)((side==0?-1:1)*(.2+random.NextDouble()*.45));
             emit(clip,far,gain,pan);
         }
+    }
+    int ChooseCannon()
+    {
+        Span<int> choices=stackalloc int[4];
+        int count=0;
+        for(int i=0;i<choices.Length;i++)
+            if(i!=previous[0] && i!=previous[1])choices[count++]=i;
+        return choices[random.Next(count)];
     }
     public void Reset(){active=false;energy=0;previous[0]=previous[1]=-1;}
 }

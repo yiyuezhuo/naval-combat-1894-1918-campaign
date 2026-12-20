@@ -6,6 +6,7 @@ namespace NavalCombat.Unity
 {
 public sealed partial class NavalWorld
 {
+    internal event Action<Vector3> LargeExplosionPresented;
     readonly Queue<ShipBlastEvent> queuedBlasts=new();
     readonly HashSet<ShipLog> explodedShips=new();
     readonly HashSet<string> pendingFires=new();
@@ -148,6 +149,7 @@ public sealed partial class NavalWorld
         var hull=new DamageHull(ship);
         float station=local?.z/hull.Length??(outcome.Explosion==Catastrophe.Cargo?-.12f:.25f);
         var origin=DamagePoint(ship,hull.Deck(station,0));
+        LargeExplosionPresented?.Invoke(origin);
         float scale=ShipScale(ship)*Mathf.Clamp(hull.Length/110,.65f,1.55f);
         Fireball(ship,origin,48*scale,.85f,46);
         Fragments(origin,Vector3.up,scale*2.6f,170,2.1f);
