@@ -89,6 +89,7 @@ public static partial class AnimeFemaleImporter
                 var sockMask = PartCoverage(shoes, key+"Hosiery", InsideShoe);
                 if (!shoes.MeshHideAssets.Contains(sockMask)) shoes.MeshHideAssets.Add(sockMask);
             }
+            pieces.Add(floral ? BlackUnderlayer() : WhiteUnderlayer());
         }
         EditorUtility.SetDirty(shoes);
         EditorUtility.SetDirty(outfit);

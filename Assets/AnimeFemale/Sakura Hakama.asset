@@ -19,6 +19,7 @@ MonoBehaviour:
     - SakuraWaves_Wardrobe
     - CherryBlossomHairOrnament_Wardrobe
     - PeriodLaceBoots_Wardrobe
+    - underwear_black_Recipe
     Colors:
     - name: Eyes
       count: 2
@@ -62,3 +63,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6b1d28a96a496a64cbdfd012c8776e0f, type: 2}
   - {fileID: 11400000, guid: 6fddcc5d40f565142845c687ed9e6cf5, type: 2}
   - {fileID: 11400000, guid: b803f37969977d54a8d27479269cc656, type: 2}
+  - {fileID: 11400000, guid: 508a51f98a1fbb44f954541c576a1110, type: 2}

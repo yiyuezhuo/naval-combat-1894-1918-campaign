@@ -113,9 +113,10 @@ public static partial class AnimeFemaleImporter
         Sample("A", tunic, skirt, hair, tights, boots);
         Sample("A Long", longTunic, skirt, hair, tights, boots);
         Sample("A Waist", waistTunic, skirt, hair, tights, boots);
-        Sample("B", dress, hair, socks, boots);
-        Sample("B Red", red, hair, socks, boots);
-        Sample("B Navy", navy, hair, socks, boots);
+        var underlayer = WhiteUnderlayer();
+        Sample("B", dress, hair, socks, boots, underlayer);
+        Sample("B Red", red, hair, socks, boots, underlayer);
+        Sample("B Navy", navy, hair, socks, boots, underlayer);
         UMAAssetIndexer.Instance.ForceSave();
         AssetDatabase.SaveAssets();
     }

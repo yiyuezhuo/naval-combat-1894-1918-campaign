@@ -21,7 +21,7 @@ MonoBehaviour:
     - WhiteSchoolKneeSocks_Wardrobe
     - JapaneseSailorShoes_Wardrobe
     - JapaneseSailorCap_Wardrobe
-    - underwear_black_Recipe
+    - underwear_white_Recipe
     Colors:
     - name: Eyes
       count: 2
@@ -87,4 +87,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7eed5be60bc9fff42b5ec095d51a19d3, type: 2}
   - {fileID: 11400000, guid: 39efa499ab2f1d94eacb95ce9617da4e, type: 2}
   - {fileID: 11400000, guid: d6381185ccddb6847a27ec621899e80c, type: 2}
-  - {fileID: 11400000, guid: 508a51f98a1fbb44f954541c576a1110, type: 2}
+  - {fileID: 11400000, guid: 4abed756f16a55e478deb6c18b594722, type: 2}

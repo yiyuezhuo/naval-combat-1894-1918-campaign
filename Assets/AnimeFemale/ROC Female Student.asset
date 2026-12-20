@@ -19,6 +19,7 @@ MonoBehaviour:
     - ROCStudentHair_Wardrobe
     - BlackSchoolStrapShoes_Wardrobe
     - WhiteAnkleSocks_Wardrobe
+    - underwear_white_Recipe
     Colors:
     - name: Eyes
       count: 2
@@ -72,3 +73,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a1df810a5f676b34690d34fc56bf16a8, type: 2}
   - {fileID: 11400000, guid: c3799b61aefe63d4ba4708deef4d6dd2, type: 2}
   - {fileID: 11400000, guid: 934e03cde2f9c0e40bc7cd369fbf1297, type: 2}
+  - {fileID: 11400000, guid: 4abed756f16a55e478deb6c18b594722, type: 2}

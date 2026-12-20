@@ -58,6 +58,7 @@ public static partial class AnimeFemaleImporter
         {
             parts.Add(ExistingPiece("MagicSchoolHosiery"));
             parts.Add(ExistingPiece("MagicSchoolShoes"));
+            parts.Add(BlackUnderlayer());
         }
         else
         {

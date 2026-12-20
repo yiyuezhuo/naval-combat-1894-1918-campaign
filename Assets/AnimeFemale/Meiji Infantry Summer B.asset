@@ -21,6 +21,7 @@ MonoBehaviour:
     - RedcoatHosiery_Wardrobe
     - MeijiTallBoots_Wardrobe
     - MeijiKepi_Wardrobe
+    - underwear_white_Recipe
     Colors:
     - name: Eyes
       count: 2
@@ -86,3 +87,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b33bfff3a9d972043b45979972934de7, type: 2}
   - {fileID: 11400000, guid: 89e6fedbfa7149f48a7c0ebfa5f24321, type: 2}
   - {fileID: 11400000, guid: 13ad0a3130ab6a84fa02d0bd797d00f2, type: 2}
+  - {fileID: 11400000, guid: 4abed756f16a55e478deb6c18b594722, type: 2}

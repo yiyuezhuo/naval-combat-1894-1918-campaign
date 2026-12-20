@@ -20,6 +20,7 @@ MonoBehaviour:
     - BlackLaceUpBoots_Wardrobe
     - OpaqueBlackStockings_Wardrobe
     - BlackRibbonBoater_Wardrobe
+    - underwear_black_Recipe
     Colors:
     - name: Eyes
       count: 2
@@ -78,3 +79,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: da7de475b7e5c3f49968518bd049bc23, type: 2}
   - {fileID: 11400000, guid: 973916bd7a5399641802c500d3f1364b, type: 2}
   - {fileID: 11400000, guid: e648303d7693a354bb639178c357cdc5, type: 2}
+  - {fileID: 11400000, guid: 508a51f98a1fbb44f954541c576a1110, type: 2}

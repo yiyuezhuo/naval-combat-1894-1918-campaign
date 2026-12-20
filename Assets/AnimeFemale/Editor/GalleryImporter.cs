@@ -95,6 +95,7 @@ public static partial class AnimeFemaleImporter
             EditorUtility.SetDirty(r);
             parts.Add(r);
         }
+        if (key == "Gallery1") parts.Add(WhiteUnderlayer());
         var pset=Asset<UMAPreset>(label);
         var eye=i switch {3 or 5 or 7 or 11=>Eyes.Cameo, _=>Eyes.Sakura};
         if(!ColorUtility.TryParseHtmlString("#"+(string)row["cols"][7],out var iris))throw new InvalidDataException(key);

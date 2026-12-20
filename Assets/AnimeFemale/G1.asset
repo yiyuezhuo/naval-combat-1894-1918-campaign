@@ -20,6 +20,7 @@ MonoBehaviour:
     - InkRibbonPair_Wardrobe
     - PlainWhiteThighHighs_Wardrobe
     - BlackBuckledMaryJanes_Wardrobe
+    - underwear_white_Recipe
     Colors:
     - name: Eyes
       count: 2
@@ -76,3 +77,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 50b4fab4b2111e748b8e39954036b392, type: 2}
   - {fileID: 11400000, guid: 8ab2f8367cf14d9419eb656a5f297c15, type: 2}
   - {fileID: 11400000, guid: 2c085ff31c8a60f49b28a76443518ec5, type: 2}
+  - {fileID: 11400000, guid: 4abed756f16a55e478deb6c18b594722, type: 2}

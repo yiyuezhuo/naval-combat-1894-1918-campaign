@@ -60,5 +60,37 @@ foreach (string guid in AssetDatabase.FindAssets("t:UMAWardrobeRecipe", new[] { 
 }
 if (!checkedRecipes.Contains("MeijiKomon_Wardrobe") || !checkedRecipes.Contains("GoredSkirt_Wardrobe"))
     throw new Exception("The check must include both dresses and separate skirts.");
+
+// A selected garment can leave the legs intact and still lack a visible underlayer.
+// The Marshal's tailcoat uses skirt motion for its tails over riding breeches.
+int checkedPresets = 0;
+foreach (var path in AssetDatabase.GetDependencies(IndexedCharacters.IndexCharacterCreator.ScenePath, true))
+{
+    if (AssetDatabase.GetMainAssetTypeAtPath(path) != typeof(UMAPreset)) continue;
+    var preset = AssetDatabase.LoadAssetAtPath<UMAPreset>(path);
+    if (preset.Definition.RaceName != "Anime Female" ||
+        !preset.Definition.Wardrobe.Any(id => id != "MeijiMarshalTailcoat_Wardrobe" && checkedRecipes.Contains(id))) continue;
+    ++checkedPresets;
+    var pieces = preset.WardrobeRecipes;
+    if (pieces.Any(r => !r) || !preset.Definition.Wardrobe.SequenceEqual(pieces.Select(r => r.name)))
+    {
+        errors.Add(preset.name + " has inconsistent wardrobe references");
+        continue;
+    }
+    // Use recipe IDs. The ivory Redcoat and ink Japanese Sailor socks share a mesh.
+    bool whiteSocks = pieces.Any(r => r.name is "WhiteAnkleSocks_Wardrobe" or "PaleIvoryStockings_Wardrobe"
+        or "PlainWhiteThighHighs_Wardrobe" or "WarmIvoryStockings_Wardrobe"
+        or "RedcoatHosiery_Wardrobe" or "WhiteSchoolKneeSocks_Wardrobe");
+    if (whiteSocks && !pieces.Any(r => r.name == "underwear_white_Recipe"))
+        errors.Add(preset.name + " needs Underwear White with white or ivory socks");
+
+    // The navy, black and charcoal tights share one full-length mesh.
+    var suppressed = pieces.SelectMany(r => r.suppressWardrobeSlots).ToHashSet();
+    if (!pieces.Any(r => !suppressed.Contains(r.wardrobeSlot) &&
+        (r.wardrobeSlot == "BottomUnderlayer" ||
+         r.wardrobeSlot == "Socks" && r.PackedLoad().slotsV3.Any(s => s.id == "MidnightBlueTights"))))
+        errors.Add(preset.name + " needs a bottom underlayer or full tights");
+}
+if (checkedPresets == 0) throw new Exception("No Anime Female skirt presets found in the Creator.");
 if (errors.Count > 0) throw new Exception(string.Join("\n", errors));
-return $"Checked {checkedRecipes.Count} recipes with skirt motion.";
+return $"Checked {checkedRecipes.Count} recipes with skirt motion and {checkedPresets} Anime Female skirt presets.";

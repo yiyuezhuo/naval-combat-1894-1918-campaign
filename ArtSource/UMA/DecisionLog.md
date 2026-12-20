@@ -41,3 +41,9 @@ A new preset can exist on disk while the user still sees the old grid. Check the
 ## D-010 — Editor examples and historical builds
 
 Keep the UMA example scenes and tagged UMA wardrobe items available in Edit Mode. The historical player inventory filters both custom and UMA labels. Restore the full UMA lookup tables after each release operation. Reimporting the serialized list alone left the in-memory wardrobe at 922 recipes instead of 973 during the migration check. See the [migration record](../../MIGRATION.md) for selection and verification details.
+
+## D-011 — Give skirt presets a removable underlayer
+
+Violet Cameo left the lower body uncovered when the skirt lifted in `Death01`. A preset replaces the whole wardrobe, so allowing the `BottomUnderlayer` slot alone cannot preserve what the previous character wore. For Anime Female skirts with bare legs, socks or separate stockings, include a compatible bottom in the preset and its importer. Full tights already cover the hips. Keep the leg meshes and the player's ability to change layers. See the [preset checks](../AnimeFemale/SkirtUnderlayers.md).
+
+The requested color match uses white for white and ivory hosiery, including striped ivory knee socks. Dark socks and bare legs keep black. Set the default in the preset so changing socks manually leaves the player's underlayer choice intact.

@@ -56,7 +56,7 @@ public static partial class AnimeFemaleImporter
                 fabric, wardrobeSlot: "Helmet", shader: "UMA/Illustrated Fabric");
 
             var preset = Asset<UMAPreset>(label);
-            preset.WardrobeRecipes = new UMATextRecipe[] { dress, hair, headwear, boots };
+            preset.WardrobeRecipes = new UMATextRecipe[] { dress, hair, headwear, boots, BlackUnderlayer() };
             var dna = new Dictionary<string, float> {
                 {"mouthClosed",1f}, {"eyeSize",violet?.39f:.47f}, {"eyeAspect",violet?.47f:.53f},
                 {"eyeSpacing",violet?.48f:.52f}, {"eyeTilt",.48f}, {"headWidth",violet?.46f:.42f}, {"chinSize",violet?.56f:.50f},

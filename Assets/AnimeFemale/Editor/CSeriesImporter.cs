@@ -126,6 +126,7 @@ public static partial class AnimeFemaleImporter
         shoes.MeshHideAssets = new List<MeshHideAsset>{PartCoverage(shoes, Body+"1004",InsideShoe),PartCoverage(shoes, key+"Hosiery",InsideShoe)};
         var parts = new List<UMAWardrobeRecipe> {dress,hair,hosiery,shoes};
         if (row.Value<string>("hat") is string hat) parts.Insert(2,Piece("Headwear",hat,"Helmet"));
+        if (key == "GalleryNocturne") parts.Add(WhiteUnderlayer());
         foreach (var r in new[]{dress, hosiery, shoes}) EditorUtility.SetDirty(r);
         var preset = Asset<UMAPreset>(label);
         if (!ColorUtility.TryParseHtmlString("#"+(string)row["eyes"],out var eyes)) throw new InvalidDataException(key);

@@ -20,6 +20,7 @@ MonoBehaviour:
     - BlackSchoolStrapShoes_Wardrobe
     - PaleIvoryStockings_Wardrobe
     - NavyHairRibbon_Wardrobe
+    - underwear_white_Recipe
     Colors:
     - name: Eyes
       count: 2
@@ -78,3 +79,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c3799b61aefe63d4ba4708deef4d6dd2, type: 2}
   - {fileID: 11400000, guid: d8f87662adda8074fabc4d9b25cb2004, type: 2}
   - {fileID: 11400000, guid: e0c339881e11ea8498fb715b33419071, type: 2}
+  - {fileID: 11400000, guid: 4abed756f16a55e478deb6c18b594722, type: 2}

@@ -8,7 +8,7 @@
 | Japanese Sailor B | Blouse | Navy Pleated Skirt | White School Knee Socks | Navy Strap Shoes |
 | Japanese Sailor C | Day Dress | Included | Sheer Black Tights | Black Buckled Shoes |
 
-The seven wearable pieces support Anime Female and Human Female 3.0. The Ink Bob is specific to Anime Female. A and B have a separate black underlayer and interchangeable skirts. The cap uses HeadwearFit for Anime Female. Ink Knee Socks uses the RedcoatHosiery slot with its own fabric overlay, so the existing ankle boot mask works. B pairs White School Knee Socks with a navy strap shoe based on the ROC student last. The new upper closes at the heel, with a brass stud on the instep strap. The sock mask covers the toe and heel. Each new recipe has its own Addressables label and is available with the historical filter on.
+The seven wearable pieces support Anime Female and Human Female 3.0. The Ink Bob is specific to Anime Female. A and B have interchangeable skirts and [removable underlayers](SkirtUnderlayers.md). A pairs black with ink socks and B pairs white with white socks. The cap uses HeadwearFit for Anime Female. Ink Knee Socks uses the RedcoatHosiery slot with its own fabric overlay, so the existing ankle boot mask works. B pairs White School Knee Socks with a navy strap shoe based on the ROC student last. The new upper closes at the heel, with a brass stud on the instep strap. The sock mask covers the toe and heel. Each new recipe has its own Addressables label and is available with the historical filter on.
 
 ## Pattern and motion
 

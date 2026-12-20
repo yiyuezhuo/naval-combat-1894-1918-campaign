@@ -19,6 +19,7 @@ MonoBehaviour:
     - ROCFloralHair_Wardrobe
     - IvoryStrapPumps_Wardrobe
     - IvoryChignonBlossom_Wardrobe
+    - underwear_black_Recipe
     Colors:
     - name: Eyes
       count: 2
@@ -74,3 +75,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ac6541118d2d3cc4db63795966281fb9, type: 2}
   - {fileID: 11400000, guid: 38d92c479c4c07941b5a8f4ff26e4323, type: 2}
   - {fileID: 11400000, guid: 7fe875c587e577246beff638c97dd00c, type: 2}
+  - {fileID: 11400000, guid: 508a51f98a1fbb44f954541c576a1110, type: 2}

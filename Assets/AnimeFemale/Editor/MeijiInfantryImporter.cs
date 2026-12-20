@@ -86,7 +86,9 @@ public static partial class AnimeFemaleImporter
             definition.Colors = new[] { new SharedColorDef("Eyes", 2) {
                 channels = new[] { new ColorDef(0, ColorDef.ToUInt(new Color32(117, 70, 49, 255)), 0) }
             }};
-            preset.WardrobeRecipes = new[] { jacket, bottom, hair, legwear, shoes, cap };
+            var pieces = new List<UMAWardrobeRecipe> { jacket, bottom, hair, legwear, shoes, cap };
+            if (legwear == socks) pieces.Add(WhiteUnderlayer());
+            preset.WardrobeRecipes = pieces.ToArray();
             definition.Wardrobe = preset.WardrobeRecipes.Select(r => r.name).ToArray();
             preset.Definition = definition;
             preset.Icon = Texture(Folder + "Meiji" + variant.Replace(" ", "") + "Portrait.png");

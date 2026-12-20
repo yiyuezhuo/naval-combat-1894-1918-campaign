@@ -173,10 +173,8 @@ public static partial class AnimeFemaleImporter
             var braids = Piece("Hair", "Jade Black Braids", "Hair", texture: Texture(Folder + prefix + "HairColor.png"));
             var blackTights = ExistingPiece("RussianAdmiralTights");
             var longBoots = ExistingPiece("RussianAdmiralTallBoots");
-            var underlayer = AssetDatabase.LoadAssetAtPath<UMAWardrobeRecipe>(
-                "Assets/ImportedWardrobe/Underwear/underwear_black_Recipe.asset");
             Preset("A", jacket, pleats, braids, ExistingPiece("RussianAdmiralHosiery"),
-                ExistingPiece("RussianAdmiralBoots"), hat, underlayer);
+                ExistingPiece("RussianAdmiralBoots"), hat, BlackUnderlayer());
             Preset("B", gown, braids, blackTights, longBoots, hat);
             Preset("C", jacket, mamian, braids, blackTights, longBoots, hat, mantle);
             Preset("D", qipao, braids, blackTights, ExistingPiece("NoirShoes"), hat);
@@ -225,7 +223,8 @@ public static partial class AnimeFemaleImporter
                 .Select(id => CoveredSurface(prefix + "TallOver" + id, index.GetAsset<SlotDataAsset>(id),
                     p => p.z < .558f)).ToList();
         }
-        Preset("A", tunic, skirt, hair, socks, boots, cap);
+        if (russian) Preset("A", tunic, skirt, hair, socks, boots, cap, BlackUnderlayer());
+        else Preset("A", tunic, skirt, hair, socks, boots, cap);
         Preset("B", dress, hair, tights, heels, cap, gloves);
         Preset("C", winter, hair, tights, tall, cap, gloves, cape);
         SaveUniformEntries(index, dependencies);

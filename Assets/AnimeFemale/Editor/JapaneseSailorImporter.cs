@@ -69,8 +69,6 @@ public static partial class AnimeFemaleImporter
         shoes.MeshHideAssets.Add(CoveredSurface(prefix + "ShoeCoverage", kneeSock,
             p => p.z < .035f || (p.y < -.067f && p.z < .067f) || (p.y > .083f && p.z < .084f)));
         EditorUtility.SetDirty(shoes);
-        var underlayer = AssetDatabase.LoadAssetAtPath<UMAWardrobeRecipe>(
-            "Assets/ImportedWardrobe/Underwear/underwear_black_Recipe.asset");
 
         var source = AssetDatabase.LoadAssetAtPath<UMAPreset>(Folder + "Japanese Admiral A.asset");
         void Preset(string variant, params UMAWardrobeRecipe[] pieces)
@@ -100,8 +98,8 @@ public static partial class AnimeFemaleImporter
             RegisterPreset(preset);
         }
 
-        Preset("A", blouse, white, bob, socks, ExistingPiece("RussianAdmiralBoots"), cap, underlayer);
-        Preset("B", blouse, navy, bob, whiteSocks, shoes, cap, underlayer);
+        Preset("A", blouse, white, bob, socks, ExistingPiece("RussianAdmiralBoots"), cap, BlackUnderlayer());
+        Preset("B", blouse, navy, bob, whiteSocks, shoes, cap, WhiteUnderlayer());
         Preset("C", dress, bob, ExistingPiece("RussianAdmiralTights"), ExistingPiece("NoirShoes"), cap);
         SaveUniformEntries(index, dependencies);
     }

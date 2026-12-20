@@ -134,6 +134,14 @@ public static partial class AnimeFemaleImporter
         return AssetDatabase.LoadAssetAtPath<UMAWardrobeRecipe>(Folder + id + ".asset");
     }
 
+    static UMAWardrobeRecipe BlackUnderlayer() =>
+        AssetDatabase.LoadAssetAtPath<UMAWardrobeRecipe>("Assets/ImportedWardrobe/Underwear/underwear_black_Recipe.asset")
+        ?? throw new InvalidOperationException("Missing Underwear Black recipe.");
+
+    static UMAWardrobeRecipe WhiteUnderlayer() =>
+        AssetDatabase.LoadAssetAtPath<UMAWardrobeRecipe>("Assets/ImportedWardrobe/Underwear/underwear_white_Recipe.asset")
+        ?? throw new InvalidOperationException("Missing Underwear White recipe.");
+
     // A recipe may combine several slots or borrow its first slot from another item.
     static string PreviewPath(UMAWardrobeRecipe recipe) =>
         Folder + WardrobeRecipeNames.PartFromRecipe(recipe.name) + "Preview.png";

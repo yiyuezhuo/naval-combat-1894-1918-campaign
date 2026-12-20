@@ -19,6 +19,7 @@ MonoBehaviour:
     - CameoWaves_Wardrobe
     - BurgundyRoseHat_Wardrobe
     - PeriodLaceBoots_Wardrobe
+    - underwear_black_Recipe
     Colors:
     - name: Eyes
       count: 2
@@ -62,3 +63,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e91bdd6a895e144419875b57429e8a85, type: 2}
   - {fileID: 11400000, guid: e125d64594d9347438ab61aa8e7e1d45, type: 2}
   - {fileID: 11400000, guid: b803f37969977d54a8d27479269cc656, type: 2}
+  - {fileID: 11400000, guid: 508a51f98a1fbb44f954541c576a1110, type: 2}

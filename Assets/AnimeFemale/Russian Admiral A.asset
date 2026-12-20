@@ -21,6 +21,7 @@ MonoBehaviour:
     - RussianAdmiralHosiery_Wardrobe
     - RussianAdmiralBoots_Wardrobe
     - RussianAdmiralCap_Wardrobe
+    - underwear_black_Recipe
     Colors:
     - name: Eyes
       count: 2
@@ -86,3 +87,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 37ff3f5ef49e4774485f19b3bb5c1657, type: 2}
   - {fileID: 11400000, guid: 29ef5a14ecbef7f468ba65075b2c19fb, type: 2}
   - {fileID: 11400000, guid: 8aa2af134c61fbf49996b70c00368a2a, type: 2}
+  - {fileID: 11400000, guid: 508a51f98a1fbb44f954541c576a1110, type: 2}

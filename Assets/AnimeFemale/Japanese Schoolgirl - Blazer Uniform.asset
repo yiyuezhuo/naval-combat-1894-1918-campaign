@@ -20,6 +20,7 @@ MonoBehaviour:
     - SilverHairpins_Wardrobe
     - CharcoalKneeSocks_Wardrobe
     - BlackSchoolLoafers_Wardrobe
+    - underwear_black_Recipe
     Colors:
     - name: Eyes
       count: 2
@@ -76,3 +77,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a155b7f91b2d4a94e9030faa56a35ac6, type: 2}
   - {fileID: 11400000, guid: 6cab92b6af097c243bad42d3b531d4e1, type: 2}
   - {fileID: 11400000, guid: b59581f41d803164d90bd2d6fa33089d, type: 2}
+  - {fileID: 11400000, guid: 508a51f98a1fbb44f954541c576a1110, type: 2}

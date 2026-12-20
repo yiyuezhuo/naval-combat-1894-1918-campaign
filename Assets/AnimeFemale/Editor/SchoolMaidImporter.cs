@@ -60,6 +60,7 @@ public static partial class AnimeFemaleImporter
         }
         var parts=new List<UMATextRecipe>{dress,style,shoes,socks};
         if(hatName!=null)parts.Add(Cloth("Headwear",hatName,"Helmet"));
+        parts.Add(french || key == "ManorMaid" ? WhiteUnderlayer() : BlackUnderlayer());
         var preset=Asset<UMAPreset>(label);
         preset.WardrobeRecipes=parts.ToArray();
         preset.Definition=new AvatarDefinition{

@@ -20,6 +20,7 @@ MonoBehaviour:
     - LongBlackRibbonPair_Wardrobe
     - WarmIvoryStockings_Wardrobe
     - JetBlackMaryJanes_Wardrobe
+    - underwear_white_Recipe
     Colors:
     - name: Eyes
       count: 2
@@ -84,3 +85,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a5f9ceeca399142468bf021d9046e6ef, type: 2}
   - {fileID: 11400000, guid: 6be341640cfc0e046aca5ad8716eb340, type: 2}
   - {fileID: 11400000, guid: d38a7776ca7082545a5119dcb5f51454, type: 2}
+  - {fileID: 11400000, guid: 4abed756f16a55e478deb6c18b594722, type: 2}
