@@ -298,22 +298,30 @@
   <text en="No other marine force available at this port." zh-CN="本港无其他可选陆战队。" zh-TW="本港無其他可選陸戰隊。" ja-JP="この港に他の陸戦隊はありません。" />
   <text en="Create and join a new force" zh-CN="组建并加入新陆战队" zh-TW="組建並加入新陸戰隊" ja-JP="新たな陸戦隊を編成して加入" />
   <text en="National treasury" zh-CN="国家财政" zh-TW="國家財政" ja-JP="国家財政" />
-  <text en="Cash   {0:N0}   ·   Prestige   {1}" zh-CN="资金 {0:N0} · 声望 {1}" zh-TW="資金 {0:N0} · 聲望 {1}" ja-JP="資金 {0:N0} · 威信 {1}" />
+  <text en="Cash" zh-CN="现有资金" zh-TW="現有資金" ja-JP="所持資金" />
+  <text en="Projected net" zh-CN="预计月结余" zh-TW="預計月結餘" ja-JP="予想月間収支" />
+  <text en="Projected balance" zh-CN="预计余额" zh-TW="預計餘額" ja-JP="予想残高" />
   <text en="Next settlement · {0:yyyy-MM-dd}" zh-CN="下次结算 · {0:yyyy-MM-dd}" zh-TW="下次結算 · {0:yyyy-MM-dd}" ja-JP="次回決算 · {0:yyyy-MM-dd}" />
-  <text en="Income {0:N0} − expenses {1:N0} = {2:+#,0;−#,0;0}" zh-CN="收入 {0:N0} − 支出 {1:N0} = {2:+#,0;−#,0;0}" zh-TW="收入 {0:N0} − 支出 {1:N0} = {2:+#,0;−#,0;0}" ja-JP="収入 {0:N0} − 支出 {1:N0} = {2:+#,0;−#,0;0}" />
+  <text en="Projected net = income − expenses&#10;Projected balance = cash + projected net" zh-CN="预计月结余 = 收入 − 支出&#10;预计余额 = 现有资金 + 预计月结余" zh-TW="預計月結餘 = 收入 − 支出&#10;預計餘額 = 現有資金 + 預計月結餘" ja-JP="予想月間収支 = 収入 − 支出&#10;予想残高 = 所持資金 + 予想月間収支" />
   <text en="Forecast assumes current ports, orders and ongoing land battles continue." zh-CN="预测假设港口、订单和陆战状态不变。" zh-TW="預測假設港口、訂單和陸戰狀態不變。" ja-JP="港の保有状況、発注、陸戦が変わらない場合の予測です。" />
-  <text en="Income · {0:N0}" zh-CN="收入 · {0:N0}" zh-TW="收入 · {0:N0}" ja-JP="収入 · {0:N0}" />
+  <text en="Income" zh-CN="收入" zh-TW="收入" ja-JP="収入" />
+  <text en="Port revenue" zh-CN="港口收入" zh-TW="港口收入" ja-JP="港湾収入" />
   <text en="Initial fleet upkeep {0:N0} × {1:0.0} = {2:N0} base" zh-CN="初始舰队维护费 {0:N0} × {1:0.0} = 基础收入 {2:N0}" zh-TW="初始艦隊維護費 {0:N0} × {1:0.0} = 基礎收入 {2:N0}" ja-JP="初期艦隊維持費 {0:N0} × {1:0.0} = 基礎収入 {2:N0}" />
   <text en="{0:N0} × {1:0.00} economy × {2:0.00} ports × {3:0.00} growth" zh-CN="{0:N0} × 经济 {1:0.00} × 港口 {2:0.00} × 增长 {3:0.00}" zh-TW="{0:N0} × 經濟 {1:0.00} × 港口 {2:0.00} × 增長 {3:0.00}" ja-JP="{0:N0} × 景気 {1:0.00} × 港 {2:0.00} × 成長 {3:0.00}" />
   <text en="{0} ports and {1} completed years, +1% each. Boom +10% ({2} months left), slump −10% ({3} months left)." zh-CN="{0} 个港口、已过 {1} 整年，每港和每年各加 1%。繁荣 +10%（剩 {2} 月），衰退 −10%（剩 {3} 月）。" zh-TW="{0} 個港口、已過 {1} 整年，每港和每年各加 1%。繁榮 +10%（剩 {2} 月），衰退 −10%（剩 {3} 月）。" ja-JP="{0}港、{1}年経過。1港・1年につき各+1%。好況 +10%（残り{2}か月）、不況 −10%（残り{3}か月）。" />
   <text en="Expenses · {0:N0}" zh-CN="支出 · {0:N0}" zh-TW="支出 · {0:N0}" ja-JP="支出 · {0:N0}" />
-  <text en="Ship upkeep · {0:N0}&#10;Ship points ÷ 50" zh-CN="舰船维护 · {0:N0}&#10;舰船点数 ÷ 50" zh-TW="艦船維護 · {0:N0}&#10;艦船點數 ÷ 50" ja-JP="艦艇維持 · {0:N0}&#10;艦艇点数 ÷ 50" />
-  <text en="Repairs · {0:N0}&#10;Repairing ships’ points ÷ 50 × 3" zh-CN="修理 · {0:N0}&#10;修理中舰船点数 ÷ 50 × 3" zh-TW="修理 · {0:N0}&#10;修理中艦船點數 ÷ 50 × 3" ja-JP="修理 · {0:N0}&#10;修理中の艦艇点数 ÷ 50 × 3" />
-  <text en="Shipbuilding · {0:N0}&#10;Ship points ÷ standard build days per day worked. The final day is prorated." zh-CN="造舰 · {0:N0}&#10;每日费用为舰船点数 ÷ 标准建造天数，最后一天按实际进度折算。" zh-TW="造艦 · {0:N0}&#10;每日費用為艦船點數 ÷ 標準建造天數，最後一天按實際進度折算。" ja-JP="造船 · {0:N0}&#10;作業日ごとに艦艇点数 ÷ 標準建造日数。最終日は進捗に応じて按分。" />
-  <text en="Raising regiments · {0:N0}&#10;10,000 ÷ {1} per regiment per training day" zh-CN="征募 · {0:N0}&#10;每团每日训练费为 10,000 ÷ {1}" zh-TW="徵募 · {0:N0}&#10;每團每日訓練費為 10,000 ÷ {1}" ja-JP="連隊募集 · {0:N0}&#10;1連隊の訓練日あたり 10,000 ÷ {1}" />
-  <text en="Army upkeep · {0:N0}&#10;200 per regiment × {1:0.##} headquarters factor. Combat days cost {2}×, prorated over the month." zh-CN="陆军维护 · {0:N0}&#10;每团 200 × 司令部系数 {1:0.##}。交战日费用为 {2} 倍，按月内天数折算。" zh-TW="陸軍維護 · {0:N0}&#10;每團 200 × 司令部係數 {1:0.##}。交戰日費用為 {2} 倍，按月內天數折算。" ja-JP="陸軍維持 · {0:N0}&#10;1連隊 200 × 司令部補正 {1:0.##}。戦闘日は{2}倍、月内の日数で按分。" />
-  <text en="Naval design · {0:N0}&#10;5% of monthly income per active slot × design factor, prorated by funded days." zh-CN="舰型设计 · {0:N0}&#10;每槽为月收入的 5% × 设计系数，按资助天数折算。" zh-TW="艦型設計 · {0:N0}&#10;每槽為月收入的 5% × 設計系數，按資助天數折算。" ja-JP="艦艇設計 · {0:N0}&#10;1枠につき月収の5% × 設計補正。稼働日数で按分。" />
-  <text en="Last settlement   +{0:N0} / −{1:N0}" zh-CN="上次结算 +{0:N0} / −{1:N0}" zh-TW="上次結算 +{0:N0} / −{1:N0}" ja-JP="前回決算 +{0:N0} / −{1:N0}" />
+  <text en="Expenses" zh-CN="支出" zh-TW="支出" ja-JP="支出" />
+  <text en="Ship upkeep" zh-CN="舰船维护" zh-TW="艦船維護" ja-JP="艦艇維持費" />
+  <text en="Ship points ÷ 50, prorated for days outside construction and repair." zh-CN="舰船点数 ÷ 50，按当月未在建造或修理的天数折算。" zh-TW="艦船點數 ÷ 50，按當月未在建造或修理的天數折算。" ja-JP="艦艇点数 ÷ 50。建造・修理期間を除く日数に応じて日割りで計算します。" />
+  <text en="Repairs" zh-CN="修理" zh-TW="修理" ja-JP="修理費" />
+  <text en="Ship points ÷ 50 × 3, prorated for days under repair." zh-CN="舰船点数 ÷ 50 × 3，按当月修理天数折算。" zh-TW="艦船點數 ÷ 50 × 3，按當月修理天數折算。" ja-JP="艦艇点数 ÷ 50 × 3。修理日数に応じて日割りで計算します。" />
+  <text en="Shipbuilding" zh-CN="造舰" zh-TW="造艦" ja-JP="造船費" />
+  <text en="Ship points ÷ standard build days per day worked. The final day is prorated." zh-CN="每日费用为舰船点数 ÷ 标准建造天数，最后一天按实际进度折算。" zh-TW="每日費用為艦船點數 ÷ 標準建造天數，最後一天按實際進度折算。" ja-JP="作業日ごとに艦艇点数 ÷ 標準建造日数。最終日は進捗に応じて按分します。" />
+  <text en="Raising regiments" zh-CN="征募" zh-TW="徵募" ja-JP="連隊募集費" />
+  <text en="10,000 ÷ {0} per regiment per training day" zh-CN="每团每日训练费为 10,000 ÷ {0}。" zh-TW="每團每日訓練費為 10,000 ÷ {0}。" ja-JP="1連隊の訓練日あたり 10,000 ÷ {0}。" />
+  <text en="Army upkeep" zh-CN="陆军维护" zh-TW="陸軍維護" ja-JP="陸軍維持費" />
+  <text en="200 per regiment × {0:0.##} headquarters factor. Combat days cost {1}×, prorated over the month." zh-CN="每团 200 × 司令部系数 {0:0.##}。交战日费用为 {1} 倍，按月内天数折算。" zh-TW="每團 200 × 司令部係數 {0:0.##}。交戰日費用為 {1} 倍，按月內天數折算。" ja-JP="1連隊 200 × 司令部補正 {0:0.##}。戦闘日は{1}倍として日割りで計算します。" />
+  <text en="5% of monthly income × {0:0.##} per active slot, prorated by funded days." zh-CN="每个设计槽的费用为月收入的 5% × 设计系数 {0:0.##}，按资助天数折算。" zh-TW="每個設計槽的費用為月收入的 5% × 設計係數 {0:0.##}，按資助天數折算。" ja-JP="1枠につき月収の5% × 設計補正 {0:0.##}。稼働日数に応じて日割りで計算します。" />
   <text en="Design slots   {0}/{1}" zh-CN="设计槽 {0}/{1}" zh-TW="設計槽 {0}/{1}" ja-JP="設計枠 {0}/{1}" />
   <text en="Design slot {0}" zh-CN="设计槽 {0}" zh-TW="設計槽 {0}" ja-JP="設計枠 {0}" />
   <text en="Choose ship type" zh-CN="选择舰种" zh-TW="選擇艦種" ja-JP="艦種を選択" />
@@ -353,7 +361,12 @@
   <text en="No ships." zh-CN="无舰船。" zh-TW="無艦船。" ja-JP="艦艇なし。" />
   <text en="No ships match." zh-CN="无匹配的舰船。" zh-TW="無匹配的艦船。" ja-JP="該当する艦艇はありません。" />
   <text en="Foreign relations" zh-CN="外交关系" zh-TW="外交關係" ja-JP="外交関係" />
-  <text en="{0}   ·   {1} ports   ·   Prestige {2}" zh-CN="{0} · {1} 港 · 声望 {2}" zh-TW="{0} · {1} 港 · 聲望 {2}" ja-JP="{0} · {1}港 · 威信 {2}" />
+  <text en="Country" zh-CN="国家" zh-TW="國家" ja-JP="国" />
+  <text en="Relation" zh-CN="关系" zh-TW="關係" ja-JP="関係" />
+  <text en="Opinion" zh-CN="对我态度" zh-TW="對我態度" ja-JP="友好度" />
+  <text en="Truce" zh-CN="停战" zh-TW="停戰" ja-JP="休戦" />
+  <text en="Alliance" zh-CN="同盟" zh-TW="同盟" ja-JP="同盟" />
+  <text en="Vassal" zh-CN="附庸" zh-TW="附庸" ja-JP="属国" />
   <text en="War" zh-CN="战争" zh-TW="戰爭" ja-JP="戦争" />
   <text en="Peace" zh-CN="和平" zh-TW="和平" ja-JP="平和" />
   <text en="Waters off {0} · {1:dd MMM yyyy}" zh-CN="{0}近海 · {1:yyyy年M月d日}" zh-TW="{0}近海 · {1:yyyy年M月d日}" ja-JP="{0}沖 · {1:yyyy年M月d日}" />
@@ -956,7 +969,8 @@
   <text en="{0:N0}/{1:N0} men · {2:0.#}% organization" zh-CN="兵力 {0:N0}/{1:N0} 人 · 组织度 {2:0.#}%" zh-TW="兵力 {0:N0}/{1:N0} 人 · 組織度 {2:0.#}%" ja-JP="兵員 {0:N0}/{1:N0} 人 · 組織率 {2:0.#}%" />
   <text en="Port revenue {0:N0} × {1:0.00} economy × {2:0.00} growth" zh-CN="港口收入 {0:N0} × 经济系数 {1:0.00} × 增长系数 {2:0.00}" zh-TW="港口收入 {0:N0} × 經濟係數 {1:0.00} × 成長係數 {2:0.00}" ja-JP="港湾収入 {0:N0} × 経済係数 {1:0.00} × 成長係数 {2:0.00}" />
   <text en="Reserve manpower" zh-CN="后备人力" zh-TW="後備人力" ja-JP="予備人員" />
-  <text en="Reserve manpower · {0:N0} / {1:N0} · +{2:N1} per month" zh-CN="后备人力 · {0:N0} / {1:N0} · 每月 +{2:N1}" zh-TW="後備人力 · {0:N0} / {1:N0} · 每月 +{2:N1}" ja-JP="予備人員 · {0:N0} / {1:N0} · 毎月 +{2:N1}" />
+  <text en="Monthly gain" zh-CN="每月补充" zh-TW="每月補充" ja-JP="月間補充数" />
+  <text en="Ports provide {0:N1} manpower per month. Reserves stop growing at 120 months of output." zh-CN="港口每月提供 {0:N1} 人力。储备达到月产出的 120 倍后停止补充。" zh-TW="港口每月提供 {0:N1} 人力。儲備達到月產出的 120 倍後停止補充。" ja-JP="港から毎月 {0:N1} 人を補充します。予備人員が月間供給量の120倍に達すると補充は止まります。" />
   <text en="Occupied ports yield no funds or manpower. Ceded foreign ports yield 25%." zh-CN="军事占领的港口不提供资金和人力。割让的外国港口提供 25% 的产出。" zh-TW="軍事佔領的港口不提供資金和人力。割讓的外國港口提供 25% 的產出。" ja-JP="軍事占領中の港から資金・人員は得られません。割譲された外国港の産出は25%です。" />
   <text en="Monthly port income · {0:N0} funds · {1:N1} manpower · {2:P0} yield" zh-CN="港口月收入 · 资金 {0:N0} · 人力 {1:N1} · 征收比例 {2:P0}" zh-TW="港口月收入 · 資金 {0:N0} · 人力 {1:N1} · 徵收比例 {2:P0}" ja-JP="港湾月収 · 資金 {0:N0} · 人員 {1:N1} · 徴収率 {2:P0}" />
   <text en="Insufficient funds or reserve manpower." zh-CN="资金或后备人力不足。" zh-TW="資金或後備人力不足。" ja-JP="資金または予備人員が不足しています。" />
@@ -1020,9 +1034,10 @@
   <text en="{0} pays {1}% of port revenue for {2} months." zh-CN="{0}每月支付港口收入的 {1}%，持续 {2} 个月。" zh-TW="{0}每月支付港口收入的 {1}%，持續 {2} 個月。" ja-JP="{0}は {2} か月間、毎月港湾収入の {1}% を支払う。" />
   <text en="White peace" zh-CN="白和平" zh-TW="白和平" ja-JP="無条件の原状回復" />
   <text en="Occupied by {0} · Sovereignty: {1}" zh-CN="控制方：{0} · 主权国：{1}" zh-TW="控制方：{0} · 主權國：{1}" ja-JP="統治：{0} · 主権：{1}" />
-  <text en="Reparations · Receivable {0:N0} · Payable {1:N0}" zh-CN="战争赔款 · 应收 {0:N0} · 应付 {1:N0}" zh-TW="戰爭賠款 · 應收 {0:N0} · 應付 {1:N0}" ja-JP="賠償金 · 受取 {0:N0} · 支払 {1:N0}" />
-  <text en="Tribute from vassals · {0:N0}" zh-CN="附庸上贡收入 · {0:N0}" zh-TW="附庸上貢收入 · {0:N0}" ja-JP="属国からの貢納金 · {0:N0}" />
-  <text en="Tribute to {0} · {1:N0}" zh-CN="向{0}上贡 · {1:N0}" zh-TW="向{0}上貢 · {1:N0}" ja-JP="{0}への貢納金 · {1:N0}" />
+  <text en="Each treaty sets a percentage of the payer’s port revenue." zh-CN="按赔款国港口收入乘以各条约约定的赔款比例计算。" zh-TW="按賠款國港口收入乘以各條約約定的賠款比例計算。" ja-JP="支払国の港湾収入に各条約で定めた賠償率を掛けて計算します。" />
+  <text en="Tribute from vassals" zh-CN="附庸上贡" zh-TW="附庸上貢" ja-JP="属国からの貢納金" />
+  <text en="Tribute to {0}" zh-CN="向{0}上贡" zh-TW="向{0}上貢" ja-JP="{0}への貢納金" />
+  <text en="Vassals pay 25% of their port revenue to their overlord." zh-CN="附庸将港口收入的 25% 上贡给宗主国。" zh-TW="附庸將港口收入的 25% 上貢給宗主國。" ja-JP="属国は港湾収入の25%を宗主国に納めます。" />
   <text en="A declaration of war is unavailable." zh-CN="目前无法宣战。" zh-TW="目前無法宣戰。" ja-JP="現在は宣戦できません。" />
   <text en="The border incident ended without a declaration of war." zh-CN="边境事件平息，双方未宣战。" zh-TW="邊境事件平息，雙方未宣戰。" ja-JP="国境事件は宣戦に至らず終結しました。" />
   <text en="Peace talks will open after the council adjourns." zh-CN="军议结束后将开启和谈。" zh-TW="軍議結束後將開啟和談。" ja-JP="軍議終了後、講和交渉を開始します。" />

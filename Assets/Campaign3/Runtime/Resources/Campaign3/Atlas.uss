@@ -376,6 +376,47 @@
 .country-list {height:340px;flex-shrink:1;min-height:70px;}.start-panel SliderInt {margin:6px 0;}
 .country-link { flex-direction:row; align-items:center; }
 .country-link .national-flag { width:31px; height:19px; margin:1px 3px; }
+.national-detail .amount-positive { color:var(--ui-accent-hover); }
+.national-detail .amount-negative { color:var(--ui-danger); }
+
+.relations-header, .national-detail Button.relations-row { flex-shrink:0; padding:3px 4px; margin:0; }
+.relations-header { background-color:var(--ui-elevated); border-radius:var(--ui-radius-sm); padding-right:17px; min-height:31px; }
+.national-detail Button.relations-row {
+    min-height:43px; background-color:transparent; border-radius:0; border-width:0 0 1px 0;
+    border-bottom-color:var(--ui-border); justify-content:flex-start;
+}
+.national-detail Button.relations-row:hover, .national-detail Button.relations-row:focus { background-color:var(--ui-hover); }
+.national-detail Button.relations-row:active { background-color:var(--ui-bg); }
+.relations-row .national-flag { width:28px; height:18px; margin:0 7px 0 0; }
+.relations-header Label, .relations-row Label { margin:0; padding:0; }
+.relations-header Label { font-size:13px; color:var(--ui-secondary); }
+.relations-header .relations-country, .relations-row .option-name { flex-grow:1; flex-shrink:1; min-width:0; font-size:13px; -unity-text-align:middle-left; }
+.relations-status { width:62px; flex-shrink:0; -unity-text-align:middle-center; }
+.relations-opinion { width:55px; flex-shrink:0; -unity-text-align:middle-right; }
+.relations-arrow { width:13px; flex-shrink:0; font-size:20px; color:var(--ui-secondary); -unity-text-align:middle-right; }
+.relations-truce { color:var(--ui-warning); }
+.relations-ally { color:var(--ui-link); }
+.relations-peace { color:var(--ui-secondary); }
+
+.budget-summary { background-color:var(--ui-elevated); border-radius:var(--ui-radius); padding:9px 10px 5px; flex-shrink:0; }
+.budget-summary > .control-row { flex-wrap:wrap; }
+.budget-figure { flex-grow:1; flex-shrink:0; }
+.budget-figure Label, .budget-row Label { margin:0; padding:0; }
+.budget-net Label { -unity-text-align:middle-right; }
+.budget-amount { font-size:21px; -unity-font-style:bold; }
+.budget-row { min-height:30px; padding:3px 4px; flex-shrink:0; }
+.budget-name { flex-grow:1; flex-shrink:1; min-width:0; }
+.budget-row .budget-value { flex-shrink:0; padding-left:6px; white-space:nowrap; -unity-text-align:middle-right; }
+.budget-balance { border-top-width:1px; border-top-color:var(--ui-border); margin-top:8px; padding:4px 0; }
+.budget-balance .budget-name, .budget-gain .budget-name { color:var(--ui-secondary); font-size:13px; }
+.budget-total { margin-top:10px; padding-bottom:6px; border-bottom-width:1px; border-bottom-color:var(--ui-border); }
+.budget-total Label { font-size:16px; -unity-font-style:bold; }
+.budget-zero Label { color:var(--ui-muted); }
+.budget-item:hover, .budget-summary:hover, .budget-reserve:hover { background-color:var(--ui-hover); border-radius:var(--ui-radius-sm); }
+.budget-reserve { margin-top:11px; border-top-width:1px; border-top-color:var(--ui-border); padding-top:7px; flex-shrink:0; }
+.budget-strength .budget-name { -unity-font-style:bold; }
+.budget-meter { height:5px; margin:4px; background-color:var(--ui-border); border-radius:3px; overflow:hidden; }
+.budget-meter > VisualElement { height:100%; background-color:var(--ui-secondary); }
 
 .campaign-alerts { position:absolute; flex-wrap:wrap; }
 .campaign-alerts Button {

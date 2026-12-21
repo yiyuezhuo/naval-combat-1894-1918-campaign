@@ -285,33 +285,96 @@ namespace Campaign3
         void Treasury(MonthlyBudget b)
         {
             Text(body, L("National treasury"), "heading");
-            Text(
-                body,
-                F($"Cash   {Nation.Cash:N0}   ·   Prestige   {Nation.Prestige}"),
-                "section-title"
-            );
-            Text(body, F($"Next settlement · {b.Settlement:yyyy-MM-dd}"), "section-title");
-            Text(body, F($"Income {b.Income:N0} − expenses {b.Expenses:N0} = {b.Net:+#,0;−#,0;0}"));
-            Text(body, L("Forecast assumes current ports, orders and ongoing land battles continue."), "muted");
-            Text(body, F($"Income · {b.Income:N0}"), "section-title");
-            Text(body, F($"Port revenue {b.Base:N0} × {b.EventFactor:0.00} economy × {1 + .01 * b.Years:0.00} growth"));
+
+            void Hint(VisualElement target, string tip)
+            {
+                target.tooltip = tip;
+                icons.AttachTooltip(target);
+            }
+
+            Label Line(VisualElement parent, string name, string value, string css)
+            {
+                var row = Row(parent);
+                row.AddToClassList("budget-row");
+                row.AddToClassList(css);
+                Text(row, name, "budget-name");
+                return Text(row, value, "budget-value");
+            }
+
+            void Item(string name, double amount, string formula)
+            {
+                var value = Line(body, name, amount.ToString("N0", Culture), "budget-item");
+                value.parent.EnableInClassList("budget-zero", amount == 0);
+                Hint(value.parent, formula);
+            }
+
+            var summary = new VisualElement();
+            summary.AddToClassList("budget-summary");
+            body.Add(summary);
+            var figures = Row(summary);
+            Label Figure(string label, string value, string css)
+            {
+                var column = new VisualElement();
+                column.AddToClassList("budget-figure");
+                column.AddToClassList(css);
+                figures.Add(column);
+                Text(column, label, "muted");
+                return Text(column, value, "budget-amount");
+            }
+            Figure(L("Cash"), Nation.Cash.ToString("N0", Culture), "budget-cash");
+            SetSignColor(Figure(L("Projected net"), b.Net.ToString("+#,0;−#,0;0", Culture), "budget-net"), b.Net);
+            Line(summary, L("Projected balance"), (Nation.Cash + b.Net).ToString("N0", Culture), "budget-balance");
+            Hint(summary, L("Projected net = income − expenses\nProjected balance = cash + projected net") + "\n"
+                + L("Forecast assumes current ports, orders and ongoing land battles continue."));
+
+            string yieldRule = L("Occupied ports yield no funds or manpower. Ceded foreign ports yield 25%.");
+            string tribute = L("Vassals pay 25% of their port revenue to their overlord.");
+            string reparations = L("Each treaty sets a percentage of the payer’s port revenue.");
+            Line(body, L("Income"), b.Income.ToString("+#,0;−#,0;0", Culture), "budget-total").AddToClassList("amount-positive");
+            Item(L("Port revenue"), b.PortIncome,
+                F($"Port revenue {b.Base:N0} × {b.EventFactor:0.00} economy × {1 + .01 * b.Years:0.00} growth") + "\n" + yieldRule);
             if (world.Nations.Any(n => n.Overlord == Nation.Id))
-                Text(body, F($"Tribute from vassals · {b.TributeIn:N0}"));
-            if (b.ReparationsIn > 0 || b.ReparationsOut > 0)
-                Text(body, F($"Reparations · Receivable {b.ReparationsIn:N0} · Payable {b.ReparationsOut:N0}"));
-            double recruits = world.ManpowerIncome(Nation.Id);
-            Text(body, F($"Reserve manpower · {Nation.Manpower:N0} / {120 * recruits:N0} · +{recruits:N1} per month"));
-            Text(body, L("Occupied ports yield no funds or manpower. Ceded foreign ports yield 25%."), "muted");
-            Text(body, F($"Expenses · {b.Expenses:N0}"), "section-title");
+                Item(L("Tribute from vassals"), b.TributeIn, tribute);
+            if (b.ReparationsIn > 0)
+                Item(L("War reparations"), b.ReparationsIn, reparations);
+
+            Line(body, L("Expenses"), (-b.Expenses).ToString("+#,0;−#,0;0", Culture), "budget-total");
+            var costs = new List<(string name, double amount, string formula)>
+            {
+                (L("Ship upkeep"), b.ShipUpkeep, L("Ship points ÷ 50, prorated for days outside construction and repair.")),
+                (L("Repairs"), b.Repairs, L("Ship points ÷ 50 × 3, prorated for days under repair.")),
+                (L("Shipbuilding"), b.Shipbuilding, L("Ship points ÷ standard build days per day worked. The final day is prorated.")),
+                (L("Raising regiments"), b.RegimentBuilding, F($"10,000 ÷ {NationalState.RecruitDays} per regiment per training day")),
+                (L("Army upkeep"), b.ArmyUpkeep, F($"200 per regiment × {b.ArmyFactor:0.##} headquarters factor. Combat days cost {NationalState.RegimentCombatUpkeepMultiplier}×, prorated over the month.")),
+                (L("Naval design"), b.Research, F($"5% of monthly income × {b.DesignFactor:0.##} per active slot, prorated by funded days.")),
+            };
             if (Nation.Overlord >= 0)
-                Text(body, F($"Tribute to {world.Nations[Nation.Overlord].DisplayName} · {b.TributeOut:N0}"));
-            Text(body, F($"Ship upkeep · {b.ShipUpkeep:N0}\nShip points ÷ 50"), "muted");
-            Text(body, F($"Repairs · {b.Repairs:N0}\nRepairing ships’ points ÷ 50 × 3"), "muted");
-            Text(body, F($"Shipbuilding · {b.Shipbuilding:N0}\nShip points ÷ standard build days per day worked. The final day is prorated."), "muted");
-            Text(body, F($"Raising regiments · {b.RegimentBuilding:N0}\n10,000 ÷ {NationalState.RecruitDays} per regiment per training day"), "muted");
-            Text(body, F($"Army upkeep · {b.ArmyUpkeep:N0}\n200 per regiment × {b.ArmyFactor:0.##} headquarters factor. Combat days cost {NationalState.RegimentCombatUpkeepMultiplier}×, prorated over the month."), "muted");
-            Text(body, F($"Naval design · {b.Research:N0}\n5% of monthly income per active slot × design factor, prorated by funded days."), "muted");
-            Text(body, F($"Last settlement   +{Nation.LastIncome:N0} / −{Nation.LastExpenses:N0}"));
+                costs.Add((F($"Tribute to {world.Nations[Nation.Overlord].DisplayName}"), b.TributeOut, tribute));
+            if (b.ReparationsOut > 0)
+                costs.Add((L("War reparations"), b.ReparationsOut, reparations));
+            foreach (var cost in costs.OrderByDescending(c => c.amount))
+                Item(cost.name, cost.amount, cost.formula);
+
+            double recruits = world.ManpowerIncome(Nation.Id);
+            double capacity = 120 * recruits;
+            double gain = NationalState.MonthlyManpowerGain(Nation.Manpower, recruits);
+            var reserve = new VisualElement();
+            reserve.AddToClassList("budget-reserve");
+            body.Add(reserve);
+            Line(reserve, L("Reserve manpower"), $"{Nation.Manpower:N0} / {capacity:N0}", "budget-strength");
+            var meter = new VisualElement();
+            meter.AddToClassList("budget-meter");
+            reserve.Add(meter);
+            var fill = new VisualElement();
+            fill.style.width = Length.Percent(capacity > 0 ? (float)Math.Clamp(100 * Nation.Manpower / capacity, 0, 100) : 0);
+            meter.Add(fill);
+            SetSignColor(Line(reserve, L("Monthly gain"), gain.ToString("+#,0.0;−#,0.0;0", Culture), "budget-gain"), gain);
+            Hint(reserve, F($"Ports provide {recruits:N1} manpower per month. Reserves stop growing at 120 months of output.") + "\n" + yieldRule);
+        }
+
+        static void SetSignColor(Label label, double value)
+        {
+            if (value != 0) label.AddToClassList(value > 0 ? "amount-positive" : "amount-negative");
         }
 
         void DesignPanel(MonthlyBudget b)
@@ -472,7 +535,7 @@ namespace Campaign3
             icons.AttachTooltip(flag);
         }
 
-        void CountryButton(VisualElement host, ChartNation n, Action<ChartNation> select = null)
+        Button CountryButton(VisualElement host, ChartNation n, Action<ChartNation> select = null)
         {
             var b = Button(host, "", () => (select ?? ShowCountry)(n));
             b.name = "country-" + n.Id;
@@ -480,6 +543,7 @@ namespace Campaign3
             b.AddToClassList("country-link");
             b.Add(Flag(n));
             Text(b, n.DisplayName, "option-name");
+            return b;
         }
 
         VisualElement OfficerLink(VisualElement parent, Officer officer, string role)
@@ -607,17 +671,35 @@ namespace Campaign3
         void Diplomacy()
         {
             Text(body, L("Foreign relations"), "heading");
-            ShowLimits(body,world.Player);
-            if (world.ArmsTreaties(world.Player).Any()) Button(body,L("Review disarmament"),ArmamentRegister);
-            foreach (var n in world.Nations.Where(n => n != Nation && world.Alive(n.Id)))
+            if (world.ArmsTreaties(world.Player).Any())
+                Button(body, L("Review disarmament"), ArmamentRegister);
+
+            var header = Row(body);
+            header.AddToClassList("relations-header");
+            Text(header, L("Country"), "relations-country");
+            Text(header, L("Relation"), "relations-status");
+            Text(header, L("Opinion"), "relations-opinion");
+
+            (int rank, string title, string css) Relation(ChartNation n)
             {
-                bool war = world.War(Nation.Id, n.Id);
-                CountryButton(body, n);
-                Text(
-                    body,
-                    F($"{(war ? L("War") : L("Peace"))}   ·   {world.Ports.Count(p => p.Owner == n.Id)} ports   ·   Prestige {n.Prestige}")
-                );
-                TreatyActions(body, n);
+                if (world.War(world.Player, n.Id)) return (0, L("At war"), "amount-negative");
+                if (world.Date < world.TruceEnd(world.Player, n.Id)) return (1, L("Truce"), "relations-truce");
+                if (world.Allied(world.Player, n.Id)) return (2, L("Alliance"), "relations-ally");
+                if (n.Overlord == world.Player) return (2, L("Vassal"), "relations-ally");
+                if (Nation.Overlord == n.Id) return (2, L("Overlord"), "relations-ally");
+                return (3, L("Peace"), "relations-peace");
+            }
+
+            var countries = world.Nations.Where(n => n != Nation && world.Alive(n.Id))
+                .Select(n => (nation: n, relation: Relation(n))).OrderBy(pair => pair.relation.rank);
+            foreach (var (nation, relation) in countries)
+            {
+                var row = CountryButton(body, nation);
+                row.AddToClassList("relations-row");
+                Text(row, relation.title, "relations-status").AddToClassList(relation.css);
+                int opinion = world.Opinion(nation.Id, world.Player);
+                SetSignColor(Text(row, opinion.ToString("+0;−0;0", Culture), "relations-opinion"), opinion);
+                Text(row, "›", "relations-arrow");
             }
         }
 
