@@ -100,8 +100,30 @@ namespace Campaign3
             int enemy = war.Opponent(world.Player);
             var panel = OpenDialog(L("Peace negotiations") + " · " + world.Nations[enemy].DisplayName,
                 dismissible: incoming == null);
+            panel.AddToClassList("peace-dialog");
             var terms = incoming ?? new PeaceTerms { Proposer = world.Player, Beneficiary = world.Player };
             modal.userData = terms;
+
+            // Leave the draft and campaign selection intact while inspecting ports.
+            ChartPort preview = null;
+            void Locate(ChartPort port)
+            {
+                bool docked = preview != null;
+                preview = port;
+                if (docked) atlas.Focus(port, panel.layout.xMax);
+                else root.AddToClassList("peace-map");
+            }
+            panel.RegisterCallback<GeometryChangedEvent>(e =>
+            {
+                if (preview != null) atlas.Focus(preview, e.newRect.xMax);
+            });
+            modal.RegisterCallback<DetachFromPanelEvent>(_ =>
+            {
+                if (preview == null) return;
+                root.RemoveFromClassList("peace-map");
+                atlas.Select(selected);
+            });
+
             var scroll = new ScrollView();
             scroll.AddToClassList("option-list");
             panel.Add(scroll);
@@ -137,9 +159,12 @@ namespace Campaign3
                     if (ports.Count == 0) Text(scroll, L("No eligible occupied ports."), "muted");
                     foreach (var p in ports)
                     {
+                        var row = Row(scroll);
+                        row.AddToClassList("peace-port-row");
                         var toggle = new Toggle(F($"{p.DisplayName} · {world.PortPrice(war, p)} points"));
                         toggle.SetValueWithoutNotify(terms.Ports.Contains(p.Id));
-                        scroll.Add(toggle);
+                        row.Add(toggle);
+                        LocateButton(row, $"locatePort-{p.Id}", () => Locate(p));
                         toggle.RegisterValueChangedCallback(e =>
                         {
                             if (e.newValue) terms.Ports.Add(p.Id);

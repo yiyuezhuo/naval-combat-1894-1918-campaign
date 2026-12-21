@@ -49,6 +49,18 @@ namespace Campaign3
             }
         }
 
+        void LocateButton(VisualElement parent, string name, Action onLocate)
+        {
+            var locate = Button(parent, "", onLocate);
+            locate.name = name;
+            locate.tooltip = L("Show on map");
+            locate.AddToClassList("battle-icon-button");
+            var target = SummaryIcon("Campaign3/Locate");
+            target.AddToClassList("battle-icon");
+            locate.Add(target);
+            icons.AttachTooltip(locate);
+        }
+
         VisualElement OpenDialog(string title, bool nested = false, bool dismissible = true)
         {
             if (nested && modal != null)

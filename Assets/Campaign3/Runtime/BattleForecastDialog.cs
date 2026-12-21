@@ -161,18 +161,11 @@ namespace Campaign3
             root.Add(forecastPanel);
             var header = Row(forecastPanel);
             Text(header, (landing == null ? L("Naval forecast") : L("Land battle")) + " · " + port.DisplayName, "dialog-title");
-            var locate = Button(header, "", () =>
+            LocateButton(header, "locateBattle", () =>
             {
                 CloseForecast();
                 atlas.FocusPosition(landing == null ? port.RegionCenter : port.Location);
             });
-            locate.name = "locateBattle";
-            locate.tooltip = L("Show on map");
-            locate.AddToClassList("battle-icon-button");
-            var target = SummaryIcon("Campaign3/Locate");
-            target.AddToClassList("battle-icon");
-            locate.Add(target);
-            icons.AttachTooltip(locate);
             var close = Button(header, "×", CloseForecast);
             close.tooltip = L("Close");
             EnableForecastDrag(forecastPanel, header);

@@ -190,10 +190,11 @@ namespace Campaign3
             RefreshEncounters(Array.Empty<NationalState.NavalPreview>());
             Focus(state.Ports.FirstOrDefault(p => p.Owner == state.Player) ?? state.Ports[0]);
         }
-        public void Focus(ChartPort port)
+        public void Focus(ChartPort port, float leftInset = 0)
         {
             center = port.Location;
             zoom = Mathf.Max(zoom, 5);
+            if (leftInset > 0) center.x -= leftInset * .5f / Unit;
             Select(port);
         }
         public void FocusPosition(Vector2 position)
@@ -574,6 +575,7 @@ namespace Campaign3
                 }
                 var label = labels[used++];
                 label.userData = port;
+                label.EnableInClassList("selected-port", port == selected);
                 label.text = forces.Length > 0 ? portName + "\n" + forces : portName;
                 label.style.left = box.x; label.style.top = box.y;
                 label.style.display = DisplayStyle.Flex;

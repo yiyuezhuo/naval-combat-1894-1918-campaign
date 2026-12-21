@@ -92,10 +92,17 @@ public sealed partial class NavalGame
             if(host != null && Session.Phase!=BattlePhase.Ended)ActionButton(body,host.SuspendLabel,()=>host.Suspend(Session));
             if(host == null)ActionButton(body,U("Ui.Pause.Restart"),()=>Confirm(U("Ui.Pause.Restart"),LoadChosen));
             ActionButton(body,L("ActionReport"),OpenReport);
-            ActionButton(body,Message("Conclude battle","戦闘終了","结束战斗","結束戰鬥"),()=>Confirm(L("AfterActionReport"),()=>{Session.ConcludeBattle("Action concluded by player.");OpenReport();}),Session.Phase==BattlePhase.Running);
+            if(host!=null && Session.Phase==BattlePhase.Ended)
+                AddReturnToCampaign(body);
+            else
+                ActionButton(body,Message("Conclude battle","戦闘終了","结束战斗","結束戰鬥"),()=>Confirm(L("AfterActionReport"),()=>{Session.ConcludeBattle("Action concluded by player.");OpenReport();}),Session.Phase==BattlePhase.Running);
         }
         if(host == null)ActionButton(body,U("Ui.Pause.Scenarios"),()=>Confirm(U("Ui.Pause.Scenarios"),ReturnToArchive));
         ActionButton(body,MenuNavigation.ReturnLabel,()=>Confirm(MenuNavigation.ReturnLabel,MenuNavigation.Return));
+    }
+    void AddReturnToCampaign(VisualElement parent)
+    {
+        ActionButton(parent,Message("Return to campaign","戦略画面に戻る","返回战略界面","返回戰略介面"),host.ReturnToHost).name="returnToCampaign";
     }
     void OpenReport()
     {
@@ -111,7 +118,7 @@ public sealed partial class NavalGame
             page.Actions.Clear();ActionButton(page.Actions,L("ViewFinalSituation"),()=>ClearDialogs());
             if(host!=null)
             {
-                ActionButton(page.Actions,Message("Return to campaign","戦略画面に戻る","返回战略界面","返回戰略介面"),host.ReturnToHost);
+                AddReturnToCampaign(page.Actions);
                 return;
             }
             ActionButton(page.Actions,U("Ui.Pause.Restart"),()=>Confirm(U("Ui.Pause.Restart"),LoadChosen));

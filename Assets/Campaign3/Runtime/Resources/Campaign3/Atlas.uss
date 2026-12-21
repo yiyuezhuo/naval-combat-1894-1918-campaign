@@ -211,6 +211,19 @@
 .campaign-result .section-title { font-size:17px; }
 .campaign-result .register-line { flex-shrink:0; padding:6px 8px 6px 0; margin:0; }
 .command-dialog.war-dialog { width:730px; height:auto; max-height:80%; }
+.peace-dialog > .control-row { flex-shrink:0; }
+.peace-port-row Toggle { flex-grow:1; min-width:0; }
+.peace-port-row .unity-toggle__label { flex-grow:1; min-width:0; white-space:normal; }
+.peace-port-row .unity-toggle__input { flex-grow:0; min-width:20px; }
+.peace-port-row Button.battle-icon-button { min-height:28px; flex-shrink:0; }
+.peace-map .modal { align-items:flex-start; padding-left:12px; background-color:transparent; }
+.peace-map .peace-dialog { max-width:48%; }
+.peace-map .campaign-sidebar, .peace-map .national-detail { visibility:hidden; }
+.peace-map #atlas { opacity:1; }
+.peace-map .selected-port {
+    background-color:var(--ui-accent); color:var(--ui-on-accent);
+    -unity-font-style:bold; padding:0 4px;
+}
 .war-dialog .battle-pair { padding:6px 0; }
 .war-dialog .dialog-title { margin-bottom:4px; }
 .war-dialog .section-title { margin-bottom:2px; }
