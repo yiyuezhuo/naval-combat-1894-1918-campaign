@@ -318,7 +318,12 @@ namespace Campaign3
             void UpdateTarget()
             {
                 var children = game.root.hierarchy;
-                if (children[children.childCount - 1] != layer) layer.BringToFront();
+                var top = children[children.childCount - 1];
+                if (game.errors.Contains(top))
+                {
+                    if (children[children.childCount - 2] != layer) layer.PlaceBehind(top);
+                }
+                else if (top != layer) layer.BringToFront();
                 var current = FindTarget();
                 if (target == current) return;
                 target = current;
@@ -341,7 +346,7 @@ namespace Campaign3
             bool Allows(VisualElement element)
             {
                 if (element == null) return false;
-                if (panel == element || panel.Contains(element)) return true;
+                if (panel == element || panel.Contains(element) || game.errors.Contains(element)) return true;
                 if (exiting || IsExplanation || step is Step.Cession or Step.Retry) return false;
                 if (target != null && (element == target || target.Contains(element))) return true;
                 if (CanToggle && element == game.pause) return true;

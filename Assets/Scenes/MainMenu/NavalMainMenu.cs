@@ -74,6 +74,7 @@ public sealed class NavalMainMenu : MonoBehaviour
         settings.Add(NavalPortraitPreferences.Scenario.CreateField("scenarioPortraitPreference", "Scenario"));
         settings.Add(NavalPaintPreferences.CreateField());
         settings.Add(CampaignAppearanceSettings.CreateField());
+        cover.Q("settingsActions").Insert(0, RuntimeErrors.LogFolderButton());
         Localize();
     }
 
@@ -97,6 +98,7 @@ public sealed class NavalMainMenu : MonoBehaviour
             cover.Q<Toggle>(name).text = cover.Q<Slider>(name + "Volume").tooltip = Text(name);
         cover.Q<Label>("portraitTitle").text = strings.Text("Ui.Portrait.Source");
         cover.Q<Button>("Done").text = Text("Done");
+        cover.Q<Button>("openLogFolder").text = strings.Text("Ui.Errors.OpenFolder");
         foreach (var b in cover.Q("languages").Query<Button>().ToList())
             b.EnableInClassList("chosen", b.name == strings.Culture);
     }

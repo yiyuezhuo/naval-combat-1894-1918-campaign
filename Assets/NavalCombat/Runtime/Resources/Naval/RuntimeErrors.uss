@@ -1,0 +1,45 @@
+#errorNotice {
+    position:absolute;
+    width:348px; max-width:90%;
+    left:12px; top:50%; translate:0 -50%;
+}
+.world-campaign #errorNotice {
+    left:auto; top:auto; right:12px; bottom:8px; translate:0 0;
+}
+#viewErrors {
+    flex-direction:row; align-items:center;
+    margin:0; padding:6px;
+    background-color:var(--ui-overlay);
+    border-color:var(--ui-border-strong);
+    border-radius:var(--ui-radius-panel);
+}
+#viewErrors:hover, #viewErrors:focus { background-color:var(--ui-hover); border-color:var(--ui-warning); }
+.error-picture {
+    width:64px; height:64px; flex-shrink:0;
+    background-image:url("Unexpected_Exceptions.png");
+    border-radius:var(--ui-radius-sm);
+}
+.error-summary { flex-grow:1; min-width:0; margin:0 6px 0 10px; }
+#viewErrors Label { margin:0; padding:0; -unity-text-align:middle-left; }
+#errorCount { color:var(--ui-warning); font-size:16px; -unity-font-style:bold; }
+#errorLatest { font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#dismissErrors {
+    position:absolute; right:4px; top:3px; min-height:24px; width:25px; height:24px;
+    font-size:16px; margin:0; padding:0; border-width:0; color:var(--ui-secondary);
+}
+#errorBackdrop {
+    display:none; position:absolute; left:0; right:0; top:0; bottom:0;
+    align-items:center; justify-content:center; background-color:var(--ui-backdrop);
+}
+#errorDialog { width:760px; max-width:94%; height:480px; max-height:90%; padding:16px; }
+.error-row { flex-direction:row; align-items:center; flex-shrink:0; flex-wrap:wrap; }
+#errorTitle { flex-grow:1; font-size:22px; -unity-font-style:bold; }
+#errorIndex { flex-grow:1; font-size:14px; color:var(--ui-secondary); }
+#errorScroll {
+    flex-grow:1; flex-basis:0; min-height:0; margin:10px 0; padding:10px;
+    border-radius:var(--ui-radius); background-color:var(--ui-bg);
+}
+#errorScroll Label { white-space:normal; font-size:14px; flex-shrink:0; }
+#errorMessage { -unity-font-style:bold; color:var(--ui-danger); margin-bottom:10px; }
+#errorStack { color:var(--ui-secondary); }
+#errorActions #openLogFolder { margin-left:auto; }

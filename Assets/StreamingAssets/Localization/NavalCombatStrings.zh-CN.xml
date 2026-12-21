@@ -9705,6 +9705,13 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Core.DesignMachinery.SteamTurbine" xml:space="preserve"><value>蒸汽轮机</value></data>
   <data name="Ui.Main.CampaignMusic" xml:space="preserve"><value>战略音乐</value></data>
   <data name="Ui.Main.BattleMusic" xml:space="preserve"><value>海战音乐</value></data>
+  <data name="Ui.Errors.OpenFolder" xml:space="preserve"><value>打开日志文件夹</value></data>
+  <data name="Ui.Errors.Count" xml:space="preserve"><value>错误 · {0}</value></data>
+  <data name="Ui.Errors.Older" xml:space="preserve"><value>上一条</value></data>
+  <data name="Ui.Errors.Newer" xml:space="preserve"><value>下一条</value></data>
+  <data name="Ui.Errors.Copy" xml:space="preserve"><value>复制此错误</value></data>
+  <data name="Ui.Errors.CopyAll" xml:space="preserve"><value>复制全部</value></data>
+  <data name="Ui.Errors.Copied" xml:space="preserve"><value>已复制</value></data>
   <data name="Ui.Main.Tutorials" xml:space="preserve"><value>教程</value></data>
   <data name="Ui.Main.Tutorial" xml:space="preserve"><value>海战</value></data>
   <data name="Ui.Main.CampaignTutorial" xml:space="preserve"><value>战役</value></data>

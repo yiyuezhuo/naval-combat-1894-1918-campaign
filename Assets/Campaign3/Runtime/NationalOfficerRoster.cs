@@ -197,6 +197,7 @@ namespace Campaign3
             try { path = OfficerPhotoPicker.Open(); }
             catch (Exception ex)
             {
+                Debug.LogException(ex);
                 Toast(L("Could not open the file picker.") + " " + ex.Message);
                 return;
             }
@@ -225,6 +226,7 @@ namespace Campaign3
             catch (Exception ex)
             {
                 officer.Portrait = original;
+                Debug.LogException(ex);
                 Toast(L("Could not save campaign: ") + ex.Message);
                 yield break;
             }

@@ -37,7 +37,9 @@
                     <ui:Label name="languageTitle" />
                     <ui:VisualElement name="languages" />
                 </ui:ScrollView>
-                <ui:Button name="Done" class="primary" />
+                <ui:VisualElement name="settingsActions">
+                    <ui:Button name="Done" class="primary" />
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

@@ -70,6 +70,7 @@ public sealed partial class NavalGame : MonoBehaviour
     public bool Ready { get; private set; }
     public string LastError { get; private set; }
     VisualElement root;
+    RuntimeErrors errors;
     PanelSettings panelSettings;
     PanelTextSettings textSettings, previousTextSettings;
     readonly Dictionary<string, FontAsset> fontAssets = new();
@@ -140,9 +141,10 @@ public sealed partial class NavalGame : MonoBehaviour
 
     async void Start()
     {
-        NavalHostServices.InitializeLanguage();
         var document = GetComponent<UIDocument>();
         root = document.rootVisualElement;
+        errors = new RuntimeErrors(root);
+        NavalHostServices.InitializeLanguage();
         GameUiTheme.AttachDropdowns(root);
         panelSettings = document.panelSettings;
         previousTextSettings = panelSettings.textSettings;
@@ -473,7 +475,7 @@ public sealed partial class NavalGame : MonoBehaviour
     }
     void Update()
     {
-        if(root==null)return;
+        if(root==null || errors.HandleInput())return;
         audioPlayer.SetPresentationState(CurrentScreen=="battle",modal,World);
         UpdateMapTouch();
         var keyboard=Keyboard.current;
@@ -533,6 +535,7 @@ public sealed partial class NavalGame : MonoBehaviour
     }
     void LateUpdate()
     {
+        if(errors?.IsOpen == true)return;
         if(root?.panel!=null && Session!=null && CurrentScreen=="battle"){UpdateMapLabels();UpdateHudPreview();tutorial?.Update();}
     }
     readonly List<VisualElement> labelLeaders=new();
@@ -609,6 +612,7 @@ public sealed partial class NavalGame : MonoBehaviour
     void OnApplicationPause(bool paused){if(paused)host?.Checkpoint(Session);}
     void OnDestroy()
     {
+        errors?.Dispose();
         previewCancellation?.Cancel();
         previewCancellation?.Dispose();
         World?.HideShipPreview();

@@ -81,7 +81,8 @@
 #settingsPanel .unity-base-popup-field { margin:16px 20px 0; }
 #cover #settingsPanel .unity-base-field__label { width:112px; min-width:0; color:var(--ui-secondary); margin-right:8px; -unity-text-align:middle-left; }
 #settingsPanel .unity-base-popup-field .unity-base-field__input { flex-grow:1; min-width:0; }
-#cover #Done { margin-top:20px; }
+#settingsActions { flex-direction:row; flex-shrink:0; margin-top:20px; }
+#cover #settingsActions Button { flex-grow:1; flex-basis:0; margin:0 3px; padding:4px 6px; }
 #campaignAppearance { margin:18px 20px 0; border-top-width:1px; border-top-color:var(--ui-border); padding-top:10px; }
 #cover #campaignAppearance .section-title { color:var(--ui-secondary); font-size:16px; margin-bottom:6px; }
 #cover #campaignAppearance Toggle { min-height:24px; color:var(--ui-text); }

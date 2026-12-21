@@ -440,6 +440,7 @@
     background-color:var(--command-dialog); border-width:1px; border-color:var(--ui-border-strong);
     border-radius:var(--ui-radius-panel); overflow:hidden;
 }
+.has-error-notice #lessonPanel { bottom:98px; }
 #lessonPanel.lesson-high { top:16px; bottom:auto; }
 #lessonNav { background-color:var(--ui-elevated); padding:5px 6px 5px 13px; align-items:center; }
 .lesson-counter { flex-grow:1; color:var(--ui-accent-hover); font-size:14px; -unity-font-style:bold; }

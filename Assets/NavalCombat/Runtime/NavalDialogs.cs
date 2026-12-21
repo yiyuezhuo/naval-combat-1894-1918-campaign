@@ -128,6 +128,7 @@ public sealed partial class NavalGame
     void OpenFault(string message,string details)
     {
         LastError=details;
+        Debug.LogError(message + "\n" + details);
         var body=new VisualElement();body.AddToClassList("grow");body.Add(Text(message));
         var technical=new TextField(L("TechnicalDetailsSelectable")){value=details??message,multiline=true,isReadOnly=true};technical.AddToClassList("fault-details");body.Add(technical);
         var page=PushDialog(L("TheRequestedTacticalOrderIsNotValid"),body);
@@ -483,6 +484,7 @@ public sealed partial class NavalGame
         var labels=new DropdownField(Message("Ship labels","艦名表示","舰名显示模式","艦名顯示模式"),new(){Message("Hide overlaps","重複を非表示","隐藏重叠","隱藏重疊"),Message("Always show","常に表示","总是显示","總是顯示"),Message("Local avoidance","近距離回避","简单避让","簡單避讓"),Message("Full avoidance","全域回避","完全避让","完全避讓")},shipLabelMode);body.Add(labels);
         var hideSmall=new Toggle(Message("Hide labels below pixel threshold","小さい艦の名前を非表示","按舰长像素阈值隐藏舰名","按艦長像素閾值隱藏艦名")){value=hideSmallShipLabels};body.Add(hideSmall);
         var minPixels=new FloatField(Message("Minimum ship length (px)","最小艦長 (px)","最小舰长（像素）","最小艦長（像素）")){value=shipLabelMinPixels};body.Add(minPixels);minPixels.SetEnabled(hideSmall.value);hideSmall.RegisterValueChangedCallback(e=>minPixels.SetEnabled(e.newValue));
+        body.Add(RuntimeErrors.LogFolderButton());
         if (previous != null)
         {
             // Recreate localized controls with the pending values from this same settings page.

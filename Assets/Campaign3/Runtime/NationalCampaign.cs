@@ -23,6 +23,7 @@ namespace Campaign3
 #endif
         readonly CancellationTokenSource lifetime = new();
         NationalState world;
+        RuntimeErrors errors;
         CampaignAudio sound;
         Catalog catalog;
         WorldSeaChart chart;
@@ -69,10 +70,11 @@ namespace Campaign3
 
         async void Start()
         {
+            root = GetComponent<UIDocument>().rootVisualElement;
+            errors = new RuntimeErrors(root);
             NavalHostServices.InitializeLanguage();
             sound = gameObject.AddComponent<CampaignAudio>();
             PortraitPreferences.Changed += RefreshPortraits;
-            root = GetComponent<UIDocument>().rootVisualElement;
             GameUiTheme.AttachDropdowns(root);
             root.styleSheets.Add(Resources.Load<StyleSheet>("Campaign3/Atlas"));
             root.AddToClassList("world-campaign");
@@ -407,6 +409,7 @@ namespace Campaign3
             }
             catch (Exception ex)
             {
+                Debug.LogException(ex);
                 if (clock == null && setup.Q<Button>("generateWorld") == null) Setup();
                 Toast(L("Could not load campaign: ") + ex.Message);
                 return;
@@ -581,6 +584,7 @@ namespace Campaign3
 
         void Update()
         {
+            if (errors.HandleInput()) return;
             for (int i = photos.Count - 1; i >= 0; i--)
             {
                 var (image, o) = photos[i];
@@ -960,6 +964,7 @@ namespace Campaign3
 
         void OnDestroy()
         {
+            errors?.Dispose();
             PortraitPreferences.Changed -= RefreshPortraits;
             lifetime.Cancel();
             lifetime.Dispose();

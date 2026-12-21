@@ -1,0 +1,34 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="RuntimeErrors.uss" />
+    <ui:VisualElement name="errorNotice">
+        <ui:Button name="viewErrors">
+            <ui:VisualElement class="error-picture" picking-mode="Ignore" />
+            <ui:VisualElement class="error-summary" picking-mode="Ignore">
+                <ui:Label name="errorCount" picking-mode="Ignore" />
+                <ui:Label name="errorLatest" picking-mode="Ignore" enable-rich-text="false" />
+            </ui:VisualElement>
+        </ui:Button>
+        <ui:Button name="dismissErrors" text="×" />
+    </ui:VisualElement>
+    <ui:VisualElement name="errorBackdrop">
+        <ui:VisualElement name="errorDialog" class="ui-panel">
+            <ui:VisualElement class="error-row">
+                <ui:Label name="errorTitle" />
+                <ui:Button name="closeErrors" text="×" />
+            </ui:VisualElement>
+            <ui:VisualElement class="error-row">
+                <ui:Label name="errorIndex" />
+                <ui:Button name="olderError" />
+                <ui:Button name="newerError" />
+            </ui:VisualElement>
+            <ui:ScrollView name="errorScroll">
+                <ui:Label name="errorMessage" enable-rich-text="false" />
+                <ui:Label name="errorStack" enable-rich-text="false" />
+            </ui:ScrollView>
+            <ui:VisualElement name="errorActions" class="error-row">
+                <ui:Button name="copyError" class="primary" />
+                <ui:Button name="copyAllErrors" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

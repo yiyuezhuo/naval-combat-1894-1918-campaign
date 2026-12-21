@@ -9705,6 +9705,13 @@ Threshold {3:0.00} (not a hit probability)</value>
   <data name="Core.DesignMachinery.SteamTurbine" xml:space="preserve"><value>Steam turbine</value></data>
   <data name="Ui.Main.CampaignMusic" xml:space="preserve"><value>Campaign music</value></data>
   <data name="Ui.Main.BattleMusic" xml:space="preserve"><value>Battle music</value></data>
+  <data name="Ui.Errors.OpenFolder" xml:space="preserve"><value>Open Log Folder</value></data>
+  <data name="Ui.Errors.Count" xml:space="preserve"><value>Errors · {0}</value></data>
+  <data name="Ui.Errors.Older" xml:space="preserve"><value>Older</value></data>
+  <data name="Ui.Errors.Newer" xml:space="preserve"><value>Newer</value></data>
+  <data name="Ui.Errors.Copy" xml:space="preserve"><value>Copy error</value></data>
+  <data name="Ui.Errors.CopyAll" xml:space="preserve"><value>Copy all</value></data>
+  <data name="Ui.Errors.Copied" xml:space="preserve"><value>Copied</value></data>
   <data name="Ui.Main.Tutorials" xml:space="preserve"><value>Tutorials</value></data>
   <data name="Ui.Main.Tutorial" xml:space="preserve"><value>Naval Battle</value></data>
   <data name="Ui.Main.CampaignTutorial" xml:space="preserve"><value>Campaign</value></data>

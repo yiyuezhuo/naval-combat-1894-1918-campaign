@@ -63,7 +63,7 @@ namespace Campaign3
                     panel.Q<Button>("loadCampaign").SetEnabled(true);
                     Toast(L("Campaign saved."));
                 }
-                catch (Exception ex) { Toast(L("Could not save campaign: ") + ex.Message); }
+                catch (Exception ex) { Debug.LogException(ex); Toast(L("Could not save campaign: ") + ex.Message); }
             });
             save.name = "saveCampaign";
             var load = Button(panel, L("Load campaign"), Load);
@@ -121,6 +121,7 @@ namespace Campaign3
             rules.RegisterValueChangedCallback(_ => NavalGame.SetPreferredLeaderRules(true, (NavalCombatCore.LeaderRuleMode)rules.index));
             AggressionControl(settings, world.Aggression, value => world.Aggression = value);
             PortraitOptions(settings);
+            settings.Add(RuntimeErrors.LogFolderButton());
             Button(panel, L("Back"), CloseDialog);
         }
 
