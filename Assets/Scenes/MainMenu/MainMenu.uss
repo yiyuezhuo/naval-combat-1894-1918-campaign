@@ -43,7 +43,28 @@
 }
 #commands Button:active { background-color: var(--ui-accent-soft); }
 #cover #Settings { margin-top:20px; }
-#cover #credits { margin-top:26px; font-size:15px; letter-spacing:1px; color:var(--ui-secondary); }
+.menu-footer { flex-direction:row; align-items:center; margin:12px 20px 0; }
+#cover #credits {
+    flex-grow:1;
+    -unity-text-align:middle-left;
+    font-size:15px;
+    letter-spacing:1px;
+    color:var(--ui-secondary);
+}
+#commands .external-link {
+    width:38px;
+    height:38px;
+    margin:0 0 0 6px;
+    padding:0;
+    align-items:center;
+    justify-content:center;
+    background-color:transparent;
+    border-color:transparent;
+}
+.link-icon { width:24px; height:24px; -unity-background-image-tint-color:var(--ui-secondary); }
+#GitHub .link-icon { background-image:url("github.svg"); }
+#Discord .link-icon { background-image:url("discord.svg"); }
+.external-link:hover .link-icon, .external-link:focus .link-icon { -unity-background-image-tint-color:var(--ui-text); }
 #settingsBackdrop { display:none; background-color:var(--ui-backdrop); align-items:center; justify-content:center; }
 #settingsPanel { width:420px; max-width:96%; max-height:94%; padding:22px; }
 #settingsFields { flex-shrink:1; min-height:0; }

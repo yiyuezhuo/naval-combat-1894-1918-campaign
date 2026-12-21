@@ -40,6 +40,8 @@ public sealed class NavalMainMenu : MonoBehaviour
         Bind("Settings", () => ShowSettings(true));
         Bind("Done", () => ShowSettings(false));
         Bind("Exit", Exit);
+        Bind("GitHub", () => Application.OpenURL("https://github.com/yiyuezhuo/naval-combat-1894-1918-campaign"));
+        Bind("Discord", () => Application.OpenURL("https://discord.gg/7ucGnrBFwz"));
         backdrop.RegisterCallback<PointerDownEvent>(e => { if (e.target == backdrop) ShowSettings(false); });
         for (int i = 0; i < NavalText.LanguageNames.Length; i++)
         {
@@ -87,7 +89,8 @@ public sealed class NavalMainMenu : MonoBehaviour
         string Text(string key) => strings.Text("Ui.Main." + key);
         SetFont(cover, Array.IndexOf(NavalText.Cultures, strings.Culture));
         commands.Q<Label>("Tutorials").text = Text("Tutorials");
-        foreach (var b in commands.Query<Button>().ToList()) b.text = Text(b.name);
+        foreach (var b in commands.Query<Button>().ToList())
+            if (!b.ClassListContains("external-link")) b.text = Text(b.name);
         cover.Q<Label>("settingsTitle").text = Text("Settings");
         cover.Q<Label>("languageTitle").text = Text("Language");
         foreach (string name in new[] { "CampaignMusic", "BattleMusic" })

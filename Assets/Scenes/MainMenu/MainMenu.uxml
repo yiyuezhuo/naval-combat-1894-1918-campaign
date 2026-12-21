@@ -20,7 +20,15 @@
             <ui:Button name="Editor" text="Ship Class Editor" />
             <ui:Button name="Settings" text="Settings" />
             <ui:Button name="Exit" text="Exit Game" />
-            <ui:Label name="credits" />
+            <ui:VisualElement class="menu-footer">
+                <ui:Label name="credits" />
+                <ui:Button name="GitHub" class="external-link" tooltip="GitHub">
+                    <ui:VisualElement class="link-icon" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="Discord" class="external-link" tooltip="Discord">
+                    <ui:VisualElement class="link-icon" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="settingsBackdrop">
             <ui:VisualElement name="settingsPanel" class="ui-panel">
