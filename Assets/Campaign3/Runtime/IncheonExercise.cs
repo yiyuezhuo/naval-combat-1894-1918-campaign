@@ -8,6 +8,7 @@ namespace Campaign3
     internal sealed class IncheonExercise
     {
         internal const int ContactDays = 2;
+        internal const ActionType ContactType = ActionType.Cruiser;
         internal readonly ChartPort Sasebo, Busan, Incheon, Weihai;
         internal readonly int Japan, Qing;
         internal int Commander, Squadron;
@@ -107,7 +108,7 @@ namespace Campaign3
                     OfficerAt(country, (country == Player ? captains : escorts)[i++], Duty.Division, division.Id);
             }
             training.Marines = NewCorps(training.Busan.Id);
-            OfficerAt(Player, "Yamagata Aritomo", Duty.Marines, training.Marines.Id);
+            OfficerAt(Player, "Ōshima Yoshimasa", Duty.Marines, training.Marines.Id);
             for (int i = 0; i < 6; i++) AddRegiment(training.Busan.Id, training.Marines.Id, 0);
 
             UpdateControl(true);
@@ -130,7 +131,7 @@ namespace Campaign3
                 if (lesson.Marines.Prepared < IncheonExercise.ContactDays) return;
                 var ours = ShipsOf(Fleets.Single(f => f.Id == lesson.Squadron)).ToList();
                 var theirs = Hulls.Where(h => h.Country == lesson.Qing).ToList();
-                var action = SelectEncounter(port.Id, ours, theirs, ActionType.Cruiser);
+                var action = SelectEncounter(port.Id, ours, theirs, IncheonExercise.ContactType);
                 // Use both complete squadrons rather than the usual random detachment.
                 action.A.Ships = ByDivisionLeadTonnage(ours).Select(h => h.Id).ToList();
                 action.B.Ships = ByDivisionLeadTonnage(theirs).Select(h => h.Id).ToList();

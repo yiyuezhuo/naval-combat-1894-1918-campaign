@@ -338,15 +338,22 @@ namespace Campaign3
                 Text(content, L("Battle type for this pair"), "section-title");
                 if (pairs.Count > 1)
                     Text(content, F($"Pair chance {1d / pairs.Count:P1} · {rivals.Count} of {pairs.Count} possible pairs involve your country."), "muted");
-                var options = forces.ContainsKey(player) && forces.ContainsKey(enemy)
-                    ? world.EncounterOptions(forces[player], forces[enemy], port.Id)
-                    : new List<(ActionType type,int weight)> { (world.LandingConvoyType(port.Id, forces.ContainsKey(player) ? enemy : player), 20) };
-                double weights = options.Sum(o => o.weight);
                 var odds = ForecastPair(content);
-                foreach (var (type, weight) in options)
-                    Chance(odds, Encounter.NameOf(type), weight / weights);
+                if (world.Lesson != null)
+                    Chance(odds, Encounter.NameOf(IncheonExercise.ContactType), 1);
+                else
+                {
+                    var options = forces.ContainsKey(player) && forces.ContainsKey(enemy)
+                        ? world.EncounterOptions(forces[player], forces[enemy], port.Id)
+                        : new List<(ActionType type,int weight)> { (world.LandingConvoyType(port.Id, forces.ContainsKey(player) ? enemy : player), 20) };
+                    double weights = options.Sum(o => o.weight);
+                    foreach (var (type, weight) in options)
+                        Chance(odds, Encounter.NameOf(type), weight / weights);
+                }
                 Text(content, L("Eligible ships"), "section-title");
-                Text(content, L("Planning uses the largest active fleet by tonnage. Ships and command are drawn at battle start. Other battles that day may limit availability."), "muted");
+                Text(content, world.Lesson != null
+                    ? L("All ships listed below will take part in this battle.")
+                    : L("Planning uses the largest active fleet by tonnage. Ships and command are drawn at battle start. Other battles that day may limit availability."), "muted");
                 var lists = ForecastPair(content);
                 foreach (int id in sides)
                 {

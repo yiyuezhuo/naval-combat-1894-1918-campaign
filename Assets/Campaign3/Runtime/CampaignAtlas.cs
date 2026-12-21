@@ -216,6 +216,14 @@ namespace Campaign3
 
         internal Rect FlagBounds(ChartPort port) => this.LocalToWorld(FlagRect(Project(port.Location)));
 
+        internal VisualElement EncounterCard(ChartPort port, bool land)
+        {
+            foreach (var mark in encounters)
+                if (mark.port == port && mark.land == land && mark.card.style.display.value != DisplayStyle.None)
+                    return mark.card;
+            return null;
+        }
+
         public void FocusPosition(Vector2 position)
         {
             center = position;

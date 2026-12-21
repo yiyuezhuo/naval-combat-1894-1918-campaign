@@ -32,11 +32,11 @@ namespace Campaign3
         {
             enum Step
             {
-                Fleet = 1, Portrait, Appoint, Move, Play, Pause, Control,
-                Diplomacy, Country, Declare, Marines, Invade, Prepare,
+                Fleet = 1, Portrait, Appoint, Move, Play, Pause,
+                Incheon, Flag, Declare, Marines, Invade, Prepare,
                 Design, Slot, Automatic, Yard, Order, Build,
-                Resume, Contact, Battle, Result, Reselect, Supply, Accelerate,
-                Crossing, Landing, War, Points, Negotiate, Terms, Cession, Retry
+                NavalForecast, Resume, Contact, Battle, Result, Reselect, Supply, Accelerate,
+                Crossing, LandBattle, Landing, War, Points, Negotiate, Terms, Cession, Retry
             }
 
             readonly NationalCampaign game;
@@ -112,7 +112,7 @@ namespace Campaign3
                 else if (IsExplanation) Enter(step + 1);
             }
 
-            bool IsExplanation => step is Step.Control or Step.Prepare or Step.Contact or Step.Supply
+            bool IsExplanation => step is Step.Prepare or Step.Contact or Step.Supply
                 or Step.Points or Step.Terms;
 
             void Enter(Step value)
@@ -122,15 +122,19 @@ namespace Campaign3
                 mapPort = step switch
                 {
                     Step.Move => lesson.Busan,
-                    Step.Invade or Step.Control or Step.Landing => lesson.Incheon,
+                    Step.Incheon or Step.Invade => lesson.Incheon,
                     Step.Yard => lesson.Sasebo,
                     _ => null
                 };
-                if (step is Step.Control or Step.Landing) game.SelectPort(lesson.Incheon, false);
                 if (step is Step.Appoint or Step.Build) game.modal.Focus();
-                if (step == Step.Resume) game.CloseDialog();
-                if (step == Step.Crossing || step == Step.Landing)
+                if (step == Step.NavalForecast) game.CloseDialog();
+                if (step is Step.NavalForecast or Step.LandBattle) game.SelectPort(lesson.Incheon, false);
+                if (step is Step.Contact or Step.Battle)
+                    game.modal?.Q(className: "battle-actions")?.SetEnabled(step == Step.Battle);
+                if (step is Step.Crossing or Step.LandBattle)
                 {
+                    // Stop on the first day ashore so the player can inspect the battle before it advances.
+                    game.running = step == Step.Crossing;
                     state.ClockRate = step == Step.Crossing ? 3 : 12;
                     game.remainder = 0;
                     game.UpdateClock();
@@ -140,7 +144,7 @@ namespace Campaign3
                     game.running = false;
                     game.UpdateClock();
                 }
-                if (mapPort != null) Frame();
+                if (mapPort != null || step is Step.NavalForecast or Step.LandBattle) Frame();
                 ShowPrompt();
                 UpdateTarget();
             }
@@ -150,7 +154,7 @@ namespace Campaign3
                 counter.text = L("Landing at Incheon") + "    " + Math.Min((int)step, (int)Step.Cession) + " / " + (int)Step.Cession;
                 prompt.text = exiting ? L("Leave the tutorial and return to the main menu?") : L(Instruction());
                 progress.style.width = Length.Percent(Mathf.Min(100, 100f * (int)step / (int)Step.Cession));
-                locate.style.display = !exiting && game.modal == null ? DisplayStyle.Flex : DisplayStyle.None;
+                locate.style.display = !exiting && game.modal == null && game.forecastPanel == null ? DisplayStyle.Flex : DisplayStyle.None;
                 exit.style.display = exiting ? DisplayStyle.None : DisplayStyle.Flex;
                 cancel.style.display = exiting ? DisplayStyle.Flex : DisplayStyle.None;
                 next.style.display = exiting || IsExplanation || step is Step.Cession or Step.Retry
@@ -168,9 +172,8 @@ namespace Campaign3
                 Step.Play when game.running => "The squadron is sailing from Sasebo to Busan.",
                 Step.Play => "Press Space to advance time.",
                 Step.Pause => "The squadron has reached Busan. Press Space to pause.",
-                Step.Control => "Fleets in port also contest adjacent waters.",
-                Step.Diplomacy => "Open Diplomacy.",
-                Step.Country => "Select the Qing Empire.",
+                Step.Incheon => "Fleets in port also contest adjacent waters. Click Incheon.",
+                Step.Flag => "Click the Qing flag in the port panel on the left.",
                 Step.Declare => "Click Declare war.",
                 Step.Marines => "Select Marine Force 1 at Busan.",
                 Step.Invade => "Right-click Incheon to prepare an amphibious assault.",
@@ -181,7 +184,8 @@ namespace Campaign3
                 Step.Yard => "Click Sasebo.",
                 Step.Order => "Click Order warship.",
                 Step.Build => "Click the wrench beside a class to order a ship.",
-                Step.Resume when game.running => "The squadron is patrolling the waters off Incheon.",
+                Step.NavalForecast => "Click the naval battle progress box off Incheon on the map.",
+                Step.Resume when game.running => "The fleets will meet when encounter progress reaches 100%.",
                 Step.Resume => "Press Space to advance time.",
                 Step.Contact => "The First Flying Squadron has encountered the Beiyang Fleet.",
                 Step.Battle when !string.IsNullOrEmpty(state.BattleXml) => "Resume the naval battle.",
@@ -192,8 +196,10 @@ namespace Campaign3
                 Step.Accelerate when game.running => "The troops will sail once preparations and sea control allow.",
                 Step.Accelerate => "Click 12× to speed up time.",
                 Step.Crossing => "The troops are sailing from Busan to Incheon.",
+                Step.LandBattle => "The troops have landed at Incheon. Click the land battle box on the map.",
                 Step.Landing when lesson.Incheon.Owner == state.Player => "Our troops have occupied Incheon.",
-                Step.Landing => "The troops have landed. Defeat the garrison to occupy Incheon.",
+                Step.Landing when game.running => "Defeat the garrison to occupy Incheon.",
+                Step.Landing => "Press Space to continue. Track each regiment's strength and organization.",
                 Step.War => "Incheon is occupied. Click the war on the right.",
                 Step.Points => "Win naval battles and occupy enemy ports to earn war points.",
                 Step.Negotiate => "Click Negotiate peace.",
@@ -213,8 +219,8 @@ namespace Campaign3
                 Step.Move => state.Trips.Any(t => t.Unit == lesson.Squadron && t.Destination == lesson.Busan.Id),
                 Step.Play => state.Fleets.Any(f => f.Id == lesson.Squadron && f.Port == lesson.Busan.Id),
                 Step.Pause => !game.running,
-                Step.Diplomacy => game.tab == "Diplomacy",
-                Step.Country => game.tab == "Country" && game.viewedNation.Id == lesson.Qing,
+                Step.Incheon => game.tab == "Location" && game.selected == lesson.Incheon,
+                Step.Flag => game.tab == "Country" && game.viewedNation.Id == lesson.Qing,
                 Step.Declare => state.War(lesson.Japan, lesson.Qing),
                 Step.Marines or Step.Reselect => game.tab == "Army" && game.unitId == lesson.Marines.Id,
                 Step.Invade => lesson.Marines.Target == lesson.Incheon.Id,
@@ -224,11 +230,13 @@ namespace Campaign3
                 Step.Yard => game.tab == "Location" && game.selected == lesson.Sasebo,
                 Step.Order => game.modal?.Q("shipOrders") != null,
                 Step.Build => state.Hulls.Any(h => h.BuildDaysLeft > 0 && h.Port == lesson.Sasebo.Id),
+                Step.NavalForecast => game.forecastPort == lesson.Incheon && game.forecastLanding == null,
                 Step.Resume => state.Battles.Count > 0,
                 Step.Battle => state.Battles.Count == 0,
                 Step.Result => state.Notices.Count == 0,
                 Step.Accelerate => lesson.Marines.Port < 0,
                 Step.Crossing => lesson.Marines.Fighting,
+                Step.LandBattle => game.forecastPort == lesson.Incheon && game.forecastLanding != null,
                 Step.Landing => lesson.Incheon.Owner == state.Player && state.Notices.Count == 0,
                 Step.War => game.modal?.Q("warBalance") != null,
                 Step.Negotiate => game.modal?.Q("peaceBalance") != null,
@@ -268,7 +276,8 @@ namespace Campaign3
                 return !exiting && game.running && step != Step.Pause && game.modal == null;
             }
 
-            bool CanToggle => step == Step.Pause || !game.running && step is Step.Play or Step.Resume;
+            bool CanToggle => step == Step.Pause || step == Step.Play && !game.running
+                || (step is Step.Resume or Step.Landing && game.forecastPanel != null && !game.Blocked);
 
             VisualElement FindTarget()
             {
@@ -280,9 +289,8 @@ namespace Campaign3
                     Step.Fleet => game.deck.Q("fleet-card-" + lesson.Squadron),
                     Step.Portrait => game.body.Q("commander-Fleet-" + lesson.Squadron),
                     Step.Appoint => modal?.Q("candidate-" + lesson.Commander),
-                    Step.Play or Step.Resume or Step.Pause => CanToggle ? game.pause : null,
-                    Step.Diplomacy => game.tools.Q("nav-Diplomacy"),
-                    Step.Country => game.body.Q("country-" + lesson.Qing),
+                    Step.Play or Step.Pause => CanToggle ? game.pause : null,
+                    Step.Flag => game.locationSummary.Q("port-standard"),
                     Step.Declare => game.body.Q("declareWar"),
                     Step.Marines or Step.Reselect => game.deck.Q("marine-card-" + lesson.Marines.Id),
                     Step.Prepare or Step.Supply => game.details.Q("invasionOrders"),
@@ -292,7 +300,10 @@ namespace Campaign3
                         ? automatic : modal?.Q(className: "design-types"),
                     Step.Order => game.body.Q("orderWarship"),
                     Step.Build => modal?.Q(className: "order-build"),
-                    Step.Contact or Step.Battle => modal?.Q(className: "battle-actions"),
+                    Step.NavalForecast => game.atlas.EncounterCard(lesson.Incheon, land: false),
+                    Step.LandBattle => game.atlas.EncounterCard(lesson.Incheon, land: true),
+                    Step.Resume or Step.Landing => game.running ? game.forecastProgress : game.pause,
+                    Step.Battle => modal?.Q(className: "battle-actions"),
                     Step.Accelerate => game.running ? game.details.Q("invasionOrders")
                         : game.rateButtons.First(pair => pair.rate == 12).button,
                     Step.War => game.warQueue.Q(className: "campaign-summary-row"),
@@ -333,6 +344,7 @@ namespace Campaign3
                 if (panel == element || panel.Contains(element)) return true;
                 if (exiting || IsExplanation || step is Step.Cession or Step.Retry) return false;
                 if (target != null && (element == target || target.Contains(element))) return true;
+                if (CanToggle && element == game.pause) return true;
                 var button = element as Button ?? element.GetFirstAncestorOfType<Button>();
                 return step switch
                 {
@@ -351,7 +363,7 @@ namespace Campaign3
                 e.StopImmediatePropagation();
                 if (exiting || game.modal != null || mapPort == null) return;
                 if (!marker.worldBound.Contains(e.position) && !game.atlas.OverPortLabel(mapPort, e.position)) return;
-                if (step == Step.Yard && e.button == 0) game.SelectPort(mapPort, false);
+                if (step is Step.Incheon or Step.Yard && e.button == 0) game.SelectPort(mapPort, false);
                 if (step is Step.Move or Step.Invade && e.button == 1) game.OrderPort(mapPort);
             }
 
