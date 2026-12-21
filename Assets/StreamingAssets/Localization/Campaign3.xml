@@ -898,7 +898,7 @@
   <text en="Battle type for this pair" zh-CN="双方交战时的战斗类型概率" zh-TW="雙方交戰時的戰鬥類型機率" ja-JP="両国交戦時の戦闘種別の確率" />
   <text en="Pair chance {0:P1} · {1} of {2} possible pairs involve your country." zh-CN="本组合被选中的概率为 {0:P1}。本区共 {2} 对交战国，其中 {1} 对涉及我国。" zh-TW="本組合被選中的機率為 {0:P1}。本區共 {2} 對交戰國，其中 {1} 對涉及我國。" ja-JP="この組み合わせの確率は{0:P1}。全{2}組のうち{1}組に自国が関与します。" />
   <text en="Eligible ships" zh-CN="可能参战的舰船" zh-TW="可能參戰的艦船" ja-JP="参戦候補艦" />
-  <text en="Planning uses the largest active fleet by tonnage. Ships and command are drawn at battle start. Other battles that day may limit availability." zh-CN="由本区活跃吨位最多的舰队司令筹划。开战时抽取舰船并确定指挥官，当天其他战斗可能占用部分兵力。" zh-TW="由本區活躍噸位最多的艦隊司令籌劃。開戰時抽取艦船並確定指揮官，當天其他戰鬥可能佔用部分兵力。" ja-JP="この海域で活動トン数が最大の艦隊の司令官が立案します。開戦時に艦艇を抽選し指揮官を決定します。同日の他の戦闘で候補が減る場合があります。" />
+  <text en="Planning uses the largest active fleet by tonnage.&#10;Ships and command are drawn at battle start.&#10;Other battles that day may limit availability." zh-CN="由本区活跃吨位最多的舰队司令筹划。&#10;开战时抽取舰船并确定指挥官。&#10;当天其他战斗可能占用部分兵力。" zh-TW="由本區活躍噸位最多的艦隊司令籌劃。&#10;開戰時抽取艦船並確定指揮官。&#10;當天其他戰鬥可能佔用部分兵力。" ja-JP="この海域で活動トン数が最大の艦隊の司令官が立案します。&#10;開戦時に艦艇を抽選し指揮官を決定します。&#10;同日の他の戦闘で候補が減る場合があります。" />
   <text en="Land battle" zh-CN="陆战" zh-TW="陸戰" ja-JP="陸戦" />
   <text en="Attack progress {0:+0.0;-0.0;0}%" zh-CN="进攻进度 {0:+0.0;-0.0;0}%" zh-TW="進攻進度 {0:+0.0;-0.0;0}%" ja-JP="攻撃進捗 {0:+0.0;-0.0;0}%" />
   <text en="Attacker" zh-CN="攻方" zh-TW="攻方" ja-JP="攻撃側" />
@@ -1168,5 +1168,4 @@
   <text en="Our troops have occupied Incheon." zh-CN="我军已占领仁川。" zh-TW="我軍已佔領仁川。" ja-JP="仁川を占領しました。" />
   <text en="Press Space to continue. Track each regiment's strength and organization." zh-CN="按空格键继续，查看各团兵力和组织度的变化。" zh-TW="按空白鍵繼續，查看各團兵力和組織度的變化。" ja-JP="スペースキーで時間を進め、各連隊の兵力と組織率の変化を確認します。" />
   <text en="Defeat the garrison to occupy Incheon." zh-CN="击溃守军即可占领仁川。" zh-TW="擊潰守軍即可佔領仁川。" ja-JP="守備隊を破ると仁川を占領できます。" />
-  <text en="All ships listed below will take part in this battle." zh-CN="以下舰船将全部参战。" zh-TW="以下艦船將全部參戰。" ja-JP="以下の艦艇がすべて参戦します。" />
 </campaign>

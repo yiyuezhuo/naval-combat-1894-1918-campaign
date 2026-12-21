@@ -350,10 +350,9 @@ namespace Campaign3
                     foreach (var (type, weight) in options)
                         Chance(odds, Encounter.NameOf(type), weight / weights);
                 }
-                Text(content, L("Eligible ships"), "section-title");
-                Text(content, world.Lesson != null
-                    ? L("All ships listed below will take part in this battle.")
-                    : L("Planning uses the largest active fleet by tonnage. Ships and command are drawn at battle start. Other battles that day may limit availability."), "muted");
+                var eligible = Text(content, L("Eligible ships"), "section-title");
+                eligible.tooltip = L("Planning uses the largest active fleet by tonnage.\nShips and command are drawn at battle start.\nOther battles that day may limit availability.");
+                icons.AttachTooltip(eligible, above: true);
                 var lists = ForecastPair(content);
                 foreach (int id in sides)
                 {
