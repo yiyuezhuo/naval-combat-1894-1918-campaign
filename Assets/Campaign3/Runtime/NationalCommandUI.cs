@@ -127,6 +127,7 @@ namespace Campaign3
 
         void SetCommandPanelsEnabled(bool enabled)
         {
+            if (!enabled) EndCardDrag(false);
             clock.SetEnabled(enabled);
             details.SetEnabled(enabled);
             strip.SetEnabled(enabled);
@@ -388,6 +389,8 @@ namespace Campaign3
 
         void RefreshCommandDeck()
         {
+            if (cardSlot != null && !Blocked) return;
+            if (Blocked) EndCardDrag(false);
             if (deck == null)
             {
                 deck = new ScrollView(ScrollViewMode.Horizontal)
@@ -395,6 +398,7 @@ namespace Campaign3
                     verticalScrollerVisibility = ScrollerVisibility.Hidden,
                 };
                 strip.Add(deck);
+                EnableCardDrag(strip);
                 strip.parent.RegisterCallback<GeometryChangedEvent>(_ => SizeDeck());
             }
             RenderCommandCards(deck, null);
@@ -408,7 +412,7 @@ namespace Campaign3
             bool bottom = port == null;
             var cache = bottom ? cards : portCards;
             var shown = new HashSet<int>();
-            int index = 0;
+            var order = new List<int>();
             void Card(int id, string key, string name, Officer chief, string count, string strength, Action select)
             {
                 cache.TryGetValue(id, out var card);
@@ -426,6 +430,7 @@ namespace Campaign3
                         });
                     if (bottom)
                     {
+                        EnableCardDrag(b);
                         bool army = key == "marine";
                         OnRightClick(b, () =>
                         {
@@ -441,7 +446,7 @@ namespace Campaign3
                                     : world.Fleets.Where(f => f.Country == world.Player && f.Port == selected.Id).Select(f => f.Id).ToList();
                                 if (local.Contains(id))
                                 {
-                                    PickUnit(id, local, range, toggle, true);
+                                    PickUnit(id, deckOrder.Where(local.Contains).ToList(), range, toggle, true);
                                     return;
                                 }
                             }
@@ -456,12 +461,7 @@ namespace Campaign3
                     card = (b, chief, Text(b, "", "card-count"), Text(b, "", "card-tons"));
                     cache[id] = card;
                 }
-                if (host.IndexOf(card.button) != index)
-                {
-                    card.button.RemoveFromHierarchy();
-                    host.Insert(index, card.button);
-                }
-                index++;
+                order.Add(id);
                 shown.Add(id);
                 card.count.text = count;
                 card.count.style.display = count.Length == 0 ? DisplayStyle.None : DisplayStyle.Flex;
@@ -495,6 +495,24 @@ namespace Campaign3
             {
                 cache[id].button.RemoveFromHierarchy();
                 cache.Remove(id);
+            }
+            if (bottom)
+            {
+                // Keep the natural order until the first drag, then append new commands.
+                if (world.CommandCardOrder is { Count: > 0 } saved)
+                {
+                    saved.RemoveAll(id => !shown.Contains(id));
+                    shown.ExceptWith(saved);
+                    saved.AddRange(order.Where(shown.Contains));
+                    order = saved;
+                }
+                deckOrder = order;
+            }
+            var container = host.contentContainer;
+            for (int i = 0; i < order.Count; i++)
+            {
+                var button = cache[order[i]].button;
+                if (container[i] != button) button.PlaceBehind(container[i]);
             }
         }
 
@@ -813,7 +831,7 @@ namespace Campaign3
                 return;
             }
             var risks = world.ConvoyRisks(world.Player, from, to.Id, diversion).ToList();
-            if (risks.Count == 0)
+            if (!risks.Any(risk => risk.enemy >= 0))
             {
                 proceed();
                 return;

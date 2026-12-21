@@ -626,7 +626,16 @@ namespace Campaign3
                     CloseDialog();
                 return;
             }
-            atlas.PanCamera(Time.unscaledDeltaTime);
+            if (cardSlot != null)
+            {
+                if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
+                {
+                    EndCardDrag(false);
+                    return;
+                }
+                ScrollCardDrag();
+            }
+            else atlas.PanCamera(Time.unscaledDeltaTime);
             if (forecastRefreshDeferred) RefreshForecast();
             if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
             {

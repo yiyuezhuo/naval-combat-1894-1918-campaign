@@ -370,6 +370,7 @@ namespace Campaign3
         public OfficerPoolFilter OfficerFilter;
         public List<Transit> Trips = new();
         public List<Marines> Corps = new();
+        public List<int> CommandCardOrder = new();
         public List<Regiment> Regiments = new();
         public List<string> Journal = new();
         public List<Hull> RetiredShips = new();
