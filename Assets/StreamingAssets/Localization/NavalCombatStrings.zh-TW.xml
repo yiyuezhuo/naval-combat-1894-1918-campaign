@@ -9431,7 +9431,12 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo</value>
   <data name="Ui.Deck.NoSpace" xml:space="preserve"><value>本艦主甲板沒有可站立的空間。</value></data>
   <data name="Ui.Deck.NoOfficer" xml:space="preserve"><value>本艦沒有具備 3D 形象的在艦人物。</value></data>
   <data name="Ui.Deck.AppearanceError" xml:space="preserve"><value>無法載入此人物的形象。</value></data>
-  <data name="Ui.Deck.Hint" xml:space="preserve"><value>WASD 跑動 · 0–4 切換待機姿勢 · 右鍵點海面下達航向 · 右鍵拖曳環視 · 滾輪縮放 · Esc 返回</value></data>
+  <data name="Ui.Deck.Run" xml:space="preserve"><value>跑動</value></data>
+  <data name="Ui.Deck.RunHint" xml:space="preserve"><value>按 WASD 跑動</value></data>
+  <data name="Ui.Deck.Pose" xml:space="preserve"><value>待機姿勢</value></data>
+  <data name="Ui.Deck.PoseHint" xml:space="preserve"><value>0　自然站立&#10;1 / 2　用雙筒 / 單筒望遠鏡觀察&#10;3 / 4　將雙筒 / 單筒望遠鏡持在胸前</value></data>
+  <data name="Ui.Deck.LookHint" xml:space="preserve"><value>按住右鍵拖動環顧</value></data>
+  <data name="Ui.Deck.Back" xml:space="preserve"><value>返回</value></data>
   <data name="Ui.Deck.TouchHint" xml:space="preserve"><value>方向鍵跑動 · 拖曳環視 · 雙指縮放</value></data>
   <data name="Ui.Main.Language" xml:space="preserve">
     <value>語言</value>

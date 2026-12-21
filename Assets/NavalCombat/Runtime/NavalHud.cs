@@ -243,9 +243,9 @@ public sealed partial class NavalGame
         if(hintState==state)return;
         hintState=state;
         viewHint.Clear();
-        if(World.OnDeck || touch)
+        if(touch)
         {
-            string text=World.OnDeck?U(touch?"Ui.Deck.TouchHint":"Ui.Deck.Hint"):bridge
+            string text=World.OnDeck?U("Ui.Deck.TouchHint"):bridge
                 ?Message("Drag: look around · Pinch: zoom · Hold: ship menu / sea course","ドラッグ：見回す · ピンチ：ズーム · 長押し：艦メニュー／針路","单指拖动环顾 · 双指捏合缩放 · 长按舰船菜单／海面设置航向","單指拖動環顧 · 雙指捏合縮放 · 長按艦船選單／海面設定航向")
                 :Message("Tap: select · Drag: pan · Pinch: zoom · Two-finger drag: 3D orbit · Hold: ship menu / sea course","タップ：選択 · ドラッグ：移動 · ピンチ：ズーム · 2本指：3D回転 · 長押し：命令","轻点选择 · 单指拖动平移 · 双指捏合缩放／拖动环绕3D · 长按舰船菜单／海面设置航向","輕點選擇 · 單指拖動平移 · 雙指捏合縮放／拖動環繞3D · 長按艦船選單／海面設定航向");
             var label=Text(text,"hint-text");
@@ -271,8 +271,24 @@ public sealed partial class NavalGame
             tooltips.AttachTooltip(item);
         }
 
+        void CourseHint()=>Hint("right",Message("Sea → Set course","海面 → 針路設定","空海面 → 设置航向","空海面 → 設定航向"),
+            Message("Right-click open water to set course","何もない海面を右クリックして針路を設定","右键点击空海面设置航向","右鍵點擊空海面設定航向"));
+        void ZoomHint()=>Hint("scroll",Message("Zoom","ズーム","缩放","縮放"),
+            Message("Scroll to zoom","ホイールでズーム","使用滚轮缩放","使用滾輪縮放"));
+        string look=Message("Drag to look","ドラッグで見回す","拖动环顾","拖動環顧");
+        if(World.OnDeck)
+        {
+            Hint(null,U("Ui.Deck.Run"),U("Ui.Deck.RunHint"),"WASD");
+            Hint(null,U("Ui.Deck.Pose"),U("Ui.Deck.PoseHint"),"0–4");
+            CourseHint();
+            Hint("right",look,U("Ui.Deck.LookHint"));
+            ZoomHint();
+            Hint(null,U("Ui.Deck.Back"),U("Ui.Deck.Return"),"Esc");
+            return;
+        }
+
         if(bridge)
-            Hint("left",Message("Drag to look","ドラッグで見回す","拖动环顾","拖動環顧"),
+            Hint("left",look,
                 Message("Left-drag to look around","左ドラッグで見回す","按住左键拖动环顾","按住左鍵拖動環顧"));
         else
             Hint("left",Message("Select","選択","选择","選擇"),
@@ -281,15 +297,13 @@ public sealed partial class NavalGame
             Message("Right-click a ship to open its menu","艦を右クリックしてメニューを開く","右键点击舰只打开菜单","右鍵點擊艦隻開啟選單"));
         if(!bridge)
         {
-            Hint("right",Message("Sea → Set course","海面 → 針路設定","空海面 → 设置航向","空海面 → 設定航向"),
-                Message("Right-click open water to set course","何もない海面を右クリックして針路を設定","右键点击空海面设置航向","右鍵點擊空海面設定航向"));
+            CourseHint();
             Hint("middle",Message("Pan","移動","拖动平移","拖動平移"),
                 Message("Drag with the middle mouse button to pan","中ボタンを押しながらドラッグで移動","按住中键拖动平移","按住中鍵拖動平移"));
             Hint("middle",Message("Orbit","回転","拖动旋转","拖動旋轉"),
                 Message("Hold Shift and drag with the middle mouse button to orbit","Shift＋中ドラッグで回転","按住 Shift 和中键拖动旋转","按住 Shift 和中鍵拖動旋轉"),"Shift");
         }
-        Hint("scroll",Message("Zoom","ズーム","缩放","縮放"),
-            Message("Scroll to zoom","ホイールでズーム","使用滚轮缩放","使用滾輪縮放"));
+        ZoomHint();
         Hint(null,Message("Pause","一時停止","暂停","暫停"),
             Message("Press Space to pause or resume","スペースキーで一時停止／再開","按空格键暂停或继续","按空白鍵暫停或繼續"),Message("Space","Space","空格","空白"));
     }

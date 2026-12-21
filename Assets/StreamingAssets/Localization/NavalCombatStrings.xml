@@ -9432,7 +9432,12 @@ Threshold {3:0.00} (not a hit probability)</value>
   <data name="Ui.Deck.NoSpace" xml:space="preserve"><value>No clear space on this ship’s main deck.</value></data>
   <data name="Ui.Deck.NoOfficer" xml:space="preserve"><value>No one aboard this ship has a 3D appearance.</value></data>
   <data name="Ui.Deck.AppearanceError" xml:space="preserve"><value>Could not load this officer’s appearance.</value></data>
-  <data name="Ui.Deck.Hint" xml:space="preserve"><value>WASD: run · 0–4: idle pose · Right-click sea: order course · Right drag: look around · Wheel: zoom · Esc: return</value></data>
+  <data name="Ui.Deck.Run" xml:space="preserve"><value>Run</value></data>
+  <data name="Ui.Deck.RunHint" xml:space="preserve"><value>Use WASD to run</value></data>
+  <data name="Ui.Deck.Pose" xml:space="preserve"><value>Idle pose</value></data>
+  <data name="Ui.Deck.PoseHint" xml:space="preserve"><value>0  Stand at ease&#10;1 / 2  Look through binoculars / spyglass&#10;3 / 4  Hold binoculars / spyglass</value></data>
+  <data name="Ui.Deck.LookHint" xml:space="preserve"><value>Right-drag to look around</value></data>
+  <data name="Ui.Deck.Back" xml:space="preserve"><value>Return</value></data>
   <data name="Ui.Deck.TouchHint" xml:space="preserve"><value>Arrows: run · Drag: look around · Pinch: zoom</value></data>
   <data name="Ui.Main.Language" xml:space="preserve">
     <value>Language</value>

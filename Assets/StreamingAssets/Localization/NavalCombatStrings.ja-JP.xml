@@ -9431,7 +9431,12 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Deck.NoSpace" xml:space="preserve"><value>この艦の主甲板には立てる場所がありません。</value></data>
   <data name="Ui.Deck.NoOfficer" xml:space="preserve"><value>この艦に3Dの外見を持つ人物はいません。</value></data>
   <data name="Ui.Deck.AppearanceError" xml:space="preserve"><value>人物の外見を読み込めませんでした。</value></data>
-  <data name="Ui.Deck.Hint" xml:space="preserve"><value>WASD：走行 · 0–4：待機姿勢 · 海面を右クリック：針路指示 · 右ドラッグ：視点 · ホイール：ズーム · Esc：戻る</value></data>
+  <data name="Ui.Deck.Run" xml:space="preserve"><value>走行</value></data>
+  <data name="Ui.Deck.RunHint" xml:space="preserve"><value>WASD キーで走る</value></data>
+  <data name="Ui.Deck.Pose" xml:space="preserve"><value>待機姿勢</value></data>
+  <data name="Ui.Deck.PoseHint" xml:space="preserve"><value>0　通常の立ち姿&#10;1 / 2　双眼鏡 / 単眼鏡をのぞく&#10;3 / 4　双眼鏡 / 単眼鏡を胸の前に構える</value></data>
+  <data name="Ui.Deck.LookHint" xml:space="preserve"><value>右ボタンを押しながらドラッグで見回す</value></data>
+  <data name="Ui.Deck.Back" xml:space="preserve"><value>戻る</value></data>
   <data name="Ui.Deck.TouchHint" xml:space="preserve"><value>矢印：走行 · ドラッグ：視点 · ピンチ：ズーム</value></data>
   <data name="Ui.Main.Language" xml:space="preserve">
     <value>言語</value>
