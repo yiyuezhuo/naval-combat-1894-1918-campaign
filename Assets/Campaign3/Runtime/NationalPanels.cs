@@ -460,6 +460,7 @@ namespace Campaign3
                     automatic.SetEnabled(true);
                     automatic.AddToClassList("primary");
                 });
+                choice.AddToClassList("design-choice");
                 choice.userData = type;
                 choice.tooltip = NavalText.Instance.GetEnum(type);
                 icons.AttachTooltip(choice, above: true);
@@ -470,7 +471,7 @@ namespace Campaign3
         {
             Text(parent, L("Construction"), "section-title");
             if (Nation.Designs.Count > 0)
-                Button(parent, L("Order warship"), () => ShipOrders(selected));
+                Button(parent, L("Order warship"), () => ShipOrders(selected)).name = "orderWarship";
             Act(parent, F($"Raise regiment · 10,000 · {NationalState.RecruitDays} days"), () =>
             {
                 if (!world.BuildRegiment(selected.Id))

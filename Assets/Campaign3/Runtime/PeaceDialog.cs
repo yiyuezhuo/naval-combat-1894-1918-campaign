@@ -19,7 +19,7 @@ namespace Campaign3
             var panel = OpenDialog(L("War") + " · " + world.Nations[war.A].DisplayName
                 + " " + L("vs") + " " + world.Nations[war.B].DisplayName);
             panel.AddToClassList("war-dialog");
-            Text(panel, WarBalance(war), "section-title");
+            Text(panel, WarBalance(war), "section-title").name = "warBalance";
             int elapsed = world.Day - war.Started;
             Text(panel, F($"Started {world.Date.AddDays(-elapsed):yyyy-MM-dd} · Day {elapsed + 1}"), "muted");
             var scroll = new ScrollView();
@@ -59,7 +59,7 @@ namespace Campaign3
         void PeaceAction(VisualElement parent, CampaignWar war)
         {
             if (war.A == world.Player || war.B == world.Player)
-                Button(parent, L("Negotiate peace"), () => PeaceDialog(war));
+                Button(parent, L("Negotiate peace"), () => PeaceDialog(war)).name = "negotiatePeace";
             else
                 Text(parent, F($"Peace negotiations are led by {world.Nations[war.OnA(world.Player) ? war.A : war.B].DisplayName}."), "muted");
         }
@@ -84,8 +84,9 @@ namespace Campaign3
             {
                 var end = world.TruceEnd(world.Player, other.Id);
                 if (world.Date < end) Text(parent, F($"Truce until {end:yyyy-MM-dd}"), "notice");
-                Button(parent, L("Declare war"), () => Change(() => world.DeclareWar(world.Player, other.Id)))
-                    .SetEnabled(world.CanDeclare(world.Player, other.Id));
+                var declare = Button(parent, L("Declare war"), () => Change(() => world.DeclareWar(world.Player, other.Id)));
+                declare.name = "declareWar";
+                declare.SetEnabled(world.CanDeclare(world.Player, other.Id));
             }
             foreach (var t in world.Treaties.Where(t => t.Between(world.Player, other.Id) && t.Percent > 0))
             {
@@ -139,7 +140,7 @@ namespace Campaign3
                 float position = scroll.verticalScroller.value;
                 scroll.Clear();
                 actions.Clear();
-                Text(scroll, WarBalance(war), "section-title");
+                Text(scroll, WarBalance(war), "section-title").name = "peaceBalance";
                 Text(scroll, F($"Truce until {NationalState.TruceExpiry(world.Day):yyyy-MM-dd}"), "muted");
                 if (incoming == null)
                 {
@@ -235,7 +236,7 @@ namespace Campaign3
                     Button(actions, L("Send peace offer"), () =>
                     {
                         if (world.WillAccept(war, terms, enemy) && world.SignPeace(war, terms)) Finish();
-                    }).SetEnabled(accepts);
+                    }).SetEnabled(accepts && world.Lesson == null);
                     Text(actions, accepts ? L("They will accept.") : L("They will refuse."), "notice");
                 }
                 else

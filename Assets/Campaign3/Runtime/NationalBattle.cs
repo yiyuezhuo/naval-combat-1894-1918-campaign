@@ -37,6 +37,8 @@ namespace Campaign3
 
         public void Save()
         {
+            // Training sorties and their checkpoints live only for this tutorial session.
+            if (Lesson != null) return;
             var path = SavePath;
             File.WriteAllText(path + ".tmp", JsonUtility.ToJson(this));
             if (File.Exists(path))
@@ -302,6 +304,7 @@ namespace Campaign3
         readonly NationalState world;
         readonly Encounter encounter;
         public static bool Returning;
+        internal static NationalState ReturningLesson;
 
         public NationalBattle(NationalState s, Encounter e)
         {
@@ -310,7 +313,8 @@ namespace Campaign3
         }
 
         public bool Resuming => !string.IsNullOrEmpty(world.BattleXml);
-        public string SuspendLabel => L("Save and return to campaign");
+        public string SuspendLabel => world.Lesson == null ? L("Save and return to campaign")
+            : L("Suspend battle and return to tutorial");
 
         public void Load(BattleSession session)
         {
@@ -356,7 +360,8 @@ namespace Campaign3
 
         public void ReturnToHost()
         {
-            Returning = true;
+            Returning = world.Lesson == null;
+            ReturningLesson = Returning ? null : world;
             SceneManager.LoadScene("CampaignPrototype3");
         }
 

@@ -124,6 +124,8 @@ namespace Campaign3
                     SelectPort(world.Ports[back.port], true, back.tab);
                     OfficerDetail(world.People.Find(o => o.Id == back.officer));
                 }
+                else if (MenuNavigation.InitialScenario == TutorialScenario)
+                    BeginTutorial();
                 else if (MenuNavigation.TakeContinueRequest() || NationalBattle.Returning)
                 {
                     NationalBattle.Returning = false;
@@ -618,6 +620,11 @@ namespace Campaign3
                     atlas.PanCamera(Time.unscaledDeltaTime);
                 return;
             }
+            if (tutorial != null)
+            {
+                if (tutorial.ShouldAdvance()) AdvanceClock();
+                return;
+            }
             if (modal != null)
             {
                 if (Keyboard.current?.escapeKey.wasPressedThisFrame == true
@@ -645,15 +652,21 @@ namespace Campaign3
             }
             if (Keyboard.current?.spaceKey.wasPressedThisFrame == true)
                 Toggle();
-            if (!running)
-                return;
+            if (running) AdvanceClock();
+        }
+
+        void AdvanceClock()
+        {
             remainder += Time.unscaledDeltaTime * world.ClockRate;
             int days = Math.Min(24, (int)remainder);
             if (days <= 0)
                 return;
             remainder -= days;
             for (int i = 0; i < days && !Blocked; i++)
+            {
                 world.AdvanceDay();
+                if (tutorial != null && tutorial.StopAtMilestone()) break;
+            }
             if (Blocked)
             {
                 running = false;
@@ -781,7 +794,7 @@ namespace Campaign3
                                     OfficerLink(scrollView, officer, Posting(officer));
                         ShowCaptives(scrollView, notice.Captives);
                     }
-                    Act(panel, L("Continue"), () => world.Notices.Remove(notice));
+                    Button(panel, L("Continue"), () => Change(() => world.Notices.Remove(notice))).name = "continueNotice";
                 }
             }
             else if (encounter != null)

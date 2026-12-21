@@ -1122,4 +1122,48 @@
   <text en="Divisions will be formed by ship type, up to six ships each." zh-CN="将按舰种编成分队，每队最多六艘。" zh-TW="將按艦種編成分隊，每隊最多六艘。" ja-JP="艦種別に、最大6隻ずつの分隊を編成します。" />
   <text en="Transfer independently · {0} ships" zh-CN="独立调动 · {0} 艘" zh-TW="獨立調動 · {0} 艘" ja-JP="個別に移動 · {0} 隻" />
   <text en="Frontline and reserve firepower (ours : theirs)" zh-CN="前线与后备火力（我方 : 敌方）" zh-TW="前線與後備火力（我方 : 敵方）" ja-JP="前線・予備の火力（自軍 : 敵軍）" />
+  <text en="Select the First Flying Squadron at the bottom of the screen." zh-CN="点击屏幕下方的第一游击队。" zh-TW="點擊畫面下方的第一遊擊隊。" ja-JP="画面下部の第一遊撃隊を選択します。" />
+  <text en="Click the vacant fleet commander portrait." zh-CN="点击空缺的舰队司令头像。" zh-TW="點擊空缺的艦隊司令頭像。" ja-JP="空席の艦隊司令官の肖像をクリックします。" />
+  <text en="Appoint Tsuboi Kōzō as fleet commander." zh-CN="任命坪井航三为舰队司令。" zh-TW="任命坪井航三為艦隊司令。" ja-JP="坪井航三を艦隊司令官に任命します。" />
+  <text en="Right-click Busan to send the squadron there." zh-CN="右键点击釜山，命令舰队前往该港。" zh-TW="右鍵點擊釜山，命令艦隊前往該港。" ja-JP="釜山を右クリックし、艦隊を移動させます。" />
+  <text en="The squadron is sailing from Sasebo to Busan." zh-CN="第一游击队正从佐世保驶向釜山。" zh-TW="第一遊擊隊正從佐世保駛向釜山。" ja-JP="第一遊撃隊が佐世保から釜山へ向かいます。" />
+  <text en="Press Space to advance time." zh-CN="按空格键推进时间。" zh-TW="按空白鍵推進時間。" ja-JP="スペースキーで時間を進めます。" />
+  <text en="The squadron has reached Busan. Press Space to pause." zh-CN="第一游击队已抵达釜山。按空格键暂停。" zh-TW="第一遊擊隊已抵達釜山。按空白鍵暫停。" ja-JP="釜山に到着しました。スペースキーで一時停止します。" />
+  <text en="Fleets in port also contest adjacent waters." zh-CN="驻港舰队也能争夺相邻海域的制海权。" zh-TW="駐港艦隊也能爭奪相鄰海域的制海權。" ja-JP="駐留艦隊は隣接海域の制海権も争います。" />
+  <text en="Open Diplomacy." zh-CN="点击「外交」。" zh-TW="點擊「外交」。" ja-JP="「外交」を開きます。" />
+  <text en="Select the Qing Empire." zh-CN="选择大清帝国。" zh-TW="選擇大清帝國。" ja-JP="清国を選択します。" />
+  <text en="Click Declare war." zh-CN="点击「宣战」。" zh-TW="點擊「宣戰」。" ja-JP="「宣戦布告」をクリックします。" />
+  <text en="Select Marine Force 1 at Busan." zh-CN="选中釜山的第1陆战队。" zh-TW="選取釜山的第1陸戰隊。" ja-JP="釜山の第1陸戦隊を選択します。" />
+  <text en="Right-click Incheon to prepare an amphibious assault." zh-CN="右键点击仁川，准备两栖突击。" zh-TW="右鍵點擊仁川，準備兩棲突擊。" ja-JP="仁川を右クリックして上陸作戦を準備します。" />
+  <text en="Landing preparations take 30 days." zh-CN="登陆准备需要30天。" zh-TW="登陸準備需要30天。" ja-JP="上陸準備には30日かかります。" />
+  <text en="Open Naval design." zh-CN="点击「舰型设计」。" zh-TW="點擊「艦型設計」。" ja-JP="「艦艇設計」を開きます。" />
+  <text en="Choose an empty design slot." zh-CN="选择一个空闲设计槽。" zh-TW="選擇一個空閒設計槽。" ja-JP="空いている設計枠を選択します。" />
+  <text en="Choose a ship type, then click Automatic design." zh-CN="选择一种舰种，点击「自动设计」。" zh-TW="選擇一種艦種，點擊「自動設計」。" ja-JP="艦種を選び、「自動設計」をクリックします。" />
+  <text en="Click Sasebo." zh-CN="点击佐世保。" zh-TW="點擊佐世保。" ja-JP="佐世保をクリックします。" />
+  <text en="Click Order warship." zh-CN="点击「订造军舰」。" zh-TW="點擊「訂造軍艦」。" ja-JP="「軍艦を発注」をクリックします。" />
+  <text en="Click the wrench beside a class to order a ship." zh-CN="点击舰型旁的扳手，订造一艘军舰。" zh-TW="點擊艦型旁的扳手，訂造一艘軍艦。" ja-JP="艦型の横のスパナをクリックし、軍艦を1隻発注します。" />
+  <text en="The squadron is patrolling the waters off Incheon." zh-CN="第一游击队正在仁川近海巡逻。" zh-TW="第一遊擊隊正在仁川近海巡邏。" ja-JP="第一遊撃隊が仁川沖を哨戒しています。" />
+  <text en="The First Flying Squadron has encountered the Beiyang Fleet." zh-CN="第一游击队遭遇了北洋舰队。" zh-TW="第一遊擊隊遭遇了北洋艦隊。" ja-JP="第一遊撃隊が北洋艦隊と遭遇しました。" />
+  <text en="Resume the naval battle." zh-CN="点击「继续海战」。" zh-TW="點擊「繼續海戰」。" ja-JP="「海戦再開」をクリックします。" />
+  <text en="Enter the naval battle or delegate command to resolve it automatically." zh-CN="点击「进入海战」亲自指挥，或「委托指挥」自动结算。" zh-TW="點擊「進入海戰」親自指揮，或「委託指揮」自動結算。" ja-JP="「海戦開始」で自ら指揮するか、「戦闘を委任」で自動決着します。" />
+  <text en="The battle result affects local sea control." zh-CN="海战结果会影响当地的制海权。" zh-TW="海戰結果會影響當地的制海權。" ja-JP="海戦の結果はこの海域の制海権に影響します。" />
+  <text en="Select Marine Force 1 again." zh-CN="再次选中第1陆战队。" zh-TW="再次選取第1陸戰隊。" ja-JP="第1陸戦隊をもう一度選択します。" />
+  <text en="Sea control must exceed 75% at both ports before the troops can sail." zh-CN="出发地和目标海域的制海权都需超过75%，陆战队才能出航。" zh-TW="出發地和目標海域的制海權都需超過75%，陸戰隊才能出航。" ja-JP="出発地と目標海域の制海権がともに75%を超えると出航できます。" />
+  <text en="The troops will sail once preparations and sea control allow." zh-CN="准备完成且制海权达标后，陆战队将自动出航。" zh-TW="準備完成且制海權達標後，陸戰隊將自動出航。" ja-JP="準備が整い、必要な制海権を得ると自動で出航します。" />
+  <text en="Click 12× to speed up time." zh-CN="点击 12× 加速时间。" zh-TW="點擊 12× 加速時間。" ja-JP="「12×」をクリックして時間を早めます。" />
+  <text en="The troops are sailing from Busan to Incheon." zh-CN="陆战队正从釜山驶向仁川。" zh-TW="陸戰隊正從釜山駛向仁川。" ja-JP="陸戦隊が釜山から仁川へ向かっています。" />
+  <text en="The troops have landed. Defeat the garrison to occupy Incheon." zh-CN="陆战队已在仁川登陆。击溃守军即可占领该港。" zh-TW="陸戰隊已在仁川登陸。擊潰守軍即可佔領該港。" ja-JP="陸戦隊が仁川に上陸しました。守備隊を破ると港を占領できます。" />
+  <text en="Incheon is occupied. Click the war on the right." zh-CN="我军已占领仁川。点击屏幕右侧的战争条目。" zh-TW="我軍已佔領仁川。點擊畫面右側的戰爭項目。" ja-JP="仁川を占領しました。画面右側の戦争の項目をクリックします。" />
+  <text en="Win naval battles and occupy enemy ports to earn war points." zh-CN="赢得海战和占领敌方港口可以获得战争胜利点。" zh-TW="贏得海戰和佔領敵方港口可以獲得戰爭勝利點。" ja-JP="海戦での勝利や敵港の占領で戦勝点を獲得できます。" />
+  <text en="Click Negotiate peace." zh-CN="点击「谈判议和」。" zh-TW="點擊「談判議和」。" ja-JP="「講和を交渉」をクリックします。" />
+  <text en="More war points make the enemy more likely to accept your terms." zh-CN="战争胜利点越高，对方越愿意接受你的条件。" zh-TW="戰爭勝利點越高，對方越願意接受你的條件。" ja-JP="戦勝点が高いほど相手は条件を受け入れやすくなります。" />
+  <text en="Occupied ports yield no income. Secure them by treaty to receive 25% of their output." zh-CN="军事占领的港口不提供收入。通过和谈取得港口后，可获得其25%的产出。" zh-TW="軍事佔領的港口不提供收入。透過和談取得港口後，可獲得其25%的產出。" ja-JP="占領中の港からは収入を得られません。講和で割譲を受けると産出の25%を得られます。" />
+  <text en="The assault has stalled. Retry from the naval encounter." zh-CN="进攻受阻。可从海战前重新尝试。" zh-TW="進攻受阻。可從海戰前重新嘗試。" ja-JP="作戦が行き詰まりました。海戦からやり直せます。" />
+  <text en="First Flying Squadron" zh-CN="第一游击队" zh-TW="第一遊擊隊" ja-JP="第一遊撃隊" />
+  <text en="Landing at Incheon" zh-CN="仁川登陆" zh-TW="仁川登陸" ja-JP="仁川上陸作戦" />
+  <text en="Leave the tutorial and return to the main menu?" zh-CN="退出教程并返回主菜单？" zh-TW="離開教學並返回主選單？" ja-JP="チュートリアルを終了してメインメニューに戻りますか？" />
+  <text en="Exit" zh-CN="退出" zh-TW="離開" ja-JP="終了" />
+  <text en="Retry battle" zh-CN="重试海战" zh-TW="重試海戰" ja-JP="海戦をやり直す" />
+  <text en="Suspend battle and return to tutorial" zh-CN="暂停海战并返回教程" zh-TW="暫停海戰並返回教學" ja-JP="海戦を中断してチュートリアルに戻る" />
+  <text en="Our troops have occupied Incheon." zh-CN="我军已占领仁川。" zh-TW="我軍已佔領仁川。" ja-JP="仁川を占領しました。" />
 </campaign>

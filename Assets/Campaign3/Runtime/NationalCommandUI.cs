@@ -570,7 +570,7 @@ namespace Campaign3
             toggleButton.tooltip = (open ? L("Collapse ") : L("Expand ")) + title;
             Glyph(toggleButton, open ? "minus" : "plus");
             icons.AttachTooltip(toggleButton);
-            CommandPortrait(r, role, duty, seat);
+            CommandPortrait(r, role, duty, seat).name = "commander-" + duty + "-" + seat;
             var b = Button(r, title, null);
             b.AddToClassList("formation-node");
             return b;

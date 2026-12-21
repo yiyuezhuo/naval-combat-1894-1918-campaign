@@ -23,7 +23,7 @@ public sealed class NavalMainMenu : MonoBehaviour
         cover.Q("shade").generateVisualContent += DrawShade;
         cover.RegisterCallback<GeometryChangedEvent>(e =>
         {
-            float scale = Mathf.Min(1, e.newRect.height / 640, e.newRect.width / 980);
+            float scale = Mathf.Min(1, e.newRect.height / 700, e.newRect.width / 980);
             commands.style.scale = new Scale(new Vector2(scale, scale));
         });
         titleFont = Font.CreateDynamicFontFromOSFont(new[] { "Georgia", "Times New Roman", "Liberation Serif" }, 62);
@@ -32,6 +32,7 @@ public sealed class NavalMainMenu : MonoBehaviour
         void Bind(string id, Action action) => cover.Q<Button>(id).clicked += action;
         Bind("Tutorial", () => MenuNavigation.Open(MenuNavigation.Scenarios, scenario: NavalGame.TutorialScenario));
         Bind("Scenarios", () => MenuNavigation.Open(MenuNavigation.Scenarios));
+        Bind("CampaignTutorial", () => MenuNavigation.Open(MenuNavigation.Campaign, scenario: NationalCampaign.TutorialScenario));
         Bind("New", () => MenuNavigation.Open(MenuNavigation.Campaign));
         Bind("Continue", () => MenuNavigation.Open(MenuNavigation.Campaign, resume: true));
         cover.Q<Button>("Continue").SetEnabled(NationalCampaign.HasSave);

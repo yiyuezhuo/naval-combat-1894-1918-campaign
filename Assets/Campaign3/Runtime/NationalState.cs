@@ -660,7 +660,8 @@ namespace Campaign3
             OfficerPoolFilter officerFilter = null,
             bool historicalGeography = false,
             bool preferHistoricalOfficers = true,
-            StartingShipClasses shipClasses = StartingShipClasses.PreferHistorical
+            StartingShipClasses shipClasses = StartingShipClasses.PreferHistorical,
+            bool tutorial = false
         )
         {
             var s = new NationalState
@@ -699,6 +700,11 @@ namespace Campaign3
                 p.Input = new double[s.Nations.Count];
             }
             s.Bind(lib, chart, links, owners, generate);
+            if (tutorial)
+            {
+                s.SetUpIncheon();
+                return s;
+            }
             s.RemainingTemplates = lib.People.Where(s.OfficerFilter.Includes)
                 .OrderBy(_ => s.Roll()).Select(p => p.objectId).ToList();
             s.GenerateStartingShips(start.Year, historicalGeography ? shipClasses : StartingShipClasses.Random);
@@ -1179,7 +1185,15 @@ namespace Campaign3
                     || landing != null && (n.Id == landing.Attacker || n.Id == p.Owner)
                         && War(landing.Attacker,p.Owner) && (HasShips(landing.Attacker) || HasShips(p.Owner));
                 p.PlayerEncounterPossible = Player >= 0 && CanFight(Nations[Player]);
-                p.EncounterPossible = p.PlayerEncounterPossible || Nations.Any(CanFight);
+                if (Lesson == null)
+                    p.EncounterPossible = p.PlayerEncounterPossible || Nations.Any(CanFight);
+                else
+                {
+                    // The lesson has just one scheduled contact. Keep the map and queue in sync.
+                    p.PlayerEncounterPossible &= p == Lesson.Incheon && Lesson.BeforeBattle == null;
+                    p.EncounterPossible = p.PlayerEncounterPossible;
+                    if (p.EncounterPossible) p.EncounterDurationDays = IncheonExercise.ContactDays;
+                }
                 if (!p.EncounterPossible)
                 {
                     p.EncounterProgress = 0;
@@ -1253,9 +1267,15 @@ namespace Campaign3
             AdvanceProduction(previous);
             if (Ended)
                 return;
+            if (Date.Month != previous.Month) Monthly();
+            if (Lesson != null)
+            {
+                // Run movement, control, combat and the economy, without unrelated AI orders or events.
+                AdvanceExercise();
+                return;
+            }
             if (Date.Month != previous.Month)
             {
-                Monthly();
                 ConsiderPeace();
                 MonthlyDiplomacy();
                 Events();

@@ -418,7 +418,7 @@ namespace Campaign3
                         if (world.BuildShip(port.Id, design.Id) == null)
                             Toast(!world.ShipRoom(world.Player,spec.displacementTons,true) ? L("The naval treaty limit prevents this order.") : L("Insufficient funds or reserve manpower."));
                         else Refresh();
-                    });
+                    }).AddToClassList("order-build");
                     bool starred = Nation.FavoriteDesigns.Contains(design.Id);
                     var star = OrderIcon(actions, "order-star", starred ? L("Remove from favorites") : L("Add to favorites"), () =>
                     {

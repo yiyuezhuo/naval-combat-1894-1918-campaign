@@ -9704,6 +9704,7 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Core.DesignMachinery.SteamTurbine" xml:space="preserve"><value>蒸気タービン</value></data>
   <data name="Ui.Main.CampaignMusic" xml:space="preserve"><value>戦略音楽</value></data>
   <data name="Ui.Main.BattleMusic" xml:space="preserve"><value>海戦音楽</value></data>
+  <data name="Ui.Main.CampaignTutorial" xml:space="preserve"><value>キャンペーンチュートリアル</value></data>
   <data name="Ui.Main.Tutorial" xml:space="preserve"><value>海戦チュートリアル</value></data>
   <data name="Ui.Tutorial.Back" xml:space="preserve"><value>戻る</value></data>
   <data name="Ui.Tutorial.Skip" xml:space="preserve"><value>スキップ</value></data>

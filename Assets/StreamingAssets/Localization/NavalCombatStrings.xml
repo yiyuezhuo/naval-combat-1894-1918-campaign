@@ -9705,6 +9705,7 @@ Threshold {3:0.00} (not a hit probability)</value>
   <data name="Core.DesignMachinery.SteamTurbine" xml:space="preserve"><value>Steam turbine</value></data>
   <data name="Ui.Main.CampaignMusic" xml:space="preserve"><value>Campaign music</value></data>
   <data name="Ui.Main.BattleMusic" xml:space="preserve"><value>Battle music</value></data>
+  <data name="Ui.Main.CampaignTutorial" xml:space="preserve"><value>Campaign Tutorial</value></data>
   <data name="Ui.Main.Tutorial" xml:space="preserve"><value>Naval Battle Tutorial</value></data>
   <data name="Ui.Tutorial.Back" xml:space="preserve"><value>Back</value></data>
   <data name="Ui.Tutorial.Skip" xml:space="preserve"><value>Skip</value></data>

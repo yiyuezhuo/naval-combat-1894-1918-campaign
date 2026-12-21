@@ -197,6 +197,25 @@ namespace Campaign3
             if (leftInset > 0) center.x -= leftInset * .5f / Unit;
             Select(port);
         }
+        internal void FrameExercise(ChartPort south, ChartPort north, float leftInset)
+        {
+            // A scheduled callback can run before the inspector has a layout.
+            if (!(leftInset > 0 && contentRect.width > leftInset && contentRect.height > 0)) return;
+            // Fit the entire crossing between the inspector and the right-hand queues.
+            float span = north.Location.y - south.Location.y;
+            float pixels = Mathf.Min(contentRect.height * .48f / span, (contentRect.width - leftInset) / 8f);
+            zoom = Mathf.Clamp(pixels / Mathf.Max(1, contentRect.width / 360f), 5, 40);
+            center = (south.Location + north.Location) * .5f;
+            center.x -= (leftInset - 110) * .5f / Unit;
+            Refresh();
+        }
+
+        internal bool OverPortLabel(ChartPort port, Vector2 point) =>
+            labels.Any(label => label.userData == port && label.style.display.value == DisplayStyle.Flex
+                && label.worldBound.Contains(point));
+
+        internal Rect FlagBounds(ChartPort port) => this.LocalToWorld(FlagRect(Project(port.Location)));
+
         public void FocusPosition(Vector2 position)
         {
             center = position;

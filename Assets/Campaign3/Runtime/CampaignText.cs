@@ -80,6 +80,7 @@ namespace Campaign3
         internal static string FormationName(string name)
         {
             if (Language == "en" || name == null) return name;
+            if (name == "First Flying Squadron") return L(name);
             int split = name.LastIndexOf(' ');
             if (split < 0 || !int.TryParse(name.Substring(split + 1), out int number)) return name;
             string stem = name.Substring(0, split);
