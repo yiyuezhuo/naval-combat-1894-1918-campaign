@@ -4,7 +4,7 @@
       "file": "SJH - Battle of Pundo.scen.xml",
       "historical": true,
       "startUtc": "1894-07-24T23:45:00Z",
-      "recommendation": "recommended",
+      "recommendation": "neutral",
       "names": {
         "english": "SJH - Battle of Pundo",
         "japanese": "SJH - 豊島沖海戦",
@@ -28,7 +28,7 @@
       "file": "SJH - Diversionary Bombardment of Port Arthur.scen.xml",
       "historical": true,
       "startUtc": "1894-11-20T23:00:00Z",
-      "recommendation": "neutral",
+      "recommendation": "discouraged",
       "names": {
         "english": "SJH - Diversionary Bombardment of Port Arthur",
         "japanese": "SJH - 旅順への陽動砲撃",
@@ -40,7 +40,7 @@
       "file": "SJH - Torpedo Attack Day 1, Weihaiwei.scen.xml",
       "historical": true,
       "startUtc": "1895-02-04T18:00:00Z",
-      "recommendation": "discouraged",
+      "recommendation": "neutral",
       "names": {
         "english": "SJH - Torpedo Attack Day 1, Weihaiwei",
         "japanese": "SJH - 魚雷攻撃 第1日、威海衛",
@@ -52,7 +52,7 @@
       "file": "SJH - Torpedo Attack Day 2, Weihaiwei.scen.xml",
       "historical": true,
       "startUtc": "1895-02-05T20:00:00Z",
-      "recommendation": "discouraged",
+      "recommendation": "neutral",
       "names": {
         "english": "SJH - Torpedo Attack Day 2, Weihaiwei",
         "japanese": "SJH - 魚雷攻撃 第2日、威海衛",
@@ -196,7 +196,7 @@
       "file": "WWH - Battle of Coronel.scen.xml",
       "historical": true,
       "startUtc": "1914-11-02T00:00:00Z",
-      "recommendation": "neutral",
+      "recommendation": "recommended",
       "names": {
         "english": "WWH - Battle of Coronel",
         "japanese": "WWH - コロネル沖海戦",
