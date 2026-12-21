@@ -15,7 +15,7 @@
 #commands { width:456px; margin-right:7%; flex-shrink:0; transform-origin:right center; }
 #cover Label { margin:0; padding:0; -unity-text-align:middle-center; }
 #title { font-size:62px; color:var(--ui-text); }
-.era { flex-direction:row; align-items:center; margin:6px 20px 38px; }
+.era { flex-direction:row; align-items:center; margin:6px 20px 28px; }
 .era Label { color:var(--ui-secondary); font-size:23px; letter-spacing:5px; }
 .rule { height:1px; background-color:var(--ui-border-strong); flex-grow:1; margin:0 18px; }
 #commands Button {
@@ -25,6 +25,17 @@
     margin: 4px 20px;
     background-color: var(--ui-overlay);
     border-color: var(--ui-border-strong);
+}
+.tutorials { flex-direction:row; align-items:center; margin:0 20px 16px; }
+#cover #Tutorials { font-size:16px; color:var(--ui-secondary); margin-right:8px; }
+#commands .tutorials Button {
+    flex-grow:1;
+    flex-basis:0;
+    height:34px;
+    min-height:34px;
+    margin:0 0 0 8px;
+    font-size:16px;
+    background-color:var(--ui-caption);
 }
 #commands Button:hover, #commands Button:focus {
     background-color: var(--ui-hover);

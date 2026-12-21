@@ -9705,8 +9705,10 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Core.DesignMachinery.SteamTurbine" xml:space="preserve"><value>蒸汽轮机</value></data>
   <data name="Ui.Main.CampaignMusic" xml:space="preserve"><value>战略音乐</value></data>
   <data name="Ui.Main.BattleMusic" xml:space="preserve"><value>海战音乐</value></data>
-  <data name="Ui.Main.CampaignTutorial" xml:space="preserve"><value>战役教程</value></data>
-  <data name="Ui.Main.Tutorial" xml:space="preserve"><value>海战教程</value></data>
+  <data name="Ui.Main.Tutorials" xml:space="preserve"><value>教程</value></data>
+  <data name="Ui.Main.Tutorial" xml:space="preserve"><value>海战</value></data>
+  <data name="Ui.Main.CampaignTutorial" xml:space="preserve"><value>战役</value></data>
+  <data name="Ui.Tutorial.Title" xml:space="preserve"><value>海战教程</value></data>
   <data name="Ui.Tutorial.Back" xml:space="preserve"><value>上一步</value></data>
   <data name="Ui.Tutorial.Skip" xml:space="preserve"><value>跳过</value></data>
   <data name="Ui.Tutorial.Dismiss" xml:space="preserve"><value>结束引导，继续战斗</value></data>

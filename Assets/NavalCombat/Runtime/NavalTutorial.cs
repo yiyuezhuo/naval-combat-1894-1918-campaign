@@ -176,7 +176,7 @@ public sealed partial class NavalGame
         {
             language = NavalText.Instance.Culture;
             instruction = null;
-            counter.text = step == Step.Done ? T("Complete") : $"{NavalText.Instance.Text("Ui.Main.Tutorial")}   {1 + (int)step} / {(int)Step.Done}";
+            counter.text = step == Step.Done ? T("Complete") : $"{T("Title")}   {1 + (int)step} / {(int)Step.Done}";
             back.text = T("Back");
             skip.text = alreadyDone ? U("Ui.Next") : T("Skip");
             dismiss.tooltip = T("Dismiss");

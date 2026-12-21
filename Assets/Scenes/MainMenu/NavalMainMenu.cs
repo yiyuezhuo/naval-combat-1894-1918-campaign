@@ -86,6 +86,7 @@ public sealed class NavalMainMenu : MonoBehaviour
         var strings = NavalText.Instance;
         string Text(string key) => strings.Text("Ui.Main." + key);
         SetFont(cover, Array.IndexOf(NavalText.Cultures, strings.Culture));
+        commands.Q<Label>("Tutorials").text = Text("Tutorials");
         foreach (var b in commands.Query<Button>().ToList()) b.text = Text(b.name);
         cover.Q<Label>("settingsTitle").text = Text("Settings");
         cover.Q<Label>("languageTitle").text = Text("Language");
