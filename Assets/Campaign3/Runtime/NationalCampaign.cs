@@ -37,9 +37,8 @@ namespace Campaign3
         ScrollView body;
         Label date,
             status;
-        Button pause, supplyWarning;
+        Button pause;
         readonly List<(int rate, Button button)> rateButtons = new();
-        Landing warnedLanding;
         ChartPort selected;
         int rival;
         string tab = "Location";
@@ -450,6 +449,7 @@ namespace Campaign3
             if (world.HistoricalGeography) atlas.Focus(selected);
             if (clock != null)
             {
+                foreach (var alert in alerts.Children()) alert.userData = null;
                 tools.Q("national-standard").RemoveFromHierarchy();
                 InteractiveFlag(tools, Nation, "national-standard");
                 tools.Q("national-standard").SendToBack();
@@ -505,18 +505,13 @@ namespace Campaign3
                 rateButtons.Add((speed, button));
             }
             tools = Panel("national-tools");
+            BuildCampaignAlerts();
             InteractiveFlag(tools, Nation, "national-standard");
             var toolbar = new VisualElement();
             toolbar.AddToClassList("national-toolbar-rows");
             tools.Add(toolbar);
             var resources = Row(toolbar);
             resources.AddToClassList("national-resources");
-            supplyWarning = Button(resources, "!", () =>
-            {
-                if (warnedLanding != null) ShowBattleForecast(world.Ports[warnedLanding.Port], warnedLanding);
-            });
-            supplyWarning.AddToClassList("supply-warning");
-            icons.AttachTooltip(supplyWarning);
             cashValue = ResourceValue(resources, L("Treasury"), "Naval/HudIcons/national-coins");
             manpowerValue = ResourceValue(resources, L("Reserve manpower"), "Campaign3/Manpower");
             prestigeValue = ResourceValue(resources, L("Prestige"), "Campaign3/OfficerIcons/seniority");
@@ -688,20 +683,6 @@ namespace Campaign3
             cashValue.text = ended ? $"{Nation.Cash:N0}" : $"{Nation.Cash:N0} ({forecast.Net:+#,0;−#,0;0})";
             cashValue.parent.tooltip = ended ? L("Treasury")
                 : F($"Treasury · projected change on {forecast.Settlement:yyyy-MM-dd}");
-            var supplyAlerts = new List<string>();
-            warnedLanding = null;
-            foreach (var landing in world.Landings.Where(l => l.Attacker == world.Player))
-            {
-                var battle = world.AssessLanding(landing);
-                if (battle == null || battle.Supplied) continue;
-                warnedLanding ??= landing;
-                var port = world.Ports[landing.Port];
-                if (battle.DepartureControl < .75)
-                    supplyAlerts.Add(F($"{port.DisplayName} · Departure: {string.Join(", ", battle.Invasion.Select(c => world.Ports[c.Origin].DisplayName).Distinct())} ({battle.DepartureControl:P1})"));
-                if (battle.TargetControl < .75) supplyAlerts.Add(F($"{port.DisplayName} · Target ({battle.TargetControl:P1})"));
-            }
-            supplyWarning.style.display = warnedLanding == null ? DisplayStyle.None : DisplayStyle.Flex;
-            supplyWarning.tooltip = string.Join("\n", supplyAlerts) + "\n" + L("Restore sea control to 75% or withdraw the marines. Attacker firepower −90%.");
             prestigeValue.text = Nation.Prestige.ToString("N0");
             double manpowerGain = NationalState.MonthlyManpowerGain(Nation.Manpower, world.ManpowerIncome(Nation.Id));
             manpowerValue.text = ended ? Nation.Manpower.ToString("N0", Culture)
@@ -712,6 +693,7 @@ namespace Campaign3
             constructionStrength.text = Strength(hulls[true]);
             RefreshShipyardQueue();
             RefreshLandBattleQueue();
+            RefreshCampaignAlerts(hulls[false]);
             RefreshWarQueue();
             foreach (
                 var name in new[]

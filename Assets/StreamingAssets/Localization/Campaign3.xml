@@ -185,6 +185,11 @@
   <text en="Captain" zh-CN="舰长" zh-TW="艦長" ja-JP="艦長" />
   <text en="{0}   ·   {1:N0} t" zh-CN="{0} · {1:N0} 吨" zh-TW="{0} · {1:N0} 噸" ja-JP="{0} · {1:N0} t" />
   <text en="Fleet commander" zh-CN="舰队司令" zh-TW="艦隊司令" ja-JP="艦隊司令官" />
+  <text en="Fleets without a commander" zh-CN="缺少司令的舰队" zh-TW="缺少司令的艦隊" ja-JP="司令官不在の艦隊" />
+  <text en="Divisions without a commander" zh-CN="缺少司令的分队" zh-TW="缺少司令的分隊" ja-JP="司令官不在の戦隊" />
+  <text en="Available officers · {0}" zh-CN="可任命的后备军官 · {0}" zh-TW="可任命的後備軍官 · {0}" ja-JP="任命可能な予備士官 · {0}" />
+  <text en="Fleets and divisions without a commander cannot fight or contribute to sea control." zh-CN="舰队或分队缺少司令时，其下属舰船不会参战，也不会提供制海权。" zh-TW="艦隊或分隊缺少司令時，其下屬艦船不會參戰，也不會提供制海權。" ja-JP="艦隊または戦隊に司令官がいない場合、所属艦艇は戦闘に参加できず、制海権にも寄与しません。" />
+  <text en="Landing supply disrupted" zh-CN="登陆部队补给中断" zh-TW="登陸部隊補給中斷" ja-JP="上陸部隊への補給途絶" />
   <text en="Unassigned Divisions" zh-CN="未编入舰队的分队" zh-TW="未編入艦隊的分隊" ja-JP="艦隊未所属の戦隊" />
   <text en="Division commander" zh-CN="分队司令" zh-TW="分隊司令" ja-JP="戦隊司令官" />
   <text en="Unassigned Ships" zh-CN="未编入分队的舰船" zh-TW="未編入分隊的艦船" ja-JP="戦隊未所属の艦艇" />

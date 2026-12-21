@@ -39,6 +39,12 @@ namespace NavalCombat.Unity
             target.RegisterCallback<DetachFromPanelEvent>(_=>Hide(target));
         }
 
+        public void UpdateTooltip(VisualElement target,string text)
+        {
+            target.tooltip=text;
+            if(current==target)hint.text=text;
+        }
+
         void Show(VisualElement button,bool above,bool alignRight)
         {
             current=button;

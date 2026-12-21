@@ -193,7 +193,14 @@ namespace Campaign3
             if (t.WholeFleet)
                 foreach (var d in world.Divisions.Where(d => d.Fleet == t.Unit))
                 {
-                    Text(body, F($"{d.DisplayName} · {world.Hulls.Count(h => h.Division == d.Id)} ships"));
+                    string title = F($"{d.DisplayName} · {world.Hulls.Count(h => h.Division == d.Id)} ships");
+                    if (selectedUnitIds.Contains(d.Id))
+                    {
+                        var row = Button(body, title, () => DivisionDetail(d));
+                        row.name = "fleet-unit-" + d.Id;
+                        row.AddToClassList("command-selected");
+                    }
+                    else Text(body, title);
                     foreach (var ship in world.Hulls.Where(h => h.Division == d.Id))
                         Button(body, FleetShipLabel(ship), () => ShipDetail(ship, editCaptain: true));
                 }

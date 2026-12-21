@@ -131,6 +131,7 @@ namespace Campaign3
             details.SetEnabled(enabled);
             strip.SetEnabled(enabled);
             tools.SetEnabled(enabled);
+            alerts.SetEnabled(enabled);
             landBattleQueue.SetEnabled(enabled);
             navalBattleQueue.SetEnabled(enabled);
             shipyardQueue.SetEnabled(enabled);
@@ -475,7 +476,7 @@ namespace Campaign3
                 Card(f.Id, "fleet", f.DisplayName, chief, ships.Count + (ships.Count == 1 ? L(" ship") : L(" ships")),
                     F($"{ships.Sum(world.Tons):N0} t"), () =>
                     {
-                        if (f.Country == world.Player) SelectFleet(f, !bottom);
+                        if (f.Country == world.Player) SelectNavalFormation(f.Id, f.Port, !bottom);
                         else InspectCommand(f.DisplayName, f.Country, chief, world.Divisions.Where(d => d.Fleet == f.Id)
                             .Select(d => d.DisplayName + " · " + world.Hulls.Count(h => h.Division == d.Id) + L(" ships")));
                     });
@@ -767,32 +768,40 @@ namespace Campaign3
             FleetTools(toolbar, CurrentSelection(), ds.Count > 1 || ds.Any(d => d.Fleet < 0) || independent.Contains(false));
         }
 
-        void SelectFleet(Fleet fleet, bool focus)
+        void SelectNavalFormation(int id, int port, bool focus)
         {
             if (Blocked || modal != null) return;
-            if (fleet.Port < 0)
+            if (port < 0)
             {
-                var trip = world.Trips.Find(t => t.WholeFleet && t.Unit == fleet.Id);
-                if (trip != null) SelectTransit(trip, focus);
+                // Divisions sailing with a fleet share its voyage.
+                int fleet = world.Divisions.Find(d => d.Id == id)?.Fleet ?? -1;
+                var trip = world.Trips.Find(t => t.Unit == (fleet >= 0 ? fleet : id));
+                if (trip != null) SelectTransit(trip, focus, fleet >= 0 ? id : -1);
                 return;
             }
-            SelectPort(world.Ports[fleet.Port], focus, "Fleet");
+            SelectPort(world.Ports[port], focus, "Fleet");
             sound.Play(CampaignCue.SelectNavy);
-            unitId = fleet.Id;
-            expanded.Add(fleet.Id);
+            unitId = id;
+            expanded.Add(id);
             RefreshFormation();
         }
 
-        void SelectTransit(Transit trip, bool focus = true)
+        void SelectTransit(Transit trip, bool focus = true, int division = -1)
         {
             if (Blocked || modal != null || trip.Country != world.Player) return;
             ClearUnitSelection();
+            if (division >= 0) selectedUnitIds.Add(division);
             selected = world.Ports[trip.Destination];
             tab = trip.Army || trip.SingleRegiment ? "Army" : "Fleet";
             sound.Play(tab == "Army" ? CampaignCue.SelectArmy : CampaignCue.SelectNavy);
             unitId = trip.Unit;
             if (focus) atlas.FocusPosition(trip.Position);
             Refresh();
+            if (division >= 0)
+            {
+                var row = body.Q<Button>("fleet-unit-" + division);
+                row?.schedule.Execute(() => body.ScrollTo(row));
+            }
         }
 
         void ConfirmConvoy(int from, ChartPort to, int count, Action proceed, Transit diversion = null,

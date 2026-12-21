@@ -112,6 +112,7 @@ namespace Campaign3
         void RefreshLandBattleQueue()
         {
             landStrength.Clear();
+            unsupplied.Clear();
             var rows = landBattleQueue.contentContainer;
             for (int i = rows.childCount - 1; i >= 0; i--)
             {
@@ -135,7 +136,10 @@ namespace Campaign3
                     Text(row, "", "sidebar-value");
                     icons.AttachTooltip(row,alignRight:true);
                 }
-                string ratio = StrengthRatio(world.AssessLanding(landing));
+                var battle = world.AssessLanding(landing);
+                if (attacking && battle != null && !battle.Supplied)
+                    unsupplied.Add((landing, battle));
+                string ratio = StrengthRatio(battle);
                 landStrength.Add(landing, ratio);
                 row.Q<Label>(className:"sidebar-name").text = port.DisplayName;
                 row.Q<Label>(className:"sidebar-value").text = ratio;

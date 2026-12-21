@@ -133,6 +133,7 @@ namespace Campaign3
             clock.RemoveFromHierarchy();
             root.Q(className: "campaign-sidebar").RemoveFromHierarchy();
             tools.RemoveFromHierarchy();
+            alerts.RemoveFromHierarchy();
             BuildCampaignControls();
             locationCommands = null;
             atlas.Refresh();

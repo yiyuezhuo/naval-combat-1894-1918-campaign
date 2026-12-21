@@ -375,9 +375,17 @@
 .country-link { flex-direction:row; align-items:center; }
 .country-link .national-flag { width:31px; height:19px; margin:1px 3px; }
 
-.supply-warning {
-    background-color: rgb(154, 66, 24);
-    color: white;
-    -unity-font-style: bold;
-    min-width: 26px;
+.campaign-alerts { position:absolute; flex-wrap:wrap; }
+.campaign-alerts Button {
+    flex-direction:row; flex-shrink:0; align-items:center; justify-content:center;
+    min-height:31px; margin:0 5px 4px 0; padding:3px 7px;
+    border-color:var(--ui-border-strong); background-color:var(--ui-overlay);
+}
+.campaign-alerts .summary-icon { width:21px; height:21px; --unity-image-tint-color:var(--ui-text); }
+.alert-count { margin:0 0 0 5px; padding:0; color:var(--ui-text); -unity-font-style:bold; }
+.campaign-alerts #supplyWarning { border-color:var(--ui-danger); background-color:#401f23; }
+#supplyWarning .summary-icon { --unity-image-tint-color:var(--ui-danger); }
+#supplyWarning .alert-count { color:var(--ui-danger); }
+.campaign-alerts Button:hover, .campaign-alerts #supplyWarning:hover {
+    background-color:var(--ui-hover); border-color:var(--ui-text);
 }
