@@ -9697,4 +9697,6 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo</value>
   <data name="Core.DesignMachinery.Automatic" xml:space="preserve"><value>自動</value></data>
   <data name="Core.DesignMachinery.Reciprocating" xml:space="preserve"><value>往復式蒸汽機</value></data>
   <data name="Core.DesignMachinery.SteamTurbine" xml:space="preserve"><value>蒸汽輪機</value></data>
+  <data name="Ui.Main.CampaignMusic" xml:space="preserve"><value>戰略音樂</value></data>
+  <data name="Ui.Main.BattleMusic" xml:space="preserve"><value>海戰音樂</value></data>
 </root>

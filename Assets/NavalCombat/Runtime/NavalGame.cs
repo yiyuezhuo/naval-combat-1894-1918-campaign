@@ -158,10 +158,12 @@ public sealed partial class NavalGame : MonoBehaviour
             if (e.customStyle.TryGetValue(accent, out var color)) World.SelectionColor = color;
         });
         var coastObject=new GameObject("Coastlines");coastObject.transform.SetParent(World.EnvironmentRoot,false);coastline=coastObject.AddComponent<NavalCoastline>();
+        GameMusic.Enter(this);
         audioPlayer=gameObject.AddComponent<NavalAudio>();
         var coast=Q<DropdownField>("coastline");coast.choices=new(){"None","50m","10m"};coast.SetValueWithoutNotify("None");
         coast.RegisterValueChangedCallback(e=> {if(e.target==coast && e.newValue==coast.value && Session?.GameState!=null)coastline.Load(World,e.newValue);});
-        Q<Toggle>("music").RegisterValueChangedCallback(e=>audioPlayer.MusicEnabled=e.newValue);
+        Q<Toggle>("music").SetValueWithoutNotify(GameMusic.Tactical.Enabled);
+        Q<Toggle>("music").RegisterValueChangedCallback(e=>GameMusic.Tactical.Enabled=e.newValue);
         Q<Toggle>("sound").RegisterValueChangedCallback(e=>audioPlayer.EffectsEnabled=e.newValue);
         var language=Q<DropdownField>("language");language.choices=NavalText.LanguageNames.ToList();
         language.SetValueWithoutNotify(language.choices[Array.IndexOf(NavalText.Cultures,NavalText.Instance.Culture)]);

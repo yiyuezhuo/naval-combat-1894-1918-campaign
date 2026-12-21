@@ -78,6 +78,7 @@ namespace IndexedCharacters
 
         void Start()
         {
+            GameMusic.EnterStrategy();
             request = pending;
             pending = null;
             NavalHostServices.InitializeLanguage();

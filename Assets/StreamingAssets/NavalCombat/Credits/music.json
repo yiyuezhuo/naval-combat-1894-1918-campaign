@@ -32,6 +32,22 @@
     "scene": "battle"
   },
   {
+    "id": "beethoven-seventh-iv",
+    "title": "Symphony No. 7 in A major, Op. 92: IV. Allegro con brio",
+    "file": "beethoven-seventh-iv.mp3",
+    "source": "https://commons.wikimedia.org/wiki/File:JOHN_MICHEL_CELLO-BEETHOVEN_SYMPHONY_7_Finale.ogg",
+    "artist": "Ludwig van Beethoven, John Michel",
+    "license": "CC BY-SA 3.0 (recording and adaptation)",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Pitch-preserving variable tempo, full exposition repeat, bass emphasis and EQ. Trimmed lead-in and post-performance noise. Exported as 320 kbps MP3. No audio from a reference recording was mixed in.",
+    "gain_db": -0.6,
+    "source_sha256": "1c4f4b1362537ce7d77cadecf9288aac41cea4af41ee3468e50f2e450c041d1f",
+    "sample_rate": 44100,
+    "channels": 2,
+    "duration_seconds": 496.237,
+    "scene": "battle"
+  },
+  {
     "id": "albinoni-op9-no2-adagio",
     "title": "Oboe Concerto in D minor, Op. 9 No. 2: II. Adagio (arr. for trumpet and organ)",
     "file": "albinoni-op9-no2-adagio.mp3",

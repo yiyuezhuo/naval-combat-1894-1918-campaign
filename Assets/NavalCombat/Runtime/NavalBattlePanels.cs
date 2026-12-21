@@ -31,7 +31,7 @@ public sealed partial class NavalGame
         hideSmallShipLabels=PlayerPrefs.GetInt("Naval.HideSmallLabels",0)!=0;
         shipLabelMinPixels=Mathf.Max(0,PlayerPrefs.GetFloat("Naval.LabelMinPixels",1.7f));
         World.SceneStyle=PlayerPrefs.GetInt("Naval.SceneStyle",0);World.ProjectileMode=(NavalCombat.Avalonia.Services.GunneryVisualMode)PlayerPrefs.GetInt("Naval.Projectiles",2);
-        audioPlayer.MusicVolume=PlayerPrefs.GetFloat("Naval.MusicVolume",.14f);audioPlayer.EffectsVolume=PlayerPrefs.GetFloat("Naval.EffectsVolume",.3f);
+        audioPlayer.EffectsVolume=PlayerPrefs.GetFloat("Naval.EffectsVolume",.3f);
         SetupNativeControls();
         SetupCatalogFilter();
         var wars=Q<DropdownField>("warFilter");wars.choices=new(){U("Ui.Archive.AllWars"),U("Ui.Archive.SJ"),U("Ui.Archive.RJ"),U("Ui.Archive.BR"),Message("First World War","第一次世界大戦","第一次世界大战","第一次世界大戰")};wars.SetValueWithoutNotify(wars.choices[0]);wars.RegisterValueChangedCallback(_=>Filter());
@@ -62,7 +62,7 @@ public sealed partial class NavalGame
         PlayerPrefs.SetInt("Naval.LabelMode",shipLabelMode);PlayerPrefs.SetInt("Naval.HideSmallLabels",hideSmallShipLabels?1:0);PlayerPrefs.SetFloat("Naval.LabelMinPixels",shipLabelMinPixels);
         PlayerPrefs.SetInt("Naval.NamePrefix",(int)shipNamePrefix);PlayerPrefs.SetInt("Naval.TrimName",trimShipSuffix?1:0);
         PlayerPrefs.SetInt("Naval.SceneStyle",World.SceneStyle);PlayerPrefs.SetInt("Naval.Projectiles",(int)World.ProjectileMode);
-        PlayerPrefs.SetFloat("Naval.MusicVolume",audioPlayer.MusicVolume);PlayerPrefs.SetFloat("Naval.EffectsVolume",audioPlayer.EffectsVolume);PlayerPrefs.Save();
+        PlayerPrefs.SetFloat("Naval.EffectsVolume",audioPlayer.EffectsVolume);PlayerPrefs.Save();
     }
     bool CanManeuver()=>SelectedShip!=null&&Session?.Phase==BattlePhase.Running&&Session.IsPlayerShip(SelectedShip)&&SelectedShip.mapState==MapState.Deployed&&SelectedShip.operationalState==ShipOperationalState.Operational&&!SelectedShip.IsLandBattery();
     bool MatchesFilters(ScenarioCatalogEntry s)

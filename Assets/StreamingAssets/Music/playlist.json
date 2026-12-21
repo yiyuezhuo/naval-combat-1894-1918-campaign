@@ -1,6 +1,8 @@
 {
   "tracks": [
     "dvorak-new-world-iv.mp3",
-    "ravel-bolero.mp3"
-  ]
+    "ravel-bolero.mp3",
+    "beethoven-seventh-iv.mp3"
+  ],
+  "gain_db": [-5.96, -12.34, -0.6]
 }

@@ -9698,4 +9698,6 @@ Threshold {3:0.00} (not a hit probability)</value>
   <data name="Core.DesignMachinery.Automatic" xml:space="preserve"><value>Automatic</value></data>
   <data name="Core.DesignMachinery.Reciprocating" xml:space="preserve"><value>Reciprocating</value></data>
   <data name="Core.DesignMachinery.SteamTurbine" xml:space="preserve"><value>Steam turbine</value></data>
+  <data name="Ui.Main.CampaignMusic" xml:space="preserve"><value>Campaign music</value></data>
+  <data name="Ui.Main.BattleMusic" xml:space="preserve"><value>Battle music</value></data>
 </root>

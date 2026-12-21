@@ -1,8 +1,6 @@
 using NavalCombat.Application;
 using NavalCombatCore;
 using UnityEngine;
-using UnityEngine.Networking;
-using System.Collections;
 
 namespace NavalCombat.Unity
 {
@@ -16,7 +14,6 @@ public sealed class NavalAudio : MonoBehaviour
         public float Gain;
         public bool Active,Envelope;
     }
-    AudioSource music;
     NavalAudioConfig config;
     readonly List<Voice> voices=new();
     readonly Dictionary<string,double> torpedoLast=new();
@@ -26,69 +23,13 @@ public sealed class NavalAudio : MonoBehaviour
     BattleSession session;
     Camera view;
     NavalWorld world;
-    bool viewActive,modal,muted,paused;
+    bool viewActive,modal,muted;
     float effectsVolume=.3f;
-    [Serializable] sealed class Playlist { public string[] tracks; }
-    string[] tracks;
-    int track, failedTracks;
-    AudioClip currentSong;
-    UnityWebRequest songRequest;
-
-    static AudioType MusicType(string name) => Path.GetExtension(name).ToLowerInvariant() switch
-    {
-        ".ogg" => AudioType.OGGVORBIS, ".mp3" => AudioType.MPEG, ".wav" => AudioType.WAV,
-        _ => throw new InvalidDataException("Unsupported music format: " + name)
-    };
-
-    static string[] LoadPlaylist()
-    {
-        var files = ContentFiles.Current;
-        return files.Read("Music/playlist.json", path =>
-        {
-            var list = JsonUtility.FromJson<Playlist>(File.ReadAllText(path));
-            if (list?.tracks == null) throw new InvalidDataException("Missing tracks.");
-            return list.tracks.Select(name =>
-            {
-                MusicType(name);
-                string file = files.Resolve("Music/" + ContentFiles.Relative(name));
-                if (!File.Exists(file)) throw new FileNotFoundException(file);
-                return file;
-            }).ToArray();
-        });
-    }
-
-    IEnumerator LoadSong(string path)
-    {
-        if (currentSong) { music.clip = null; Destroy(currentSong); currentSong = null; }
-        using var request = UnityWebRequestMultimedia.GetAudioClip(new Uri(path).AbsoluteUri, MusicType(path));
-        songRequest = request;
-        try
-        {
-            ((DownloadHandlerAudioClip)request.downloadHandler).streamAudio = true;
-            yield return request.SendWebRequest();
-            if (request.result == UnityWebRequest.Result.Success)
-                currentSong = DownloadHandlerAudioClip.GetContent(request);
-            if (!currentSong)
-            {
-                Debug.LogWarning($"Cannot play {path}: {request.error}");
-                failedTracks++;
-                yield break;
-            }
-            music.clip = currentSong;
-            failedTracks = 0;
-            if (isActiveAndEnabled && MusicEnabled && session?.Phase == BattlePhase.Running) music.Play();
-            else songReady = true;
-        }
-        finally { songRequest = null; }
-    }
-    bool songReady;
-    public bool MusicEnabled {get;set;}
     public bool EffectsEnabled
     {
         get=>!muted;
         set {muted=!value;if(muted)StopEffects();}
     }
-    public float MusicVolume {get=>music.volume;set=>music.volume=Mathf.Clamp01(value);}
     public float EffectsVolume
     {
         get=>effectsVolume;
@@ -100,7 +41,6 @@ public sealed class NavalAudio : MonoBehaviour
 
     void Awake()
     {
-        music=gameObject.AddComponent<AudioSource>();music.volume=.14f;music.playOnAwake=false;
         config=Resources.Load<NavalAudioConfig>("Naval/Audio/CombatAudio");
         if(config==null){Debug.LogError("Missing Naval/Audio/CombatAudio configuration.");return;}
         foreach(var clip in config.NearCannons.Concat(config.FarCannons).Append(config.Torpedo).Append(config.LargeExplosion).Where(c=>c!=null).Distinct())
@@ -217,24 +157,12 @@ public sealed class NavalAudio : MonoBehaviour
     {
         if(CanPlay){soundscape.Tick(AudioSettings.dspTime,config.OffscreenGain,EmitCannon);UpdateVoiceVolumes(AudioSettings.dspTime);}
         else if(voices.Any(v=>v.Active))StopEffects();
-        bool playing=MusicEnabled&&session?.Phase==BattlePhase.Running;
-        if(!playing){if(music.isPlaying){music.Pause();paused=true;}return;}
-        if(paused){music.UnPause();paused=false;return;}
-        if (music.isPlaying || songRequest != null) return;
-        if (songReady) { songReady = false; music.Play(); return; }
-        tracks ??= LoadPlaylist();
-        if (failedTracks >= tracks.Length) return;
-        StartCoroutine(LoadSong(tracks[track]));
-        track = (track + 1) % tracks.Length;
     }
     void OnEnable()=>AudioSettings.OnAudioConfigurationChanged+=AudioConfigurationChanged;
     void AudioConfigurationChanged(bool deviceChanged)=>StopEffects();
     void OnDisable(){AudioSettings.OnAudioConfigurationChanged-=AudioConfigurationChanged;StopEffects();}
     void OnDestroy()
     {
-        songRequest?.Abort();
-        songRequest?.Dispose();
-        if (currentSong) Destroy(currentSong);
         Detach();
         StopEffects();
     }

@@ -40,7 +40,7 @@ public sealed partial class NavalWorld : MonoBehaviour
     void Awake()
     {
         SetupWorldHierarchy();
-        ViewCamera = new GameObject("Naval camera", typeof(Camera), typeof(AudioListener)).GetComponent<Camera>();
+        ViewCamera = new GameObject("Naval camera", typeof(Camera)).GetComponent<Camera>();
         ViewCamera.transform.SetParent(EnvironmentRoot,false);
         ViewCamera.clearFlags = CameraClearFlags.SolidColor;
         ViewCamera.backgroundColor = new Color(.69f, .75f, .77f);

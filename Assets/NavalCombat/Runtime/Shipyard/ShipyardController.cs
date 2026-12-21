@@ -57,7 +57,11 @@ public sealed partial class ShipyardController : MonoBehaviour
             root=doc.rootVisualElement;
             GameUiTheme.AttachDropdowns(root);
             NavalHostServices.InitializeLanguage();
-            if(!Inspecting) NavalHostServices.Configure();
+            if(!Inspecting)
+            {
+                GameMusic.EnterStrategy();
+                NavalHostServices.Configure();
+            }
             textSettings=ScriptableObject.CreateInstance<PanelTextSettings>();settings.textSettings=textSettings;
             ApplyFont();
             if(Inspecting) Editing.Open(inspectionSource); // Open makes a deep copy.

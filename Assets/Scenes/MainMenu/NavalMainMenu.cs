@@ -14,6 +14,7 @@ public sealed class NavalMainMenu : MonoBehaviour
 
     void Start()
     {
+        GameMusic.EnterStrategy();
         NavalHostServices.InitializeLanguage();
         cover = GetComponent<UIDocument>().rootVisualElement.Q("cover");
         GameUiTheme.AttachDropdowns(cover);
@@ -50,6 +51,20 @@ public sealed class NavalMainMenu : MonoBehaviour
             cover.Q("languages").Add(button);
         }
         var settings = cover.Q<ScrollView>("settingsFields");
+        void MusicRow(string name, GameMusic.Channel channel)
+        {
+            var row = new VisualElement();
+            row.AddToClassList("music-row");
+            var enable = new Toggle { name = name, value = channel.Enabled };
+            var volume = new Slider(0, 1) { name = name + "Volume", value = channel.Volume };
+            enable.RegisterValueChangedCallback(e => channel.Enabled = e.newValue);
+            volume.RegisterValueChangedCallback(e => channel.Volume = e.newValue);
+            row.Add(enable);
+            row.Add(volume);
+            settings.Add(row);
+        }
+        MusicRow("CampaignMusic", GameMusic.Strategy);
+        MusicRow("BattleMusic", GameMusic.Tactical);
         settings.Add(new Label { name = "portraitTitle" });
         settings.Add(NavalPortraitPreferences.Campaign.CreateField("campaignPortraitPreference", "Campaign"));
         settings.Add(NavalPortraitPreferences.Scenario.CreateField("scenarioPortraitPreference", "Scenario"));
@@ -72,6 +87,8 @@ public sealed class NavalMainMenu : MonoBehaviour
         foreach (var b in commands.Query<Button>().ToList()) b.text = Text(b.name);
         cover.Q<Label>("settingsTitle").text = Text("Settings");
         cover.Q<Label>("languageTitle").text = Text("Language");
+        foreach (string name in new[] { "CampaignMusic", "BattleMusic" })
+            cover.Q<Toggle>(name).text = cover.Q<Slider>(name + "Volume").tooltip = Text(name);
         cover.Q<Label>("portraitTitle").text = strings.Text("Ui.Portrait.Source");
         cover.Q<Button>("Done").text = Text("Done");
         foreach (var b in cover.Q("languages").Query<Button>().ToList())

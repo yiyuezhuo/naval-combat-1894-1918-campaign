@@ -453,9 +453,9 @@ public sealed partial class NavalGame
         var follow=new Toggle(Message("Camera follows selection","選択艦を追尾","相机跟随选中舰艇","相機跟隨選中艦艇")){value=World.Follow};body.Add(follow);
         var scale=new Slider(Message("Ship scale","艦船倍率","舰船显示比例","艦船顯示比例"),1,12){value=Q<Slider>("scale").value};body.Add(scale);
         var coast=new DropdownField(L("MapDisplay"),Q<DropdownField>("coastline").choices,Q<DropdownField>("coastline").index);body.Add(coast);
-        var music=new Toggle(Message("Music","音楽","音乐","音樂")){value=audioPlayer.MusicEnabled};body.Add(music);
+        var music=new Toggle(Message("Music","音楽","音乐","音樂")){value=GameMusic.Tactical.Enabled};body.Add(music);
         var sound=new Toggle(Message("Sound effects","効果音","音效","音效")){value=audioPlayer.EffectsEnabled};body.Add(sound);
-        var musicVolume=new Slider(Message("Music volume","音楽音量","音乐音量","音樂音量"),0,1){value=audioPlayer.MusicVolume};body.Add(musicVolume);
+        var musicVolume=new Slider(Message("Music volume","音楽音量","音乐音量","音樂音量"),0,1){value=GameMusic.Tactical.Volume};body.Add(musicVolume);
         var soundVolume=new Slider(Message("Effects volume","効果音量","音效音量","音效音量"),0,1){value=audioPlayer.EffectsVolume};body.Add(soundVolume);
         var noPenetrationDamage=new Slider(U("Ui.No Penetration Damage Coef"),0,1){name="settingsNoPenetrationDamage",showInputField=true,value=(float)CoreParameter.Instance.noPenetrationDamageCoef};body.Add(noPenetrationDamage);
         var projectiles=new DropdownField(L("GunneryProjectileVisuals"),new(){NavalText.Instance.Get("None"),Message("Projectiles","砲弾","弹丸","彈丸"),Message("Projectiles and trails","砲弾と曳跡","弹丸与轨迹","彈丸與軌跡")},(int)World.ProjectileMode);body.Add(projectiles);
@@ -545,7 +545,7 @@ public sealed partial class NavalGame
             }
             Q<Toggle>("follow").value=follow.value;Q<Slider>("scale").value=scale.value;
             Q<DropdownField>("coastline").value=coast.value;Q<Toggle>("music").value=music.value;Q<Toggle>("sound").value=sound.value;
-            audioPlayer.MusicVolume=musicVolume.value;audioPlayer.EffectsVolume=soundVolume.value;
+            GameMusic.Tactical.Volume=musicVolume.value;audioPlayer.EffectsVolume=soundVolume.value;
             if(float.IsFinite(noPenetrationDamage.value))CoreParameter.Instance.noPenetrationDamageCoef=Mathf.Clamp01(noPenetrationDamage.value);
             World.ProjectileMode=(NavalCombat.Avalonia.Services.GunneryVisualMode)projectiles.index;World.SceneStyle=style.index;
             NavalPaintPreferences.Mode=(NavalPaintMode)shipPaint.index;
