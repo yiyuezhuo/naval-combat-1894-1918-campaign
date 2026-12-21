@@ -10,6 +10,9 @@ public sealed partial class NavalGame
 {
     Button fleetDynamic,fleetOob;
     Label battleClock, battleClockTooltip;
+    VisualElement viewHint;
+    BattleToolbarIcons tooltips;
+    (string culture, bool touch, bool bridge, bool deck) hintState;
     Label mapConditions;
     (VisibilityDescription visibility, int beaufort, string culture) displayedConditions;
     VisualElement previewSquare;
@@ -64,7 +67,8 @@ public sealed partial class NavalGame
         var leftToolbar=new VisualElement{name="hudLeftToolbar"};mast.Insert(0,leftToolbar);
         var toolbarSurface=new VisualElement{name="hudToolbarSurface"};leftToolbar.Add(toolbarSurface);
         var actions=new VisualElement{name="hudActions"};actions.AddToClassList("hud-actions");toolbarSurface.Add(actions);
-        leftToolbar.Add(Q<Label>("viewHint"));
+        viewHint=Q<VisualElement>("viewHint");
+        leftToolbar.Add(viewHint);
         actions.Add(new Button(OpenSettingsDialog){name="settingsButton",text=L("Settings")});
         var timePanel=new VisualElement{name="hudTimePanel"};mast.Add(timePanel);
         var timeControls=new VisualElement{name="hudTimeControls"};timePanel.Add(timeControls);
@@ -144,7 +148,7 @@ public sealed partial class NavalGame
         previewMode.RegisterValueChangedCallback(_=>{previewShip=null;UpdateHudPreview();});
         previewSquare.RegisterCallback<GeometryChangedEvent>(_=>UpdateHudPreview());
         SetupLeaderPreview();
-        var tooltips=new BattleToolbarIcons(Q<VisualElement>("root"));
+        tooltips=new BattleToolbarIcons(Q<VisualElement>("root"));
         foreach(var (button,icon) in new[]{
             ("settingsButton","settings"),("fleetDynamic","command"),("fleetOob","forces"),("report","report"),
             ("rangesButton","ranges"),("chart","chart-2d"),("threeD","view-3d"),("bridge","bridge"),
@@ -184,6 +188,7 @@ public sealed partial class NavalGame
         if(fleetDynamic==null)return;
         LocalizeLeaderPreview();
         LocalizeTouchControls();
+        RefreshViewHint();
         Q<Button>("centerSelected").tooltip=Message("Center on selected ship","選択艦に視点を移動","定位到选中的舰艇","定位到選取的艦艇");
         Q<Button>("delegateAi").tooltip = DelegateAiLabel()+" · "+Message("Automate maneuver, fire and searchlights at 480×", "操艦・射撃・探照灯を自動化し480倍速へ",
             "将机动、射击、探照灯交给 AI，并切换到 480 倍速", "將機動、射擊、探照燈交給 AI，並切換到 480 倍速");
@@ -231,17 +236,70 @@ public sealed partial class NavalGame
         list.makeItem=()=>Text("","log-detail-line");list.bindItem=(e,i)=>((Label)e).text=rows[i];list.AddToClassList("grow");
         PushDialog(L("CombatLog"),list,size:"large");
     }
+    void RefreshViewHint()
+    {
+        bool touch=root.ClassListContains("touch-input"),bridge=World.ViewMode=="Bridge";
+        var state=(NavalText.Instance.Culture,touch,bridge,World.OnDeck);
+        if(hintState==state)return;
+        hintState=state;
+        viewHint.Clear();
+        if(World.OnDeck || touch)
+        {
+            string text=World.OnDeck?U(touch?"Ui.Deck.TouchHint":"Ui.Deck.Hint"):bridge
+                ?Message("Drag: look around · Pinch: zoom · Hold: ship menu / sea course","ドラッグ：見回す · ピンチ：ズーム · 長押し：艦メニュー／針路","单指拖动环顾 · 双指捏合缩放 · 长按舰船菜单／海面设置航向","單指拖動環顧 · 雙指捏合縮放 · 長按艦船選單／海面設定航向")
+                :Message("Tap: select · Drag: pan · Pinch: zoom · Two-finger drag: 3D orbit · Hold: ship menu / sea course","タップ：選択 · ドラッグ：移動 · ピンチ：ズーム · 2本指：3D回転 · 長押し：命令","轻点选择 · 单指拖动平移 · 双指捏合缩放／拖动环绕3D · 长按舰船菜单／海面设置航向","輕點選擇 · 單指拖動平移 · 雙指捏合縮放／拖動環繞3D · 長按艦船選單／海面設定航向");
+            var label=Text(text,"hint-text");
+            label.pickingMode=PickingMode.Ignore;
+            viewHint.Add(label);
+            return;
+        }
+
+        void Hint(string mouse,string label,string detail,string key=null)
+        {
+            var item=new VisualElement{tooltip=detail};
+            item.AddToClassList("hint-action");
+            if(key!=null)item.Add(Text(key,"hint-key"));
+            if(mouse!=null)
+            {
+                if(key!=null)item.Add(Text("+","hint-plus"));
+                var icon=new Image{vectorImage=Resources.Load<VectorImage>("Naval/HudIcons/mouse-"+mouse),pickingMode=PickingMode.Ignore};
+                if(mouse=="scroll")icon.AddToClassList("hint-scroll");
+                item.Add(icon);
+            }
+            item.Add(Text(label,"hint-label"));
+            viewHint.Add(item);
+            tooltips.AttachTooltip(item);
+        }
+
+        if(bridge)
+            Hint("left",Message("Drag to look","ドラッグで見回す","拖动环顾","拖動環顧"),
+                Message("Left-drag to look around","左ドラッグで見回す","按住左键拖动环顾","按住左鍵拖動環顧"));
+        else
+            Hint("left",Message("Select","選択","选择","選擇"),
+                Message("Left-click to select","左クリックで選択","左键点击选择单位","左鍵點擊選擇單位"));
+        Hint("right",Message("Ship → Menu","艦 → メニュー","舰只 → 菜单","艦隻 → 選單"),
+            Message("Right-click a ship to open its menu","艦を右クリックしてメニューを開く","右键点击舰只打开菜单","右鍵點擊艦隻開啟選單"));
+        if(!bridge)
+        {
+            Hint("right",Message("Sea → Set course","海面 → 針路設定","空海面 → 设置航向","空海面 → 設定航向"),
+                Message("Right-click open water to set course","何もない海面を右クリックして針路を設定","右键点击空海面设置航向","右鍵點擊空海面設定航向"));
+            Hint("middle",Message("Pan","移動","拖动平移","拖動平移"),
+                Message("Drag with the middle mouse button to pan","中ボタンを押しながらドラッグで移動","按住中键拖动平移","按住中鍵拖動平移"));
+            Hint("middle",Message("Orbit","回転","拖动旋转","拖動旋轉"),
+                Message("Hold Shift and drag with the middle mouse button to orbit","Shift＋中ドラッグで回転","按住 Shift 和中键拖动旋转","按住 Shift 和中鍵拖動旋轉"),"Shift");
+        }
+        Hint("scroll",Message("Zoom","ズーム","缩放","縮放"),
+            Message("Scroll to zoom","ホイールでズーム","使用滚轮缩放","使用滾輪縮放"));
+        Hint(null,Message("Pause","一時停止","暂停","暫停"),
+            Message("Press Space to pause or resume","スペースキーで一時停止／再開","按空格键暂停或继续","按空白鍵暫停或繼續"),Message("Space","Space","空格","空白"));
+    }
+
     void UpdateHudPreview()
     {
         if(previewMode==null)return;
         RefreshTouchControls();
         UpdateMapReference();
-        if(World.ViewMode=="Bridge")Q<Label>("viewHint").text=Message("Drag: look around · Wheel: zoom · Right click: ship menu · Space: pause","ドラッグ：見回す · ホイール：ズーム · 右クリック：艦メニュー · Space：一時停止","拖动：转动视角 · 滚轮：缩放 · 右键：舰只菜单 · 空格：暂停","拖動：轉動視角 · 滾輪：縮放 · 右鍵：艦隻選單 · 空格：暫停");
-        else Q<Label>("viewHint").text=Message("Select: left click · Right click: ship menu / sea course · Pan: middle drag · Orbit: Shift+middle drag · Zoom: wheel · Pause: Space","左クリック：選択 · 右クリック：命令 · 中ドラッグ：移動 · Shift＋中ドラッグ：回転 · ホイール：ズーム · Space：一時停止","左键选择 · 右键舰只菜单／空海面下达航向 · 中键拖动 · Shift+中键旋转 · 滚轮缩放 · 空格暂停","左鍵選擇 · 右鍵艦隻選單／空海面下達航向 · 中鍵拖動 · Shift+中鍵旋轉 · 滾輪縮放 · 空格暫停");
-        if(root.ClassListContains("touch-input"))Q<Label>("viewHint").text=World.ViewMode=="Bridge"
-            ?Message("Drag: look around · Pinch: zoom · Hold: ship menu / sea course","ドラッグ：見回す · ピンチ：ズーム · 長押し：艦メニュー／針路","单指拖动环顾 · 双指捏合缩放 · 长按舰船菜单／海面设置航向","單指拖動環顧 · 雙指捏合縮放 · 長按艦船選單／海面設定航向")
-            :Message("Tap: select · Drag: pan · Pinch: zoom · Two-finger drag: 3D orbit · Hold: ship menu / sea course","タップ：選択 · ドラッグ：移動 · ピンチ：ズーム · 2本指：3D回転 · 長押し：命令","轻点选择 · 单指拖动平移 · 双指捏合缩放／拖动环绕3D · 长按舰船菜单／海面设置航向","輕點選擇 · 單指拖動平移 · 雙指捏合縮放／拖動環繞3D · 長按艦船選單／海面設定航向");
-        if(World.OnDeck)Q<Label>("viewHint").text=U(root.ClassListContains("touch-input")?"Ui.Deck.TouchHint":"Ui.Deck.Hint");
+        RefreshViewHint();
         officerFooter.BringToFront();hudRight.BringToFront();
         touchActions.BringToFront();touchToggle.BringToFront();
         bool show=SelectedShip!=null&&!IsSelectedContact&&previewMode.index!=2;previewSquare.style.display=show?DisplayStyle.Flex:DisplayStyle.None;

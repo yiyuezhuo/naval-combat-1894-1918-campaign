@@ -76,7 +76,7 @@
       "file": "SAH - Battle of Manila Bay.scen.xml",
       "historical": true,
       "startUtc": "1898-04-30T21:41:00Z",
-      "recommendation": "neutral",
+      "recommendation": "recommended",
       "names": {
         "english": "SAH - Battle of Manila Bay",
         "japanese": "SAH - マニラ湾海戦",
@@ -268,7 +268,7 @@
       "file": "SJS - Battle of Yalu River (Beiyang with foreign ships).scen.xml",
       "historical": false,
       "startUtc": "1894-09-17T04:30:00Z",
-      "recommendation": "recommended",
+      "recommendation": "neutral",
       "names": {
         "english": "SJS - Battle of Yalu River (Beiyang with foreign ships)",
         "japanese": "SJS - 大東溝海戦（北洋水師に外国購入艦を追加）",

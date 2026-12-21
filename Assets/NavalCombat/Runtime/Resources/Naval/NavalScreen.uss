@@ -64,12 +64,22 @@
 #deckPad Button { width:44px; height:40px; }
 .fleet-row { flex-direction: row; align-items: center; flex-grow: 1; }
 .fleet-name { flex-grow: 1; flex-basis: 0; white-space: nowrap; }
-.fleet-speed { width: 60px; font-size: 12px; -unity-text-align: middle-right; }
+.fleet-row > .fleet-name { flex-grow: 0; flex-basis: auto; max-width: 50%; overflow: hidden; text-overflow: ellipsis; }
+.fleet-control { flex-grow: 1; flex-basis: 0; margin-left: 10px; font-size: 12px; color: var(--ui-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fleet-speed { width: 60px; flex-shrink: 0; font-size: 12px; -unity-text-align: middle-right; }
 
 /* Camera viewport and world-space label overlays. */
 .battle-center { flex-grow: 1; flex-basis: 0; min-width: 0; }
 .viewport { flex-grow: 1; min-width: 0; min-height: 100px; }
-.view-hint { border-radius: var(--ui-radius-sm); background-color: var(--ui-caption); color: #ffffff; font-size: 11px; padding: 3px 6px; white-space: normal; }
+.view-hint { flex-direction: row; flex-wrap: wrap; align-items: center; border-radius: var(--ui-radius-sm); background-color: var(--ui-caption); color: #ffffff; font-size: 11px; padding: 2px; }
+.view-hint > .hint-text { margin: 1px 4px; white-space: normal; }
+.hint-action { flex-direction: row; flex-shrink: 0; align-items: center; margin: 2px 6px; }
+.hint-action Label { margin: 0; padding: 0; white-space: nowrap; }
+.hint-action Image { width: 14px; height: 18px; }
+.hint-action Image.hint-scroll { width: 22px; }
+.hint-action .hint-label { margin-left: 4px; }
+.hint-action .hint-plus { margin: 0 3px; color: var(--ui-secondary); }
+.hint-action .hint-key { border-width: 1px; border-color: var(--ui-secondary); border-radius: 3px; height: 17px; padding: 0 4px; font-size: 10px; -unity-text-align: middle-center; }
 .ship-label { border-radius: var(--ui-radius-sm); position: absolute; left: 0; top: 0; color: #ff837a; background-color: var(--ui-caption); font-size: 12px; padding: 2px 4px; max-width: 150px; }
 .ship-label.friendly { color: var(--ui-link); }
 

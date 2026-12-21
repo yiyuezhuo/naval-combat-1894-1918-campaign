@@ -48,7 +48,7 @@
       <ui:VisualElement class="columns grow">
         <ui:VisualElement class="battle-center">
         <ui:VisualElement name="viewport" class="viewport">
-          <ui:Label name="viewHint" class="view-hint" picking-mode="Ignore" />
+          <ui:VisualElement name="viewHint" class="view-hint" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement class="combat-log"><ui:Label tooltip="Ui.Shell.CombatLog" class="section-title" /><ui:ScrollView name="battleLog" class="grow" /></ui:VisualElement>
         </ui:VisualElement>

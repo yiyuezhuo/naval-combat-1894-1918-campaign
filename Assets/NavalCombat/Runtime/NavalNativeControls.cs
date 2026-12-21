@@ -56,6 +56,23 @@ public sealed partial class NavalGame
     Leader CommandLeader(IShipGroupMember member)=>commandOfficers.TryGetValue(member.objectId,out var officer)
         ? officer.leader : (member as ShipGroup)?.leader;
 
+    static string DynamicControlText(ShipLog ship)
+    {
+        static string Distance(double yards)=>U("Core.{0} yards",yards.ToString("0.#"));
+        switch(ship.GetEffectiveControlMode())
+        {
+            case ControlMode.FollowTarget:
+                return $"{L("Follow")} {Distance(ship.followDistanceYards)}";
+            case ControlMode.RelativeToTarget:
+                var bearing=ship.relativeToAbsolute
+                    ? Message("True bearing","絶対方位","绝对方位","絕對方位")
+                    : Message("Relative bearing","相対方位","相对方位","相對方位");
+                return $"{bearing} {ship.relativeToTargetAzimuth:0.#}° · {Distance(ship.relativeToTargetDistanceYards)}";
+            default:
+                return L("IndependentNavigation");
+        }
+    }
+
     void ConfigureFleetTree(TreeView tree,bool dynamic=false)
     {
         tree.fixedItemHeight=32;
@@ -67,6 +84,7 @@ public sealed partial class NavalGame
                 var row=new VisualElement();
                 row.AddToClassList("fleet-row");
                 row.Add(Text("","fleet-name"));
+                row.Add(Text("","fleet-control"));
                 row.Add(Text("","fleet-speed"));
                 return row;
             };
@@ -74,7 +92,8 @@ public sealed partial class NavalGame
             {
                 var ship=(ShipLog)tree.GetItemDataForIndex<IShipGroupMember>(index);
                 ((Label)row[0]).text=ship.GetMemberName();
-                ((Label)row[1]).text=$"{ship.speedKnots:0.0} kn";
+                ((Label)row[1]).text=DynamicControlText(ship);
+                ((Label)row[2]).text=$"{ship.speedKnots:0.0} kn";
             };
             return;
         }

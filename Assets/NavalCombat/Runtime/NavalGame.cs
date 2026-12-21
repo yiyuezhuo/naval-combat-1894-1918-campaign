@@ -240,7 +240,6 @@ public sealed partial class NavalGame : MonoBehaviour
         Q<DropdownField>("coastline").label=T("Coast","海岸","海岸","海岸");
         Q<Toggle>("music").label=T("Music","音楽","音乐","音樂");
         Q<Toggle>("sound").label=T("Sound","効果音","音效","音效");
-        Q<Label>("viewHint").text=NavalText.Instance.Culture.StartsWith("zh")?"左键选择 · 右键舰只菜单／空海面下达航向 · 中键拖动 · Shift+中键旋转 · 滚轮缩放 · 空格暂停":"Select: left click · Right click: ship menu / sea course · Pan: middle drag · Orbit: Shift+middle drag · Zoom: wheel · Pause: Space";
         }
         finally {refreshing=wasRefreshing;}
     }

@@ -112,14 +112,6 @@ public sealed partial class NavalGame
         var tips=new List<string>();
         void Tip(string en,string ja,string cn,string tw)=>tips.Add("- "+Message(en,ja,cn,tw));
         Tip("**Time**: play / pause, with adjustable speed.","**時間**：再生／一時停止。倍率を調整できます。","**时间**：播放／暂停，可调整推进速率。","**時間**：播放／暫停，可調整推進速率。");
-        if(!touch)
-        {
-            Tip("Hold Ctrl and press 1–9 to advance that many minutes.","Ctrl を押しながら 1–9 で、その分数だけ進めます。","按住 Ctrl 再按 1–9，推进相应的分钟数。","按住 Ctrl 再按 1–9，推進相應的分鐘數。");
-            Tip("While exploring, press 0 to stand at rest, 1 or 2 to look through binoculars or a spyglass, and 3 or 4 to hold the same instrument at chest level.",
-                "艦上探索中は 0 で通常の立ち姿、1／2 で双眼鏡／単眼鏡をのぞき、3／4 でそれぞれ胸の前に構えます。",
-                "探索时按 0 自然站立，1／2 举起双筒／单筒望远镜观察，3／4 将对应的望远镜持在胸前。",
-                "探索時按 0 自然站立，1／2 舉起雙筒／單筒望遠鏡觀察，3／4 將對應的望遠鏡持在胸前。");
-        }
         if(touch)Tip("**View**: drag with one finger to pan; pinch to zoom.","**視点**：1本指でドラッグして移動。ピンチで拡大縮小。","**视角**：单指拖动平移；双指捏合缩放。","**視角**：單指拖動平移；雙指捏合縮放。");
         else Tip("**View**: middle-mouse drag to pan; scroll to zoom.","**視点**：中ボタンでドラッグして移動。ホイールで拡大縮小。","**视角**：中键拖动平移；滚轮缩放。","**視角**：中鍵拖動平移；滾輪縮放。");
         if(touch)Tip("**Select**: tap a unit.","**選択**：タップ。","**选择**：轻点单位。","**選擇**：輕點單位。");
