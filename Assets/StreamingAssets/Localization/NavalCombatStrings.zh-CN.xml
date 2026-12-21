@@ -9722,12 +9722,14 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Tutorial.Course" xml:space="preserve"><value>右键点击圆圈内的海面，设定吉野的航向。</value></data>
   <data name="Ui.Tutorial.Speed" xml:space="preserve"><value>拖动滑条调到 12 节，或输入 12 后回车。</value></data>
   <data name="Ui.Tutorial.SelectWing" xml:space="preserve"><value>左键选中浪速。</value></data>
+  <data name="Ui.Tutorial.SelectFollower" xml:space="preserve"><value>左键选中正在跟随吉野的浪速。</value></data>
+  <data name="Ui.Tutorial.Detach" xml:space="preserve"><value>右键点击空海面，让浪速脱离编队。</value></data>
   <data name="Ui.Tutorial.Follow" xml:space="preserve"><value>右键点击吉野，选择「跟随」。</value></data>
-  <data name="Ui.Tutorial.Links" xml:space="preserve"><value>打开「动态指挥」，查看跟随关系。</value></data>
-  <data name="Ui.Tutorial.Play" xml:space="preserve"><value>按空格开始，观察舰船转向和加速。</value></data>
-  <data name="Ui.Tutorial.Faster" xml:space="preserve"><value>点击 20× 加速，观察舰炮自动开火。</value></data>
+  <data name="Ui.Tutorial.InFormation" xml:space="preserve"><value>浪速将跟随吉野转向。</value></data>
+  <data name="Ui.Tutorial.Independent" xml:space="preserve"><value>浪速将沿新航向独立航行。</value></data>
+  <data name="Ui.Tutorial.Rejoin" xml:space="preserve"><value>浪速将转向，重新跟随吉野。</value></data>
+  <data name="Ui.Tutorial.Play" xml:space="preserve"><value>按空格继续航行。</value></data>
+  <data name="Ui.Tutorial.Gunnery" xml:space="preserve"><value>按空格继续，舰炮会自动开火。</value></data>
   <data name="Ui.Tutorial.Pause" xml:space="preserve"><value>再按一次空格暂停。</value></data>
-  <data name="Ui.Tutorial.Attack" xml:space="preserve"><value>右键点击敌舰，选择「进攻」。</value></data>
-  <data name="Ui.Tutorial.Report" xml:space="preserve"><value>右侧可查看损伤。点击顶部的「战斗报告」。</value></data>
   <data name="Ui.Tutorial.Done" xml:space="preserve"><value>接下来由你指挥。</value></data>
 </root>

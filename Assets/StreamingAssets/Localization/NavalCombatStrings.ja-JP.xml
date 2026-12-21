@@ -9721,12 +9721,14 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Tutorial.Course" xml:space="preserve"><value>円内の海面を右クリックして吉野の針路を指定します。</value></data>
   <data name="Ui.Tutorial.Speed" xml:space="preserve"><value>スライダーか数値入力で速力を 12 ノットにします。</value></data>
   <data name="Ui.Tutorial.SelectWing" xml:space="preserve"><value>浪速を左クリックします。</value></data>
+  <data name="Ui.Tutorial.SelectFollower" xml:space="preserve"><value>吉野に追従中の浪速を左クリックします。</value></data>
+  <data name="Ui.Tutorial.Detach" xml:space="preserve"><value>海面を右クリックして浪速を隊列から離脱させます。</value></data>
   <data name="Ui.Tutorial.Follow" xml:space="preserve"><value>吉野を右クリックし「追従」を選びます。</value></data>
-  <data name="Ui.Tutorial.Links" xml:space="preserve"><value>「動的指揮系統」で追従関係を確認します。</value></data>
-  <data name="Ui.Tutorial.Play" xml:space="preserve"><value>スペースキーで開始し、変針と加速を見てみましょう。</value></data>
-  <data name="Ui.Tutorial.Faster" xml:space="preserve"><value>20× で時間を進め、自動砲撃を確認します。</value></data>
+  <data name="Ui.Tutorial.InFormation" xml:space="preserve"><value>吉野に続いて浪速も変針します。</value></data>
+  <data name="Ui.Tutorial.Independent" xml:space="preserve"><value>浪速は新しい針路を単独で進みます。</value></data>
+  <data name="Ui.Tutorial.Rejoin" xml:space="preserve"><value>浪速が変針し、再び吉野に追従します。</value></data>
+  <data name="Ui.Tutorial.Play" xml:space="preserve"><value>スペースキーで航行を再開します。</value></data>
+  <data name="Ui.Tutorial.Gunnery" xml:space="preserve"><value>スペースキーで再開すると、自動で砲撃します。</value></data>
   <data name="Ui.Tutorial.Pause" xml:space="preserve"><value>もう一度スペースキーを押して一時停止します。</value></data>
-  <data name="Ui.Tutorial.Attack" xml:space="preserve"><value>敵艦を右クリックし「攻勢」を選びます。</value></data>
-  <data name="Ui.Tutorial.Report" xml:space="preserve"><value>右側で損傷を確認し、上部の「戦闘報告」を開きます。</value></data>
   <data name="Ui.Tutorial.Done" xml:space="preserve"><value>ここからは自由に指揮できます。</value></data>
 </root>

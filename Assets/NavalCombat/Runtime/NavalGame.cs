@@ -410,7 +410,19 @@ public sealed partial class NavalGame : MonoBehaviour
             var shipClass=ship.shipClass;
             var classLabel=L("ValueClass",NavalDisplayNames.Global(shipClass.name));
             Q<Label>("shipStats").text=$"{NavalMapShipNames.FormatShipType(shipClass,shipNamePrefix)} · {shipClass.displacementTons:N0} t · {classLabel}";
-            if(rebuild && !IsSelectedContact){Q<FloatField>("heading").SetValueWithoutNotify((float)ship.desiredHeadingDeg);Q<FloatField>("speed").SetValueWithoutNotify((float)ship.desiredSpeedKnots);}
+            if (!IsSelectedContact)
+            {
+                // Map and formation orders change these targets without selecting a different ship.
+                void SyncOrder(string name, double value)
+                {
+                    var field = Q<FloatField>(name);
+                    if (!rebuild && root.focusController?.focusedElement is VisualElement focus &&
+                        (field == focus || field.Contains(focus))) return;
+                    if (rebuild || field.value != (float)value) field.SetValueWithoutNotify((float)value);
+                }
+                SyncOrder("heading", ship.desiredHeadingDeg);
+                SyncOrder("speed", ship.desiredSpeedKnots);
+            }
         }
         else
         {

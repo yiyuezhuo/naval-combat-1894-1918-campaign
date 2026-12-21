@@ -18,10 +18,10 @@ public sealed partial class NavalGame
 
     sealed class BattleTutorial
     {
-        enum Step { Zoom, Pan, Orbit, View, Select, Course, Speed, Follow, Links, Attack, Clock, Report, Done }
+        enum Step { Zoom, Pan, Orbit, View, Select, Course, Speed, Detach, Follow, Clock, Done }
 
         readonly NavalGame game;
-        readonly ShipLog lead, wing, enemy;
+        readonly ShipLog lead, wing;
         readonly VisualElement layer, panel, marker, progress, navigation, finish;
         readonly Label counter, prompt;
         readonly Button back, skip, dismiss, locate, resume, home;
@@ -30,8 +30,9 @@ public sealed partial class NavalGame
         Button suggestedCommand;
         Step step;
         (Vector3 focus, float distance, Vector2 angles) startView;
-        bool switched, ordered, running, inspected, alreadyDone;
-        bool marked, canLocate;
+        bool switched, ordered, running, alreadyDone;
+        DateTime? sailingUntil;
+        bool marked, canLocate, gunneryStarted;
         string instruction, language;
         BattleSession Session => game.Session;
         NavalWorld World => game.World;
@@ -42,7 +43,7 @@ public sealed partial class NavalGame
             this.game = game;
             // The training scenario lists the two friendly cruisers first, in sailing order.
             var ships = Session.GameState.shipLogs;
-            (lead, wing, enemy) = (ships[0], ships[1], ships[2]);
+            (lead, wing) = (ships[0], ships[1]);
             viewport = game.Q<VisualElement>("viewport");
             speedRow = game.Q<Slider>("speedSlider").parent;
             layer = new VisualElement { name = "tutorialLayer", pickingMode = PickingMode.Ignore };
@@ -89,14 +90,26 @@ public sealed partial class NavalGame
             progress = new VisualElement { name = "tutorialProgress" };
             track.Add(progress);
             game.Select(null);
-            // Space normally starts at 60×. Leave time to see the turn on the first run.
-            Session.SetSimulationSpeed(SimulationSpeed.Fast);
-            Session.SetSimulationSpeed(SimulationSpeed.Paused);
+            // Keep a lucky hit from ending the exercise before both maneuvers have played out.
+            foreach (var fleet in Session.RootGroups)
+                fleet.doctrine.fireAutomaticType.value = AutomaticType.Manual;
             Enter(Step.Zoom);
+        }
+
+        void BeginGunnery()
+        {
+            if (gunneryStarted) return;
+            gunneryStarted = true;
+            foreach (var fleet in Session.RootGroups)
+                fleet.doctrine.fireAutomaticType.value = AutomaticType.Automatic;
+            // Acquire targets on the next simulation tick, including after skipped steps.
+            var clock = Session.GameState.scenarioState.weaponSimulationAssignmentClock;
+            clock.accumulateSecond = clock.intervalSeconds - 1;
         }
 
         public void Remove()
         {
+            BeginGunnery();
             suggestedCommand?.RemoveFromClassList("tutorial-command");
             layer.RemoveFromHierarchy();
         }
@@ -111,40 +124,43 @@ public sealed partial class NavalGame
                 World.Orbit(new Vector2(-140, 40));
                 return;
             }
-            World.CenterOn(step == Step.Attack && HasAttacker ? enemy : lead);
-            World.Zoom(step == Step.Zoom ? 14 : 8);
-            if (step == Step.Zoom) World.Orbit(new Vector2(-195, 175));
+            if (step == Step.Zoom)
+            {
+                World.CenterOn(lead);
+                World.Zoom(14);
+                World.Orbit(new Vector2(-195, 175));
+                return;
+            }
+            // Keep both ships in frame even as the enemy closes and the formation spreads out.
+            float separation = Vector3.Distance(World.DisplayPosition(lead), World.DisplayPosition(wing));
+            World.CenterOn(lead, Mathf.Max(1750, separation * 3.2f));
         }
 
-        bool HasAttacker => game.SelectedShip == lead || game.SelectedShip == wing;
+        bool FollowingLead => wing.controlMode == ControlMode.FollowTarget && wing.followedTargetObjectId == lead.objectId;
         bool OrderMet => step switch
         {
             Step.Speed => Math.Abs(lead.desiredSpeedKnots - 12) < .5,
-            Step.Follow => wing.controlMode == ControlMode.FollowTarget && wing.followedTargetObjectId == lead.objectId,
-            Step.Attack => lead.shipLevelFiringTargetObjectId == enemy.objectId || wing.shipLevelFiringTargetObjectId == enemy.objectId,
+            Step.Detach => wing.controlMode == ControlMode.Independent,
+            Step.Follow => FollowingLead,
             _ => false
         };
 
         void Enter(Step next)
         {
             step = next;
-            switched = ordered = running = inspected = false;
+            if (step == Step.Clock) BeginGunnery();
+            switched = ordered = running = false;
+            sailingUntil = null;
             // Back lets the player review an order without undoing it or skipping forward again.
             alreadyDone = OrderMet;
             game.CloseContext();
-            if (step is Step.Zoom or Step.Select or Step.Follow or Step.Attack or Step.Clock) Frame();
+            if (step is Step.Zoom or Step.Select or Step.Follow or Step.Clock) Frame();
             if (step == Step.Select) game.Select(null);
             if (step == Step.Speed && alreadyDone) game.Select(lead);
             if (step == Step.Speed)
             {
                 game.shipSection.value = true;
                 game.Q<ScrollView>("inspector").scrollOffset = Vector2.zero;
-            }
-            if (step == Step.Report)
-            {
-                if (!HasAttacker) game.Select(lead);
-                game.damageSection.value = true;
-                game.Q<ScrollView>("inspector").ScrollTo(game.damageSection);
             }
             startView = World.MapView;
             if (Session.Speed != SimulationSpeed.Paused) Session.SetSimulationSpeed(SimulationSpeed.Paused);
@@ -175,6 +191,7 @@ public sealed partial class NavalGame
         {
             if (step == Step.Course && ship == lead)
                 ordered = Mathf.Abs(Mathf.DeltaAngle((float)ship.desiredHeadingDeg, CourseBearing)) < 18;
+            if (step == Step.Detach && ship == wing) alreadyDone = false;
         }
 
         const float CourseBearing = 40f;
@@ -217,48 +234,65 @@ public sealed partial class NavalGame
         bool Selected(ShipLog ship)
         {
             if (game.SelectedShip == ship) return true;
-            Task(ship == lead ? "Select" : "SelectWing", "left");
+            Task(ship == lead ? "Select" : FollowingLead ? "SelectFollower" : "SelectWing", "left");
             Point(World.DisplayPosition(ship));
             return false;
         }
 
-        void Order(ShipLog target, string key, string command)
+        void FollowLead()
         {
-            Task(key, "right");
-            if (game.contextMenu?.userData != target)
+            Task("Follow", "right");
+            if (game.contextMenu?.userData != lead)
             {
                 suggestedCommand = null;
-                Point(World.DisplayPosition(target));
+                Point(World.DisplayPosition(lead));
                 return;
             }
             // The context menu is drawn above the battle HUD, including the map marker.
             if (suggestedCommand?.parent == game.contextMenu) return;
+            var command = L("Follow");
             suggestedCommand = game.contextMenu.Children().OfType<Button>().FirstOrDefault(b => b.text == command);
-            suggestedCommand?.AddToClassList("tutorial-command");
+            if (suggestedCommand == null) return;
+            suggestedCommand.AddToClassList("tutorial-command");
+            if (alreadyDone) suggestedCommand.clicked += () => alreadyDone = false;
         }
 
         public void Update()
         {
             if (Session.Phase != BattlePhase.Running) { game.StopTutorial(); return; }
             if (language != NavalText.Instance.Culture) Localize();
-            if (game.modal)
-            {
-                layer.style.display = DisplayStyle.None;
-                if (game.pages.TryPeek(out var page))
-                    inspected |= (step == Step.Links && page.Body.name == "dynamicUnits")
-                        || (step == Step.Report && page.Body.name == "victoryReport");
-                return;
-            }
-            layer.style.display = DisplayStyle.Flex;
+            layer.style.display = game.modal ? DisplayStyle.None : DisplayStyle.Flex;
+            if (game.modal) return;
             marked = canLocate = false;
             UpdateTask();
             marker.style.display = marked ? DisplayStyle.Flex : DisplayStyle.None;
             locate.style.display = canLocate ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
+        void AdvanceManeuver()
+        {
+            // Use battle time so pausing, changing speed or opening a dialog preserves the maneuver.
+            var now = Session.GameState.scenarioState.dateTime;
+            if (!sailingUntil.HasValue)
+            {
+                // Allow time for the rudder to turn the ship and for the new course to show in her wake.
+                var seconds = step switch { Step.Speed => 70, Step.Detach => 90, _ => 145 };
+                sailingUntil = now.AddSeconds(seconds);
+                if (Session.Speed == SimulationSpeed.Paused) Session.TogglePause();
+            }
+            if (now >= sailingUntil.Value) { Next(); return; }
+            canLocate = true;
+            if (Session.Speed == SimulationSpeed.Paused)
+            {
+                Task("Play");
+                Highlight(game.Q<Button>("pause"));
+                return;
+            }
+            Task(step switch { Step.Speed => "InFormation", Step.Detach => "Independent", _ => "Rejoin" });
+        }
+
         void UpdateTask()
         {
-            if (inspected) { Next(); return; }
             if (World.ViewMode == "Bridge")
             {
                 Task("Return");
@@ -268,11 +302,14 @@ public sealed partial class NavalGame
             if (OrderMet)
             {
                 // Dragging past 12 kn on the way to another speed doesn't count.
-                if (!alreadyDone && (step != Step.Speed || UnityEngine.InputSystem.Mouse.current?.leftButton.isPressed != true))
-                { Next(); return; }
+                bool draggingSpeed = step == Step.Speed && UnityEngine.InputSystem.Mouse.current?.leftButton.isPressed == true;
+                if (!alreadyDone && (sailingUntil.HasValue || !draggingSpeed))
+                { AdvanceManeuver(); return; }
             }
-            else if (alreadyDone)
+            else if (alreadyDone || sailingUntil.HasValue)
             {
+                if (sailingUntil.HasValue) Session.SetSimulationSpeed(SimulationSpeed.Paused);
+                sailingUntil = null;
                 alreadyDone = false;
                 skip.text = T("Skip");
             }
@@ -311,28 +348,19 @@ public sealed partial class NavalGame
                     Task("Speed");
                     Highlight(game.shipSection.value ? speedRow : game.shipSection);
                     break;
+                case Step.Detach:
+                    if (!Selected(wing)) break;
+                    Task("Detach", "right");
+                    Point(World.DisplayPosition(wing) + new Vector3(490, 0, 110));
+                    break;
                 case Step.Follow:
-                    if (Selected(wing)) Order(lead, "Follow", L("Follow"));
-                    break;
-                case Step.Links:
-                    Task("Links");
-                    Highlight(game.fleetDynamic);
-                    break;
-                case Step.Attack:
-                    if (!HasAttacker) { Selected(wing); break; }
-                    if (instruction == "SelectWing") Frame();
-                    Order(enemy, "Attack", U("Core.TheaterPosture.Attack"));
+                    if (Selected(wing)) FollowLead();
                     break;
                 case Step.Clock:
                     if (Session.Speed != SimulationSpeed.Paused) running = true;
                     else if (running) { Next(); break; }
-                    bool accelerate = running && Session.Speed < SimulationSpeed.VeryFast;
-                    Task(accelerate ? "Faster" : running ? "Pause" : "Play");
-                    Highlight(game.Q<Button>(accelerate ? "speed20" : "pause"));
-                    break;
-                case Step.Report:
-                    Task("Report");
-                    Highlight(game.Q<Button>("report"));
+                    Task(running ? "Pause" : "Gunnery");
+                    Highlight(game.Q<Button>("pause"));
                     break;
                 case Step.Done:
                     Task("Done");

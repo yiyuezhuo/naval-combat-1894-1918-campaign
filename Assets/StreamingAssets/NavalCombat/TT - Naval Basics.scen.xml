@@ -19,14 +19,14 @@
      <LatDeg>34.2</LatDeg>
      <LonDeg>124.0</LonDeg>
     </position>
-    <speedKnots>8</speedKnots>
+    <speedKnots>15</speedKnots>
     <headingDeg>0</headingDeg>
-    <desiredSpeedKnots>8</desiredSpeedKnots>
+    <desiredSpeedKnots>15</desiredSpeedKnots>
     <desiredHeadingDeg>0</desiredHeadingDeg>
     <mapState>Deployed</mapState>
     <operationalState>Operational</operationalState>
     <isLandTarget>false</isLandTarget>
-    <desiredSpeedKnotsForBoilerRoom>8</desiredSpeedKnotsForBoilerRoom>
+    <desiredSpeedKnotsForBoilerRoom>15</desiredSpeedKnotsForBoilerRoom>
     <smokeGeneratorDisabled>false</smokeGeneratorDisabled>
     <batteryStatus>
      <BatteryStatus>
@@ -370,14 +370,14 @@
      <LatDeg>34.196</LatDeg>
      <LonDeg>123.9983</LonDeg>
     </position>
-    <speedKnots>8</speedKnots>
+    <speedKnots>15</speedKnots>
     <headingDeg>0</headingDeg>
-    <desiredSpeedKnots>8</desiredSpeedKnots>
+    <desiredSpeedKnots>15</desiredSpeedKnots>
     <desiredHeadingDeg>0</desiredHeadingDeg>
     <mapState>Deployed</mapState>
     <operationalState>Operational</operationalState>
     <isLandTarget>false</isLandTarget>
-    <desiredSpeedKnotsForBoilerRoom>8</desiredSpeedKnotsForBoilerRoom>
+    <desiredSpeedKnotsForBoilerRoom>15</desiredSpeedKnotsForBoilerRoom>
     <smokeGeneratorDisabled>false</smokeGeneratorDisabled>
     <batteryStatus>
      <BatteryStatus>
@@ -585,7 +585,8 @@
     <disableDamageInReset>false</disableDamageInReset>
     <emergencyRudder>false</emergencyRudder>
     <assistedDeceleration>true</assistedDeceleration>
-    <controlMode>Independent</controlMode>
+    <controlMode>FollowTarget</controlMode>
+    <followedTargetObjectId>cf6393ee-7cbe-4a15-93ce-eb53bc18ada8</followedTargetObjectId>
     <followDistanceYards>500</followDistanceYards>
     <relativeToTargetDistanceYards>250</relativeToTargetDistanceYards>
     <relativeToTargetAzimuth>135</relativeToTargetAzimuth>

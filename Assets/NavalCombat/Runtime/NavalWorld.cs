@@ -128,6 +128,11 @@ public sealed partial class NavalWorld : MonoBehaviour
         focus=bounds.center; distance=Mathf.Clamp(Mathf.Max(bounds.size.x/ViewCamera.aspect,bounds.size.z)*1.3f+1500,500,150000);
     }
     public void CenterOn(ShipLog ship)=>focus=DisplayPosition(ship);
+    internal void CenterOn(ShipLog ship, float viewDistance)
+    {
+        CenterOn(ship);
+        distance = viewDistance;
+    }
     public void OnVisibilityChanged()
     {
         queuedShots.Clear();queuedLaunches.Clear();Gunfire.Reset();ResetGunneryEffects();

@@ -9722,12 +9722,14 @@ Threshold {3:0.00} (not a hit probability)</value>
   <data name="Ui.Tutorial.Course" xml:space="preserve"><value>Right-click the marked water to set Yoshino’s course.</value></data>
   <data name="Ui.Tutorial.Speed" xml:space="preserve"><value>Set 12 kn with the slider or type 12 and press Enter.</value></data>
   <data name="Ui.Tutorial.SelectWing" xml:space="preserve"><value>Left-click Naniwa.</value></data>
+  <data name="Ui.Tutorial.SelectFollower" xml:space="preserve"><value>Left-click Naniwa, the ship following Yoshino.</value></data>
+  <data name="Ui.Tutorial.Detach" xml:space="preserve"><value>Right-click open water to detach Naniwa.</value></data>
   <data name="Ui.Tutorial.Follow" xml:space="preserve"><value>Right-click Yoshino and choose Follow.</value></data>
-  <data name="Ui.Tutorial.Links" xml:space="preserve"><value>Open Dynamic Control to see the formation.</value></data>
-  <data name="Ui.Tutorial.Play" xml:space="preserve"><value>Press Space to watch the ships turn and accelerate.</value></data>
-  <data name="Ui.Tutorial.Faster" xml:space="preserve"><value>Click 20× to speed up and watch the guns fire automatically.</value></data>
+  <data name="Ui.Tutorial.InFormation" xml:space="preserve"><value>Naniwa will turn behind Yoshino.</value></data>
+  <data name="Ui.Tutorial.Independent" xml:space="preserve"><value>Naniwa will sail independently.</value></data>
+  <data name="Ui.Tutorial.Rejoin" xml:space="preserve"><value>Naniwa will turn back to follow Yoshino.</value></data>
+  <data name="Ui.Tutorial.Play" xml:space="preserve"><value>Press Space to resume.</value></data>
+  <data name="Ui.Tutorial.Gunnery" xml:space="preserve"><value>Press Space to resume. Guns will fire automatically.</value></data>
   <data name="Ui.Tutorial.Pause" xml:space="preserve"><value>Press Space again to pause.</value></data>
-  <data name="Ui.Tutorial.Attack" xml:space="preserve"><value>Right-click the enemy ship and choose Attack.</value></data>
-  <data name="Ui.Tutorial.Report" xml:space="preserve"><value>Check damage on the right, then open the Action report.</value></data>
   <data name="Ui.Tutorial.Done" xml:space="preserve"><value>You have command. Continue the battle or return to the menu.</value></data>
 </root>
