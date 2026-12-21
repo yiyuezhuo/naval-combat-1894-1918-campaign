@@ -42,6 +42,20 @@ This guide describes the **Index Based Character Creator** project. Begin with i
 
 Use **Tools → Wardrobe Release → Preview exclusions** to inspect the active mode. Check retained recipes for excluded dependencies. [Release processing](../../Assets/Scenes/IndexBasedCharacterCreator/Editor/WardrobeReleaseBuild.cs) exports `Appearances/BuiltIn.json` and filters the **output copies** of the appearance files. Keep all UMA examples in the Editor. Check the [migration inventory](../../MIGRATION.md) before adding custom authoring data to the repository. Fresh checkouts default to Commercial & Historical. Follow the project restriction on player builds for testing.
 
+### Packed wardrobe verification
+
+Use the Addressables Groups window in Edit Mode. Enable build reporting and build **Wardrobe release (packed)** for the active desktop target. Run the [bundle check](../../Tools/Content/VerifyWardrobeBundles.cs) from the project root with the Editor still in Edit Mode.
+
+```sh
+unity command script run --project-path . --file Tools/Content/VerifyWardrobeBundles.cs --entry VerifyWardrobeBundles.Main
+```
+
+The check opens the latest layout, rejects repeated implicit wardrobe textures, loads the local-material overlays from the built bundles and resolves their material names against the restored index. It checks shared texture object identity, including alpha masks. For cache regressions, repeat after using the Creator in Play Mode. Compare the bundle names, sizes, original addresses and labels. Check that the authoring group, index and overlay files have been restored.
+
+With Unity 6000.6.5f1 and Addressables 2.11.2 on Windows, the December 2026 **Commercial & Historical** build went from 59 duplicated assets to 9 and from 26 duplicated textures to zero. The sum of compressed bundle files changed from 583.87 to 496.16 MiB. Rebuilding after Play Mode produced the same build result hash, filenames, sizes and CRCs for all 1,868 bundles. All existing addresses and labels were preserved.
+
+The check resolved 13 materials across 86 overlays and 48 references to 14 shared textures. Five face overlays loaded from the packed catalog shared one Kyudo face mask. A separate Creator check in Asset Database mode regenerated Human Female with Kyudo, Gallery Scarlet and White High Priest faces and Bob/Bun hair, Human Male with a trimmed beard, and Anime Female with the default outfit. These checks used the Editor only.
+
 ## Final checks in Unity
 
 - Use the actual **Presets** button, then **Wardrobe**. Check the race, visible item labels and thumbnails. For new items, verify that loading each recipe label resolves the expected slot and overlay. Inspect the final renderer. A successful asset load alone says nothing about fit.

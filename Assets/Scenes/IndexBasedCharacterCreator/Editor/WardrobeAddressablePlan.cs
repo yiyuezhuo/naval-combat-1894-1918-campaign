@@ -31,7 +31,7 @@ namespace IndexedCharacters.Editor
         readonly Dictionary<string, Entry> entries = new(StringComparer.Ordinal);
         readonly Dictionary<string, (string name, UMAMaterial reference)> overlayMaterials = new(StringComparer.Ordinal);
         readonly AddressableAssetGroup group;
-        internal bool HasEntries => entries.Count != 0;
+        internal bool HasEntries => entries.Count != 0 || overlayMaterials.Count != 0;
         internal string GroupPath => AssetDatabase.GetAssetPath(group);
         internal IEnumerable<string> OverlayFiles => overlayMaterials.Keys;
         internal IEnumerable<string> CacheKeys => entries.Values.Select(m =>
@@ -88,6 +88,8 @@ namespace IndexedCharacters.Editor
                     pending.labels.Add(UMASettings.AddrDefaultLabel);
                     entries.Add(overlays.Key, pending);
                 }
+                bool packed = pending != null || (!local && source?.parentGroup == group &&
+                    source.labels.Count != 0 && overlays.All(i => i.IsAddressable));
                 if (pending != null || source?.parentGroup == group)
                     TrackTextures(overlays.Key, dependencies);
 
@@ -101,24 +103,28 @@ namespace IndexedCharacters.Editor
                     var matches = byName[overlay.materialName].Distinct().Take(2).ToArray();
                     path = matches.Length == 1 ? matches[0] : null;
                     material = path == null ? null : AssetDatabase.LoadAssetAtPath<UMAMaterial>(path);
-                    if (!material || !IsWardrobeMaterial(material, path))
+                    if (!material)
                     {
                         keepLocal.Add(overlay.materialName);
                         continue;
                     }
                 }
-                else if (!IsWardrobeMaterial(material, path))
+                if (!IsWardrobeMaterial(material, path))
                 {
-                    // Use UMA's name lookup for materials already supplied by the local index.
-                    // A direct reference would embed the same skin material in each overlay bundle.
-                    if (pending != null && indexed[path].Any(i => i._Name == material.name && !i.Ignore && !i.IsAddressable)
-                        && settings.FindAssetEntry(AssetDatabase.AssetPathToGUID(path)) == null)
+                    if (stripped) keepLocal.Add(overlay.materialName);
+                    // Clear cached references as well as saved ones. UMA can populate a
+                    // name-only overlay in memory before the bundle writer reads it.
+                    string materialGuid = AssetDatabase.AssetPathToGUID(path);
+                    if (packed && !string.IsNullOrEmpty(material.name) &&
+                        byName[material.name].All(p => p == path) &&
+                        indexed[path].Any(i => i._Guid == materialGuid && i._Name == material.name &&
+                            !i.Ignore && !i.IsAddressable) &&
+                        settings.FindAssetEntry(materialGuid, true) == null)
                         overlayMaterials.Add(overlays.Key, (material.name, null));
                     continue;
                 }
 
-                if (pending == null && (local || source == null || source.parentGroup != group ||
-                    source.labels.Count == 0 || overlays.Any(i => !i.IsAddressable)))
+                if (!packed)
                 {
                     keepLocal.Add(material.name);
                     continue;
@@ -165,7 +171,9 @@ namespace IndexedCharacters.Editor
             // UMA labels or index entries, which would also require unique texture names.
             foreach (var pair in textureUsers)
             {
-                if (pair.Value.Count < 2 || !pair.Value.Any(entries.ContainsKey)) continue;
+                // Existing UMA overlays are separate bundle roots too, even when
+                // none of their entries need to be changed for this release.
+                if (pair.Value.Count < 2) continue;
                 string guid = AssetDatabase.AssetPathToGUID(pair.Key);
                 if (settings.FindAssetEntry(guid, true) != null || retained.Any(i => i._Guid == guid) ||
                     pair.Key.Contains("/Resources/")) continue;
@@ -185,8 +193,13 @@ namespace IndexedCharacters.Editor
             foreach (var pair in overlayMaterials)
             {
                 var overlay = AssetDatabase.LoadAssetAtPath<OverlayDataAsset>(pair.Key);
+                // Play Mode caches the effective name here. Pack the same name even
+                // after a cold start, preserving any explicit UMA alias.
+                overlay._oldOverlayName = overlay.overlayName;
                 overlay.materialName = pair.Value.name;
                 overlay.material = pair.Value.reference;
+                // Always serialize the staged overlay, including name-only assets
+                // whose dependency cache can still contain a resolved material.
                 EditorUtility.SetDirty(overlay);
             }
             var registered = settings.GetLabels().ToHashSet();

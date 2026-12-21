@@ -51,3 +51,9 @@ The requested color match uses white for white and ivory hosiery, including stri
 ## D-012 — Check coverage again under a different hem
 
 The Meiji Marshal's tails cover the seat of the riding breeches. The shorter [US General A tunic](../AnimeFemale/USGeneral.md#fit-and-verification) exposed skin through the same mesh in the rear view. The leg mask targets UDIM1004 while the seat belongs to UDIM1002. Share the slot and keep the extra seat mask on the new breeches recipe. This preserves the fit of the earlier set and restores the body when the trousers come off. Check the rear view while walking and a side view while seated when reusing trousers under a new jacket.
+
+## D-013 — Share textures and resolve local materials by name
+
+Keep `UMA_SharedItems` on **Pack Separately** for on-demand loading. Count existing and release-only bundle roots when sharing a texture. Five independently addressable face overlays used to embed the same Kyudo face mask. A single GUID-based texture dependency lets them share it without adding UMA labels or requiring a unique texture name.
+
+For a material supplied unambiguously by the local UMA index, pack its name on the overlay. UMA can repopulate the reference and cache the overlay name during preview. Normalize both fields on the staged copy before serialization. Keep direct dependencies for wardrobe materials that load from bundles. See [packed wardrobe verification](WardrobePipeline.md#packed-wardrobe-verification).
