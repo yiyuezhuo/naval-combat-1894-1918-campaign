@@ -19999,11 +19999,33 @@
       <hasEndDateTime>true</hasEndDateTime>
       <endDateTime>1916-05-31T16:45:00Z</endDateTime>
       <globalDescription>
+        <english>In the opening phase of the Battle of Jutland, Beatty led the British battlecruisers south in pursuit of Hipper, who sought to draw them within range of the main body of Scheer’s High Seas Fleet. During the action, magazine explosions sank the British battlecruisers Indefatigable and Queen Mary in succession.
+
+https://en.wikipedia.org/wiki/Battle_of_Jutland#Run_to_the_south
+
+Adapted from High Seas Fleet, 2nd ed., pp. 64–68.</english>
+        <japanese>ユトランド沖海戦の第一段階。ビーティーは英巡洋戦艦部隊を率いてヒッパーを南へ追った。ヒッパーの狙いは、シェア率いるドイツ大洋艦隊主力の射程内に英艦隊を誘い込むことだった。砲戦のさなか、英巡洋戦艦インディファティガブルとクイーン・メリーが相次いで弾薬庫の爆発により沈没した。
+
+https://en.wikipedia.org/wiki/Battle_of_Jutland#Run_to_the_south
+
+『High Seas Fleet』第2版、64–68頁をもとに作成。</japanese>
+        <chineseSimplified>日德兰海战的第一阶段。贝蒂率英国战列巡洋舰向南追击希佩尔，后者则试图将英舰诱至舍尔率领的公海舰队主力面前。交战中，英国战列巡洋舰不倦号与玛丽皇后号先后因弹药库爆炸而沉没。
+
+https://en.wikipedia.org/wiki/Battle_of_Jutland#Run_to_the_south
+
+改编自《High Seas Fleet》第二版，第 64–68 页。</chineseSimplified>
+        <chineseTraditional>日德蘭海戰的第一階段。貝蒂率英國戰列巡洋艦向南追擊希佩爾，後者則試圖將英艦誘至舍爾率領的公海艦隊主力面前。交戰中，英國戰列巡洋艦不倦號與瑪麗皇后號先後因彈藥庫爆炸而沉沒。
+
+https://en.wikipedia.org/wiki/Battle_of_Jutland#Run_to_the_south
+
+改編自《High Seas Fleet》第二版，第 64–68 頁。</chineseTraditional>
+      </globalDescription>
+      <remark>
         <english>Source: High Seas Fleet, 2nd ed., pp. 64–68.</english>
         <japanese>Source: High Seas Fleet, 2nd ed., pp. 64–68.</japanese>
         <chineseSimplified>Source: High Seas Fleet, 2nd ed., pp. 64–68.</chineseSimplified>
         <chineseTraditional>Source: High Seas Fleet, 2nd ed., pp. 64–68.</chineseTraditional>
-      </globalDescription>
+      </remark>
     </scenarioState>
   </navalGameState>
   <streamingAssetReference>

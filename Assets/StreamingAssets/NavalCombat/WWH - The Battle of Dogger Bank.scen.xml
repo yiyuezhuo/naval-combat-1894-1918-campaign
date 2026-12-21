@@ -8082,11 +8082,33 @@
       <hasEndDateTime>true</hasEndDateTime>
       <endDateTime>1915-01-24T12:30:00Z</endDateTime>
       <globalDescription>
+        <english>British codebreakers deciphered German radio messages revealing Hipper’s planned sortie. The Admiralty sent Beatty’s battlecruisers to intercept him off the Dogger Bank. During the chase, Beatty’s flagship Lion suffered heavy damage. Misreading his flag signals, the other British battlecruisers concentrated on the armored cruiser Blücher, which had fallen behind, allowing the German battlecruisers to escape.
+
+https://en.wikipedia.org/wiki/Battle_of_Dogger_Bank_(1915)
+
+Adapted from High Seas Fleet, 2nd ed., pp. 46–48.</english>
+        <japanese>ドイツ軍の無線電報を解読してヒッパーの出撃計画を察知した英海軍は、ビーティー率いる巡洋戦艦部隊をドッガー・バンクに差し向けた。追撃中に英旗艦ライオンが大破し、ビーティーの旗旒信号を誤解した僚艦は、落伍したドイツ装甲巡洋艦ブリュッヒャーに攻撃を集中した。その間にドイツの巡洋戦艦は逃走に成功した。
+
+https://en.wikipedia.org/wiki/Battle_of_Dogger_Bank_(1915)
+
+『High Seas Fleet』第2版、46–48頁をもとに作成。</japanese>
+        <chineseSimplified>英国海军通过破译德国无线电报，预先得知了希佩尔的出击计划，遂派贝蒂率战列巡洋舰前往拦截。追击中，英国旗舰狮号遭到重创，其余英舰因误解旗号而集中攻击掉队的德国装甲巡洋舰布吕歇尔号，德国战列巡洋舰得以脱身。
+
+https://en.wikipedia.org/wiki/Battle_of_Dogger_Bank_(1915)
+
+改编自《High Seas Fleet》第二版，第 46–48 页。</chineseSimplified>
+        <chineseTraditional>英國海軍透過破譯德國無線電報，預先得知了希佩爾的出擊計畫，遂派貝蒂率戰列巡洋艦前往攔截。追擊中，英國旗艦獅號遭到重創，其餘英艦因誤解旗號而集中攻擊掉隊的德國裝甲巡洋艦布呂歇爾號，德國戰列巡洋艦得以脫身。
+
+https://en.wikipedia.org/wiki/Battle_of_Dogger_Bank_(1915)
+
+改編自《High Seas Fleet》第二版，第 46–48 頁。</chineseTraditional>
+      </globalDescription>
+      <remark>
         <english>At dawn off Dogger Bank, Beatty and the Harwich destroyers are still joining forces as Hipper’s screen approaches. Deployment follows High Seas Fleet, 2nd ed., pp. 46–48. Beatty’s despatch dates the action to 24 January. Visibility uses the opening 40% band.</english>
         <japanese>ドッガー・バンク沖の夜明け。ビーティーの部隊とハリッジの駆逐隊が合流する前に、ヒッパーの偵察部隊が接近する。初期配置は『High Seas Fleet』第2版46–48頁、戦闘日はビーティーの戦闘報告による。視程は開始時の40％に相当する。</japanese>
         <chineseSimplified>多格尔沙洲的黎明，贝蒂的舰队还在与哈里奇驱逐舰会合，希佩尔的警戒舰已从东面接近。部署据《High Seas Fleet》第二版第46–48页，战斗日期据贝蒂战报。能见度取开局的40%档。</chineseSimplified>
         <chineseTraditional>多格爾沙洲的黎明，貝蒂的艦隊還在與哈里奇驅逐艦會合，希佩爾的警戒艦已從東面接近。部署據《High Seas Fleet》第二版第46–48頁，戰鬥日期據貝蒂戰報。能見度取開局的40%檔。</chineseTraditional>
-      </globalDescription>
+      </remark>
     </scenarioState>
   </navalGameState>
   <streamingAssetReference>

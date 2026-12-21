@@ -329,7 +329,7 @@ namespace Campaign3
             if (world.HistoricalGeography)
             {
                 // Keep world.Nations indexed by ID and preserve the order of unlisted countries.
-                string[] priority = { "JP", "CN", "US", "ES", "RU", "GB", "DE", "FR", "IT", "AH", "AR", "CL" };
+                string[] priority = { "JP", "CN", "RU", "US", "ES", "GB", "DE", "FR", "IT", "AH", "AR", "CL" };
                 countries = countries.OrderBy(n =>
                 {
                     int rank = Array.IndexOf(priority, n.HistoricalKey);

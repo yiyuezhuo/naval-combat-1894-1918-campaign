@@ -2859,9 +2859,23 @@
       <hasEndDateTime>true</hasEndDateTime>
       <endDateTime>1898-07-03T18:30:00Z</endDateTime>
       <globalDescription>
+        <english>As American troops closed in on Santiago de Cuba, Cervera received orders to break out of the blockaded harbor. His four armored cruisers and two destroyers emerged one by one and turned west along the coast. The American blockading squadron gave chase. None of the six Spanish ships escaped.
+
+https://en.wikipedia.org/wiki/Battle_of_Santiago_de_Cuba</english>
+        <japanese>米陸軍がサンティアゴ・デ・クーバに迫ると、港内に封じ込められていたセルベラに封鎖突破の命令が下った。スペインの装甲巡洋艦4隻と駆逐艦2隻は次々と出港し、海岸沿いに西へ向かったが、米封鎖艦隊の追撃を受けて全滅した。
+
+https://en.wikipedia.org/wiki/Battle_of_Santiago_de_Cuba</japanese>
+        <chineseSimplified>随着美军从陆上逼近古巴圣地亚哥，困在港内的塞尔韦拉奉命率舰队突围。西班牙四艘装甲巡洋舰与两艘驱逐舰依次驶出港口，沿海岸向西逃逸，最终在美国封锁舰队的追击下全军覆没。
+
+https://en.wikipedia.org/wiki/Battle_of_Santiago_de_Cuba</chineseSimplified>
+        <chineseTraditional>隨著美軍從陸上逼近古巴聖地牙哥，困在港內的塞爾韋拉奉命率艦隊突圍。西班牙四艘裝甲巡洋艦與兩艘驅逐艦依次駛出港口，沿海岸向西逃逸，最終在美國封鎖艦隊的追擊下全軍覆沒。
+
+https://en.wikipedia.org/wiki/Battle_of_Santiago_de_Cuba</chineseTraditional>
+      </globalDescription>
+      <remark>
         <english>At 09:35 the American squadron holds the blockade stations shown on the scenario map at 2 knots. All six Spanish ships start at sea in line ahead at 8 knots, spaced 400 yards apart. Brooklyn is limited to 16 knots. Standard fleet-loss scoring applies.</english>
         <chineseSimplified>09:35，美舰按原图的历史封锁阵位以 2 节巡弋。西班牙六舰开局均在海上，以 8 节组成单纵队，舰距 400 码。Brooklyn 限速 16 节。胜负按通用舰队损失规则判定。</chineseSimplified>
-      </globalDescription>
+      </remark>
       <locationLabels>
         <LocationLabel latitude="19.966" longitude="-75.8725">
           <name>

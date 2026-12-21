@@ -122,8 +122,8 @@ namespace NavalCombatCore
         public bool surpriseAttack;
         public double awakeDistanceYards;
 
-        // public string description;
         public GlobalString globalDescription = new();
+        public GlobalString remark = new(); // Author notes, excluded from the player-facing scenario preview.
 
         public SimulationClock weaponSimulationAssignmentClock = new() { intervalSeconds = 120 }; // In default setting, ship replan its course per 2 min.
         // public SimulationClock obstacleAvoidCheckClock = new() { intervalSeconds = 20 };

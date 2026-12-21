@@ -2389,11 +2389,33 @@
       <hasEndDateTime>true</hasEndDateTime>
       <endDateTime>1914-11-02T02:30:00Z</endDateTime>
       <globalDescription>
+        <english>Off Coronel on the Chilean coast, Cradock’s British squadron encountered the German East Asia Squadron under Spee. Using his superior speed, Spee kept his distance until sunset, then closed the range and opened fire. The British armored cruisers Good Hope and Monmouth both sank. Cradock went down with his flagship.
+
+https://en.wikipedia.org/wiki/Battle_of_Coronel
+
+Adapted from High Seas Fleet, 2nd ed., pp. 32–33.</english>
+        <japanese>チリのコロネル沖で、クラドック率いる英艦隊はシュペー率いるドイツ東洋艦隊と遭遇した。シュペーは速力の優位を生かして日没まで距離を保ち、日が沈むと英艦隊に接近して砲撃を開始した。英装甲巡洋艦グッド・ホープとモンマスは相次いで沈没し、クラドックも旗艦と運命を共にした。
+
+https://en.wikipedia.org/wiki/Battle_of_Coronel
+
+『High Seas Fleet』第2版、32–33頁をもとに作成。</japanese>
+        <chineseSimplified>克拉多克率英国分舰队在智利科罗内尔外海遭遇施佩率领的德国东亚分舰队。施佩利用航速优势保持距离，直到日落后才接近英舰开火。英国装甲巡洋舰好望角号与蒙茅斯号先后被击沉，克拉多克也随旗舰沉没。
+
+https://en.wikipedia.org/wiki/Battle_of_Coronel
+
+改编自《High Seas Fleet》第二版，第 32–33 页。</chineseSimplified>
+        <chineseTraditional>克拉多克率英國分艦隊在智利科羅內爾外海遭遇施佩率領的德國東亞分艦隊。施佩利用航速優勢保持距離，直到日落後才接近英艦開火。英國裝甲巡洋艦好望角號與蒙茅斯號先後被擊沉，克拉多克也隨旗艦沉沒。
+
+https://en.wikipedia.org/wiki/Battle_of_Coronel
+
+改編自《High Seas Fleet》第二版，第 32–33 頁。</chineseTraditional>
+      </globalDescription>
+      <remark>
         <english>Source: High Seas Fleet, 2nd ed., pp. 32–33.</english>
         <japanese>Source: High Seas Fleet, 2nd ed., pp. 32–33.</japanese>
         <chineseSimplified>Source: High Seas Fleet, 2nd ed., pp. 32–33.</chineseSimplified>
         <chineseTraditional>Source: High Seas Fleet, 2nd ed., pp. 32–33.</chineseTraditional>
-      </globalDescription>
+      </remark>
     </scenarioState>
     <leadersBuiltin>false</leadersBuiltin>
     <shipClassesBuiltin>false</shipClassesBuiltin>

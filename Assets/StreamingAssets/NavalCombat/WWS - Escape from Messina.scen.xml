@@ -1693,11 +1693,49 @@
       <hasEndDateTime>true</hasEndDateTime>
       <endDateTime>1914-08-08T17:00:00Z</endDateTime>
       <globalDescription>
+        <english>Hypothetical scenario
+
+In the opening days of the First World War, the German battlecruiser Goeben and light cruiser Breslau sailed from Messina, evaded the British fleet and entered the Dardanelles.
+
+What if Troubridge’s four armored cruisers, supported by British battlecruisers, had intercepted the two German ships south of Corfu?
+
+https://en.wikipedia.org/wiki/Pursuit_of_Goeben_and_Breslau
+
+Adapted from High Seas Fleet, 2nd ed., pp. 17–18.</english>
+        <japanese>仮想シナリオ
+
+第一次世界大戦の開戦直後、ドイツの巡洋戦艦ゲーベンと軽巡洋艦ブレスラウはメッシーナを出港し、英艦隊の追撃をかわしてダーダネルス海峡に入った。
+
+もしトラウブリッジ率いる装甲巡洋艦4隻が、英巡洋戦艦の支援を受けてコルフ島の南方でドイツ艦2隻を捕捉していたら、どうなっていただろうか。
+
+https://en.wikipedia.org/wiki/Pursuit_of_Goeben_and_Breslau
+
+『High Seas Fleet』第2版、17–18頁をもとに作成。</japanese>
+        <chineseSimplified>假想剧本
+
+一战爆发之初，德国战列巡洋舰格本号与轻巡洋舰布雷斯劳号从墨西拿出航，成功摆脱英国舰队的追截，驶入达达尼尔海峡。
+
+如果特鲁布里奇的四艘装甲巡洋舰在英国战列巡洋舰的支援下，于科孚岛以南截住了这两艘德舰，结果会如何？
+
+https://en.wikipedia.org/wiki/Pursuit_of_Goeben_and_Breslau
+
+改编自《High Seas Fleet》第二版，第 17–18 页。</chineseSimplified>
+        <chineseTraditional>假想劇本
+
+一戰爆發之初，德國戰列巡洋艦格本號與輕巡洋艦佈雷斯勞號從墨西拿出航，成功擺脫英國艦隊的追截，駛入達達尼爾海峽。
+
+如果特魯布里奇的四艘裝甲巡洋艦在英國戰列巡洋艦的支援下，於科孚島以南截住了這兩艘德艦，結果會如何？
+
+https://en.wikipedia.org/wiki/Pursuit_of_Goeben_and_Breslau
+
+改編自《High Seas Fleet》第二版，第 17–18 頁。</chineseTraditional>
+      </globalDescription>
+      <remark>
         <english>A hypothetical interception south of Corfu. Troubridge’s four armoured cruisers patrol eight nautical miles apart. Goeben and Breslau approach from the west. The German track crosses the middle of the screen at 18 knots. The British battlecruisers start 12 nautical miles south of the southern cruiser. High Seas Fleet, 2nd ed., pp. 17–18.</english>
         <japanese>コルフ島南方での仮想迎撃戦。トラウブリッジの装甲巡洋艦4隻が8海里間隔で哨戒する。ゲーベンとブレスラウは西から18ノットで哨戒線中央へ向かう。英巡洋戦艦は南端の巡洋艦から12海里南にいる。『High Seas Fleet』第2版17–18頁。</japanese>
         <chineseSimplified>科孚岛以南的假想拦截战。特鲁布里奇的四艘装甲巡洋舰以8海里间距巡逻。格本与布雷斯劳从西面以18节驶向巡逻线中央，英国战列巡洋舰在巡逻线南端以南12海里处掩护。出自《High Seas Fleet》第二版第17–18页。</chineseSimplified>
         <chineseTraditional>科孚島以南的假想攔截戰。特魯布里奇的四艘裝甲巡洋艦以8海里間距巡邏。格本與佈雷斯勞從西面以18節駛向巡邏線中央，英國戰列巡洋艦在巡邏線南端以南12海里處掩護。出自《High Seas Fleet》第二版第17–18頁。</chineseTraditional>
-      </globalDescription>
+      </remark>
     </scenarioState>
   </navalGameState>
   <streamingAssetReference>
