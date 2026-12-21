@@ -9705,4 +9705,29 @@ Threshold {3:0.00} (not a hit probability)</value>
   <data name="Core.DesignMachinery.SteamTurbine" xml:space="preserve"><value>Steam turbine</value></data>
   <data name="Ui.Main.CampaignMusic" xml:space="preserve"><value>Campaign music</value></data>
   <data name="Ui.Main.BattleMusic" xml:space="preserve"><value>Battle music</value></data>
+  <data name="Ui.Main.Tutorial" xml:space="preserve"><value>Naval Battle Tutorial</value></data>
+  <data name="Ui.Tutorial.Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Ui.Tutorial.Skip" xml:space="preserve"><value>Skip</value></data>
+  <data name="Ui.Tutorial.Dismiss" xml:space="preserve"><value>Hide tutorial and keep playing</value></data>
+  <data name="Ui.Tutorial.Locate" xml:space="preserve"><value>Refocus</value></data>
+  <data name="Ui.Tutorial.Continue" xml:space="preserve"><value>Continue battle</value></data>
+  <data name="Ui.Tutorial.Complete" xml:space="preserve"><value>Tutorial complete</value></data>
+  <data name="Ui.Tutorial.Zoom" xml:space="preserve"><value>Scroll the mouse wheel to zoom.</value></data>
+  <data name="Ui.Tutorial.Pan" xml:space="preserve"><value>Hold the wheel down and drag to pan.</value></data>
+  <data name="Ui.Tutorial.Orbit" xml:space="preserve"><value>Hold Shift and drag with the middle button to rotate.</value></data>
+  <data name="Ui.Tutorial.Chart" xml:space="preserve"><value>Click 2D at the top to view the chart.</value></data>
+  <data name="Ui.Tutorial.ThreeD" xml:space="preserve"><value>Click 3D to return to the sea view.</value></data>
+  <data name="Ui.Tutorial.Return" xml:space="preserve"><value>Return to 3D to continue.</value></data>
+  <data name="Ui.Tutorial.Select" xml:space="preserve"><value>Left-click Yoshino to select her.</value></data>
+  <data name="Ui.Tutorial.Course" xml:space="preserve"><value>Right-click the marked water to set Yoshino’s course.</value></data>
+  <data name="Ui.Tutorial.Speed" xml:space="preserve"><value>Set 12 kn with the slider or type 12 and press Enter.</value></data>
+  <data name="Ui.Tutorial.SelectWing" xml:space="preserve"><value>Left-click Naniwa.</value></data>
+  <data name="Ui.Tutorial.Follow" xml:space="preserve"><value>Right-click Yoshino and choose Follow.</value></data>
+  <data name="Ui.Tutorial.Links" xml:space="preserve"><value>Open Dynamic Control to see the formation.</value></data>
+  <data name="Ui.Tutorial.Play" xml:space="preserve"><value>Press Space to watch the ships turn and accelerate.</value></data>
+  <data name="Ui.Tutorial.Faster" xml:space="preserve"><value>Click 20× to speed up and watch the guns fire automatically.</value></data>
+  <data name="Ui.Tutorial.Pause" xml:space="preserve"><value>Press Space again to pause.</value></data>
+  <data name="Ui.Tutorial.Attack" xml:space="preserve"><value>Right-click the enemy ship and choose Attack.</value></data>
+  <data name="Ui.Tutorial.Report" xml:space="preserve"><value>Check damage on the right, then open the Action report.</value></data>
+  <data name="Ui.Tutorial.Done" xml:space="preserve"><value>You have command. Continue the battle or return to the menu.</value></data>
 </root>

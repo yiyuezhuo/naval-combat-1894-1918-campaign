@@ -205,7 +205,9 @@ public sealed partial class NavalGame : MonoBehaviour
         // The HUD portrait binds to the battle's preferences during panel setup.
         host = pendingHost;
         pendingHost = null;
-        SetupPanels();Localize();ShowScreen("archive");
+        SetupPanels();Localize();
+        var startScenario = fromMenu && host == null ? MenuNavigation.InitialScenario : null;
+        ShowScreen(startScenario == null ? "archive" : "loading");
         if(host != null)
         {
             try
@@ -219,7 +221,17 @@ public sealed partial class NavalGame : MonoBehaviour
             catch(Exception e){OpenFault(e.Message,e.ToString());}
             return;
         }
-        try {catalog=(await source.ScanScenariosAsync(lifetime.Token)).ToList();Filter();Ready=true;Q<Label>("status").text=L("ValueScenariosFound",catalog.Count);}
+        try
+        {
+            catalog=(await source.ScanScenariosAsync(lifetime.Token)).ToList();
+            if (startScenario != null) await OpenScenarioAsync(startScenario);
+            else
+            {
+                Filter();
+                Q<Label>("status").text=L("ValueScenariosFound",catalog.Count);
+            }
+            Ready=true;
+        }
         catch(Exception e){if(this!=null)Error(e);}
     }
     void Localize()
@@ -274,6 +286,7 @@ public sealed partial class NavalGame : MonoBehaviour
     async Task LoadSelectedAsync()
     {
         if(chosen==null || busy)return;
+        StopTutorial();
         ClearDialogs();
         previewCancellation?.Cancel();previewRevision++;
         busy=true;Q<Button>("load").SetEnabled(false);Q<Label>("status").text="…";
@@ -284,6 +297,11 @@ public sealed partial class NavalGame : MonoBehaviour
             var loaded=await Session.LoadScenarioAsync(chosen.Id,lifetime.Token);if(this==null)return;
             if(!loaded)throw new InvalidOperationException(Session.ErrorMessage+"\n"+Session.ErrorDetails);
             AttachBattlePresentation();
+            if (chosen.Id == TutorialScenario)
+            {
+                StartParticipation(BattleParticipationMode.FleetCommand);
+                return;
+            }
             Q<Label>("briefTitle").text=chosen.GetDisplayName(NavalText.Instance.Culture);BuildPosts();ShowScreen("briefing");
         }
         catch(Exception e){if(this!=null && e is not OperationCanceledException)OpenFault(e.Message,e.ToString());}
@@ -330,8 +348,9 @@ public sealed partial class NavalGame : MonoBehaviour
         Session.GameState.SetFogOfWar(fogOfWar);
         var initialShip=Session.GetInitialSelectedShip(selectedPost?.objectId);
         ShowScreen("battle");Select(initialShip);
-        if(!PlayerPrefs.HasKey(HelpSeenKey))OpenHelp(true);
         World.FrameBattleStart(host != null, initialShip);
+        if(host==null && Session.CurrentScenarioId==TutorialScenario) tutorial=new BattleTutorial(this);
+        else if(!PlayerPrefs.HasKey(HelpSeenKey))OpenHelp(true);
         lastPhase=Session.Phase;
     }
     public void Select(IShipGroupMember member)
@@ -367,6 +386,7 @@ public sealed partial class NavalGame : MonoBehaviour
             reason=Message("Select an operational ship at sea to order a course.","航行可能な艦を選択してください。","请选择在图上可航行的舰船下达航向。","請選擇在圖上可航行的艦船下達航向。");
         if(reason!=null){NotifyUser(reason);return false;}
         Session.IssueIndependentCourseOrder(ship.objectId,latitude,longitude);
+        tutorial?.CourseOrdered(ship);
         return true;
     }
     bool CanCenterOn(ShipLog ship)=>ship!=null && ship.IsOnMap() && Session.CanDisplay(ship);
@@ -435,6 +455,7 @@ public sealed partial class NavalGame : MonoBehaviour
     public void ReturnToArchive()
     {
         if(busy)return;
+        StopTutorial();
         if(Session!=null){Session.SetSimulationSpeed(SimulationSpeed.Paused);Session.GunneryShotsResolved-=OnShots;Session.ReturnToScenarioSelection();}
         ClearDialogs();selection=null;World.Gunfire.Reset();ShowScreen("archive");_ = RefreshCatalogAsync();
     }
@@ -500,7 +521,7 @@ public sealed partial class NavalGame : MonoBehaviour
     }
     void LateUpdate()
     {
-        if(root?.panel!=null && Session!=null && CurrentScreen=="battle"){UpdateMapLabels();UpdateHudPreview();}
+        if(root?.panel!=null && Session!=null && CurrentScreen=="battle"){UpdateMapLabels();UpdateHudPreview();tutorial?.Update();}
     }
     readonly List<VisualElement> labelLeaders=new();
     void UpdateMapLabels()

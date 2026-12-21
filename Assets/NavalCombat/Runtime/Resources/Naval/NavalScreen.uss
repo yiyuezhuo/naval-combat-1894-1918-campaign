@@ -83,6 +83,37 @@
 .ship-label { border-radius: var(--ui-radius-sm); position: absolute; left: 0; top: 0; color: #ff837a; background-color: var(--ui-caption); font-size: 12px; padding: 2px 4px; max-width: 150px; }
 .ship-label.friendly { color: var(--ui-link); }
 
+/* The lesson floats clear of both the chart and the ship inspector. */
+#tutorialLayer { position:absolute; left:0; top:0; right:0; bottom:0; }
+#tutorialPanel {
+    position:absolute; bottom:22px; left:49%; translate:-50% 0; width:436px; max-width:44%;
+    background-color:var(--ui-overlay); border-width:1px; border-color:var(--ui-border-strong);
+    border-radius:var(--ui-radius-panel); overflow:hidden;
+}
+#tutorialNav, #tutorialTask, #tutorialFinish { flex-direction:row; align-items:center; padding:0 12px; }
+#tutorialNav { background-color:var(--ui-elevated); padding:5px 6px 5px 13px; }
+#tutorialCount { flex-grow:1; margin:0; padding:0; color:var(--ui-accent-hover); font-size:13px; -unity-font-style:bold; white-space:normal; }
+#tutorialNav Button { margin:0 1px; font-size:13px; min-height:26px; padding:2px 6px; border-color:transparent; color:var(--ui-secondary); }
+#tutorialNav Button:hover, #tutorialNav Button:focus { background-color:var(--ui-hover); color:var(--ui-text); border-color:var(--ui-border-strong); }
+#tutorialNav #tutorialDismiss { font-size:17px; padding:0 5px; }
+#tutorialTask { min-height:58px; padding:12px 14px; }
+#tutorialPrompt { font-size:16px; white-space:normal; flex-grow:1; flex-shrink:1; min-width:0; margin:0; padding:0; }
+#tutorialTask Image { width:28px; height:28px; margin-right:10px; flex-shrink:0; --unity-image-tint-color:var(--ui-text); }
+#tutorialFinish { padding-bottom:10px; }
+#tutorialFinish Button { flex-grow:1; min-height:34px; }
+#tutorialTrack { height:3px; background-color:var(--ui-border); }
+#tutorialProgress { height:100%; background-color:var(--ui-accent); }
+#tutorialTarget {
+    position:absolute; border-radius:var(--ui-radius); border-width:2px; border-color:var(--ui-accent-hover);
+    align-items:center;
+}
+#tutorialTarget.tutorial-ring { border-radius:22px; }
+#tutorialArrow {
+    display:none; position:absolute; top:-17px; width:11px; height:11px; rotate:45deg;
+    border-bottom-width:4px; border-right-width:4px; border-color:var(--ui-accent-hover);
+}
+#tutorialTarget.tutorial-ring #tutorialArrow { display:flex; }
+
 /* Battle inspector. */
 .inspector-column { position: absolute; right: 8px; top: 8px; bottom: 8px; width: 350px; align-items: stretch; }
 #inspector { flex-grow: 1; flex-basis: 0; flex-shrink: 1; min-height: 0; padding: 0; font-size: 14px; }
@@ -181,6 +212,8 @@
 .tactical-context { position: absolute; left: 0; top: 0; min-width: 230px; max-width: 420px; padding: 5px; background-color: var(--command-dialog); border-width: 1px; border-color: var(--ui-border-strong); border-radius: var(--ui-radius-panel); overflow: visible; }
 .context-submenu { min-width: 180px; }
 .context-item { margin: 0; background-color: transparent; border-color: transparent; min-height: 32px; -unity-text-align: middle-left; }
+#tacticalContextMenu .tutorial-command { background-color:var(--ui-accent-soft); border-color:var(--ui-accent-hover); color:var(--ui-text); }
+#tacticalContextMenu .tutorial-command:hover { background-color:var(--ui-accent); color:var(--command-selected-text); }
 .context-group { padding-right: 30px; }
 .context-arrow { position: absolute; right: 12px; top: 50%; margin-top: -4px; width: 8px; height: 8px; border-right-width: 2px; border-bottom-width: 2px; border-color: var(--ui-secondary); rotate: -45deg; }
 .context-opens-left .context-arrow { rotate: 135deg; }

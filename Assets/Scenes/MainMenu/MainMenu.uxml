@@ -9,6 +9,7 @@
                 <ui:Label text="1894-1918" />
                 <ui:VisualElement class="rule" />
             </ui:VisualElement>
+            <ui:Button name="Tutorial" text="Naval Battle Tutorial" />
             <ui:Button name="Scenarios" text="Historical Scenarios" />
             <ui:Button name="Continue" text="Continue Campaign" />
             <ui:Button name="New" text="New Campaign" />

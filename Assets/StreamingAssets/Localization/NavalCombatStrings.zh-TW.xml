@@ -9704,4 +9704,29 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo</value>
   <data name="Core.DesignMachinery.SteamTurbine" xml:space="preserve"><value>蒸汽輪機</value></data>
   <data name="Ui.Main.CampaignMusic" xml:space="preserve"><value>戰略音樂</value></data>
   <data name="Ui.Main.BattleMusic" xml:space="preserve"><value>海戰音樂</value></data>
+  <data name="Ui.Main.Tutorial" xml:space="preserve"><value>海戰教學</value></data>
+  <data name="Ui.Tutorial.Back" xml:space="preserve"><value>上一步</value></data>
+  <data name="Ui.Tutorial.Skip" xml:space="preserve"><value>跳過</value></data>
+  <data name="Ui.Tutorial.Dismiss" xml:space="preserve"><value>結束引導，繼續戰鬥</value></data>
+  <data name="Ui.Tutorial.Locate" xml:space="preserve"><value>定位</value></data>
+  <data name="Ui.Tutorial.Continue" xml:space="preserve"><value>繼續戰鬥</value></data>
+  <data name="Ui.Tutorial.Complete" xml:space="preserve"><value>教學完成</value></data>
+  <data name="Ui.Tutorial.Zoom" xml:space="preserve"><value>滾動滑鼠滾輪縮放視角。</value></data>
+  <data name="Ui.Tutorial.Pan" xml:space="preserve"><value>按住滑鼠中鍵拖曳，平移視角。</value></data>
+  <data name="Ui.Tutorial.Orbit" xml:space="preserve"><value>按住 Shift 和滑鼠中鍵拖曳，旋轉視角。</value></data>
+  <data name="Ui.Tutorial.Chart" xml:space="preserve"><value>點擊頂部的 2D，切換到海圖。</value></data>
+  <data name="Ui.Tutorial.ThreeD" xml:space="preserve"><value>點擊 3D，切回海面視角。</value></data>
+  <data name="Ui.Tutorial.Return" xml:space="preserve"><value>切回 3D 繼續教學。</value></data>
+  <data name="Ui.Tutorial.Select" xml:space="preserve"><value>左鍵選取吉野。</value></data>
+  <data name="Ui.Tutorial.Course" xml:space="preserve"><value>右鍵點擊圓圈內的海面，設定吉野的航向。</value></data>
+  <data name="Ui.Tutorial.Speed" xml:space="preserve"><value>拖曳滑桿調至 12 節，或輸入 12 後按 Enter。</value></data>
+  <data name="Ui.Tutorial.SelectWing" xml:space="preserve"><value>左鍵選取浪速。</value></data>
+  <data name="Ui.Tutorial.Follow" xml:space="preserve"><value>右鍵點擊吉野，選擇「跟隨」。</value></data>
+  <data name="Ui.Tutorial.Links" xml:space="preserve"><value>開啟「動態指揮」，查看跟隨關係。</value></data>
+  <data name="Ui.Tutorial.Play" xml:space="preserve"><value>按空白鍵開始，觀察艦船轉向和加速。</value></data>
+  <data name="Ui.Tutorial.Faster" xml:space="preserve"><value>點擊 20× 加速，觀察艦砲自動開火。</value></data>
+  <data name="Ui.Tutorial.Pause" xml:space="preserve"><value>再按一次空白鍵暫停。</value></data>
+  <data name="Ui.Tutorial.Attack" xml:space="preserve"><value>右鍵點擊敵艦，選擇「進攻」。</value></data>
+  <data name="Ui.Tutorial.Report" xml:space="preserve"><value>右側可查看損傷。點擊頂部的「戰鬥報告」。</value></data>
+  <data name="Ui.Tutorial.Done" xml:space="preserve"><value>接下來由你指揮。</value></data>
 </root>

@@ -30,6 +30,7 @@ public sealed class NavalMainMenu : MonoBehaviour
         if (titleFont) cover.Q("title").style.unityFontDefinition = FontDefinition.FromFont(titleFont);
         cover.Q<Label>("credits").text = $"v{Application.version}   ·   by January Desk";
         void Bind(string id, Action action) => cover.Q<Button>(id).clicked += action;
+        Bind("Tutorial", () => MenuNavigation.Open(MenuNavigation.Scenarios, scenario: NavalGame.TutorialScenario));
         Bind("Scenarios", () => MenuNavigation.Open(MenuNavigation.Scenarios));
         Bind("New", () => MenuNavigation.Open(MenuNavigation.Campaign));
         Bind("Continue", () => MenuNavigation.Open(MenuNavigation.Campaign, resume: true));

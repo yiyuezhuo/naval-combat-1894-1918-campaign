@@ -361,6 +361,18 @@
       }
     },
     {
+      "file": "TT - Naval Basics.scen.xml",
+      "historical": false,
+      "startUtc": "1894-07-25T02:00:00Z",
+      "recommendation": "neutral",
+      "names": {
+        "english": "Naval Battle Tutorial",
+        "japanese": "海戦チュートリアル",
+        "chineseSimplified": "海战教程",
+        "chineseTraditional": "海戰教學"
+      }
+    },
+    {
       "file": "TT - Tutorial 1 - Single Ship.scen.xml",
       "historical": false,
       "startUtc": "1894-09-17T06:30:00Z",

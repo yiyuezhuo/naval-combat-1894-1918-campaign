@@ -9704,4 +9704,29 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Core.DesignMachinery.SteamTurbine" xml:space="preserve"><value>蒸気タービン</value></data>
   <data name="Ui.Main.CampaignMusic" xml:space="preserve"><value>戦略音楽</value></data>
   <data name="Ui.Main.BattleMusic" xml:space="preserve"><value>海戦音楽</value></data>
+  <data name="Ui.Main.Tutorial" xml:space="preserve"><value>海戦チュートリアル</value></data>
+  <data name="Ui.Tutorial.Back" xml:space="preserve"><value>戻る</value></data>
+  <data name="Ui.Tutorial.Skip" xml:space="preserve"><value>スキップ</value></data>
+  <data name="Ui.Tutorial.Dismiss" xml:space="preserve"><value>ガイドを閉じて戦闘を続ける</value></data>
+  <data name="Ui.Tutorial.Locate" xml:space="preserve"><value>再表示</value></data>
+  <data name="Ui.Tutorial.Continue" xml:space="preserve"><value>戦闘を続ける</value></data>
+  <data name="Ui.Tutorial.Complete" xml:space="preserve"><value>訓練完了</value></data>
+  <data name="Ui.Tutorial.Zoom" xml:space="preserve"><value>ホイールを回して拡大・縮小します。</value></data>
+  <data name="Ui.Tutorial.Pan" xml:space="preserve"><value>ホイールを押しながらドラッグして視点を移動します。</value></data>
+  <data name="Ui.Tutorial.Orbit" xml:space="preserve"><value>Shift キーとホイールを押しながらドラッグして視点を回転します。</value></data>
+  <data name="Ui.Tutorial.Chart" xml:space="preserve"><value>上部の 2D を押して海図に切り替えます。</value></data>
+  <data name="Ui.Tutorial.ThreeD" xml:space="preserve"><value>3D を押して海上視点に戻ります。</value></data>
+  <data name="Ui.Tutorial.Return" xml:space="preserve"><value>3D に戻って訓練を続けます。</value></data>
+  <data name="Ui.Tutorial.Select" xml:space="preserve"><value>吉野を左クリックして選択します。</value></data>
+  <data name="Ui.Tutorial.Course" xml:space="preserve"><value>円内の海面を右クリックして吉野の針路を指定します。</value></data>
+  <data name="Ui.Tutorial.Speed" xml:space="preserve"><value>スライダーか数値入力で速力を 12 ノットにします。</value></data>
+  <data name="Ui.Tutorial.SelectWing" xml:space="preserve"><value>浪速を左クリックします。</value></data>
+  <data name="Ui.Tutorial.Follow" xml:space="preserve"><value>吉野を右クリックし「追従」を選びます。</value></data>
+  <data name="Ui.Tutorial.Links" xml:space="preserve"><value>「動的指揮系統」で追従関係を確認します。</value></data>
+  <data name="Ui.Tutorial.Play" xml:space="preserve"><value>スペースキーで開始し、変針と加速を見てみましょう。</value></data>
+  <data name="Ui.Tutorial.Faster" xml:space="preserve"><value>20× で時間を進め、自動砲撃を確認します。</value></data>
+  <data name="Ui.Tutorial.Pause" xml:space="preserve"><value>もう一度スペースキーを押して一時停止します。</value></data>
+  <data name="Ui.Tutorial.Attack" xml:space="preserve"><value>敵艦を右クリックし「攻勢」を選びます。</value></data>
+  <data name="Ui.Tutorial.Report" xml:space="preserve"><value>右側で損傷を確認し、上部の「戦闘報告」を開きます。</value></data>
+  <data name="Ui.Tutorial.Done" xml:space="preserve"><value>ここからは自由に指揮できます。</value></data>
 </root>

@@ -10,6 +10,7 @@ public static class MenuNavigation
     public const string Scenarios = "NavalCombat";
     public const string Shipyard = "ShipClassEditor";
     public static string Entry { get; private set; }
+    public static string InitialScenario { get; private set; }
     public static string ReturnLabel => NavalText.Instance.Text("Ui.Main.Return");
     static bool continueCampaign;
 
@@ -17,12 +18,14 @@ public static class MenuNavigation
     static void Reset()
     {
         Entry = null;
+        InitialScenario = null;
         continueCampaign = false;
     }
 
-    public static void Open(string scene, bool resume = false)
+    public static void Open(string scene, bool resume = false, string scenario = null)
     {
         Entry = scene;
+        InitialScenario = scenario;
         continueCampaign = resume;
         SceneManager.LoadScene(scene);
     }

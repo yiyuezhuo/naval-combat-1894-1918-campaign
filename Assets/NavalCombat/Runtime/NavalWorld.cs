@@ -29,6 +29,7 @@ public sealed partial class NavalWorld : MonoBehaviour
     double originLat, originLon;
     Vector3 focus;
     float distance = 10000, yaw, pitch, bridgeYaw, bridgePitch;
+    internal (Vector3 focus, float distance, Vector2 angles) MapView => (focus, distance, new Vector2(yaw, pitch));
     readonly Dictionary<float[], Mesh> meshes = new();
     Material shipMaterial, seaMaterial, lineMaterial;
     Mesh oceanMesh;
