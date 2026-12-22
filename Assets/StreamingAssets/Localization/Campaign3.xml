@@ -91,7 +91,7 @@
   <text en="Ship register" zh-CN="舰船名册" zh-TW="艦船名冊" ja-JP="艦艇一覧" />
   <text en="Show " zh-CN="显示" zh-TW="顯示" ja-JP="表示 · " />
   <text en="Hide " zh-CN="隐藏" zh-TW="隱藏" ja-JP="非表示 · " />
-  <text en="sea regions by sailing time" zh-CN="按航行时间划分的海区" zh-TW="按航行時間劃分的海區" ja-JP="航行時間による海域" />
+  <text en="sea regions" zh-CN="海区" zh-TW="海區" ja-JP="海域" />
   <text en="neighboring port links" zh-CN="邻港连线" zh-TW="鄰港連線" ja-JP="隣接港の接続線" />
   <text en="dd MMM yyyy" zh-CN="yyyy年M月d日" zh-TW="yyyy年M月d日" ja-JP="yyyy年M月d日" />
   <text en="Pause" zh-CN="暂停" zh-TW="暫停" ja-JP="一時停止" />
@@ -1125,8 +1125,8 @@
   <text en="Select the First Flying Squadron at the bottom of the screen." zh-CN="点击屏幕下方的第一游击队。" zh-TW="點擊畫面下方的第一遊擊隊。" ja-JP="画面下部の第一遊撃隊を選択します。" />
   <text en="Click the vacant fleet commander portrait." zh-CN="点击空缺的舰队司令头像。" zh-TW="點擊空缺的艦隊司令頭像。" ja-JP="空席の艦隊司令官の肖像をクリックします。" />
   <text en="Appoint Tsuboi Kōzō as fleet commander." zh-CN="任命坪井航三为舰队司令。" zh-TW="任命坪井航三為艦隊司令。" ja-JP="坪井航三を艦隊司令官に任命します。" />
-  <text en="Select Naniwa under Unassigned Ships." zh-CN="在「未编入分队的舰船」中选中浪速。" zh-TW="在「未編入分隊的艦船」中選取浪速。" ja-JP="「戦隊未所属の艦」から浪速を選択します。" />
-  <text en="Right-click CL Div 1 to add Naniwa, or right-click a fleet for automatic assignment." zh-CN="右键点击 CL 第1分队，将浪速编入。也可右键点击舰队，自动分配分队。" zh-TW="右鍵點擊 CL 第1分隊，將浪速編入。也可右鍵點擊艦隊，自動分配分隊。" ja-JP="CL 第1戦隊を右クリックして浪速を編入します。艦隊を右クリックすると配属先が自動で決まります。" />
+  <text en="Select Akitsushima under Unassigned Ships." zh-CN="在「未编入分队的舰船」中选中秋津洲。" zh-TW="在「未編入分隊的艦船」中選取秋津洲。" ja-JP="「戦隊未所属の艦」から秋津洲を選択します。" />
+  <text en="Right-click CL Div 1 to add Akitsushima, or right-click a fleet for automatic assignment." zh-CN="右键点击 CL 第1分队，将秋津洲编入。也可右键点击舰队，自动分配分队。" zh-TW="右鍵點擊 CL 第1分隊，將秋津洲編入。也可右鍵點擊艦隊，自動分配分隊。" ja-JP="CL 第1戦隊を右クリックして秋津洲を編入します。艦隊を右クリックすると配属先が自動で決まります。" />
   <text en="Select the First Flying Squadron again." zh-CN="重新选中第一游击队。" zh-TW="重新選取第一遊擊隊。" ja-JP="第一遊撃隊をもう一度選択します。" />
   <text en="Right-click Busan to send the squadron there." zh-CN="右键点击釜山，命令舰队前往该港。" zh-TW="右鍵點擊釜山，命令艦隊前往該港。" ja-JP="釜山を右クリックし、艦隊を移動させます。" />
   <text en="The squadron is sailing from Sasebo to Busan." zh-CN="第一游击队正从佐世保驶向釜山。" zh-TW="第一遊擊隊正從佐世保駛向釜山。" ja-JP="第一遊撃隊が佐世保から釜山へ向かいます。" />
@@ -1141,7 +1141,10 @@
   <text en="Click the naval battle progress box off Incheon on the map." zh-CN="点击地图上仁川近海的海战进度框。" zh-TW="點擊地圖上仁川近海的海戰進度框。" ja-JP="地図上の仁川沖にある海戦の進行状況をクリックします。" />
   <text en="Click Declare war." zh-CN="点击「宣战」。" zh-TW="點擊「宣戰」。" ja-JP="「宣戦布告」をクリックします。" />
   <text en="Select Marine Force 1 at Busan." zh-CN="选中釜山的第1陆战队。" zh-TW="選取釜山的第1陸戰隊。" ja-JP="釜山の第1陸戦隊を選択します。" />
-  <text en="Right-click Incheon to prepare an amphibious assault." zh-CN="右键点击仁川，准备两栖突击。" zh-TW="右鍵點擊仁川，準備兩棲突擊。" ja-JP="仁川を右クリックして上陸作戦を準備します。" />
+  <text en="Click the highlighted button at the top to show sea regions." zh-CN="点击顶部高亮按钮，显示海区。" zh-TW="點擊頂部反白的按鈕，顯示海區。" ja-JP="画面上部で強調表示されたボタンをクリックし、海域を表示します。" />
+  <text en="The waters around each port form a sea region. Ports in adjacent regions are neighbors. Click the button to the right to show port links." zh-CN="每个港口周围的海域构成一个海区。海区相邻的两个港口视为相邻。点击旁边的「显示邻港连线」按钮。" zh-TW="每個港口周圍的海域構成一個海區。海區相鄰的兩個港口視為相鄰。點擊旁邊的「顯示鄰港連線」按鈕。" ja-JP="各港の周辺の海は一つの海域を形成します。海域が隣り合う港は隣接港とみなされます。右隣のボタンで隣接港の接続線を表示します。" />
+  <text en="The regions and links show that Busan and Incheon are neighbors. You can now hide both layers." zh-CN="从海区和邻港连线可以看出，釜山与仁川相邻。现在可以关闭这两个图层。" zh-TW="從海區和鄰港連線可以看出，釜山與仁川相鄰。現在可以關閉這兩個圖層。" ja-JP="海域と接続線から、釜山と仁川が隣接していることがわかります。もう両方のレイヤーを非表示にして構いません。" />
+  <text en="Amphibious assaults must start from an adjacent port. Right-click Incheon to prepare one." zh-CN="两栖突击只能从相邻港口发起。右键点击仁川，准备登陆。" zh-TW="兩棲突擊只能從相鄰港口發起。右鍵點擊仁川，準備登陸。" ja-JP="上陸作戦は隣接港からのみ開始できます。仁川を右クリックして上陸準備を始めます。" />
   <text en="Landing preparations take 30 days." zh-CN="登陆准备需要30天。" zh-TW="登陸準備需要30天。" ja-JP="上陸準備には30日かかります。" />
   <text en="Open Naval design." zh-CN="点击「舰型设计」。" zh-TW="點擊「艦型設計」。" ja-JP="「艦艇設計」を開きます。" />
   <text en="Choose an empty design slot." zh-CN="选择一个空闲设计槽。" zh-TW="選擇一個空閒設計槽。" ja-JP="空いている設計枠を選択します。" />

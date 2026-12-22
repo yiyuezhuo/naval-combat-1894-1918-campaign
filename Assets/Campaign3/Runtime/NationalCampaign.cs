@@ -557,6 +557,7 @@ namespace Campaign3
             void AddLayer(string icon, string label, Action toggle, Func<bool> visible)
             {
                 var button = Button(bar, "", null);
+                button.name = icon;
                 button.tooltip = (visible() ? L("Hide ") : L("Show ")) + label;
                 button.EnableInClassList("command-selected", visible());
                 button.clicked += () =>
@@ -567,7 +568,7 @@ namespace Campaign3
                 };
                 icons.Attach(button, icon);
             }
-            AddLayer("port-regions", L("sea regions by sailing time"), atlas.ToggleRegions, () =>
+            AddLayer("port-regions", L("sea regions"), atlas.ToggleRegions, () =>
                 atlas.RegionsVisible
             );
             AddLayer("port-neighbors", L("neighboring port links"), atlas.ToggleNeighbors, () =>

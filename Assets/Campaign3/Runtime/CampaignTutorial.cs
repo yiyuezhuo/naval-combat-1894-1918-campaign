@@ -32,9 +32,9 @@ namespace Campaign3
         {
             enum Step
             {
-                Fleet = 1, Portrait, Appoint, Naniwa, AssignShip, ReselectFleet, Move, Play, Pause,
-                SecondFleet, MergeFleets, MergeDivisions,
-                Incheon, Flag, Declare, Marines, Invade, Prepare,
+                Fleet = 1, Portrait, Appoint, Akitsushima, AssignShip, ReselectFleet, Move, Play, Pause,
+                SecondFleet, MergeFleets, MergeDivisions, Incheon, Flag, Declare,
+                Marines, SeaRegions, NeighborLinks, AdjacentPorts, Invade, Prepare,
                 Design, Slot, Automatic, Yard, Order, Build,
                 NavalForecast, Resume, Contact, Battle, Result, Reselect, Supply, Accelerate,
                 Crossing, LandBattle, Landing, War, Points, Negotiate, Terms, Cession, Retry
@@ -115,7 +115,7 @@ namespace Campaign3
                 else if (IsExplanation) Enter(step + 1);
             }
 
-            bool IsExplanation => step is Step.Prepare or Step.Contact or Step.Supply
+            bool IsExplanation => step is Step.AdjacentPorts or Step.Prepare or Step.Contact or Step.Supply
                 or Step.Points or Step.Terms;
 
             void Enter(Step value)
@@ -131,9 +131,9 @@ namespace Campaign3
                 };
                 if (step == Step.SecondFleet)
                 {
-                    // Keep Akitsushima visible as her division changes fleets.
+                    // Keep Naniwa visible as her division changes fleets.
                     game.expanded.Add(lesson.SecondFleet);
-                    game.expanded.Add(lesson.Akitsushima.Division);
+                    game.expanded.Add(lesson.Naniwa.Division);
                     game.Refresh();
                 }
                 if (step is Step.Appoint or Step.Build) game.modal.Focus();
@@ -154,7 +154,7 @@ namespace Campaign3
                     game.running = false;
                     game.UpdateClock();
                 }
-                if (mapPort != null || step is Step.NavalForecast or Step.LandBattle) Frame();
+                if (mapPort != null || step is Step.SeaRegions or Step.NavalForecast or Step.LandBattle) Frame();
                 ShowPrompt();
                 UpdateTarget();
             }
@@ -178,8 +178,8 @@ namespace Campaign3
                 Step.Fleet => "Select the First Flying Squadron at the bottom of the screen.",
                 Step.Portrait => "Click the vacant fleet commander portrait.",
                 Step.Appoint => "Appoint Tsuboi Kōzō as fleet commander.",
-                Step.Naniwa => "Select Naniwa under Unassigned Ships.",
-                Step.AssignShip => "Right-click CL Div 1 to add Naniwa, or right-click a fleet for automatic assignment.",
+                Step.Akitsushima => "Select Akitsushima under Unassigned Ships.",
+                Step.AssignShip => "Right-click CL Div 1 to add Akitsushima, or right-click a fleet for automatic assignment.",
                 Step.ReselectFleet => "Select the First Flying Squadron again.",
                 Step.Move => "Right-click Busan to send the squadron there.",
                 Step.Play when game.running => "The squadron is sailing from Sasebo to Busan.",
@@ -193,7 +193,10 @@ namespace Campaign3
                 Step.Flag => "Click the Qing flag in the port panel on the left.",
                 Step.Declare => "Click Declare war.",
                 Step.Marines => "Select Marine Force 1 at Busan.",
-                Step.Invade => "Right-click Incheon to prepare an amphibious assault.",
+                Step.SeaRegions => "Click the highlighted button at the top to show sea regions.",
+                Step.NeighborLinks => "The waters around each port form a sea region. Ports in adjacent regions are neighbors. Click the button to the right to show port links.",
+                Step.AdjacentPorts => "The regions and links show that Busan and Incheon are neighbors. You can now hide both layers.",
+                Step.Invade => "Amphibious assaults must start from an adjacent port. Right-click Incheon to prepare one.",
                 Step.Prepare => "Landing preparations take 30 days.",
                 Step.Design => "Open Naval design.",
                 Step.Slot => "Choose an empty design slot.",
@@ -229,7 +232,7 @@ namespace Campaign3
             bool Selected(int id) => game.tab == "Fleet" && game.unitId == id && game.selectedUnitIds.Count == 1;
 
             bool RightClickTarget => step is Step.AssignShip or Step.MergeFleets
-                || step == Step.MergeDivisions && Selected(lesson.Akitsushima.Division);
+                || step == Step.MergeDivisions && Selected(lesson.Naniwa.Division);
 
             // Check the outcome of real campaign commands. Both naval paths publish the
             // same result notice, including after a tactical scene change.
@@ -238,18 +241,20 @@ namespace Campaign3
                 Step.Fleet or Step.ReselectFleet => Selected(lesson.Squadron),
                 Step.Portrait => game.modal != null,
                 Step.Appoint => state.Assigned(Duty.Fleet, lesson.Squadron)?.Id == lesson.Commander,
-                Step.Naniwa => Selected(lesson.Naniwa.Id),
-                Step.AssignShip => lesson.Naniwa.Division == lesson.Yoshino.Division,
+                Step.Akitsushima => Selected(lesson.Akitsushima.Id),
+                Step.AssignShip => lesson.Akitsushima.Division == lesson.Yoshino.Division,
                 Step.Move => state.Trips.Any(t => t.Unit == lesson.Squadron && t.Destination == lesson.Busan.Id),
                 Step.Play => state.Fleets.Any(f => f.Id == lesson.Squadron && f.Port == lesson.Busan.Id),
                 Step.Pause => !game.running,
                 Step.SecondFleet => Selected(lesson.SecondFleet),
-                Step.MergeFleets => state.FleetOf(lesson.Akitsushima) == lesson.Squadron,
-                Step.MergeDivisions => lesson.Akitsushima.Division == lesson.Yoshino.Division,
+                Step.MergeFleets => state.FleetOf(lesson.Naniwa) == lesson.Squadron,
+                Step.MergeDivisions => lesson.Naniwa.Division == lesson.Yoshino.Division,
                 Step.Incheon => game.tab == "Location" && game.selected == lesson.Incheon,
                 Step.Flag => game.tab == "Country" && game.viewedNation.Id == lesson.Qing,
                 Step.Declare => state.War(lesson.Japan, lesson.Qing),
                 Step.Marines or Step.Reselect => game.tab == "Army" && game.unitId == lesson.Marines.Id,
+                Step.SeaRegions => game.atlas.RegionsVisible,
+                Step.NeighborLinks => game.atlas.NeighborsVisible,
                 Step.Invade => lesson.Marines.Target == lesson.Incheon.Id,
                 Step.Design => game.tab == "Naval design",
                 Step.Slot => game.modal?.Q("automaticDesign") != null,
@@ -317,15 +322,17 @@ namespace Campaign3
                     Step.Fleet => game.deck.Q("fleet-card-" + lesson.Squadron),
                     Step.Portrait => game.body.Q("commander-Fleet-" + lesson.Squadron),
                     Step.Appoint => modal?.Q("candidate-" + lesson.Commander),
-                    Step.Naniwa => Unit(lesson.Naniwa.Id),
+                    Step.Akitsushima => Unit(lesson.Akitsushima.Id),
                     Step.AssignShip => Unit(lesson.Yoshino.Division),
                     Step.ReselectFleet or Step.MergeFleets => Unit(lesson.Squadron),
                     Step.SecondFleet => Unit(lesson.SecondFleet),
-                    Step.MergeDivisions => Unit(RightClickTarget ? lesson.Yoshino.Division : lesson.Akitsushima.Division),
+                    Step.MergeDivisions => Unit(RightClickTarget ? lesson.Yoshino.Division : lesson.Naniwa.Division),
                     Step.Play or Step.Pause => CanToggle ? game.pause : null,
                     Step.Flag => game.locationSummary.Q("port-standard"),
                     Step.Declare => game.body.Q("declareWar"),
                     Step.Marines or Step.Reselect => game.deck.Q("marine-card-" + lesson.Marines.Id),
+                    Step.SeaRegions => game.tools.Q<Button>("port-regions"),
+                    Step.NeighborLinks => game.tools.Q<Button>("port-neighbors"),
                     Step.Prepare or Step.Supply => game.details.Q("invasionOrders"),
                     Step.Design => game.tools.Q("nav-Naval design"),
                     Step.Slot => game.body.Q(className: "design-slot"),
@@ -385,10 +392,13 @@ namespace Campaign3
             {
                 if (element == null) return false;
                 if (panel == element || panel.Contains(element) || game.errors.Contains(element)) return true;
-                if (exiting || IsExplanation || step is Step.Cession or Step.Retry) return false;
+                if (exiting || step is Step.Cession or Step.Retry) return false;
+                var button = element as Button ?? element.GetFirstAncestorOfType<Button>();
+                if (step >= Step.AdjacentPorts && game.modal == null && button?.name is "port-regions" or "port-neighbors")
+                    return true;
+                if (IsExplanation) return false;
                 if (Hits(autoMerge, element) || !RightClickTarget && Hits(target, element)) return true;
                 if (CanToggle && element == game.pause) return true;
-                var button = element as Button ?? element.GetFirstAncestorOfType<Button>();
                 return step switch
                 {
                     Step.Build => button?.ClassListContains("order-build") == true,

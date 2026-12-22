@@ -12,7 +12,7 @@ namespace Campaign3
         internal readonly ChartPort Sasebo, Busan, Incheon, Weihai;
         internal readonly int Japan, Qing;
         internal int Commander, Squadron, SecondFleet;
-        internal Hull Yoshino, Naniwa, Akitsushima;
+        internal Hull Yoshino, Akitsushima, Naniwa;
         internal Marines Marines;
         internal string BeforeBattle;
 
@@ -91,25 +91,22 @@ namespace Campaign3
                 return hull;
             }
             training.Yoshino = Ship(training.Sasebo, "Yoshino");
-            training.Naniwa = Ship(training.Sasebo, "Naniwa", grouped: false);
-            training.Akitsushima = Ship(training.Busan, "Akitsushima");
-            Ship(training.Weihai, "Chi Yuan");
-            Ship(training.Weihai, "Kuang Yi");
+            training.Akitsushima = Ship(training.Sasebo, "Akitsushima", grouped: false);
+            training.Naniwa = Ship(training.Busan, "Naniwa");
+            var chiYuan = Ship(training.Weihai, "Chi Yuan");
+            var kuangYi = Ship(training.Weihai, "Kuang Yi");
             AssemblePortFleets(false);
             training.Squadron = FleetOf(training.Yoshino);
-            training.SecondFleet = FleetOf(training.Akitsushima);
+            training.SecondFleet = FleetOf(training.Naniwa);
             Fleets.Single(f => f.Id == training.Squadron).Name = "First Flying Squadron";
             Fleets.Single(f => f.Id == training.SecondFleet).Name = "Fleet 2";
             training.Commander = OfficerAt(Player, "Tsuboi Kōzō", Duty.Reserve, 0).Id;
             OfficerAt(enemy, "Ding Ruchang", Duty.Fleet, Fleets.Single(f => f.Country == enemy).Id);
-            string[] captains = { "Kamimura Hikonojō", "Tōgō Heihachirō", "Kawahara Yōichi" };
-            string[] escorts = { "Fang Boqian", "Lin Taizen", "Ye Zugui" };
-            foreach (var country in new[] { Player, enemy })
-            {
-                int i = 0;
-                foreach (var division in Divisions.Where(d => d.Country == country))
-                    OfficerAt(country, (country == Player ? captains : escorts)[i++], Duty.Division, division.Id);
-            }
+            OfficerAt(Player, "Kamimura Hikonojō", Duty.Division, training.Yoshino.Division);
+            OfficerAt(Player, "Tōgō Heihachirō", Duty.Division, training.Naniwa.Division);
+            OfficerAt(enemy, "Fang Boqian", Duty.Division, chiYuan.Division);
+            OfficerAt(enemy, "Lin Taizen", Duty.Division, kuangYi.Division);
+            OfficerAt(Player, "Kawahara Yōichi", Duty.Captain, training.Yoshino.Id);
             training.Marines = NewCorps(training.Busan.Id);
             OfficerAt(Player, "Ōshima Yoshimasa", Duty.Marines, training.Marines.Id);
             for (int i = 0; i < 6; i++) AddRegiment(training.Busan.Id, training.Marines.Id, 0);
