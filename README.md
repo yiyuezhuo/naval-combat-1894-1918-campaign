@@ -1,42 +1,19 @@
 # Naval Combat 1894–1918 Campaign
 
-A Unity strategy game with a world campaign, tactical naval battles, a ship class editor and an officer appearance editor.
+The game features a selection of naval battles that took place between 1894 and 1918 (the First Sino-Japanese War, the Spanish-American War, the Russo-Japanese War, and World War I), along with a dynamic campaign.
 
-**Publication status** — This development snapshot still contains assets under review. Read the [asset TODO](ASSET_LICENSE_TODO.md) and [third-party notices](THIRD_PARTY_NOTICES.md) before publishing any files or Git history. No repository-wide license has been granted here.
+The game is essentially a successor to the naval combat system of [First Sino-Japanese War](https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo), with the addition of a dynamic campaign. Although this game still uses Seekrieg-like rules, it no longer seeks to maintain the same degree of interoperability with Seekrieg or preserve the tabletop-like wargaming experience of its predecessor. Honestly, few people without relevant experience understand the rationale behind those design choices, and those choices also make it more difficult to adopt conventional video game mechanics. In other words, the relationship between this project and Seekrieg is now similar to that between RTW/SAI and Seekrieg.
 
-## Run in the Editor
+All ships' 3D appearances are procedurally generated rather than created using individual 3D ship models. Some are "fully procedurally generated," with parameters such as funnel configuration and superstructure determined by general rules. Others have been adjusted based on ship line drawings or photographs, primarily those featured in historical scenarios.
 
-1. Open this directory in Unity **6000.6.5f1**, the version in [ProjectVersion.txt](ProjectSettings/ProjectVersion.txt). Let Unity resolve the [packages](Packages/manifest.json) and finish importing assets.
-2. Open [MainMenu](Assets/Scenes/MainMenu.unity) and enter Play Mode. A fresh checkout includes the runtime content and UMA index. Blender and the predecessor project are optional.
-3. Use the menu to start a campaign or open a naval scenario. For direct editing, open one of the scenes below in Edit Mode.
+The characters in the campaign are mainly drawn from those present in historical scenarios, supplemented by additional Japanese and British officers, as well as a handful of notable figures from various nations.
 
-| Build index | Scene |
-| --- | --- |
-| 0 | [Main menu](Assets/Scenes/MainMenu.unity) |
-| 1 | [Campaign](Assets/Campaign3/Scenes/CampaignPrototype3.unity) |
-| 2 | [Naval combat](Assets/NavalCombat/Scenes/NavalCombat.unity) |
-| 3 | [Ship class editor](Assets/NavalCombat/Scenes/ShipClassEditor.unity) |
-| 4 | [Character creator](<Assets/Scenes/Index Based Character Creator.unity>) |
+3D character models are procedurally generated using UMA (a dynamic character system). Most wardrobe models are AI-generated.
 
-The application keeps its existing company and product names. Copies on the same computer may share saves, preferences and desktop mods.
+At this point, no AI-generated 2D textures are used in the project. By default, 3D character models are not displayed (historical portraits of the leaders are displayed instead), so you can avoid seeing AI-generated content if you prefer.
 
-## Wardrobe and release settings
+Some notable figures (such as Tōgō and Jellicoe) have predefined UMA DNA (3D appearances), while other characters have randomly generated appearances, similar to those in XCOM. They can be human male, human female, or anime female characters, with options to enable certain types (e.g., male characters only or anime-style female characters only). Their outfits are randomly drawn to make individual characters easier to distinguish.
 
-The repository contains all of [UMA](Assets/UMA), including its sample scenes. Open those directly in the Editor. The five build scenes are listed in [EditorBuildSettings.asset](ProjectSettings/EditorBuildSettings.asset).
+The UI Toolkit style comes from [https://github.com/sinanata/unity-ui-toolkit-design-system](https://github.com/sinanata/unity-ui-toolkit-design-system).
 
-For a fresh checkout the default under **Tools → Wardrobe Release → Build Mode** is **Commercial & Historical**. It excludes items marked `deprecated`, `non-commercial` or `non-historically`, including tagged UMA items, and their exclusive dependencies. Run **Preview exclusions** to inspect the plan. The `WARDROBE_RELEASE=commercial-historical` environment setting takes precedence over the local menu selection. The menu's **Open-source** option only filters `deprecated`. These options control game content and do not grant licenses.
-
-## Development
-
-- [Naval combat and ship editing](Assets/NavalCombat/README.md)
-- [Desktop mods](Tools/Content/README.md) and [example pack](Tools/Content/ExampleMod)
-- [UMA authoring](ArtSource/UMA/README.md) and [animation playback](Assets/CharacterAnimations/README.md)
-- [Migration record and checks](MIGRATION.md)
-
-With the Editor open in Edit Mode, check the bundled content and example pack from the project root using the Unity CLI.
-
-```sh
-unity command script run --project-path . --file Tools/Content/Verify.cs --entry VerifyContent.Main
-```
-
-After Unity compiles the project, the naval tests can use the assemblies under `Library/ScriptAssemblies`. Run `dotnet test Tools/NavalCombat/Tests` with the .NET 10 SDK.
+Anime weeb content warning: If you enable 3D characters in the campaign, anime-style characters may be generated under the default settings. This can be turned off, though. If you prefer anime characters, you can also configure the game to generate only anime-style characters. I personally prefer having characters generated from all three races (human male, human female, and anime female), as this makes it easier to distinguish individual characters. Much like in games such as XCOM and in anime, characters need a wide variety of clothing and hair colors to be easily recognizable.
