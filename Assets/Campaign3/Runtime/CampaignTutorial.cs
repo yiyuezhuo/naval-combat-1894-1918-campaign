@@ -32,7 +32,8 @@ namespace Campaign3
         {
             enum Step
             {
-                Fleet = 1, Portrait, Appoint, Move, Play, Pause,
+                Fleet = 1, Portrait, Appoint, Naniwa, AssignShip, ReselectFleet, Move, Play, Pause,
+                SecondFleet, MergeFleets, MergeDivisions,
                 Incheon, Flag, Declare, Marines, Invade, Prepare,
                 Design, Slot, Automatic, Yard, Order, Build,
                 NavalForecast, Resume, Contact, Battle, Result, Reselect, Supply, Accelerate,
@@ -42,12 +43,12 @@ namespace Campaign3
             readonly NationalCampaign game;
             readonly NationalState state;
             readonly IncheonExercise lesson;
-            readonly VisualElement layer, panel, marker, progress;
+            readonly VisualElement layer, panel, marker, autoMergeMarker, progress;
             readonly Label counter, prompt;
             readonly Button locate, exit, next, cancel;
             Step step;
             bool exiting;
-            VisualElement target;
+            VisualElement target, autoMerge;
             ChartPort mapPort;
 
             public CampaignTutorial(NationalCampaign campaign)
@@ -59,6 +60,8 @@ namespace Campaign3
                 game.root.Add(layer);
                 marker = new VisualElement { name = "lessonTarget", pickingMode = PickingMode.Ignore };
                 layer.Add(marker);
+                autoMergeMarker = new VisualElement { name = "lessonAutoMerge", pickingMode = PickingMode.Ignore };
+                layer.Add(autoMergeMarker);
                 panel = new VisualElement { name = "lessonPanel" };
                 layer.Add(panel);
                 var nav = Row(panel);
@@ -126,6 +129,13 @@ namespace Campaign3
                     Step.Yard => lesson.Sasebo,
                     _ => null
                 };
+                if (step == Step.SecondFleet)
+                {
+                    // Keep Akitsushima visible as her division changes fleets.
+                    game.expanded.Add(lesson.SecondFleet);
+                    game.expanded.Add(lesson.Akitsushima.Division);
+                    game.Refresh();
+                }
                 if (step is Step.Appoint or Step.Build) game.modal.Focus();
                 if (step == Step.NavalForecast) game.CloseDialog();
                 if (step is Step.NavalForecast or Step.LandBattle) game.SelectPort(lesson.Incheon, false);
@@ -168,11 +178,18 @@ namespace Campaign3
                 Step.Fleet => "Select the First Flying Squadron at the bottom of the screen.",
                 Step.Portrait => "Click the vacant fleet commander portrait.",
                 Step.Appoint => "Appoint Tsuboi Kōzō as fleet commander.",
+                Step.Naniwa => "Select Naniwa under Unassigned Ships.",
+                Step.AssignShip => "Right-click CL Div 1 to add Naniwa, or right-click a fleet for automatic assignment.",
+                Step.ReselectFleet => "Select the First Flying Squadron again.",
                 Step.Move => "Right-click Busan to send the squadron there.",
                 Step.Play when game.running => "The squadron is sailing from Sasebo to Busan.",
                 Step.Play => "Press Space to advance time.",
                 Step.Pause => "The squadron has reached Busan. Press Space to pause.",
-                Step.Incheon => "Fleets in port also contest adjacent waters. Click Incheon.",
+                Step.SecondFleet => "Select Fleet 2 at Busan.",
+                Step.MergeFleets => "Right-click the First Flying Squadron to merge the fleets.",
+                Step.MergeDivisions when RightClickTarget => "Right-click CL Div 1 to merge the divisions.",
+                Step.MergeDivisions => "Select CL Div 2, or click Auto-merge at port to organize all ships here.",
+                Step.Incheon => "Fleets provide sea control in their own and adjacent waters. Click Incheon.",
                 Step.Flag => "Click the Qing flag in the port panel on the left.",
                 Step.Declare => "Click Declare war.",
                 Step.Marines => "Select Marine Force 1 at Busan.",
@@ -209,16 +226,26 @@ namespace Campaign3
                 _ => throw new ArgumentOutOfRangeException(nameof(step))
             };
 
+            bool Selected(int id) => game.tab == "Fleet" && game.unitId == id && game.selectedUnitIds.Count == 1;
+
+            bool RightClickTarget => step is Step.AssignShip or Step.MergeFleets
+                || step == Step.MergeDivisions && Selected(lesson.Akitsushima.Division);
+
             // Check the outcome of real campaign commands. Both naval paths publish the
             // same result notice, including after a tactical scene change.
             bool Completed() => step switch
             {
-                Step.Fleet => game.unitId == lesson.Squadron && game.tab == "Fleet",
+                Step.Fleet or Step.ReselectFleet => Selected(lesson.Squadron),
                 Step.Portrait => game.modal != null,
                 Step.Appoint => state.Assigned(Duty.Fleet, lesson.Squadron)?.Id == lesson.Commander,
+                Step.Naniwa => Selected(lesson.Naniwa.Id),
+                Step.AssignShip => lesson.Naniwa.Division == lesson.Yoshino.Division,
                 Step.Move => state.Trips.Any(t => t.Unit == lesson.Squadron && t.Destination == lesson.Busan.Id),
                 Step.Play => state.Fleets.Any(f => f.Id == lesson.Squadron && f.Port == lesson.Busan.Id),
                 Step.Pause => !game.running,
+                Step.SecondFleet => Selected(lesson.SecondFleet),
+                Step.MergeFleets => state.FleetOf(lesson.Akitsushima) == lesson.Squadron,
+                Step.MergeDivisions => lesson.Akitsushima.Division == lesson.Yoshino.Division,
                 Step.Incheon => game.tab == "Location" && game.selected == lesson.Incheon,
                 Step.Flag => game.tab == "Country" && game.viewedNation.Id == lesson.Qing,
                 Step.Declare => state.War(lesson.Japan, lesson.Qing),
@@ -281,6 +308,7 @@ namespace Campaign3
 
             VisualElement FindTarget()
             {
+                Button Unit(int id) => game.body.Q<Button>("fleet-unit-" + id);
                 var modal = game.modal;
                 if (modal?.userData is CampaignNotice || modal?.Q("confirmConvoy") != null)
                     return modal.Q("continueNotice") ?? modal.Q("confirmConvoy");
@@ -289,6 +317,11 @@ namespace Campaign3
                     Step.Fleet => game.deck.Q("fleet-card-" + lesson.Squadron),
                     Step.Portrait => game.body.Q("commander-Fleet-" + lesson.Squadron),
                     Step.Appoint => modal?.Q("candidate-" + lesson.Commander),
+                    Step.Naniwa => Unit(lesson.Naniwa.Id),
+                    Step.AssignShip => Unit(lesson.Yoshino.Division),
+                    Step.ReselectFleet or Step.MergeFleets => Unit(lesson.Squadron),
+                    Step.SecondFleet => Unit(lesson.SecondFleet),
+                    Step.MergeDivisions => Unit(RightClickTarget ? lesson.Yoshino.Division : lesson.Akitsushima.Division),
                     Step.Play or Step.Pause => CanToggle ? game.pause : null,
                     Step.Flag => game.locationSummary.Q("port-standard"),
                     Step.Declare => game.body.Q("declareWar"),
@@ -325,6 +358,8 @@ namespace Campaign3
                 }
                 else if (top != layer) layer.BringToFront();
                 var current = FindTarget();
+                autoMerge = step == Step.MergeDivisions && !RightClickTarget
+                    ? game.unitHeader.Q<Button>("fleet-AutoMerge") : null;
                 if (target == current) return;
                 target = current;
                 ScrollToTarget();
@@ -343,12 +378,15 @@ namespace Campaign3
                     });
             }
 
+            static bool Hits(VisualElement control, VisualElement element) =>
+                control != null && (control == element || control.Contains(element));
+
             bool Allows(VisualElement element)
             {
                 if (element == null) return false;
                 if (panel == element || panel.Contains(element) || game.errors.Contains(element)) return true;
                 if (exiting || IsExplanation || step is Step.Cession or Step.Retry) return false;
-                if (target != null && (element == target || target.Contains(element))) return true;
+                if (Hits(autoMerge, element) || !RightClickTarget && Hits(target, element)) return true;
                 if (CanToggle && element == game.pause) return true;
                 var button = element as Button ?? element.GetFirstAncestorOfType<Button>();
                 return step switch
@@ -364,6 +402,13 @@ namespace Campaign3
             {
                 var element = e.target as VisualElement;
                 if (e.button == 0 && Allows(element)) return;
+                // Let the regular fleet tree handle the order, including the fleet shortcut for a lone ship.
+                if (!exiting && game.modal == null && e.button == 1 && RightClickTarget)
+                {
+                    if (Hits(target, element)) return;
+                    if (step == Step.AssignShip && Hits(game.body.Q<Button>("fleet-unit-" + lesson.Squadron), element))
+                        return;
+                }
                 if (!exiting && game.modal == null && e.button == 2 && game.atlas.Contains(element)) return;
                 e.StopImmediatePropagation();
                 if (exiting || game.modal != null || mapPort == null) return;
@@ -374,23 +419,26 @@ namespace Campaign3
 
             void Position()
             {
-                bool show = !exiting && (target != null || mapPort != null);
-                marker.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
-                bool high = false;
-                if (show)
-                {
-                    bool flag = target == null;
-                    var bounds = layer.WorldToLocal(flag ? game.atlas.FlagBounds(mapPort) : target.worldBound);
-                    float pad = flag ? 10 : 3;
-                    marker.EnableInClassList("lesson-port", flag);
-                    marker.style.left = bounds.xMin - pad;
-                    marker.style.top = bounds.yMin - pad;
-                    marker.style.width = bounds.width + 2 * pad;
-                    marker.style.height = bounds.height + 2 * pad;
-                    high = bounds.xMax > layer.layout.width - panel.layout.width - 32
-                        && bounds.yMax > layer.layout.height - panel.layout.height - 32;
-                }
+                bool high = PositionMarker(marker, target, mapPort);
+                high |= PositionMarker(autoMergeMarker, autoMerge);
                 panel.EnableInClassList("lesson-high", high);
+            }
+
+            bool PositionMarker(VisualElement highlight, VisualElement element, ChartPort port = null)
+            {
+                bool show = !exiting && (element != null || port != null);
+                highlight.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
+                if (!show) return false;
+                bool flag = element == null;
+                var bounds = layer.WorldToLocal(flag ? game.atlas.FlagBounds(port) : element.worldBound);
+                float pad = flag ? 10 : 3;
+                highlight.EnableInClassList("lesson-port", flag);
+                highlight.style.left = bounds.xMin - pad;
+                highlight.style.top = bounds.yMin - pad;
+                highlight.style.width = bounds.width + 2 * pad;
+                highlight.style.height = bounds.height + 2 * pad;
+                return bounds.xMax > layer.layout.width - panel.layout.width - 32
+                    && bounds.yMax > layer.layout.height - panel.layout.height - 32;
             }
         }
     }

@@ -11,7 +11,8 @@ namespace Campaign3
         internal const ActionType ContactType = ActionType.Cruiser;
         internal readonly ChartPort Sasebo, Busan, Incheon, Weihai;
         internal readonly int Japan, Qing;
-        internal int Commander, Squadron;
+        internal int Commander, Squadron, SecondFleet;
+        internal Hull Yoshino, Naniwa, Akitsushima;
         internal Marines Marines;
         internal string BeforeBattle;
 
@@ -80,23 +81,25 @@ namespace Campaign3
                 Assign(officer, duty, seat);
                 return officer;
             }
-            void Ship(ChartPort port, string name)
+            Hull Ship(ChartPort port, string name, bool grouped = true)
             {
                 var design = Library.Designs.First(d => d.Specification.name.english == name);
                 Nations[port.Owner].Designs.Add(design.Id);
                 var hull = AddHull(port, design.Id);
                 hull.Name = design.Specification.name.GetShortName();
-                Group(hull);
+                if (grouped) Group(hull);
+                return hull;
             }
-            Ship(training.Sasebo, "Yoshino");
-            Ship(training.Sasebo, "Naniwa");
-            Ship(training.Sasebo, "Akitsushima");
+            training.Yoshino = Ship(training.Sasebo, "Yoshino");
+            training.Naniwa = Ship(training.Sasebo, "Naniwa", grouped: false);
+            training.Akitsushima = Ship(training.Busan, "Akitsushima");
             Ship(training.Weihai, "Chi Yuan");
             Ship(training.Weihai, "Kuang Yi");
             AssemblePortFleets(false);
-            var squadron = Fleets.Single(f => f.Country == Player);
-            squadron.Name = "First Flying Squadron";
-            training.Squadron = squadron.Id;
+            training.Squadron = FleetOf(training.Yoshino);
+            training.SecondFleet = FleetOf(training.Akitsushima);
+            Fleets.Single(f => f.Id == training.Squadron).Name = "First Flying Squadron";
+            Fleets.Single(f => f.Id == training.SecondFleet).Name = "Fleet 2";
             training.Commander = OfficerAt(Player, "Tsuboi Kōzō", Duty.Reserve, 0).Id;
             OfficerAt(enemy, "Ding Ruchang", Duty.Fleet, Fleets.Single(f => f.Country == enemy).Id);
             string[] captains = { "Kamimura Hikonojō", "Tōgō Heihachirō", "Kawahara Yōichi" };

@@ -1125,11 +1125,18 @@
   <text en="Select the First Flying Squadron at the bottom of the screen." zh-CN="点击屏幕下方的第一游击队。" zh-TW="點擊畫面下方的第一遊擊隊。" ja-JP="画面下部の第一遊撃隊を選択します。" />
   <text en="Click the vacant fleet commander portrait." zh-CN="点击空缺的舰队司令头像。" zh-TW="點擊空缺的艦隊司令頭像。" ja-JP="空席の艦隊司令官の肖像をクリックします。" />
   <text en="Appoint Tsuboi Kōzō as fleet commander." zh-CN="任命坪井航三为舰队司令。" zh-TW="任命坪井航三為艦隊司令。" ja-JP="坪井航三を艦隊司令官に任命します。" />
+  <text en="Select Naniwa under Unassigned Ships." zh-CN="在「未编入分队的舰船」中选中浪速。" zh-TW="在「未編入分隊的艦船」中選取浪速。" ja-JP="「戦隊未所属の艦」から浪速を選択します。" />
+  <text en="Right-click CL Div 1 to add Naniwa, or right-click a fleet for automatic assignment." zh-CN="右键点击 CL 第1分队，将浪速编入。也可右键点击舰队，自动分配分队。" zh-TW="右鍵點擊 CL 第1分隊，將浪速編入。也可右鍵點擊艦隊，自動分配分隊。" ja-JP="CL 第1戦隊を右クリックして浪速を編入します。艦隊を右クリックすると配属先が自動で決まります。" />
+  <text en="Select the First Flying Squadron again." zh-CN="重新选中第一游击队。" zh-TW="重新選取第一遊擊隊。" ja-JP="第一遊撃隊をもう一度選択します。" />
   <text en="Right-click Busan to send the squadron there." zh-CN="右键点击釜山，命令舰队前往该港。" zh-TW="右鍵點擊釜山，命令艦隊前往該港。" ja-JP="釜山を右クリックし、艦隊を移動させます。" />
   <text en="The squadron is sailing from Sasebo to Busan." zh-CN="第一游击队正从佐世保驶向釜山。" zh-TW="第一遊擊隊正從佐世保駛向釜山。" ja-JP="第一遊撃隊が佐世保から釜山へ向かいます。" />
   <text en="Press Space to advance time." zh-CN="按空格键推进时间。" zh-TW="按空白鍵推進時間。" ja-JP="スペースキーで時間を進めます。" />
   <text en="The squadron has reached Busan. Press Space to pause." zh-CN="第一游击队已抵达釜山。按空格键暂停。" zh-TW="第一遊擊隊已抵達釜山。按空白鍵暫停。" ja-JP="釜山に到着しました。スペースキーで一時停止します。" />
-  <text en="Fleets in port also contest adjacent waters. Click Incheon." zh-CN="驻港舰队也能争夺相邻海域的制海权。点击仁川港。" zh-TW="駐港艦隊也能爭奪相鄰海域的制海權。點擊仁川港。" ja-JP="駐留艦隊は隣接海域の制海権も争います。仁川港をクリックします。" />
+  <text en="Select Fleet 2 at Busan." zh-CN="选中釜山的第2舰队。" zh-TW="選取釜山的第2艦隊。" ja-JP="釜山の第2艦隊を選択します。" />
+  <text en="Right-click the First Flying Squadron to merge the fleets." zh-CN="右键点击第一游击队，合并两支舰队。" zh-TW="右鍵點擊第一遊擊隊，合併兩支艦隊。" ja-JP="第一遊撃隊を右クリックして両艦隊を統合します。" />
+  <text en="Select CL Div 2, or click Auto-merge at port to organize all ships here." zh-CN="选中 CL 第2分队，或点击「自动合并本港编制」整理全港舰船。" zh-TW="選取 CL 第2分隊，或點擊「自動合併本港編制」整理全港艦船。" ja-JP="CL 第2戦隊を選択します。「港内の部隊を自動統合」で港内の全艦をまとめることもできます。" />
+  <text en="Right-click CL Div 1 to merge the divisions." zh-CN="右键点击 CL 第1分队，合并两个分队。" zh-TW="右鍵點擊 CL 第1分隊，合併兩個分隊。" ja-JP="CL 第1戦隊を右クリックして両戦隊を統合します。" />
+  <text en="Fleets provide sea control in their own and adjacent waters. Click Incheon." zh-CN="驻港舰队为本港及相邻海域提供制海权。点击仁川港。" zh-TW="駐港艦隊為本港及相鄰海域提供制海權。點擊仁川港。" ja-JP="艦隊は駐留する港の海域と隣接海域の制海権に貢献します。仁川港をクリックします。" />
   <text en="Click the Qing flag in the port panel on the left." zh-CN="点击左侧港口面板中的大清国旗。" zh-TW="點擊左側港口面板中的大清國旗。" ja-JP="左の港パネルで清国の国旗をクリックします。" />
   <text en="Click the naval battle progress box off Incheon on the map." zh-CN="点击地图上仁川近海的海战进度框。" zh-TW="點擊地圖上仁川近海的海戰進度框。" ja-JP="地図上の仁川沖にある海戦の進行状況をクリックします。" />
   <text en="Click Declare war." zh-CN="点击「宣战」。" zh-TW="點擊「宣戰」。" ja-JP="「宣戦布告」をクリックします。" />
