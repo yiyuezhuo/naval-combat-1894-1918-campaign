@@ -607,6 +607,7 @@ public sealed partial class NavalGame : MonoBehaviour
             label.transform.position=new Vector3(bounds.x,bounds.y,0);
         }
         for(int i=usedLeaders;i<labelLeaders.Count;i++)labelLeaders[i].style.display=DisplayStyle.None;
+        UpdateTrackTimes(viewport,area,occupied);
     }
     void OnApplicationQuit()=>host?.Checkpoint(Session);
     void OnApplicationPause(bool paused){if(paused)host?.Checkpoint(Session);}

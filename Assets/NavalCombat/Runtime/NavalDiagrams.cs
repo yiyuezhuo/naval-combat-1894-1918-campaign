@@ -168,18 +168,18 @@ public sealed class NavalWeaponDiagram : VisualElement
     {
         readonly WeaponDiagramSnapshot snapshot;
         readonly bool penetration;
-        readonly List<(string Text,Vector2 Position,float Size,Color Color)> captions=new();
+        readonly List<(string Text,Vector2 Position,float Size,Color Color,bool Backdrop)> captions=new();
         readonly List<Label> captionLabels=new();
         bool captionsPending;
-        static readonly Color Grid=new(.85f,.85f,.85f),Fill=new(.86f,.86f,.86f);
+        Color Theme(string name)=>panel.visualTree.customStyle.TryGetValue(new CustomStyleProperty<Color>(name),out var color)?color:resolvedStyle.color;
         public WeaponPlot(WeaponDiagramSnapshot value,bool penetration)
         {
             snapshot=value;this.penetration=penetration;
             AddToClassList(penetration?"weapon-penetration":"weapon-sectors");
             generateVisualContent+=Draw;
         }
-        void TextAt(MeshGenerationContext c,string text,Vector2 at,float size=12,Color? color=null)
-            =>captions.Add((text,at,size,color??Color.black));
+        void TextAt(MeshGenerationContext c,string text,Vector2 at,float size=12,Color? color=null,bool backdrop=false)
+            =>captions.Add((text,at,size,color??resolvedStyle.color,backdrop));
         void UpdateCaptions()
         {
             captionsPending=false;
@@ -191,6 +191,7 @@ public sealed class NavalWeaponDiagram : VisualElement
                     label.AddToClassList("weapon-plot-caption");Add(label);captionLabels.Add(label);
                 }
                 var caption=captions[i];var element=captionLabels[i];
+                element.EnableInClassList("belt-label",caption.Backdrop);
                 element.text=caption.Text;element.style.left=caption.Position.x;element.style.top=caption.Position.y;
                 element.style.fontSize=caption.Size;element.style.color=caption.Color;element.style.display=DisplayStyle.Flex;
             }
@@ -214,34 +215,43 @@ public sealed class NavalWeaponDiagram : VisualElement
         void DrawSectors(MeshGenerationContext c)
         {
             var p=c.painter2D;
-            TextAt(c,snapshot.Caption,new(6,4),14);
+            var grid=Theme("--ui-border");
+            var sectorColor=Theme("--ui-link");
+            var fill=sectorColor;fill.a=.35f;
+            TextAt(c,snapshot.Caption,new(10,7),13);
             float cw=(contentRect.width-12)/3,ch=(contentRect.height-32)/3;
             foreach(var sector in snapshot.MountSectors)
             {
                 var (row,column)=GridPosition(sector.Location);
                 var rect=new Rect(6+column*cw+4,28+row*ch+4,cw-8,ch-8);
-                Line(p,rect.min,new(rect.xMax,rect.yMin),Grid);Line(p,new(rect.xMax,rect.yMin),rect.max,Grid);
-                Line(p,rect.max,new(rect.xMin,rect.yMax),Grid);Line(p,new(rect.xMin,rect.yMax),rect.min,Grid);
+                Line(p,rect.min,new(rect.xMax,rect.yMin),grid);Line(p,new(rect.xMax,rect.yMin),rect.max,grid);
+                Line(p,rect.max,new(rect.xMin,rect.yMax),grid);Line(p,new(rect.xMin,rect.yMax),rect.min,grid);
+                var outline=sector.Barrels>0?Theme("--ui-secondary"):Theme("--ui-border-strong");
                 float radius=Mathf.Max(8,Mathf.Min(rect.width,rect.height-18)*.33f);
                 var center=new Vector2(rect.center.x,rect.y+radius+9);
                 foreach(var arc in sector.Arcs)
                 {
                     if(arc.CoverageDeg<=0)continue;
-                    Wedge(p,center,radius,arc.StartDeg,arc.CoverageDeg,Fill);
+                    Wedge(p,center,radius,arc.StartDeg,arc.CoverageDeg,fill);
                     var first=center+Direction(arc.StartDeg)*radius;
                     var last=center+Direction(arc.StartDeg+arc.CoverageDeg)*radius;
-                    if(arc.IsCrossDeckFire){Dashed(p,center,first,Color.black,2);Dashed(p,center,last,Color.black,2);}
-                    else{Line(p,center,first,Color.black);Line(p,center,last,Color.black);}
+                    if(arc.IsCrossDeckFire){Dashed(p,center,first,sectorColor,2);Dashed(p,center,last,sectorColor,2);}
+                    else{Line(p,center,first,sectorColor);Line(p,center,last,sectorColor);}
                 }
-                p.strokeColor=Color.black;p.lineWidth=1;p.BeginPath();p.Arc(center,radius,0,360);p.Stroke();
-                Line(p,center,center+Vector2.down*(radius+4),Color.black);
+                p.strokeColor=outline;p.lineWidth=1;p.BeginPath();p.Arc(center,radius,0,360);p.Stroke();
+                Line(p,center,center+Vector2.down*(radius+4),outline);
                 if(sector.Barrels>0)TextAt(c,$"{sector.Mounts}× / {sector.Barrels} {snapshot.MountUnitLabel}",new(rect.x+3,rect.yMax-17),12);
             }
         }
         void DrawPenetration(MeshGenerationContext c)
         {
             var p=c.painter2D;var points=snapshot.PenetrationPoints;
-            TextAt(c,T("PenetrationByRange"),new(42,4),14);
+            var grid=Theme("--ui-border");
+            var axis=Theme("--ui-secondary");
+            var vertical=Theme("--ui-accent-hover");
+            var horizontal=Theme("--ui-link");
+            var belt=Theme("--ui-warning");
+            TextAt(c,T("PenetrationByRange"),new(42,7),13);
             var bounds=new Rect(42,70,contentRect.width-64,contentRect.height-112);
             double maxX=Math.Max(1,Math.Max(snapshot.MaximumRangeYards,points.Max(v=>v.DistanceYards)));
             double rawMax=Math.Max(1,Math.Max(snapshot.MainBeltEffectiveInches,points.Max(v=>Math.Max(v.VerticalInches,v.HorizontalInches))))*1.1;
@@ -251,34 +261,34 @@ public sealed class NavalWeaponDiagram : VisualElement
             for(int i=0;i<=5;i++)
             {
                 float fraction=i/5f,x=bounds.x+bounds.width*fraction,y=bounds.yMax-bounds.height*fraction;
-                if(i>0){Line(p,new(x,bounds.y),new(x,bounds.yMax),Grid);Line(p,new(bounds.x,y),new(bounds.xMax,y),Grid);}
-                Line(p,new(x,bounds.yMax),new(x,bounds.yMax+4),Color.black);
-                Line(p,new(bounds.x-4,y),new(bounds.x,y),Color.black);
+                if(i>0){Line(p,new(x,bounds.y),new(x,bounds.yMax),grid);Line(p,new(bounds.x,y),new(bounds.xMax,y),grid);}
+                Line(p,new(x,bounds.yMax),new(x,bounds.yMax+4),axis);
+                Line(p,new(bounds.x-4,y),new(bounds.x,y),axis);
                 double distance=maxX*fraction;
-                TextAt(c,distance>=1000?$"{distance/1000:0.#}k":$"{distance:0}",new(x-9,bounds.yMax+7),12);
-                if(i>0)TextAt(c,$"{maxY*fraction:0.#}",new(5,y-7),12);
+                TextAt(c,distance>=1000?$"{distance/1000:0.#}k":$"{distance:0}",new(x-9,bounds.yMax+7),12,axis);
+                if(i>0)TextAt(c,$"{maxY*fraction:0.#}",new(8,y-7),12,axis);
             }
-            Line(p,new(bounds.x,bounds.y),new(bounds.x,bounds.yMax),Color.black);
-            Line(p,new(bounds.x,bounds.yMax),bounds.max,Color.black);
+            Line(p,new(bounds.x,bounds.y),new(bounds.x,bounds.yMax),axis);
+            Line(p,new(bounds.x,bounds.yMax),bounds.max,axis);
             for(int i=1;i<points.Count;i++)
             {
                 var a=points[i-1];var b=points[i];
-                Line(p,Plot(a.DistanceYards,a.VerticalInches),Plot(b.DistanceYards,b.VerticalInches),Color.black,2);
-                Dashed(p,Plot(a.DistanceYards,a.HorizontalInches),Plot(b.DistanceYards,b.HorizontalInches),Color.gray,6,1.5f);
+                Line(p,Plot(a.DistanceYards,a.VerticalInches),Plot(b.DistanceYards,b.VerticalInches),vertical,2);
+                Dashed(p,Plot(a.DistanceYards,a.HorizontalInches),Plot(b.DistanceYards,b.HorizontalInches),horizontal,6,1.5f);
             }
             if(snapshot.MainBeltEffectiveInches>0)
             {
                 var a=Plot(0,snapshot.MainBeltEffectiveInches);var b=Plot(maxX,snapshot.MainBeltEffectiveInches);
-                Dashed(p,a,b,Color.black,2);
-                TextAt(c,T("MainBeltEffValueIn",snapshot.MainBeltEffectiveInches),a+new Vector2(4,-17),12);
+                Dashed(p,a,b,belt,2);
+                TextAt(c,T("MainBeltEffValueIn",snapshot.MainBeltEffectiveInches),a+new Vector2(4,-18),12,belt,true);
             }
-            TextAt(c,T("PenetrationIn"),new(bounds.x,23),12);
-            Line(p,new(bounds.x,51),new(bounds.x+24,51),Color.black,2);
-            TextAt(c,T("VerticalPenetration"),new(bounds.x+30,43),12);
+            TextAt(c,T("PenetrationIn"),new(bounds.x,24),12,axis);
+            Line(p,new(bounds.x,51),new(bounds.x+24,51),vertical,2);
+            TextAt(c,T("VerticalPenetration"),new(bounds.x+30,43),12,vertical);
             float legendX=bounds.x+bounds.width*.52f;
-            Dashed(p,new(legendX,51),new(legendX+24,51),Color.gray);
-            TextAt(c,T("HorizontalPenetration"),new(legendX+30,43),12,Color.gray);
-            TextAt(c,T("DistanceYd"),new(bounds.center.x-35,bounds.yMax+25),12);
+            Dashed(p,new(legendX,51),new(legendX+24,51),horizontal,6,1.5f);
+            TextAt(c,T("HorizontalPenetration"),new(legendX+30,43),12,horizontal);
+            TextAt(c,T("DistanceYd"),new(bounds.center.x-35,bounds.yMax+22),12,axis);
         }
         static (int Row,int Column) GridPosition(NavalCombatCore.MountLocation location)=>location switch
         {

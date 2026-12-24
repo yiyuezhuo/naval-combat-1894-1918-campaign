@@ -344,11 +344,13 @@ public sealed partial class NavalGame
     VisualElement BuildDossierBody(DossierSnapshot snapshot)
     {
         var body=new VisualElement();body.AddToClassList("grow");body.AddToClassList("dossier-body");
-        body.Add(Text(snapshot.Eyebrow,"dossier-eyebrow"));
+        if(!string.IsNullOrWhiteSpace(snapshot.Eyebrow))body.Add(Text(snapshot.Eyebrow,"dossier-eyebrow"));
         if(!string.IsNullOrWhiteSpace(snapshot.Subtitle))body.Add(Text(snapshot.Subtitle,"dossier-subtitle"));
-        if(!string.IsNullOrWhiteSpace(snapshot.SnapshotTime))body.Add(Text(snapshot.SnapshotTime));
-        var links=new VisualElement();links.AddToClassList("toolbar");body.Add(links);
-        foreach(var link in snapshot.Links)ActionButton(links,link.Label+": "+link.Value,()=>OpenDossier(link.Reference),link.Reference!=null).tooltip=link.UnavailableReason;
+        if(snapshot.Links.Count>0)
+        {
+            var links=new VisualElement();links.AddToClassList("toolbar");body.Add(links);
+            foreach(var link in snapshot.Links)ActionButton(links,link.Label+": "+link.Value,()=>OpenDossier(link.Reference),link.Reference!=null).tooltip=link.UnavailableReason;
+        }
         TabView tabs=null;
         if(snapshot.Tabs.Count>1){tabs=new TabView();tabs.AddToClassList("grow");body.Add(tabs);}
         void Show(DossierTabSnapshot tab)

@@ -14,11 +14,16 @@ public sealed partial class NavalWorld
     public void ClearTracks()
     {
         foreach(var line in tracks.Values){line.gameObject.SetActive(false);Destroy(line.gameObject);}
-        tracks.Clear();
+        tracks.Clear();TrackTimes.Clear();
     }
+    long trackMidnightUtcTicks;
     void ResetTracks()
     {
         ClearTracks();staticTrackLeaders.Clear();
+        // All ships share a local clock, with an uninterrupted interval across midnight.
+        var state=Session.GameState.scenarioState;
+        var start=state.beginDateTime==default?state.dateTime:state.beginDateTime;
+        trackMidnightUtcTicks=Session.ToScenarioTime(start).Date.Ticks-Session.TimeZoneOffset.Ticks;
         foreach(var ship in Session.GameState.shipLogs)
         {
             var parent=((IShipGroupMember)ship).GetParentGroup();
@@ -38,8 +43,12 @@ public sealed partial class NavalWorld
         var color=IsBlueSide(ship)?new Color(.35f,.75f,1f):new Color(1f,.45f,.3f);
         line.startColor=line.endColor=color;line.positionCount=0;tracks.Add(ship.objectId,line);
     }
+    internal bool ShowTrackTimes;
+    internal int TrackTimeMinutes=5;
+    internal readonly List<(Vector3 position,DateTime time,bool friendly)> TrackTimes=new();
     void UpdateTracks()
     {
+        TrackTimes.Clear();
         foreach(var pair in tracks)
         {
             var ship=EntityManager.Instance.Get<ShipLog>(pair.Key);var line=pair.Value;
@@ -67,6 +76,17 @@ public sealed partial class NavalWorld
                 }
             }
             if(append)line.SetPosition(count,DisplayPosition(ship)+Vector3.up*3);
+            if(!ShowTrackTimes || !line.gameObject.activeSelf)continue;
+
+            // Read only the plotted segment, after contact and playback filtering.
+            bool friendly=IsBlueSide(ship);
+            for(int i=count-1;i>=0;i--)
+            {
+                var time=ship.timeLocLogs[first+i].time;
+                long minute=(time.Ticks-trackMidnightUtcTicks)/TimeSpan.TicksPerMinute;
+                if(minute%TrackTimeMinutes==0)
+                    TrackTimes.Add((line.GetPosition(i),Session.ToScenarioTime(time).DateTime,friendly));
+            }
         }
     }
 }
@@ -74,6 +94,50 @@ public sealed partial class NavalGame
 {
     float trackMinTons;
     bool trackDynamicLeaders,trackStaticLeaders;
+    readonly List<Label> trackTimeLabels=new();
+
+    void UpdateTrackTimes(VisualElement viewport,Rect area,List<Rect> occupied)
+    {
+        int used=0;
+        foreach(var mark in World.TrackTimes)
+        {
+            var p=World.ViewCamera.WorldToScreenPoint(mark.position);
+            if(p.z<=0)continue;
+            var local=viewport.WorldToLocal(RuntimePanelUtils.ScreenToPanel(root.panel,new Vector2(p.x,Screen.height-p.y)));
+            if(!area.Contains(local))continue;
+            // Leave room for both the label and its dot. Ship names take priority.
+            var bounds=new Rect(local.x-22,local.y-24,44,27);
+            bool below=!Fits(bounds);
+            if(below){bounds.y=local.y-3;if(!Fits(bounds))continue;}
+            occupied.Add(bounds);
+            if(used==trackTimeLabels.Count)
+            {
+                var label=new Label{pickingMode=PickingMode.Ignore};
+                label.AddToClassList("track-time");
+                var dot=new VisualElement{pickingMode=PickingMode.Ignore};
+                dot.AddToClassList("track-time-dot");label.Add(dot);
+                viewport.Insert(0,label);trackTimeLabels.Add(label);
+            }
+            var stamp=trackTimeLabels[used++];
+            if(stamp.userData is not DateTime time || time!=mark.time)
+            {
+                stamp.userData=mark.time;
+                stamp.text=mark.time.ToString("HH:mm",System.Globalization.CultureInfo.InvariantCulture);
+            }
+            stamp.EnableInClassList("hidden",false);
+            stamp.EnableInClassList("friendly",mark.friendly);
+            stamp.EnableInClassList("below",below);
+            stamp.style.translate=new Translate(local.x-21,local.y+(below?6:-23));
+        }
+        for(int i=used;i<trackTimeLabels.Count;i++)trackTimeLabels[i].AddToClassList("hidden");
+
+        bool Fits(Rect bounds)
+        {
+            if(bounds.xMin<area.xMin||bounds.xMax>area.xMax||bounds.yMin<area.yMin||bounds.yMax>area.yMax)return false;
+            foreach(var other in occupied)if(other.Overlaps(bounds))return false;
+            return true;
+        }
+    }
     string TracksTitle()=>Message("Tracks","航跡図","航迹图","航跡圖");
     void OpenTracks()
     {
@@ -82,6 +146,13 @@ public sealed partial class NavalGame
         var tons=new FloatField(Message("Minimum tonnage (≥)","最低排水量 (≥)","最低吨位（≥）","最低噸位（≥）")){value=trackMinTons};body.Add(tons);
         var dynamicLeaders=new Toggle(Message("Dynamic formation leaders (Independent)","動的編成の先頭艦（独立）","动态编制领舰（Independent）","動態編制領艦（Independent）")){value=trackDynamicLeaders};body.Add(dynamicLeaders);
         var staticLeaders=new Toggle(Message("Pre-battle OOB leaders","戦闘前編成の先頭艦","静态编制领舰（战前 OOB）","靜態編制領艦（戰前 OOB）")){value=trackStaticLeaders};body.Add(staticLeaders);
+        var timeRow=new VisualElement();timeRow.AddToClassList("track-time-options");body.Add(timeRow);
+        var times=new Toggle(Message("Show timestamps","時刻を表示","显示时间戳","顯示時間戳")){name="trackTimes",value=World.ShowTrackTimes};
+        var interval=new IntegerField(Message("Interval (min)","間隔（分）","间隔（分钟）","間隔（分鐘）")){name="trackTimeMinutes",value=World.TrackTimeMinutes,isDelayed=true};
+        interval.SetEnabled(World.ShowTrackTimes);
+        times.RegisterValueChangedCallback(e=>{World.ShowTrackTimes=e.newValue;interval.SetEnabled(World.ShowTrackTimes);});
+        interval.RegisterValueChangedCallback(e=>{World.TrackTimeMinutes=Math.Max(1,e.newValue);interval.SetValueWithoutNotify(World.TrackTimeMinutes);});
+        timeRow.Add(times);timeRow.Add(interval);
         var controls=new VisualElement();controls.AddToClassList("toolbar");body.Add(controls);
         var ships=Session.GameState.shipLogs.Where(Session.CanDisplay).ToList();
         var list=new ListView{itemsSource=ships,virtualizationMethod=CollectionVirtualizationMethod.DynamicHeight,selectionType=SelectionType.None};list.AddToClassList("grow");

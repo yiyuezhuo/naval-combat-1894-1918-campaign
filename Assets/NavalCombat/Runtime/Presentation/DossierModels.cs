@@ -66,7 +66,6 @@ public sealed class DossierSnapshot : IDisposable
     public string Title { get; init; }
     public string Subtitle { get; init; } = "";
     public string Monogram { get; init; } = "";
-    public string SnapshotTime { get; init; } = "";
     public double PlanHeadingDeg { get; init; }
     public Texture2D PlanBitmap { get; init; }
     public WeaponDiagramSnapshot WeaponDiagram { get; init; }
@@ -156,7 +155,6 @@ public static class DossierSnapshotFactory
         {
             Kind = DossierKind.ShipClass,
             ObjectId = shipClass.objectId,
-            Eyebrow = NavalCombatStrings.Text("Ui.Shell.ShipClassTechnicalRecord"),
             Title = title,
             Subtitle = $"{Friendly(shipClass.type)} · {Friendly(shipClass.country)} · {shipClass.referenceYear}",
             PlanBitmap = ShipDetailRenderer.RenderClassBitmap(shipClass),
@@ -205,9 +203,7 @@ public static class DossierSnapshotFactory
         {
             Kind = DossierKind.Battery,
             ObjectId = battery.objectId,
-            Eyebrow = NavalCombatStrings.Text("Ui.Shell.BatteryFiringAndPenetrationRecord"),
             Title = Name(battery.name),
-            Subtitle = shipClass == null ? NavalCombatStrings.Text("Ui.Shell.UnassociatedBattery") : NavalCombatStrings.Text("Ui.Shell.ValueClass", Name(shipClass.name)),
             WeaponDiagram = new WeaponDiagramSnapshot(
                 NavalCombatStrings.Text("Ui.Shell.MountSectorsBearingFromShipSBow"),
                 NavalCombatStrings.Text("Ui.Shell.Barrels"),
@@ -296,7 +292,6 @@ public static class DossierSnapshotFactory
         {
             Kind = DossierKind.NamedShip,
             ObjectId = namedShip.objectId,
-            Eyebrow = NavalCombatStrings.Text("Ui.Shell.NamedShipHistoricalRecord"),
             Title = Name(namedShip.name),
             Subtitle = AlternateNames(namedShip.name),
             PlanBitmap = ShipDetailRenderer.RenderClassBitmap(shipClass),
@@ -337,7 +332,7 @@ public static class DossierSnapshotFactory
         {
             Tab(NavalCombatStrings.Text("Ui.Shell.Record"),
                 Section(NavalCombatStrings.Text("Ui.Shell.NavalCommandAbility"), skills),
-                Section(NavalCombatStrings.Text("Ui.Shell.RecordedTraits"), rows: traits, note: traits.Count == 0 ? NavalCombatStrings.Text("Ui.Shell.NoTraitsAreRecorded") : ""),
+                Section(NavalCombatStrings.Text("Ui.Traits"), rows: traits, note: traits.Count == 0 ? NavalCombatStrings.Text("Ui.Shell.NoTraitsAreRecorded") : ""),
                 Section(NavalCombatStrings.Text("Ui.Shell.BiographicalNotes"), rows: noteRows, note: noteRows.Count == 0 ? NavalCombatStrings.Text("Ui.Shell.NoAdditionalNotesAreRecorded") : ""))
         };
         var game = session?.GameState;
@@ -364,7 +359,6 @@ public static class DossierSnapshotFactory
         {
             Kind = DossierKind.Leader,
             ObjectId = leader.objectId,
-            Eyebrow = NavalCombatStrings.Text("Ui.Shell.CommandingOfficerServiceRecord"),
             Title = Name(leader.name),
             Subtitle = AlternateNames(leader.name),
             Monogram = Monogram(Name(leader.name)),
@@ -458,17 +452,11 @@ public static class DossierSnapshotFactory
                 session.ToScenarioTime(log.time).ToString("yyyy-MM-dd HH:mm:ss", invariant),
                 SafeLogSummary(session, log)))
             .ToList();
-        var snapshotTime = session.GameState?.scenarioState == null ? NavalCombatStrings.Text("Ui.Shell.UnknownBattleTime") :
-            session.ToScenarioTime(session.GameState.scenarioState.dateTime)
-                .ToString("yyyy-MM-dd HH:mm:ss 'UTC'zzz", invariant);
         return new DossierSnapshot
         {
             Kind = DossierKind.ShipState,
             ObjectId = ship.objectId,
-            Eyebrow = NavalCombatStrings.Text("Ui.Shell.ShipStateBattleSnapshot"),
             Title = NavalDisplayNames.Ship(ship),
-            Subtitle = shipClass == null ? NavalCombatStrings.Text("Ui.Shell.UnknownClass") : NavalCombatStrings.Text("Ui.Shell.ValueClassValue", Name(shipClass.name), Friendly(shipClass.type)),
-            SnapshotTime = NavalCombatStrings.Text("Ui.Shell.SnapshotTakenAtValue", snapshotTime),
             PlanBitmap = ShipDetailRenderer.RenderBitmap(ship),
             PlanHeadingDeg = ship.headingDeg,
             Links =
