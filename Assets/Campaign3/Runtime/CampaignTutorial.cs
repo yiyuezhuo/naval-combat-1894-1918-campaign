@@ -293,6 +293,7 @@ namespace Campaign3
                 if (keys?.escapeKey.wasPressedThisFrame == true) ToggleExit();
                 if (!exiting)
                 {
+                    if (game.modal == null) game.atlas.ReadZoomKeys();
                     if (Stalled) Enter(Step.Retry);
                     else if (Completed()) Enter(step + 1);
                     UpdateTarget();
@@ -425,7 +426,7 @@ namespace Campaign3
                 if (e.button is 1 or 2 && Hits(game.atlas, element))
                 {
                     bool canOrder = e.button == 1 && onPort && step is Step.Move or Step.Invade;
-                    game.atlas.BeginPan(e, canOrder ? mapPort : null);
+                    game.atlas.BeginMapGesture(e, canOrder ? mapPort : null);
                 }
                 if (onPort && e.button == 0 && step is Step.Incheon or Step.Yard) game.SelectPort(mapPort, false);
             }

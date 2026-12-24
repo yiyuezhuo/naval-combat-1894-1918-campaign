@@ -74,6 +74,9 @@ public sealed partial class NavalGame
     VisualElement mapInput;
     Vector2? mapHover;
     readonly MapPointerDrag mapDrag=new();
+    bool RightDragEnabled=>World.OnDeck || RightDragPreference.Enabled;
+    readonly KeyboardZoom keyboardZoom=new();
+    void ZoomMap(float deltaY)=>World.Zoom(-deltaY*.2f);
     const float LongPressSeconds=.5f,DragThresholdPanelUnits=12,TouchPickRadiusPanelUnits=24;
     Vector2 PanelToScreen(Vector2 point)
     {
@@ -131,6 +134,7 @@ public sealed partial class NavalGame
             }
             if(e.pointerType!=PointerType.mouse||mapDrag.Active)return;
             if(e.button==0 && !World.OnDeck)MapSelect(point);
+            else if(e.button==1 && !RightDragEnabled){MapContext(point);e.StopPropagation();}
             else if(e.button is 0 or 1 or 2)mapDrag.Begin(mapInput,e);
         });
         mapInput.RegisterCallback<PointerMoveEvent>(e=>
@@ -184,7 +188,8 @@ public sealed partial class NavalGame
             else if(e.pointerType==PointerType.mouse)
             {
                 Vector2 point=e.position;
-                if(mapDrag.EndWithRightClick(e) && !modal && !busy && CurrentScreen=="battle" && !IsHudTarget(root.panel.Pick(point)))
+                if(mapDrag.EndWithRightClick(e) && RightDragEnabled &&
+                   !modal && !busy && CurrentScreen=="battle" && !IsHudTarget(root.panel.Pick(point)))
                     MapContext(point);
                 return;
             }
@@ -192,7 +197,7 @@ public sealed partial class NavalGame
         });
         mapInput.RegisterCallback<PointerCancelEvent>(e=>{activeTouchPointers.Remove(e.pointerId);CancelMapGestures();});
         mapInput.RegisterCallback<PointerCaptureOutEvent>(e=>{if(mapTouches.ContainsKey(e.pointerId))CancelMapGestures();else if(mapDrag.Tracks(e.pointerId))mapDrag.Cancel();});
-        mapInput.RegisterCallback<WheelEvent>(e=>{if(modal||IsHudTarget(e.target as VisualElement))return;World.Zoom(-e.delta.y*.2f);e.StopPropagation();});
+        mapInput.RegisterCallback<WheelEvent>(e=>{if(modal||IsHudTarget(e.target as VisualElement))return;ZoomMap(e.delta.y);e.StopPropagation();});
     }
     void UpdateMapTouch()
     {

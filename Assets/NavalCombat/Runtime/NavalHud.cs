@@ -12,7 +12,7 @@ public sealed partial class NavalGame
     Label battleClock, battleClockTooltip;
     VisualElement viewHint;
     BattleToolbarIcons tooltips;
-    (string culture, bool touch, bool bridge, bool deck) hintState;
+    (string culture, bool touch, bool bridge, bool deck, bool rightDrag) hintState;
     Label mapConditions;
     (VisibilityDescription visibility, int beaufort, string culture) displayedConditions;
     VisualElement previewSquare;
@@ -239,7 +239,8 @@ public sealed partial class NavalGame
     void RefreshViewHint()
     {
         bool touch=root.ClassListContains("touch-input"),bridge=World.ViewMode=="Bridge";
-        var state=(NavalText.Instance.Culture,touch,bridge,World.OnDeck);
+        bool rightDrag=RightDragEnabled;
+        var state=(NavalText.Instance.Culture,touch,bridge,World.OnDeck,rightDrag);
         if(hintState==state)return;
         hintState=state;
         viewHint.Clear();
@@ -269,7 +270,7 @@ public sealed partial class NavalGame
             {
                 if(key!=null)item.Add(Text("+","hint-plus"));
                 MouseIcon(mouse);
-                if(mouse=="middle"){item.Add(Text("/","hint-plus"));MouseIcon("right");}
+                if(mouse=="middle" && rightDrag){item.Add(Text("/","hint-plus"));MouseIcon("right");}
             }
             item.Add(Text(label,"hint-label"));
             viewHint.Add(item);
@@ -278,8 +279,8 @@ public sealed partial class NavalGame
 
         void CourseHint()=>Hint("right",Message("Sea → Set course","海面 → 針路設定","空海面 → 设置航向","空海面 → 設定航向"),
             Message("Right-click open water to set course","何もない海面を右クリックして針路を設定","右键点击空海面设置航向","右鍵點擊空海面設定航向"));
-        void ZoomHint()=>Hint("scroll",Message("Zoom","ズーム","缩放","縮放"),
-            Message("Scroll to zoom","ホイールでズーム","使用滚轮缩放","使用滾輪縮放"));
+        void ZoomHint()=>Hint("scroll",Message("Zoom","ズーム","缩放","縮放")+" (R/F)",
+            Message("Scroll to zoom, or press R to zoom in and F to zoom out","ホイールでズーム。Rで拡大、Fで縮小","滚轮缩放，R 放大，F 缩小","滾輪縮放，R 放大，F 縮小"));
         string look=Message("Drag to look","ドラッグで見回す","拖动环顾","拖動環顧");
         if(World.OnDeck)
         {
@@ -302,14 +303,14 @@ public sealed partial class NavalGame
                 Message("Left-click to select","左クリックで選択","左键点击选择单位","左鍵點擊選擇單位"));
         Hint("right",Message("Ship → Menu","艦 → メニュー","舰只 → 菜单","艦隻 → 選單"),
             Message("Right-click a ship to open its menu","艦を右クリックしてメニューを開く","右键点击舰只打开菜单","右鍵點擊艦隻開啟選單"));
-        if(bridge)Hint("middle",look,U("Ui.Deck.LookHint"));
+        if(bridge)Hint("middle",look,U(rightDrag?"Ui.Deck.LookHint":"Ui.Bridge.LookHint"));
         else
         {
             CourseHint();
             Hint("middle",Message("Pan","移動","拖动平移","拖動平移"),
-                Message("Middle-drag or right-drag to pan","中ボタンか右ボタンを押しながらドラッグで移動","按住中键或右键拖动平移","按住中鍵或右鍵拖動平移"));
+                U(rightDrag?"Ui.Tutorial.Pan":"Ui.Tutorial.Pan.Middle"));
             Hint("middle",Message("Orbit","回転","拖动旋转","拖動旋轉"),
-                Message("Hold Shift and drag with the middle or right button to orbit","Shiftを押しながら中ドラッグか右ドラッグで回転","按住 Shift，用中键或右键拖动旋转","按住 Shift，用中鍵或右鍵拖動旋轉"),"Shift");
+                U(rightDrag?"Ui.Tutorial.Orbit":"Ui.Tutorial.Orbit.Middle"),"Shift");
         }
         ZoomHint();
         Hint(null,Message("Pause","一時停止","暂停","暫停"),

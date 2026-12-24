@@ -461,6 +461,7 @@ public sealed partial class NavalGame
         var fog=new Toggle(Message("Fog of war","戦場の霧","战争迷雾","戰爭迷霧")){name="settingsFogOfWar",value=fogOfWar};body.Add(fog);
         var debug=new Toggle(Message("Debug mode","デバッグモード","调试模式","除錯模式")){name="settingsDebug",value=debugMode};body.Add(debug);
         var follow=new Toggle(Message("Camera follows selection","選択艦を追尾","相机跟随选中舰艇","相機跟隨選中艦艇")){value=World.Follow};body.Add(follow);
+        var rightDrag=RightDragPreference.CreateField(applyImmediately:false);body.Add(rightDrag);
         var scale=new Slider(Message("Ship scale","艦船倍率","舰船显示比例","艦船顯示比例"),1,12){value=Q<Slider>("scale").value};body.Add(scale);
         var coast=new DropdownField(L("MapDisplay"),Q<DropdownField>("coastline").choices,Q<DropdownField>("coastline").index);body.Add(coast);
         var music=new Toggle(Message("Music","音楽","音乐","音樂")){value=GameMusic.Tactical.Enabled};body.Add(music);
@@ -554,6 +555,7 @@ public sealed partial class NavalGame
                 Q<Label>("archiveSystemLanguage").EnableInClassList("hidden",!debugMode);
                 if(CurrentScreen=="archive")Filter();
             }
+            RightDragPreference.Enabled=rightDrag.value;
             Q<Toggle>("follow").value=follow.value;Q<Slider>("scale").value=scale.value;
             Q<DropdownField>("coastline").value=coast.value;Q<Toggle>("music").value=music.value;Q<Toggle>("sound").value=sound.value;
             GameMusic.Tactical.Volume=musicVolume.value;audioPlayer.EffectsVolume=soundVolume.value;

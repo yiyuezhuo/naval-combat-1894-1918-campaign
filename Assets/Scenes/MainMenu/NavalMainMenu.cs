@@ -69,6 +69,7 @@ public sealed class NavalMainMenu : MonoBehaviour
         }
         MusicRow("CampaignMusic", GameMusic.Strategy);
         MusicRow("BattleMusic", GameMusic.Tactical);
+        settings.Add(RightDragPreference.CreateField());
         settings.Add(new Label { name = "portraitTitle" });
         settings.Add(NavalPortraitPreferences.Campaign.CreateField("campaignPortraitPreference", "Campaign"));
         settings.Add(NavalPortraitPreferences.Scenario.CreateField("scenarioPortraitPreference", "Scenario"));

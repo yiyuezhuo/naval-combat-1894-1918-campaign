@@ -64,6 +64,7 @@ namespace IndexedCharacters
         Camera preview;
         SkinnedMeshRenderer[] renderers = Array.Empty<SkinnedMeshRenderer>();
         float zoom = 1, angle = 12;
+        readonly KeyboardZoom keyboardZoom = new();
         float yaw = 180, panScale;
         float? pitch;
         Vector3 pan;
@@ -278,6 +279,8 @@ namespace IndexedCharacters
                 else if (editorDialog != null) CloseDialog();
                 else if (request != null) Run(() => Finish(null));
             }
+            if (ready && !leaving && editorDialog == null && cancelConfirmation == null && keyboardZoom.TryRead(viewport, out var deltaY))
+                ZoomView(deltaY);
             if (!ready || leaving || !needsRefresh || Time.frameCount <= pendingFrame || avatar.UpdatePending()) return;
             needsRefresh = false;
             EnableEditing(true);
@@ -364,11 +367,13 @@ namespace IndexedCharacters
             });
             viewport.RegisterCallback<WheelEvent>(e =>
             {
-                // Same exponential wheel response as the 3D naval view. Keep the focus fixed.
-                zoom = Mathf.Clamp(zoom * Mathf.Exp(-e.delta.y * .2f * .12f), .05f, 4f);
+                ZoomView(e.delta.y);
                 e.StopPropagation();
             });
         }
+
+        // Same exponential wheel response as the 3D naval view. Keep the focus fixed.
+        void ZoomView(float deltaY) => zoom = Mathf.Clamp(zoom * Mathf.Exp(-deltaY * .2f * .12f), .05f, 4f);
 
         void EndDrag(int pointer)
         {

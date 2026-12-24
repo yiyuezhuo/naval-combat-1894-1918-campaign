@@ -109,6 +109,7 @@ namespace Campaign3
             effects.RegisterValueChangedCallback(e => sound.EffectsVolume = e.newValue);
             settings.Add(effects);
             Button(settings, L("Next track"), GameMusic.Strategy.Skip).name = "campaignNextTrack";
+            settings.Add(RightDragPreference.CreateField());
             settings.Add(NavalPaintPreferences.CreateField());
             var rules = NavalGame.LeaderRulesField(L("Naval leader rules"), NavalGame.PreferredLeaderRules(true));
             settings.Add(rules);

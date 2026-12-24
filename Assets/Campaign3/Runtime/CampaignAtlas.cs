@@ -39,6 +39,7 @@ namespace Campaign3
         Vector2 center = new(25, 15), pointer;
         bool pointerInside;
         readonly MapPointerDrag drag = new();
+        readonly KeyboardZoom keyboardZoom = new();
         ChartPort pendingOrder;
         float zoom = 1;
         float Unit => Mathf.Max(1, contentRect.width / 360f) * zoom;
@@ -92,19 +93,15 @@ namespace Campaign3
             RegisterCallback<PointerCaptureOutEvent>(e => { if (drag.Tracks(e.pointerId)) CancelPan(); });
             RegisterCallback<WheelEvent>(e =>
             {
-                Vector2 at = e.localMousePosition;
-                var anchor = Unproject(at);
-                zoom = Mathf.Clamp(zoom * Mathf.Exp(-e.delta.y * .075f), 1, 96);
-                var after = Unproject(at);
-                center += new Vector2(WorldSeaChart.Delta(after.x, anchor.x), anchor.y - after.y);
-                Refresh(); e.StopPropagation();
+                ZoomAt(e.localMousePosition, e.delta.y);
+                e.StopPropagation();
             });
             RegisterCallback<PointerDownEvent>(e =>
             {
                 if (state == null || drag.Active) return;
                 if (e.button == 2)
                 {
-                    BeginPan(e);
+                    BeginMapGesture(e);
                     return;
                 }
                 if (e.button == 0 || e.button == 1)
@@ -150,7 +147,7 @@ namespace Campaign3
                     }
                     if (e.button == 1)
                     {
-                        BeginPan(e, state.Player >= 0 ? port : null);
+                        BeginMapGesture(e, state.Player >= 0 ? port : null);
                         return;
                     }
                     if (port == null && state.Player >= 0)
@@ -235,9 +232,15 @@ namespace Campaign3
             overlay.MarkDirtyRepaint();
         }
 
-        internal void BeginPan(PointerDownEvent e, ChartPort order = null)
+        internal void BeginMapGesture(PointerDownEvent e, ChartPort order = null)
         {
             if (drag.Active) return;
+            if (e.button == 1 && !RightDragPreference.Enabled)
+            {
+                e.StopPropagation();
+                if (order != null) PortOrdered?.Invoke(order);
+                return;
+            }
             pendingOrder = order;
             drag.Begin(this, e);
         }
@@ -259,9 +262,25 @@ namespace Campaign3
             return new Vector2(right - left, up - down);
         }
 
+        void ZoomAt(Vector2 at, float deltaY)
+        {
+            var anchor = Unproject(at);
+            zoom = Mathf.Clamp(zoom * Mathf.Exp(-deltaY * .075f), 1, 96);
+            var after = Unproject(at);
+            center += new Vector2(WorldSeaChart.Delta(after.x, anchor.x), anchor.y - after.y);
+            Refresh();
+        }
+
+        internal void ReadZoomKeys()
+        {
+            if (state != null && keyboardZoom.TryRead(this, out var deltaY))
+                ZoomAt(pointerInside ? pointer : contentRect.center, deltaY);
+        }
+
         public void PanCamera(float seconds)
         {
             if (state == null || drag.Active) return;
+            ReadZoomKeys();
             Vector2 direction = KeyboardPan();
             if (pointerInside && direction == Vector2.zero)
             {

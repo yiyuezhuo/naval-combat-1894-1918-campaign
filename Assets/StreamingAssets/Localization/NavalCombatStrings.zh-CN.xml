@@ -8155,6 +8155,8 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Bridge.Help" xml:space="preserve"><value>拖动：观察四周 · 滚轮：望远镜 · 单击：观察目标 · 右键海面：下令转向</value></data>
   <data name="Ui.Bridge.Status" xml:space="preserve"><value>{0} · 本舰航向 {1:000}° · 观察方位 {2:000}° · {3:0.0}倍 · 视点高度 {4:0.0}米</value></data>
   <data name="Ui.Bridge.Target" xml:space="preserve"><value>目标 {0} · 距离 {1:0.00}海里 · 相对方位 {2:000}°</value></data>
+  <data name="Ui.RightDragAsMiddle" xml:space="preserve"><value>地图右键拖动模拟中键</value></data>
+  <data name="Ui.RightDragAsMiddle.Hint" xml:space="preserve"><value>开启后，在战术海战和战役地图上，右键拖动与中键拖动相同，右键命令在松开时执行。</value></data>
   <data name="Ui.ShipPaint.Title" xml:space="preserve"><value>舰船涂装</value></data>
   <data name="Ui.ShipPaint.Realistic" xml:space="preserve"><value>真实</value></data>
   <data name="Ui.ShipPaint.Early" xml:space="preserve"><value>早期</value></data>
@@ -8338,7 +8340,7 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
     <value>俯视</value>
   </data>
   <data name="Ui.Shipyard.ViewHint" xml:space="preserve">
-    <value>中键或右键拖动平移 · 加按 Shift 旋转 · 滚轮缩放 · 点击炮台编辑</value>
+    <value>中键或右键拖动平移 · 加按 Shift 旋转 · 滚轮或 R/F 缩放 · 点击炮台编辑</value>
   </data>
   <data name="Ui.Shipyard.ExactHint" xml:space="preserve">
     <value>点击船体新增炮台，再拖动彩色轴调整；九宫格随位置更新。</value>
@@ -9176,7 +9178,7 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
     <value>拖动轴线或黄色中心移动 · Esc 结束 · 附着部件随动</value>
   </data>
   <data name="Ui.Shipyard.Structure.ViewHint" xml:space="preserve">
-    <value>中键或右键拖动平移 · 加按 Shift 旋转 · 滚轮缩放 · 点击结构选择</value>
+    <value>中键或右键拖动平移 · 加按 Shift 旋转 · 滚轮或 R/F 缩放 · 点击结构选择</value>
   </data>
   <data name="Ui.Contact.ShellHit" xml:space="preserve">
     <value>炮弹命中 · {0:0.#} DP</value>
@@ -9251,7 +9253,7 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Creator.MoveCharacter" xml:space="preserve"><value>站位</value></data>
   <data name="Ui.Creator.ResetPosition" xml:space="preserve"><value>恢复站位</value></data>
   <data name="Ui.Creator.PositionHint" xml:space="preserve"><value>拖动箭头沿轴移动 · 拖动黄点在舰桥上平移</value></data>
-  <data name="Ui.Creator.ViewHint" xml:space="preserve"><value>左键旋转人物 · 滚轮缩放 · 中键或右键平移 · 加按 Shift 环绕</value></data>
+  <data name="Ui.Creator.ViewHint" xml:space="preserve"><value>左键旋转人物 · 滚轮或 R/F 缩放 · 中键或右键平移 · 加按 Shift 环绕</value></data>
   <data name="Ui.Creator.Race" xml:space="preserve"><value>人物模型</value></data>
   <data name="Ui.Creator.FullModels" xml:space="preserve"><value>全部</value></data>
   <data name="Ui.Creator.FullModelsHint" xml:space="preserve"><value>显示全部人物模型</value></data>
@@ -9436,6 +9438,7 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Deck.RunHint" xml:space="preserve"><value>按 WASD 跑动</value></data>
   <data name="Ui.Deck.Pose" xml:space="preserve"><value>待机姿势</value></data>
   <data name="Ui.Deck.PoseHint" xml:space="preserve"><value>0　自然站立&#10;1 / 2　用双筒 / 单筒望远镜观察&#10;3 / 4　将双筒 / 单筒望远镜持在胸前</value></data>
+  <data name="Ui.Bridge.LookHint" xml:space="preserve"><value>按住中键拖动环顾</value></data>
   <data name="Ui.Deck.LookHint" xml:space="preserve"><value>按住中键或右键拖动环顾</value></data>
   <data name="Ui.Deck.Back" xml:space="preserve"><value>返回</value></data>
   <data name="Ui.Deck.TouchHint" xml:space="preserve"><value>方向键跑动 · 拖动环视 · 双指缩放</value></data>
@@ -9722,7 +9725,9 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Tutorial.Locate" xml:space="preserve"><value>定位</value></data>
   <data name="Ui.Tutorial.Continue" xml:space="preserve"><value>继续战斗</value></data>
   <data name="Ui.Tutorial.Complete" xml:space="preserve"><value>教程完成</value></data>
-  <data name="Ui.Tutorial.Zoom" xml:space="preserve"><value>滚动鼠标滚轮缩放视角。</value></data>
+  <data name="Ui.Tutorial.Zoom" xml:space="preserve"><value>滚动滚轮或按 R / F 缩放视角。</value></data>
+  <data name="Ui.Tutorial.Pan.Middle" xml:space="preserve"><value>按住中键拖动，平移视角。</value></data>
+  <data name="Ui.Tutorial.Orbit.Middle" xml:space="preserve"><value>按住 Shift，用中键拖动，旋转视角。</value></data>
   <data name="Ui.Tutorial.Pan" xml:space="preserve"><value>按住中键或右键拖动，平移视角。</value></data>
   <data name="Ui.Tutorial.Orbit" xml:space="preserve"><value>按住 Shift，用中键或右键拖动，旋转视角。</value></data>
   <data name="Ui.Tutorial.Chart" xml:space="preserve"><value>点击顶部的 2D，切换到海图。</value></data>

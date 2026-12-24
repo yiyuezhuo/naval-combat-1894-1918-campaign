@@ -14,6 +14,7 @@ public sealed class ShipyardPreview : MonoBehaviour
 {
     const int Layer=29;
     ShipyardController owner;
+    readonly KeyboardZoom keyboardZoom=new();
     Image viewport,plan;
     VisualElement overlay;
     Camera cameraView;
@@ -57,7 +58,7 @@ public sealed class ShipyardPreview : MonoBehaviour
         viewport.RegisterCallback<GeometryChangedEvent>(_=>Resize());
         viewport.RegisterCallback<PointerDownEvent>(Down);viewport.RegisterCallback<PointerMoveEvent>(Move);
         viewport.RegisterCallback<PointerUpEvent>(Up);viewport.RegisterCallback<PointerCancelEvent>(_=>Suspend());viewport.RegisterCallback<PointerCaptureOutEvent>(_=>{dragging=draggingView=false;pointerId=-1;});
-        viewport.RegisterCallback<WheelEvent>(e=>{if(owner.Modal)return;zoom=Mathf.Clamp(zoom*Mathf.Exp(e.delta.y*.06f),.15f,4);CameraPose();e.StopPropagation();});
+        viewport.RegisterCallback<WheelEvent>(e=>{if(owner.Modal)return;ZoomView(e.delta.y);e.StopPropagation();});
         viewport.focusable=true;viewport.RegisterCallback<KeyDownEvent>(e=>{if(e.keyCode==KeyCode.Escape)StopPlacement();});
         Resize();RequestRefresh();
     }
@@ -76,9 +77,15 @@ public sealed class ShipyardPreview : MonoBehaviour
         if(texture!=null){cameraView.targetTexture=null;texture.Release();Destroy(texture);}
         texture=new RenderTexture(w,h,24){name="Shipyard preview"};texture.Create();cameraView.targetTexture=texture;viewport.image=texture;CameraPose();
     }
+    void ZoomView(float deltaY)
+    {
+        zoom=Mathf.Clamp(zoom*Mathf.Exp(deltaY*.06f),.15f,4);
+        CameraPose();
+    }
     void Update()
     {
         if(owner==null || owner.Editing.Ship==null)return;
+        if(!owner.Modal && keyboardZoom.TryRead(viewport,out var deltaY))ZoomView(deltaY);
         if(dirty && Time.unscaledTime>=nextRefresh){Rebuild();dirty=false;nextRefresh=Time.unscaledTime+.075f;}
         if(owner.Editing.Ship.type!=ShipType.LandBattery)
         {

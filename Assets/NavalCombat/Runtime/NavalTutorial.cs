@@ -321,11 +321,11 @@ public sealed partial class NavalGame
                     if (Mathf.Abs(view.distance - startView.distance) > .01f * startView.distance) Next();
                     break;
                 case Step.Pan:
-                    Task("Pan", "middle");
+                    Task(RightDragPreference.Enabled ? "Pan" : "Pan.Middle", "middle");
                     if (Vector3.Distance(view.focus, startView.focus) > view.distance * .012f) Next();
                     break;
                 case Step.Orbit:
-                    Task("Orbit", "middle");
+                    Task(RightDragPreference.Enabled ? "Orbit" : "Orbit.Middle", "middle");
                     if (Vector2.Distance(view.angles, startView.angles) > 3) Next();
                     break;
                 case Step.View:

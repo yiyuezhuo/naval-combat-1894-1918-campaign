@@ -8155,6 +8155,8 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Bridge.Help" xml:space="preserve"><value>Drag: look around · Wheel: binoculars · Click: observe target · Right-click sea: order course</value></data>
   <data name="Ui.Bridge.Status" xml:space="preserve"><value>{0} · Course {1:000}° · Looking {2:000}° · {3:0.0}× · Eye {4:0.0} m</value></data>
   <data name="Ui.Bridge.Target" xml:space="preserve"><value>Target {0} · {1:0.00} nmi · Relative bearing {2:000}°</value></data>
+  <data name="Ui.RightDragAsMiddle" xml:space="preserve"><value>Right drag as middle drag on maps</value></data>
+  <data name="Ui.RightDragAsMiddle.Hint" xml:space="preserve"><value>In tactical battles and on the campaign map, right drag works like middle drag. Right-click orders take effect on release.</value></data>
   <data name="Ui.ShipPaint.Title" xml:space="preserve"><value>Ship paint</value></data>
   <data name="Ui.ShipPaint.Realistic" xml:space="preserve"><value>Realistic</value></data>
   <data name="Ui.ShipPaint.Early" xml:space="preserve"><value>Early</value></data>
@@ -8338,7 +8340,7 @@ Threshold {3:0.00} (not a hit probability)</value>
     <value>Top view</value>
   </data>
   <data name="Ui.Shipyard.ViewHint" xml:space="preserve">
-    <value>Middle/right drag to pan · Add Shift to orbit · Wheel to zoom · Click a mount to edit</value>
+    <value>Middle/right drag to pan · Add Shift to orbit · Wheel or R/F to zoom · Click a mount to edit</value>
   </data>
   <data name="Ui.Shipyard.ExactHint" xml:space="preserve">
     <value>Click the hull to add a mount, then drag its colored axes. The grid region follows its position.</value>
@@ -9176,7 +9178,7 @@ Threshold {3:0.00} (not a hit probability)</value>
     <value>Drag axes or yellow center to move · Esc: finish · Attached parts follow</value>
   </data>
   <data name="Ui.Shipyard.Structure.ViewHint" xml:space="preserve">
-    <value>Middle/right drag to pan · Add Shift to orbit · Wheel to zoom · Click a structure to select</value>
+    <value>Middle/right drag to pan · Add Shift to orbit · Wheel or R/F to zoom · Click a structure to select</value>
   </data>
   <data name="Ui.Contact.ShellHit" xml:space="preserve">
     <value>Shell hit · {0:0.#} DP</value>
@@ -9251,7 +9253,7 @@ Threshold {3:0.00} (not a hit probability)</value>
   <data name="Ui.Creator.MoveCharacter" xml:space="preserve"><value>Move</value></data>
   <data name="Ui.Creator.ResetPosition" xml:space="preserve"><value>Reset position</value></data>
   <data name="Ui.Creator.PositionHint" xml:space="preserve"><value>Drag an axis to move · Drag the yellow dot along the deck</value></data>
-  <data name="Ui.Creator.ViewHint" xml:space="preserve"><value>Left drag rotates the character · Wheel zooms&#10;Middle/right drag pans · Add Shift to orbit</value></data>
+  <data name="Ui.Creator.ViewHint" xml:space="preserve"><value>Left drag turns · Wheel or R/F zooms&#10;Middle/right drag pans · Add Shift to orbit</value></data>
   <data name="Ui.Creator.Race" xml:space="preserve"><value>Character model</value></data>
   <data name="Ui.Creator.FullModels" xml:space="preserve"><value>Full</value></data>
   <data name="Ui.Creator.FullModelsHint" xml:space="preserve"><value>Show all character models</value></data>
@@ -9436,6 +9438,7 @@ Threshold {3:0.00} (not a hit probability)</value>
   <data name="Ui.Deck.RunHint" xml:space="preserve"><value>Use WASD to run</value></data>
   <data name="Ui.Deck.Pose" xml:space="preserve"><value>Idle pose</value></data>
   <data name="Ui.Deck.PoseHint" xml:space="preserve"><value>0  Stand at ease&#10;1 / 2  Look through binoculars / spyglass&#10;3 / 4  Hold binoculars / spyglass</value></data>
+  <data name="Ui.Bridge.LookHint" xml:space="preserve"><value>Middle-drag to look around</value></data>
   <data name="Ui.Deck.LookHint" xml:space="preserve"><value>Middle-drag or right-drag to look around</value></data>
   <data name="Ui.Deck.Back" xml:space="preserve"><value>Return</value></data>
   <data name="Ui.Deck.TouchHint" xml:space="preserve"><value>Arrows: run · Drag: look around · Pinch: zoom</value></data>
@@ -9722,7 +9725,9 @@ Threshold {3:0.00} (not a hit probability)</value>
   <data name="Ui.Tutorial.Locate" xml:space="preserve"><value>Refocus</value></data>
   <data name="Ui.Tutorial.Continue" xml:space="preserve"><value>Continue battle</value></data>
   <data name="Ui.Tutorial.Complete" xml:space="preserve"><value>Tutorial complete</value></data>
-  <data name="Ui.Tutorial.Zoom" xml:space="preserve"><value>Scroll the mouse wheel to zoom.</value></data>
+  <data name="Ui.Tutorial.Zoom" xml:space="preserve"><value>Scroll or press R / F to zoom.</value></data>
+  <data name="Ui.Tutorial.Pan.Middle" xml:space="preserve"><value>Drag with the middle button to pan.</value></data>
+  <data name="Ui.Tutorial.Orbit.Middle" xml:space="preserve"><value>Hold Shift and drag with the middle button to rotate.</value></data>
   <data name="Ui.Tutorial.Pan" xml:space="preserve"><value>Drag with the middle or right button to pan.</value></data>
   <data name="Ui.Tutorial.Orbit" xml:space="preserve"><value>Hold Shift and drag with the middle or right button to rotate.</value></data>
   <data name="Ui.Tutorial.Chart" xml:space="preserve"><value>Click 2D at the top to view the chart.</value></data>
