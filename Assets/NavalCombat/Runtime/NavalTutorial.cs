@@ -25,7 +25,7 @@ public sealed partial class NavalGame
         readonly VisualElement layer, panel, marker, progress, navigation, finish;
         readonly Label counter, prompt;
         readonly Button back, skip, dismiss, locate, resume, home;
-        readonly Image mouse;
+        readonly VisualElement mouseIcons;
         readonly VisualElement viewport, speedRow;
         Button suggestedCommand;
         Step step;
@@ -72,8 +72,9 @@ public sealed partial class NavalGame
             game.tooltips.AttachTooltip(dismiss, above: true, alignRight: true);
             var task = new VisualElement { name = "tutorialTask" };
             panel.Add(task);
-            mouse = new Image { pickingMode = PickingMode.Ignore };
-            task.Add(mouse);
+            mouseIcons = new VisualElement { pickingMode = PickingMode.Ignore };
+            mouseIcons.AddToClassList("hint-action");
+            task.Add(mouseIcons);
             prompt = new Label { name = "tutorialPrompt" };
             task.Add(prompt);
             finish = new VisualElement { name = "tutorialFinish" };
@@ -200,8 +201,9 @@ public sealed partial class NavalGame
             if (key == instruction) return;
             instruction = key;
             prompt.text = T(key);
-            mouse.style.display = button == null ? DisplayStyle.None : DisplayStyle.Flex;
-            if (button != null) mouse.vectorImage = Resources.Load<VectorImage>("Naval/HudIcons/mouse-" + button);
+            mouseIcons.Clear();
+            mouseIcons.style.display = button == null ? DisplayStyle.None : DisplayStyle.Flex;
+            if (button != null) game.AddMouseIcons(mouseIcons, button);
         }
 
         void Mark(Rect rect, bool circle)
@@ -321,11 +323,11 @@ public sealed partial class NavalGame
                     if (Mathf.Abs(view.distance - startView.distance) > .01f * startView.distance) Next();
                     break;
                 case Step.Pan:
-                    Task(RightDragPreference.Enabled ? "Pan" : "Pan.Middle", "middle");
+                    Task(game.RightDragEnabled ? "Pan" : "Pan.Middle", "middle");
                     if (Vector3.Distance(view.focus, startView.focus) > view.distance * .012f) Next();
                     break;
                 case Step.Orbit:
-                    Task(RightDragPreference.Enabled ? "Orbit" : "Orbit.Middle", "middle");
+                    Task(game.RightDragEnabled ? "Orbit" : "Orbit.Middle", "middle");
                     if (Vector2.Distance(view.angles, startView.angles) > 3) Next();
                     break;
                 case Step.View:

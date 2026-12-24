@@ -236,6 +236,21 @@ public sealed partial class NavalGame
         list.makeItem=()=>Text("","log-detail-line");list.bindItem=(e,i)=>((Label)e).text=rows[i];list.AddToClassList("grow");
         PushDialog(L("CombatLog"),list,size:"large");
     }
+    void AddMouseIcons(VisualElement item,string mouse)
+    {
+        void MouseIcon(string button)
+        {
+            var icon=new Image{vectorImage=Resources.Load<VectorImage>("Naval/HudIcons/mouse-"+button),pickingMode=PickingMode.Ignore};
+            if(button=="scroll")icon.AddToClassList("hint-scroll");
+            item.Add(icon);
+        }
+        MouseIcon(mouse);
+        if(mouse=="middle" && RightDragEnabled)
+        {
+            item.Add(Text("/","hint-plus"));
+            MouseIcon("right");
+        }
+    }
     void RefreshViewHint()
     {
         bool touch=root.ClassListContains("touch-input"),bridge=World.ViewMode=="Bridge";
@@ -260,17 +275,10 @@ public sealed partial class NavalGame
             var item=new VisualElement{tooltip=detail};
             item.AddToClassList("hint-action");
             if(key!=null)item.Add(Text(key,"hint-key"));
-            void MouseIcon(string button)
-            {
-                var icon=new Image{vectorImage=Resources.Load<VectorImage>("Naval/HudIcons/mouse-"+button),pickingMode=PickingMode.Ignore};
-                if(button=="scroll")icon.AddToClassList("hint-scroll");
-                item.Add(icon);
-            }
             if(mouse!=null)
             {
                 if(key!=null)item.Add(Text("+","hint-plus"));
-                MouseIcon(mouse);
-                if(mouse=="middle" && rightDrag){item.Add(Text("/","hint-plus"));MouseIcon("right");}
+                AddMouseIcons(item,mouse);
             }
             item.Add(Text(label,"hint-label"));
             viewHint.Add(item);
