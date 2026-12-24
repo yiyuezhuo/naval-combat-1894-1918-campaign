@@ -113,7 +113,7 @@ public sealed partial class NavalGame
         void Tip(string en,string ja,string cn,string tw)=>tips.Add("- "+Message(en,ja,cn,tw));
         Tip("**Time**: play / pause, with adjustable speed.","**時間**：再生／一時停止。倍率を調整できます。","**时间**：播放／暂停，可调整推进速率。","**時間**：播放／暫停，可調整推進速率。");
         if(touch)Tip("**View**: drag with one finger to pan; pinch to zoom.","**視点**：1本指でドラッグして移動。ピンチで拡大縮小。","**视角**：单指拖动平移；双指捏合缩放。","**視角**：單指拖動平移；雙指捏合縮放。");
-        else Tip("**View**: middle-mouse drag to pan; scroll to zoom.","**視点**：中ボタンでドラッグして移動。ホイールで拡大縮小。","**视角**：中键拖动平移；滚轮缩放。","**視角**：中鍵拖動平移；滾輪縮放。");
+        else Tip("**View**: drag with the middle or right button to pan. Hold Shift to orbit. Scroll to zoom.","**視点**：中ドラッグか右ドラッグで移動。Shiftを押しながら回転。ホイールで拡大縮小。","**视角**：中键或右键拖动平移，按住 Shift 拖动旋转，滚轮缩放。","**視角**：中鍵或右鍵拖動平移，按住 Shift 拖動旋轉，滾輪縮放。");
         if(touch)Tip("**Select**: tap a unit.","**選択**：タップ。","**选择**：轻点单位。","**選擇**：輕點單位。");
         else Tip("**Select**: left-click a unit.","**選択**：左クリック。","**选择**：左键点击单位。","**選擇**：左鍵點擊單位。");
         if(touch)Tip("**Course**: hold on empty sea.","**針路**：何もない海面を長押し。","**航向**：长按空海面设置航向。","**航向**：長按空海面設定航向。");

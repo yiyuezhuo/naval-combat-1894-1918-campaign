@@ -419,12 +419,15 @@ namespace Campaign3
                     if (step == Step.AssignShip && Hits(game.body.Q<Button>("fleet-unit-" + lesson.Squadron), element))
                         return;
                 }
-                if (!exiting && game.modal == null && e.button == 2 && game.atlas.Contains(element)) return;
                 e.StopImmediatePropagation();
-                if (exiting || game.modal != null || mapPort == null) return;
-                if (!marker.worldBound.Contains(e.position) && !game.atlas.OverPortLabel(mapPort, e.position)) return;
-                if (step is Step.Incheon or Step.Yard && e.button == 0) game.SelectPort(mapPort, false);
-                if (step is Step.Move or Step.Invade && e.button == 1) game.OrderPort(mapPort);
+                if (exiting || game.modal != null) return;
+                bool onPort = mapPort != null && (marker.worldBound.Contains(e.position) || game.atlas.OverPortLabel(mapPort, e.position));
+                if (e.button is 1 or 2 && Hits(game.atlas, element))
+                {
+                    bool canOrder = e.button == 1 && onPort && step is Step.Move or Step.Invade;
+                    game.atlas.BeginPan(e, canOrder ? mapPort : null);
+                }
+                if (onPort && e.button == 0 && step is Step.Incheon or Step.Yard) game.SelectPort(mapPort, false);
             }
 
             void Position()

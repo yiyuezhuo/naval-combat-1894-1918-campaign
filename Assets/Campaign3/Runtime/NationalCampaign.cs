@@ -583,6 +583,11 @@ namespace Campaign3
             UpdateClock();
         }
 
+        void OnApplicationFocus(bool focused)
+        {
+            if (!focused) atlas?.CancelPan();
+        }
+
         void Update()
         {
             if (errors.HandleInput()) return;

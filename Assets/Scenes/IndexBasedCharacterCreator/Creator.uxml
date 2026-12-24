@@ -41,7 +41,7 @@
                         <ui:DropdownField name="animationLibrary" tooltip="Animation library"/>
                         <ui:DropdownField name="animationClip" label="Motion"/>
                         <ui:Button name="replay" text="Replay"/>
-                        <ui:Label name="viewHint" text="Left drag to turn · Scroll to zoom · Middle drag to pan · Shift + middle drag to orbit"/>
+                        <ui:Label name="viewHint" text="Left drag to turn · Scroll to zoom · Middle/right drag to pan · Add Shift to orbit"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>

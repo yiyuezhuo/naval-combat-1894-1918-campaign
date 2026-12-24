@@ -8337,7 +8337,7 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
     <value>真上から見る</value>
   </data>
   <data name="Ui.Shipyard.ViewHint" xml:space="preserve">
-    <value>右ドラッグまたは Shift＋中ドラッグで回転 · 中ドラッグ：移動 · ホイール：拡縮 · 砲架クリック：編集</value>
+    <value>中・右ドラッグで移動 · Shift併用で回転 · ホイールで拡縮 · 砲架をクリックして編集</value>
   </data>
   <data name="Ui.Shipyard.ExactHint" xml:space="preserve">
     <value>船体をクリックして砲架を追加し、色付き軸をドラッグ。位置に応じて区画が変わります。</value>
@@ -9175,7 +9175,7 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
     <value>軸または黄色の中心をドラッグ · Esc：終了 · 取り付け部品も追従</value>
   </data>
   <data name="Ui.Shipyard.Structure.ViewHint" xml:space="preserve">
-    <value>右ドラッグまたは Shift＋中ドラッグで回転 · 中ドラッグ：移動 · ホイール：拡縮 · 構造物をクリックして選択</value>
+    <value>中・右ドラッグで移動 · Shift併用で回転 · ホイールで拡縮 · 構造物をクリックして選択</value>
   </data>
   <data name="Ui.Contact.ShellHit" xml:space="preserve">
     <value>砲弾命中 · {0:0.#} DP</value>
@@ -9250,7 +9250,7 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Creator.MoveCharacter" xml:space="preserve"><value>移動</value></data>
   <data name="Ui.Creator.ResetPosition" xml:space="preserve"><value>位置を戻す</value></data>
   <data name="Ui.Creator.PositionHint" xml:space="preserve"><value>矢印で軸に沿って移動 · 黄色の点で甲板上を移動</value></data>
-  <data name="Ui.Creator.ViewHint" xml:space="preserve"><value>左ドラッグで人物を回転 · ホイールでズーム&#10;中ドラッグで移動 · Shift＋中ドラッグで視点を回転</value></data>
+  <data name="Ui.Creator.ViewHint" xml:space="preserve"><value>左ドラッグで人物を回転 · ホイールでズーム&#10;中・右ドラッグで移動 · Shift併用で視点を回転</value></data>
   <data name="Ui.Creator.Race" xml:space="preserve"><value>人物モデル</value></data>
   <data name="Ui.Creator.FullModels" xml:space="preserve"><value>すべて</value></data>
   <data name="Ui.Creator.FullModelsHint" xml:space="preserve"><value>すべての人物モデルを表示</value></data>
@@ -9435,7 +9435,7 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Deck.RunHint" xml:space="preserve"><value>WASD キーで走る</value></data>
   <data name="Ui.Deck.Pose" xml:space="preserve"><value>待機姿勢</value></data>
   <data name="Ui.Deck.PoseHint" xml:space="preserve"><value>0　通常の立ち姿&#10;1 / 2　双眼鏡 / 単眼鏡をのぞく&#10;3 / 4　双眼鏡 / 単眼鏡を胸の前に構える</value></data>
-  <data name="Ui.Deck.LookHint" xml:space="preserve"><value>右ボタンを押しながらドラッグで見回す</value></data>
+  <data name="Ui.Deck.LookHint" xml:space="preserve"><value>中ボタンか右ボタンを押しながらドラッグで見回す</value></data>
   <data name="Ui.Deck.Back" xml:space="preserve"><value>戻る</value></data>
   <data name="Ui.Deck.TouchHint" xml:space="preserve"><value>矢印：走行 · ドラッグ：視点 · ピンチ：ズーム</value></data>
   <data name="Ui.Main.Language" xml:space="preserve">
@@ -9722,8 +9722,8 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Tutorial.Continue" xml:space="preserve"><value>戦闘を続ける</value></data>
   <data name="Ui.Tutorial.Complete" xml:space="preserve"><value>訓練完了</value></data>
   <data name="Ui.Tutorial.Zoom" xml:space="preserve"><value>ホイールを回して拡大・縮小します。</value></data>
-  <data name="Ui.Tutorial.Pan" xml:space="preserve"><value>ホイールを押しながらドラッグして視点を移動します。</value></data>
-  <data name="Ui.Tutorial.Orbit" xml:space="preserve"><value>Shift キーとホイールを押しながらドラッグして視点を回転します。</value></data>
+  <data name="Ui.Tutorial.Pan" xml:space="preserve"><value>中ボタンか右ボタンを押しながらドラッグして視点を移動します。</value></data>
+  <data name="Ui.Tutorial.Orbit" xml:space="preserve"><value>Shiftを押しながら中ドラッグか右ドラッグで視点を回転します。</value></data>
   <data name="Ui.Tutorial.Chart" xml:space="preserve"><value>上部の 2D を押して海図に切り替えます。</value></data>
   <data name="Ui.Tutorial.ThreeD" xml:space="preserve"><value>3D を押して海上視点に戻ります。</value></data>
   <data name="Ui.Tutorial.Return" xml:space="preserve"><value>3D に戻って訓練を続けます。</value></data>

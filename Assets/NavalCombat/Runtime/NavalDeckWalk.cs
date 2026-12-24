@@ -19,6 +19,7 @@ public sealed partial class NavalWorld
     internal event Action<bool> DeckWalkEnded;
     internal Vector2 DeckInput { set { if (walker!=null) walker.Input=value; } }
     internal void SelectDeckIdle(DeckIdle idle) => walker?.SelectIdle(idle);
+    internal void TurnDeckCharacter(float deltaX) => walker?.Turn(deltaX);
 
     internal bool CanWalkDeck(ShipLog ship) => ViewMode=="Bridge" && Session?.Phase==BattlePhase.Running
         && ship?.objectId==BridgeObserverId && ship?.IsOnMap()==true && !ship.IsLandBattery() && Session.CanInspect(ship);
@@ -173,6 +174,7 @@ public sealed partial class NavalWorld
         internal bool Valid => group && model && model.gameObject.activeInHierarchy;
         internal bool TimedOut => figures[0].TimedOut;
         internal void SelectIdle(DeckIdle idle) => figures[0].SelectIdle(idle);
+        internal void Turn(float deltaX) => figures[0].Body.Rotate(0,-deltaX*.5f,0);
 
         internal DeckWalker(GameObject group,NavalWalkDeck deck,Vector2 spawn,bool mainBridge,IReadOnlyList<Leader> party,float fov)
         {

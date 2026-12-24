@@ -8337,7 +8337,7 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo</value>
     <value>俯視</value>
   </data>
   <data name="Ui.Shipyard.ViewHint" xml:space="preserve">
-    <value>右鍵或 Shift+中鍵拖曳旋轉 · 中鍵平移 · 滾輪縮放 · 點擊砲座編輯</value>
+    <value>中鍵或右鍵拖曳平移 · 加按 Shift 旋轉 · 滾輪縮放 · 點擊砲座編輯</value>
   </data>
   <data name="Ui.Shipyard.ExactHint" xml:space="preserve">
     <value>點擊船體新增砲座，再拖曳彩色軸調整；九宮格隨位置更新。</value>
@@ -9175,7 +9175,7 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo</value>
     <value>拖動軸線或黃色中心移動 · Esc 結束 · 附著部件隨動</value>
   </data>
   <data name="Ui.Shipyard.Structure.ViewHint" xml:space="preserve">
-    <value>右鍵或 Shift+中鍵拖曳旋轉 · 中鍵平移 · 滾輪縮放 · 點擊結構選擇</value>
+    <value>中鍵或右鍵拖曳平移 · 加按 Shift 旋轉 · 滾輪縮放 · 點擊結構選擇</value>
   </data>
   <data name="Ui.Contact.ShellHit" xml:space="preserve">
     <value>砲彈命中 · {0:0.#} DP</value>
@@ -9250,7 +9250,7 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo</value>
   <data name="Ui.Creator.MoveCharacter" xml:space="preserve"><value>站位</value></data>
   <data name="Ui.Creator.ResetPosition" xml:space="preserve"><value>恢復站位</value></data>
   <data name="Ui.Creator.PositionHint" xml:space="preserve"><value>拖曳箭頭沿軸移動 · 拖曳黃點在艦橋上平移</value></data>
-  <data name="Ui.Creator.ViewHint" xml:space="preserve"><value>左鍵旋轉人物 · 滾輪縮放 · 中鍵平移 · Shift+中鍵環繞</value></data>
+  <data name="Ui.Creator.ViewHint" xml:space="preserve"><value>左鍵旋轉人物 · 滾輪縮放 · 中鍵或右鍵平移 · 加按 Shift 環繞</value></data>
   <data name="Ui.Creator.Race" xml:space="preserve"><value>人物模型</value></data>
   <data name="Ui.Creator.FullModels" xml:space="preserve"><value>全部</value></data>
   <data name="Ui.Creator.FullModelsHint" xml:space="preserve"><value>顯示全部人物模型</value></data>
@@ -9435,7 +9435,7 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo</value>
   <data name="Ui.Deck.RunHint" xml:space="preserve"><value>按 WASD 跑動</value></data>
   <data name="Ui.Deck.Pose" xml:space="preserve"><value>待機姿勢</value></data>
   <data name="Ui.Deck.PoseHint" xml:space="preserve"><value>0　自然站立&#10;1 / 2　用雙筒 / 單筒望遠鏡觀察&#10;3 / 4　將雙筒 / 單筒望遠鏡持在胸前</value></data>
-  <data name="Ui.Deck.LookHint" xml:space="preserve"><value>按住右鍵拖動環顧</value></data>
+  <data name="Ui.Deck.LookHint" xml:space="preserve"><value>按住中鍵或右鍵拖動環顧</value></data>
   <data name="Ui.Deck.Back" xml:space="preserve"><value>返回</value></data>
   <data name="Ui.Deck.TouchHint" xml:space="preserve"><value>方向鍵跑動 · 拖曳環視 · 雙指縮放</value></data>
   <data name="Ui.Main.Language" xml:space="preserve">
@@ -9722,8 +9722,8 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo</value>
   <data name="Ui.Tutorial.Continue" xml:space="preserve"><value>繼續戰鬥</value></data>
   <data name="Ui.Tutorial.Complete" xml:space="preserve"><value>教學完成</value></data>
   <data name="Ui.Tutorial.Zoom" xml:space="preserve"><value>滾動滑鼠滾輪縮放視角。</value></data>
-  <data name="Ui.Tutorial.Pan" xml:space="preserve"><value>按住滑鼠中鍵拖曳，平移視角。</value></data>
-  <data name="Ui.Tutorial.Orbit" xml:space="preserve"><value>按住 Shift 和滑鼠中鍵拖曳，旋轉視角。</value></data>
+  <data name="Ui.Tutorial.Pan" xml:space="preserve"><value>按住中鍵或右鍵拖曳，平移視角。</value></data>
+  <data name="Ui.Tutorial.Orbit" xml:space="preserve"><value>按住 Shift，用中鍵或右鍵拖曳，旋轉視角。</value></data>
   <data name="Ui.Tutorial.Chart" xml:space="preserve"><value>點擊頂部的 2D，切換到海圖。</value></data>
   <data name="Ui.Tutorial.ThreeD" xml:space="preserve"><value>點擊 3D，切回海面視角。</value></data>
   <data name="Ui.Tutorial.Return" xml:space="preserve"><value>切回 3D 繼續教學。</value></data>

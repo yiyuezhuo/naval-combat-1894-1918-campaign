@@ -5,6 +5,62 @@ using PointerType = UnityEngine.UIElements.PointerType;
 
 namespace NavalCombat.Unity
 {
+// Both maps reserve a right click for orders. Once a drag starts, returning
+// to the press position must not turn it back into a click.
+public sealed class MapPointerDrag
+{
+    const float ClickTolerance=5;
+    VisualElement view;
+    int pointerId;
+    Vector2 previous;
+    bool pendingClick;
+    public int Button { get; private set; }
+    public bool Active=>view!=null;
+    public bool Tracks(int id)=>Active && id==pointerId;
+
+    public void Begin(VisualElement viewport,PointerDownEvent e)
+    {
+        view=viewport;
+        pointerId=e.pointerId;
+        Button=e.button;
+        previous=e.position;
+        pendingClick=Button==1;
+        view.CapturePointer(pointerId);
+        e.StopPropagation();
+    }
+
+    public bool Move(PointerMoveEvent e,out Vector2 delta)
+    {
+        delta=(Vector2)e.position-previous;
+        if(!Tracks(e.pointerId))return false;
+        if(!view.HasPointerCapture(pointerId)||(e.pressedButtons & (1<<Button))==0){Cancel();return false;}
+        e.StopPropagation();
+        if(pendingClick && delta.magnitude<ClickTolerance)return false;
+        pendingClick=false;
+        previous=e.position;
+        return true;
+    }
+
+    public bool EndWithRightClick(PointerUpEvent e)
+    {
+        if(!Tracks(e.pointerId))return false;
+        // Capture can change before PointerCaptureOutEvent reaches the old view.
+        bool click=pendingClick && e.button==1 && view.HasPointerCapture(pointerId)
+            && Vector2.Distance(previous,e.position)<ClickTolerance && view.worldBound.Contains(e.position);
+        Cancel();
+        e.StopPropagation();
+        return click;
+    }
+
+    public void Cancel()
+    {
+        if(!Active)return;
+        var viewport=view;
+        view=null;
+        if(viewport.HasPointerCapture(pointerId))viewport.ReleasePointer(pointerId);
+    }
+}
+
 public sealed partial class NavalGame
 {
     sealed class MapTouch
@@ -17,7 +73,7 @@ public sealed partial class NavalGame
     readonly HashSet<int> activeTouchPointers=new();
     VisualElement mapInput;
     Vector2? mapHover;
-    Vector2? deckRightClickStart;
+    readonly MapPointerDrag mapDrag=new();
     const float LongPressSeconds=.5f,DragThresholdPanelUnits=12,TouchPickRadiusPanelUnits=24;
     Vector2 PanelToScreen(Vector2 point)
     {
@@ -73,17 +129,9 @@ public sealed partial class NavalGame
                 if(activeTouchPointers.Count>1)foreach(var t in mapTouches.Values)t.Blocked=true;
                 mapInput.CapturePointer(e.pointerId);e.StopPropagation();return;
             }
-            if(e.pointerType!=PointerType.mouse)return;
-            if(World.OnDeck && e.button==1)
-            {
-                deckRightClickStart=point;
-                dragging=true;
-                mapInput.CapturePointer(e.pointerId);
-                e.StopPropagation();return;
-            }
-            if(e.button==0)MapSelect(point);
-            if(e.button==1){MapContext(point);e.StopPropagation();}
-            if(e.button==2||World.ViewMode=="Bridge"&&e.button==0){dragging=true;mapInput.CapturePointer(e.pointerId);}
+            if(e.pointerType!=PointerType.mouse||mapDrag.Active)return;
+            if(e.button==0 && !World.OnDeck)MapSelect(point);
+            else if(e.button is 0 or 1 or 2)mapDrag.Begin(mapInput,e);
         });
         mapInput.RegisterCallback<PointerMoveEvent>(e=>
         {
@@ -115,17 +163,12 @@ public sealed partial class NavalGame
                 }
                 e.StopPropagation();return;
             }
-            if(!dragging||e.pointerType!=PointerType.mouse)return;
-            var mouseDelta=new Vector2(e.deltaPosition.x,-e.deltaPosition.y);
-            if(deckRightClickStart is Vector2 start)
-            {
-                var displacement=(Vector2)e.position-start;
-                if(displacement.magnitude<DragThresholdPanelUnits)return;
-                deckRightClickStart=null;
-                mouseDelta=new Vector2(displacement.x,-displacement.y);
-            }
-            if(Keyboard.current?.shiftKey.isPressed==true&&World.ViewMode!="Bridge")World.Orbit(mouseDelta);
-            else World.Pan(World.ViewMode=="Bridge"&&(e.pressedButtons&4)!=0?-mouseDelta:mouseDelta);
+            if(e.pointerType!=PointerType.mouse||!mapDrag.Move(e,out var mouseDelta))return;
+            if(mapDrag.Button==0){World.TurnDeckCharacter(mouseDelta.x);return;}
+            mouseDelta.y=-mouseDelta.y;
+            if(World.ViewMode=="Bridge")World.Pan(-mouseDelta);
+            else if(e.shiftKey||Keyboard.current?.shiftKey.isPressed==true)World.Orbit(mouseDelta);
+            else World.Pan(mouseDelta);
         });
         mapInput.RegisterCallback<PointerUpEvent>(e=>
         {
@@ -140,19 +183,15 @@ public sealed partial class NavalGame
             }
             else if(e.pointerType==PointerType.mouse)
             {
-                var start=deckRightClickStart;
-                deckRightClickStart=null;
-                dragging=false;
                 Vector2 point=e.position;
-                if(e.button==1 && start.HasValue && World.OnDeck && !modal && !busy &&
-                   Vector2.Distance(start.Value,point)<DragThresholdPanelUnits &&
-                   mapInput.worldBound.Contains(point) && !IsHudTarget(root.panel.Pick(point)))
+                if(mapDrag.EndWithRightClick(e) && !modal && !busy && CurrentScreen=="battle" && !IsHudTarget(root.panel.Pick(point)))
                     MapContext(point);
+                return;
             }
             mapInput.ReleasePointer(e.pointerId);
         });
         mapInput.RegisterCallback<PointerCancelEvent>(e=>{activeTouchPointers.Remove(e.pointerId);CancelMapGestures();});
-        mapInput.RegisterCallback<PointerCaptureOutEvent>(e=>{if(mapTouches.ContainsKey(e.pointerId))CancelMapGestures();else if(e.pointerId==PointerId.mousePointerId){dragging=false;deckRightClickStart=null;}});
+        mapInput.RegisterCallback<PointerCaptureOutEvent>(e=>{if(mapTouches.ContainsKey(e.pointerId))CancelMapGestures();else if(mapDrag.Tracks(e.pointerId))mapDrag.Cancel();});
         mapInput.RegisterCallback<WheelEvent>(e=>{if(modal||IsHudTarget(e.target as VisualElement))return;World.Zoom(-e.delta.y*.2f);e.StopPropagation();});
     }
     void UpdateMapTouch()
@@ -165,9 +204,7 @@ public sealed partial class NavalGame
     }
     void CancelMapGestures()
     {
-        dragging=false;
-        deckRightClickStart=null;
-        if(mapInput!=null&&mapInput.HasPointerCapture(PointerId.mousePointerId))mapInput.ReleasePointer(PointerId.mousePointerId);
+        mapDrag.Cancel();
         if(mapTouches.Count==0)return;
         var ids=mapTouches.Keys.ToArray();mapTouches.Clear();
         foreach(var id in ids){activeTouchPointers.Remove(id);mapInput?.ReleasePointer(id);}

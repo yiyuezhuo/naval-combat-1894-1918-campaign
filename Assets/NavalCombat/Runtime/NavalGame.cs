@@ -81,7 +81,7 @@ public sealed partial class NavalGame : MonoBehaviour
     IShipGroupMember selectedPost, selection;
     int previewRevision;
     CancellationTokenSource previewCancellation;
-    bool busy, modal, refreshing, dragging;
+    bool busy, modal, refreshing;
     float nextRefresh;
     float noticeUntil;
     string notice;

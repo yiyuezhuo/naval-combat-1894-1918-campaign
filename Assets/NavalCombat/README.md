@@ -20,7 +20,7 @@ Run `dotnet test Tools/NavalCombat/Tests/NavalCombat.Tests.csproj` after Unity c
 
 Open `Assets/NavalCombat/Scenes/NavalCombat.unity` (or **Naval Combat > Open Battle Scene**) and enter Play mode. Select a scenario, then a fleet or command post. Fleet command, role playing and observation use the original BattleSession permissions. No UMA setup is required.
 
-The UI uses UI Toolkit: `Runtime/Resources/Naval/NavalScreen.uxml`, `NavalScreen.uss`, and a custom theme. The sea, procedural ships, coastlines and effects use Unity rendering. Left click selects a ship; right click on a ship opens the original contextual tactical menu; right click on the sea orders a course; middle drag pans; Shift + middle drag rotates; the wheel zooms; Space pauses. In bridge view, left drag looks around. The unit list remains usable when overlapping map labels are suppressed. The inspector scrolls to weapon controls and the combat log.
+The UI uses UI Toolkit with `Runtime/Resources/Naval/NavalScreen.uxml`, `NavalScreen.uss`, and a custom theme. The sea, procedural ships, coastlines and effects use Unity rendering. Left-click selects a ship. Right-click a ship to open its tactical menu or the sea to order a course. Drag with the middle or right mouse button to pan, or hold Shift while dragging to rotate. The wheel zooms and Space pauses. In bridge view, left-click a ship to select a target. Drag with the middle or right button to look around on the bridge or deck. On deck, drag horizontally with the left button to turn your character. The unit list remains usable when overlapping map labels are suppressed. The inspector scrolls to weapon controls and the combat log.
 
 ## Imported scope
 

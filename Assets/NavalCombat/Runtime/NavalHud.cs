@@ -259,12 +259,17 @@ public sealed partial class NavalGame
             var item=new VisualElement{tooltip=detail};
             item.AddToClassList("hint-action");
             if(key!=null)item.Add(Text(key,"hint-key"));
+            void MouseIcon(string button)
+            {
+                var icon=new Image{vectorImage=Resources.Load<VectorImage>("Naval/HudIcons/mouse-"+button),pickingMode=PickingMode.Ignore};
+                if(button=="scroll")icon.AddToClassList("hint-scroll");
+                item.Add(icon);
+            }
             if(mouse!=null)
             {
                 if(key!=null)item.Add(Text("+","hint-plus"));
-                var icon=new Image{vectorImage=Resources.Load<VectorImage>("Naval/HudIcons/mouse-"+mouse),pickingMode=PickingMode.Ignore};
-                if(mouse=="scroll")icon.AddToClassList("hint-scroll");
-                item.Add(icon);
+                MouseIcon(mouse);
+                if(mouse=="middle"){item.Add(Text("/","hint-plus"));MouseIcon("right");}
             }
             item.Add(Text(label,"hint-label"));
             viewHint.Add(item);
@@ -280,28 +285,31 @@ public sealed partial class NavalGame
         {
             Hint(null,U("Ui.Deck.Run"),U("Ui.Deck.RunHint"),"WASD");
             Hint(null,U("Ui.Deck.Pose"),U("Ui.Deck.PoseHint"),"0–4");
+            Hint("left",Message("Turn character","人物を回転","旋转人物","旋轉人物"),
+                Message("Left-drag horizontally to turn your character","左ドラッグで人物の向きを変える","按住左键水平拖动，转动人物","按住左鍵水平拖動，轉動人物"));
             CourseHint();
-            Hint("right",look,U("Ui.Deck.LookHint"));
+            Hint("middle",look,U("Ui.Deck.LookHint"));
             ZoomHint();
             Hint(null,U("Ui.Deck.Back"),U("Ui.Deck.Return"),"Esc");
             return;
         }
 
         if(bridge)
-            Hint("left",look,
-                Message("Left-drag to look around","左ドラッグで見回す","按住左键拖动环顾","按住左鍵拖動環顧"));
+            Hint("left",Message("Select target","目標を選択","选择目标","選擇目標"),
+                Message("Left-click a ship to select a target","艦を左クリックして目標を選択","左键点击舰只选择目标","左鍵點擊艦隻選擇目標"));
         else
             Hint("left",Message("Select","選択","选择","選擇"),
                 Message("Left-click to select","左クリックで選択","左键点击选择单位","左鍵點擊選擇單位"));
         Hint("right",Message("Ship → Menu","艦 → メニュー","舰只 → 菜单","艦隻 → 選單"),
             Message("Right-click a ship to open its menu","艦を右クリックしてメニューを開く","右键点击舰只打开菜单","右鍵點擊艦隻開啟選單"));
-        if(!bridge)
+        if(bridge)Hint("middle",look,U("Ui.Deck.LookHint"));
+        else
         {
             CourseHint();
             Hint("middle",Message("Pan","移動","拖动平移","拖動平移"),
-                Message("Drag with the middle mouse button to pan","中ボタンを押しながらドラッグで移動","按住中键拖动平移","按住中鍵拖動平移"));
+                Message("Middle-drag or right-drag to pan","中ボタンか右ボタンを押しながらドラッグで移動","按住中键或右键拖动平移","按住中鍵或右鍵拖動平移"));
             Hint("middle",Message("Orbit","回転","拖动旋转","拖動旋轉"),
-                Message("Hold Shift and drag with the middle mouse button to orbit","Shift＋中ドラッグで回転","按住 Shift 和中键拖动旋转","按住 Shift 和中鍵拖動旋轉"),"Shift");
+                Message("Hold Shift and drag with the middle or right button to orbit","Shiftを押しながら中ドラッグか右ドラッグで回転","按住 Shift，用中键或右键拖动旋转","按住 Shift，用中鍵或右鍵拖動旋轉"),"Shift");
         }
         ZoomHint();
         Hint(null,Message("Pause","一時停止","暂停","暫停"),

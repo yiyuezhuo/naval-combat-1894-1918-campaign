@@ -29,13 +29,14 @@ namespace Campaign3
         const string IncludeKey = "Campaign3.Appearance.IncludeNonHistorically";
         static readonly string[] Races = { "Human Male 3.0", "Human Female 3.0", "Anime Female" };
         static readonly string[] RaceLabels = { "Human Male", "Human Female", "Anime Female" };
+        const int DefaultRaceMask = 1 << 0; // Human Male
         static int AllRaces => (1 << Races.Length) - 1;
         static int RaceMask
         {
             get
             {
-                int mask = PlayerPrefs.GetInt(RaceKey, AllRaces) & AllRaces;
-                return mask == 0 ? AllRaces : mask;
+                int mask = PlayerPrefs.GetInt(RaceKey, DefaultRaceMask) & AllRaces;
+                return mask == 0 ? DefaultRaceMask : mask;
             }
         }
         static bool IncludeNonHistorical => PlayerPrefs.GetInt(IncludeKey, 0) == 1;

@@ -341,7 +341,7 @@ namespace IndexedCharacters
 
             viewport.RegisterCallback<PointerDownEvent>(e =>
             {
-                if (e.target != viewport || dragPointer >= 0 || (e.button != 0 && e.button != 2)) return;
+                if (e.target != viewport || dragPointer >= 0 || e.button is not (0 or 1 or 2)) return;
                 dragPointer = e.pointerId;
                 dragButton = e.button;
                 if (dragButton == 0 && positioning) BeginPlacement(e.localPosition);

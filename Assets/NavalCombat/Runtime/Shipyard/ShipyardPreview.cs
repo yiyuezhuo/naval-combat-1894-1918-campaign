@@ -32,7 +32,7 @@ public sealed class ShipyardPreview : MonoBehaviour
     string selectedStructure;
     float length=100,beam=16,yaw=225,pitch=32,zoom=1,nextRefresh;
     Vector3 target;
-    bool dirty=true,placing,exact,dragging,orbit,panning,topView;
+    bool dirty=true,placing,exact,dragging,draggingView,topView;
     int pointerId=-1,axis=-1;
     Vector2 last;
     MountRecord selected;
@@ -56,7 +56,7 @@ public sealed class ShipyardPreview : MonoBehaviour
         overlay=new VisualElement{pickingMode=PickingMode.Ignore};overlay.AddToClassList("yard-overlay");viewport.Add(overlay);overlay.generateVisualContent+=DrawOverlay;
         viewport.RegisterCallback<GeometryChangedEvent>(_=>Resize());
         viewport.RegisterCallback<PointerDownEvent>(Down);viewport.RegisterCallback<PointerMoveEvent>(Move);
-        viewport.RegisterCallback<PointerUpEvent>(Up);viewport.RegisterCallback<PointerCancelEvent>(_=>Suspend());viewport.RegisterCallback<PointerCaptureOutEvent>(_=>{dragging=orbit=panning=false;pointerId=-1;});
+        viewport.RegisterCallback<PointerUpEvent>(Up);viewport.RegisterCallback<PointerCancelEvent>(_=>Suspend());viewport.RegisterCallback<PointerCaptureOutEvent>(_=>{dragging=draggingView=false;pointerId=-1;});
         viewport.RegisterCallback<WheelEvent>(e=>{if(owner.Modal)return;zoom=Mathf.Clamp(zoom*Mathf.Exp(e.delta.y*.06f),.15f,4);CameraPose();e.StopPropagation();});
         viewport.focusable=true;viewport.RegisterCallback<KeyDownEvent>(e=>{if(e.keyCode==KeyCode.Escape)StopPlacement();});
         Resize();RequestRefresh();
@@ -64,7 +64,7 @@ public sealed class ShipyardPreview : MonoBehaviour
     public void RequestRefresh()=>dirty=true;
     public void ResetView(){topView=false;yaw=225;pitch=32;zoom=1;target=Vector3.zero;CameraPose();}
     public void TopView(){topView=true;yaw=270;pitch=89;zoom=1;target=Vector3.zero;CameraPose();}
-    public void Suspend(){if(pointerId>=0)viewport.ReleasePointer(pointerId);dragging=orbit=panning=false;}
+    public void Suspend(){if(pointerId>=0)viewport.ReleasePointer(pointerId);dragging=draggingView=false;}
     public void StopPlacement(){Suspend();placing=exact=false;selected=null;selectedStructure=null;hover=MountLocation.NotSpecified;owner.Hint(S("ViewHint"));overlay.MarkDirtyRepaint();}
     public void BeginPlacement(bool precise){StopPlacement();placing=true;exact=precise;owner.Hint(precise?S("ExactHint"):S("GridHint"));}
     public void MoveMount(MountRecord mount){StopPlacement();selected=mount;exact=true;owner.Hint(S("MoveHint"));RequestRefresh();}
@@ -155,7 +155,7 @@ public sealed class ShipyardPreview : MonoBehaviour
     void Down(PointerDownEvent e)
     {
         if(owner.Modal)return;viewport.Focus();last=e.localPosition;
-        if(e.button==1||e.button==2){orbit=e.button==1;panning=e.button==2;pointerId=e.pointerId;viewport.CapturePointer(pointerId);e.StopPropagation();return;}
+        if(e.button is 1 or 2){draggingView=true;pointerId=e.pointerId;viewport.CapturePointer(pointerId);e.StopPropagation();return;}
         if(e.button!=0)return;
         if(exact && Part() is ShipGraphicPart part)
         {
@@ -185,15 +185,14 @@ public sealed class ShipyardPreview : MonoBehaviour
     void Move(PointerMoveEvent e)
     {
         if(owner.Modal)return;Vector2 current=e.localPosition;var delta=current-last;
-        bool shiftOrbit=panning && (e.shiftKey || Keyboard.current?.shiftKey.isPressed==true);
-        if(orbit || shiftOrbit)
+        if(draggingView && (e.shiftKey || Keyboard.current?.shiftKey.isPressed==true))
         {
             topView=false;
-            yaw+=delta.x*(shiftOrbit ? .2f : .4f);
-            pitch=Mathf.Clamp(pitch+delta.y*(shiftOrbit ? .2f : .3f),5,89);
+            yaw+=delta.x*.2f;
+            pitch=Mathf.Clamp(pitch+delta.y*.2f,5,89);
             CameraPose();
         }
-        else if(panning){target-=cameraView.transform.right*delta.x*length*.002f*zoom;target+=cameraView.transform.up*delta.y*length*.002f*zoom;CameraPose();}
+        else if(draggingView){target-=cameraView.transform.right*delta.x*length*.002f*zoom;target+=cameraView.transform.up*delta.y*length*.002f*zoom;CameraPose();}
         else if(dragging && Part() is ShipGraphicPart part)
         {
             var position=World(part);
@@ -232,7 +231,7 @@ public sealed class ShipyardPreview : MonoBehaviour
         else if((placing||exact)&&PlanePoint(current,out var p))hover=ShipClassEditing.Location(p.x,p.z);
         last=current;
     }
-    void Up(PointerUpEvent e){if(pointerId==e.pointerId){viewport.ReleasePointer(pointerId);pointerId=-1;}dragging=orbit=panning=false;}
+    void Up(PointerUpEvent e){if(pointerId==e.pointerId){viewport.ReleasePointer(pointerId);pointerId=-1;}dragging=draggingView=false;}
     void DrawOverlay(MeshGenerationContext context)
     {
         if(layout==null||cameraView==null)return;var painter=context.painter2D;

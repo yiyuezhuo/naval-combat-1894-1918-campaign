@@ -38,7 +38,8 @@ namespace Campaign3
         
         Vector2 center = new(25, 15), pointer;
         bool pointerInside;
-        int dragPointer = -1;
+        readonly MapPointerDrag drag = new();
+        ChartPort pendingOrder;
         float zoom = 1;
         float Unit => Mathf.Max(1, contentRect.width / 360f) * zoom;
         public event Action<ChartPort> PortPicked;
@@ -71,16 +72,10 @@ namespace Campaign3
             RegisterCallback<PointerMoveEvent>(e =>
             {
                 Vector2 next = e.localPosition;
-                if (dragPointer == e.pointerId)
+                if (drag.Move(e, out var delta))
                 {
-                    if ((e.pressedButtons & (1 << 2)) == 0) EndDrag(e.pointerId);
-                    else
-                    {
-                        var delta = next - pointer;
-                        center += new Vector2(-delta.x, delta.y) / Unit;
-                        Refresh();
-                        e.StopPropagation();
-                    }
+                    center += new Vector2(-delta.x, delta.y) / Unit;
+                    Refresh();
                 }
                 pointer = next;
                 pointerInside = contentRect.Contains(next);
@@ -88,14 +83,13 @@ namespace Campaign3
             RegisterCallback<PointerLeaveEvent>(_ => pointerInside = false);
             RegisterCallback<PointerUpEvent>(e =>
             {
-                if (e.pointerId == dragPointer && e.button == 2)
-                {
-                    EndDrag(e.pointerId);
-                    e.StopPropagation();
-                }
+                if (!drag.Tracks(e.pointerId)) return;
+                var order = pendingOrder;
+                pendingOrder = null;
+                if (drag.EndWithRightClick(e) && order != null) PortOrdered?.Invoke(order);
             });
-            RegisterCallback<PointerCancelEvent>(e => EndDrag(e.pointerId));
-            RegisterCallback<PointerCaptureOutEvent>(e => { if (dragPointer == e.pointerId) dragPointer = -1; });
+            RegisterCallback<PointerCancelEvent>(e => { if (drag.Tracks(e.pointerId)) CancelPan(); });
+            RegisterCallback<PointerCaptureOutEvent>(e => { if (drag.Tracks(e.pointerId)) CancelPan(); });
             RegisterCallback<WheelEvent>(e =>
             {
                 Vector2 at = e.localMousePosition;
@@ -107,16 +101,12 @@ namespace Campaign3
             });
             RegisterCallback<PointerDownEvent>(e =>
             {
-                if (state == null) return;
+                if (state == null || drag.Active) return;
                 if (e.button == 2)
                 {
-                    dragPointer = e.pointerId;
-                    pointer = e.localPosition;
-                    this.CapturePointer(e.pointerId);
-                    e.StopPropagation();
+                    BeginPan(e);
                     return;
                 }
-                if (dragPointer >= 0) return;
                 if (e.button == 0 || e.button == 1)
                 {
                     var position = e.localPosition;
@@ -160,8 +150,7 @@ namespace Campaign3
                     }
                     if (e.button == 1)
                     {
-                        if (port != null && state.Player >= 0) PortOrdered?.Invoke(port);
-                        e.StopPropagation();
+                        BeginPan(e, state.Player >= 0 ? port : null);
                         return;
                     }
                     if (port == null && state.Player >= 0)
@@ -174,6 +163,7 @@ namespace Campaign3
 
         public void Bind(NationalState world)
         {
+            CancelPan();
             activityLayer.Clear();
             activityRows.Clear();
             state = world;
@@ -245,11 +235,17 @@ namespace Campaign3
             overlay.MarkDirtyRepaint();
         }
 
-        void EndDrag(int pointerId)
+        internal void BeginPan(PointerDownEvent e, ChartPort order = null)
         {
-            if (pointerId != dragPointer) return;
-            dragPointer = -1;
-            if (this.HasPointerCapture(pointerId)) this.ReleasePointer(pointerId);
+            if (drag.Active) return;
+            pendingOrder = order;
+            drag.Begin(this, e);
+        }
+
+        internal void CancelPan()
+        {
+            pendingOrder = null;
+            drag.Cancel();
         }
 
         internal static Vector2 KeyboardPan()
@@ -265,7 +261,7 @@ namespace Campaign3
 
         public void PanCamera(float seconds)
         {
-            if (state == null || dragPointer >= 0) return;
+            if (state == null || drag.Active) return;
             Vector2 direction = KeyboardPan();
             if (pointerInside && direction == Vector2.zero)
             {
