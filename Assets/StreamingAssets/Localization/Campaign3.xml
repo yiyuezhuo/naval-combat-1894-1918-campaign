@@ -530,14 +530,16 @@
   <text en="ships" zh-CN="艘舰船" zh-TW="艘艦船" ja-JP="隻" />
   <text en=" changed allegiance." zh-CN="已改换效忠国家。" zh-TW="已改換效忠國家。" ja-JP="が他国に帰順。" />
   <text en="Rescue" zh-CN="营救" zh-TW="營救" ja-JP="救出" />
-  <text en="Abduction" zh-CN="绑架" zh-TW="綁架" ja-JP="誘拐" />
+  <text en="Raid" zh-CN="突袭" zh-TW="突襲" ja-JP="襲撃" />
+  <text en="Raid to capture {0} declined. No funds spent." zh-CN="已放弃俘获{0}的突袭行动，未花费资金。" zh-TW="已放棄俘獲{0}的突襲行動，未花費資金。" ja-JP="{0}を捕らえるための襲撃を見送った。支出なし。" />
+  <text en="Insufficient funds for the raid to capture {0}. No funds spent." zh-CN="资金不足，无法发动突袭俘获{0}。未花费资金。" zh-TW="資金不足，無法發動突襲俘獲{0}。未花費資金。" ja-JP="資金不足のため、{0}を捕らえるための襲撃を中止。支出なし。" />
   <text en="{0} of {1} declined. No funds spent." zh-CN="已拒绝{0}{1}，未花费资金。" zh-TW="已拒絕{0}{1}，未花費資金。" ja-JP="{1}の{0}を見送った。支出なし。" />
   <text en="{0} called off: {1} is no longer an eligible target. No funds spent." zh-CN="已取消{0}，{1}已不符合条件。未花费资金。" zh-TW="已取消{0}，{1}已不符合條件。未花費資金。" ja-JP="{1}が対象外となり{0}を中止。支出なし。" />
   <text en="{0} of {1} could not proceed: insufficient funds. No funds spent." zh-CN="资金不足，无法{0}{1}。未花费资金。" zh-TW="資金不足，無法{0}{1}。未花費資金。" ja-JP="資金不足で{1}の{0}を中止。支出なし。" />
   <text en="{0} was rescued and returned to reserve." zh-CN="{0}已获救，现待命。" zh-TW="{0}已獲救，現待命。" ja-JP="{0}を救出。現在待機中。" />
   <text en="{0} was captured by {1}." zh-CN="{0}被{1}俘获。" zh-TW="{0}被{1}俘獲。" ja-JP="{0}が{1}の捕虜となった。" />
   <text en="Rescue failed. {0} remains in captivity." zh-CN="营救失败，{0}仍被关押。" zh-TW="營救失敗，{0}仍被關押。" ja-JP="救出失敗。{0}は依然拘束中。" />
-  <text en="Abduction failed. {0} evaded capture." zh-CN="绑架失败，{0}逃脱。" zh-TW="綁架失敗，{0}逃脫。" ja-JP="誘拐失敗。{0}は逃れた。" />
+  <text en="Raid failed. {0} evaded capture." zh-CN="突袭失败，{0}逃脱。" zh-TW="突襲失敗，{0}逃脫。" ja-JP="襲撃に失敗。{0}は逃れた。" />
   <text en=" Operation cost: {0:N0}." zh-CN="行动费用：{0:N0}。" zh-TW="行動費用：{0:N0}。" ja-JP="作戦費用：{0:N0}。" />
   <text en="An economic boom adds 10% of base income for 12 months." zh-CN="经济繁荣，基础收入增加 10%，持续 12 个月。" zh-TW="經濟繁榮，基礎收入增加 10%，持續 12 個月。" ja-JP="好況で基礎収入が12か月間10%増加。" />
   <text en="An economic slump reduces base income by 10% for 12 months." zh-CN="经济衰退，基础收入减少 10%，持续 12 个月。" zh-TW="經濟衰退，基礎收入減少 10%，持續 12 個月。" ja-JP="不況で基礎収入が12か月間10%減少。" />
@@ -576,7 +578,7 @@
   <text en="Naval leader rules" zh-CN="海军将领能力规则" zh-TW="海軍將領能力規則" ja-JP="海軍指揮官能力ルール" />
   <text en="Raiders: {0} · Local time {1:00}:{2:00} · {3} minutes" zh-CN="突袭方：{0} · 当地时间 {1:00}:{2:00} · {3} 分钟" zh-TW="突襲方：{0} · 當地時間 {1:00}:{2:00} · {3} 分鐘" ja-JP="襲撃側：{0} · 現地時刻 {1:00}:{2:00} · {3} 分間" />
   <text en="Attempt to rescue {0} from captivity?" zh-CN="是否尝试营救被俘的{0}？" zh-TW="是否嘗試營救被俘的{0}？" ja-JP="捕虜となった{0}の救出を試みますか？" />
-  <text en="Attempt to capture {0}?" zh-CN="是否尝试绑架{0}？" zh-TW="是否嘗試綁架{0}？" ja-JP="{0}の誘拐を試みますか？" />
+  <text en="Launch a raid to capture {0}?" zh-CN="是否发动突袭，尝试俘获{0}？" zh-TW="是否發動突襲，嘗試俘獲{0}？" ja-JP="{0}の捕縛を狙って襲撃しますか？" />
   <text en="Back {0} for head of state?" zh-CN="是否支持{0}出任国家元首？" zh-TW="是否支持{0}出任國家元首？" ja-JP="国家元首として{0}を支持しますか？" />
   <text en="A border clash has brought your country to war with {0}." zh-CN="边境冲突导致我国与{0}开战。" zh-TW="邊境衝突導致我國與{0}開戰。" ja-JP="国境紛争により{0}と開戦しました。" />
   <text en="A mine has struck {0}." zh-CN="{0}触雷了。" zh-TW="{0}觸雷了。" ja-JP="{0}が触雷しました。" />

@@ -920,7 +920,7 @@ namespace Campaign3
             string message = resolved ? e.Result : e.Kind switch
             {
                 Incident.Rescue => F($"Attempt to rescue {person?.Name ?? L("the officer")} from captivity?"),
-                Incident.Abduction => F($"Attempt to capture {person?.Name ?? L("the officer")}?"),
+                Incident.Raid => F($"Launch a raid to capture {person?.Name ?? L("the officer")}?"),
                 Incident.Faction => F($"Back {person?.Name ?? L("the candidate")} for head of state?"),
                 Incident.Coup => (person?.Name ?? L("A challenger")) + L(" is challenging the head of state."),
                 Incident.Border => F($"A border clash has brought your country to war with {world.Nations[e.Rival].DisplayName}."),
@@ -948,7 +948,7 @@ namespace Campaign3
                     Participant(resolved ? prior : head, L("Incumbent at the time"));
                     break;
                 case Incident.Rescue: Participant(person, L("Captive officer")); break;
-                case Incident.Abduction: Participant(person, L("Target officer")); break;
+                case Incident.Raid: Participant(person, L("Target officer")); break;
                 case Incident.Border:
                     Participant(head, world.Nations[e.Nation].DisplayName);
                     Participant(world.Assigned(Duty.Head, e.Rival), world.Nations[e.Rival].DisplayName);
@@ -983,10 +983,10 @@ namespace Campaign3
                 Refresh();
             });
             if (
-                e.Kind is Incident.Rescue or Incident.Abduction or Incident.Coup or Incident.Faction
+                e.Kind is Incident.Rescue or Incident.Raid or Incident.Coup or Incident.Faction
             )
             {
-                string yes = e.Kind is Incident.Rescue or Incident.Abduction
+                string yes = e.Kind is Incident.Rescue or Incident.Raid
                     ? F($"Authorize · {e.Cost:N0}")
                     : L("Support");
                 Choice(yes, true);

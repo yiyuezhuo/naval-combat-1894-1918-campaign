@@ -46,7 +46,7 @@ namespace Campaign3
     internal enum Incident
     {
         Rescue,
-        Abduction,
+        Raid,
         FriendlyMine,
         EnemyMine,
         Boom,
@@ -755,7 +755,7 @@ namespace Campaign3
         {
             foreach (var n in Nations.Where(n => Alive(n.Id)))
             {
-                if (Roll() > .15)
+                if (Roll() >= .10)
                     continue;
                 var e = new NationalEvent
                 {
@@ -772,7 +772,7 @@ namespace Campaign3
                     Incident.Rescue => People
                         .Where(o => o.Country == n.Id && o.Captor >= 0)
                         .ToList(),
-                    Incident.Abduction => officers.Where(o => enemies.Contains(o.Country)).ToList(),
+                    Incident.Raid => officers.Where(o => enemies.Contains(o.Country)).ToList(),
                     Incident.Faction or Incident.Coup => officers
                         .Where(o => o.Country == n.Id)
                         .OrderByDescending(o => o.Seniority)
@@ -783,7 +783,7 @@ namespace Campaign3
                 if (
                     e.Kind
                     is Incident.Rescue
-                        or Incident.Abduction
+                        or Incident.Raid
                         or Incident.Faction
                         or Incident.Coup
                 )
@@ -794,6 +794,8 @@ namespace Campaign3
                 }
                 if (e.Kind is Incident.EnemyMine or Incident.FriendlyMine)
                 {
+                    if (enemies.Count == 0)
+                        continue;
                     var hs = Hulls
                         .Where(h =>
                             h.Ready
@@ -840,7 +842,7 @@ namespace Campaign3
             switch (e.Kind)
             {
                 case Incident.Rescue:
-                case Incident.Abduction:
+                case Incident.Raid:
                     bool eligible =
                         o != null
                         && (
@@ -848,14 +850,16 @@ namespace Campaign3
                                 ? o.Country == n.Id && o.Captor >= 0
                                 : o.Captor < 0 && o.Duty != Duty.Head && War(n.Id, o.Country)
                         );
-                    string operation = e.Kind == Incident.Rescue ? L("Rescue") : L("Abduction");
+                    string operation = L(e.Kind.ToString());
                     string target = o?.Name ?? L("the officer");
                     if (!support)
-                        result = F($"{operation} of {target} declined. No funds spent.");
+                        result = e.Kind == Incident.Raid ? F($"Raid to capture {target} declined. No funds spent.")
+                            : F($"{operation} of {target} declined. No funds spent.");
                     else if (!eligible)
                         result = F($"{operation} called off: {target} is no longer an eligible target. No funds spent.");
                     else if (n.Cash < e.Cost)
-                        result = F($"{operation} of {target} could not proceed: insufficient funds. No funds spent.");
+                        result = e.Kind == Incident.Raid ? F($"Insufficient funds for the raid to capture {target}. No funds spent.")
+                            : F($"{operation} of {target} could not proceed: insufficient funds. No funds spent.");
                     else
                     {
                         n.Cash -= e.Cost;
@@ -867,7 +871,7 @@ namespace Campaign3
                                 : F($"{target} was captured by {n.DisplayName}.");
                         }
                         else result = e.Kind == Incident.Rescue ? F($"Rescue failed. {target} remains in captivity.")
-                            : F($"Abduction failed. {target} evaded capture.");
+                            : F($"Raid failed. {target} evaded capture.");
                         result += F($" Operation cost: {e.Cost:N0}.");
                     }
                     break;
