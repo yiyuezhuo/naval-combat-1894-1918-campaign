@@ -83211,6 +83211,8 @@ https://www.historyofwar.org/articles/weapons_kai_che.html</english>
       <objectId>f93e4c3c-4f94-4bd8-8487-b9104696abd2</objectId>
       <torpedoGraphic>
         <installation>AboveWaterInHull</installation>
+        <customPosition>true</customPosition>
+        <z>5.05</z>
       </torpedoGraphic>
     </TorpedoMountRecord>
     <TorpedoMountRecord>
@@ -83221,6 +83223,9 @@ https://www.historyofwar.org/articles/weapons_kai_che.html</english>
       <objectId>8b009e63-4e28-401b-a9e3-8a4eb82f88ef</objectId>
       <torpedoGraphic>
         <installation>AboveWaterInHull</installation>
+        <customPosition>true</customPosition>
+        <y>0.395</y>
+        <z>2.1</z>
       </torpedoGraphic>
     </TorpedoMountRecord>
     <TorpedoMountRecord>
@@ -83231,6 +83236,9 @@ https://www.historyofwar.org/articles/weapons_kai_che.html</english>
       <objectId>2c2dd9bc-5ba0-468e-8edd-baa6d83d7ccb</objectId>
       <torpedoGraphic>
         <installation>AboveWaterInHull</installation>
+        <customPosition>true</customPosition>
+        <y>0.395</y>
+        <z>2.1</z>
       </torpedoGraphic>
     </TorpedoMountRecord>
     <TorpedoMountRecord>
@@ -83241,12 +83249,18 @@ https://www.historyofwar.org/articles/weapons_kai_che.html</english>
       <objectId>a78883c3-0fdf-475d-a7ea-c0859a7fcc33</objectId>
       <torpedoGraphic>
         <installation>AboveWaterInHull</installation>
+        <customPosition>true</customPosition>
+        <y>-0.318</y>
+        <z>2.1</z>
       </torpedoGraphic>
     </TorpedoMountRecord>
     <TorpedoMountRecord>
       <objectId>ac7bfaf7-e03f-5c15-b48b-4c975d412d70</objectId>
       <torpedoGraphic>
         <installation>AboveWaterInHull</installation>
+        <customPosition>true</customPosition>
+        <y>-0.318</y>
+        <z>2.1</z>
       </torpedoGraphic>
       <mountLocation>PortAfter</mountLocation>
       <torpedoMounting>Trainable</torpedoMounting>
@@ -83256,6 +83270,8 @@ https://www.historyofwar.org/articles/weapons_kai_che.html</english>
       <objectId>491067cb-2d74-5254-ae27-76ca1ddc7787</objectId>
       <torpedoGraphic>
         <installation>AboveWaterInHull</installation>
+        <customPosition>true</customPosition>
+        <z>1.98</z>
       </torpedoGraphic>
       <mountLocation>After</mountLocation>
       <torpedoMounting>Trainable</torpedoMounting>
@@ -83387,6 +83403,862 @@ https://en.wikipedia.org/wiki/Russian_battleship_Imperator_Nikolai_I_(1889)</eng
   <isGraphicPlaceholder>false</isGraphicPlaceholder>
   <ram>Ram</ram>
   <objectId>0f39bb36-d52a-4a97-adb1-4ce4b97377d2</objectId>
+  <graphicParameters>
+   <source>R. M. Melnikov, Imperator Nikolai I, longitudinal section, upper deck, battery deck and profile https://tsushima.su/uploads/bibl/bron/stat/melnikov_nic1/08.jpg | https://tsushima.su/uploads/bibl/bron/stat/melnikov_nic1/09.jpg | US Naval History and Heritage Command NH 84759, Toulon, October 1893 https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/NH-84000/NH-84759.html</source>
+   <notes>Early fit. The single forward 12-inch turret sits below the bridge. Four 9-inch guns occupy the forward and after shoulders of the battery, with the 6-inch guns on the same deck. The upper deck runs aft to the flag accommodation and two stern galleries. Gun stations and hull sections are scaled to the catalogue hull. Gallery posts, boat cradles, ventilators, bridge supports and heights are estimates. The 1893 photograph corroborates the silhouette. Mount and torpedo graphics preserve the original firing arcs.</notes>
+   <freeboard>6.2</freeboard>
+   <waterlineToDeckBeam>1</waterlineToDeckBeam>
+   <stemProjection>2.5</stemProjection>
+   <replaceStructures>true</replaceStructures>
+   <hullHalfOutline>
+    <OutlineStation y="-0.5" x="0" />
+    <OutlineStation y="-0.498" x="0.061" />
+    <OutlineStation y="-0.493" x="0.116" />
+    <OutlineStation y="-0.48" x="0.184" />
+    <OutlineStation y="-0.46" x="0.245" />
+    <OutlineStation y="-0.426" x="0.312" />
+    <OutlineStation y="-0.38" x="0.365" />
+    <OutlineStation y="-0.32" x="0.409" />
+    <OutlineStation y="-0.27" x="0.444" />
+    <OutlineStation y="-0.23" x="0.465" />
+    <OutlineStation y="-0.14" x="0.489" />
+    <OutlineStation y="-0.04" x="0.499" />
+    <OutlineStation y="0.028" x="0.5" />
+    <OutlineStation y="0.112" x="0.494" />
+    <OutlineStation y="0.183" x="0.481" />
+    <OutlineStation y="0.24" x="0.458" />
+    <OutlineStation y="0.31" x="0.409" />
+    <OutlineStation y="0.36" x="0.36" />
+    <OutlineStation y="0.4" x="0.297" />
+    <OutlineStation y="0.442" x="0.199" />
+    <OutlineStation y="0.47" x="0.11" />
+    <OutlineStation y="0.5" x="0" />
+   </hullHalfOutline>
+   <insetDeckHalfOutline>
+    <OutlineStation y="-0.5" x="0" />
+    <OutlineStation y="-0.498" x="0.06" />
+    <OutlineStation y="-0.493" x="0.114" />
+    <OutlineStation y="-0.48" x="0.182" />
+    <OutlineStation y="-0.46" x="0.241" />
+    <OutlineStation y="-0.424" x="0.301" />
+    <OutlineStation y="-0.399" x="0.327" />
+    <OutlineStation y="-0.386" x="0.331" />
+    <OutlineStation y="-0.376" x="0.34" />
+    <OutlineStation y="-0.282" x="0.349" />
+    <OutlineStation y="-0.266" x="0.365" />
+    <OutlineStation y="-0.246" x="0.451" />
+    <OutlineStation y="-0.225" x="0.46" />
+    <OutlineStation y="-0.13" x="0.486" />
+    <OutlineStation y="-0.028" x="0.496" />
+    <OutlineStation y="0.073" x="0.494" />
+    <OutlineStation y="0.146" x="0.483" />
+    <OutlineStation y="0.18" x="0.467" />
+    <OutlineStation y="0.21" x="0.365" />
+    <OutlineStation y="0.223" x="0.356" />
+    <OutlineStation y="0.335" x="0.344" />
+    <OutlineStation y="0.354" x="0.332" />
+    <OutlineStation y="0.4" x="0.277" />
+    <OutlineStation y="0.442" x="0.185" />
+    <OutlineStation y="0.47" x="0.1" />
+    <OutlineStation y="0.5" x="0" />
+   </insetDeckHalfOutline>
+   <structures>
+    <ShipGraphicStructure>
+     <objectId>425f802b-fc0a-5694-8e84-c99e338aa5ca</objectId>
+     <name>
+      <english>Upper deck over the broadside battery</english>
+     </name>
+     <attachedToDeck>true</attachedToDeck>
+     <kind>Deck</kind>
+     <x>0</x>
+     <y>-0.0545</y>
+     <z>0</z>
+     <width>1</width>
+     <length>0.511</length>
+     <height>2.2</height>
+     <topMaterial>WoodDeck</topMaterial>
+     <halfOutline>
+      <OutlineStation y="-0.5" x="0.346" followHull="true" />
+      <OutlineStation y="-0.4452055" x="0.349" followHull="true" />
+      <OutlineStation y="-0.3747554" x="0.451" followHull="true" />
+      <OutlineStation y="0.4589041" x="0.467" followHull="true" />
+      <OutlineStation y="0.4941292" x="0.406" />
+      <OutlineStation y="0.5" x="0.361" />
+     </halfOutline>
+     <roofRail>true</roofRail>
+     <fittings>
+      <Fitting kind="CowlVentilator" x="-3.35" y="-2.4941784" z="0" width="0.94" length="1.04" height="2.78" heading="-75" />
+      <Fitting kind="CowlVentilator" x="3.35" y="-2.4941784" z="0" width="0.94" length="1.04" height="2.78" heading="75" />
+      <Fitting kind="OpenBoat" x="-7.79" y="15.3213816" z="0" width="2.45" length="11.53" height="1.74" heading="0" />
+      <Fitting kind="Strut" x="-9.16" y="11.6433116" z="0" width="0.116" length="0" height="1.84" heading="0" />
+      <Fitting kind="Strut" x="-9.16" y="11.6433116" z="1.84" width="0.104" length="1.36" height="0.42" heading="90" />
+      <Fitting kind="Strut" x="-7.8" y="11.6433116" z="1.12" width="0.04" length="0" height="1.14" heading="0" />
+      <Fitting kind="Strut" x="-9.16" y="18.9994516" z="0" width="0.116" length="0" height="1.84" heading="0" />
+      <Fitting kind="Strut" x="-9.16" y="18.9994516" z="1.84" width="0.104" length="1.36" height="0.42" heading="90" />
+      <Fitting kind="Strut" x="-7.8" y="18.9994516" z="1.12" width="0.04" length="0" height="1.14" heading="0" />
+      <Fitting kind="CoveredBoat" x="-7.79" y="4.326636" z="0" width="2.28" length="9.13" height="1.53" heading="0" />
+      <Fitting kind="Strut" x="-9.16" y="1.414166" z="0" width="0.116" length="0" height="1.84" heading="0" />
+      <Fitting kind="Strut" x="-9.16" y="1.414166" z="1.84" width="0.104" length="1.36" height="0.42" heading="90" />
+      <Fitting kind="Strut" x="-7.8" y="1.414166" z="1.12" width="0.04" length="0" height="1.14" heading="0" />
+      <Fitting kind="Strut" x="-9.16" y="7.239106" z="0" width="0.116" length="0" height="1.84" heading="0" />
+      <Fitting kind="Strut" x="-9.16" y="7.239106" z="1.84" width="0.104" length="1.36" height="0.42" heading="90" />
+      <Fitting kind="Strut" x="-7.8" y="7.239106" z="1.12" width="0.04" length="0" height="1.14" heading="0" />
+      <Fitting kind="Launch" x="-7.79" y="-8.8059768" z="0" width="2.7" length="15.95" height="2.65" heading="0" />
+      <Fitting kind="Strut" x="-9.16" y="-13.8940268" z="0" width="0.116" length="0" height="1.84" heading="0" />
+      <Fitting kind="Strut" x="-9.16" y="-13.8940268" z="1.84" width="0.104" length="1.36" height="0.42" heading="90" />
+      <Fitting kind="Strut" x="-7.8" y="-13.8940268" z="1.12" width="0.04" length="0" height="1.14" heading="0" />
+      <Fitting kind="Strut" x="-9.16" y="-3.7179268" z="0" width="0.116" length="0" height="1.84" heading="0" />
+      <Fitting kind="Strut" x="-9.16" y="-3.7179268" z="1.84" width="0.104" length="1.36" height="0.42" heading="90" />
+      <Fitting kind="Strut" x="-7.8" y="-3.7179268" z="1.12" width="0.04" length="0" height="1.14" heading="0" />
+      <Fitting kind="CowlVentilator" x="-3.04" y="-22.651212" z="0" width="0.85" length="0.85" height="1.71" heading="-110" />
+      <Fitting kind="CowlVentilator" x="-3.04" y="-14.3033496" z="0" width="0.85" length="0.85" height="1.71" heading="-110" />
+      <Fitting kind="OpenBoat" x="7.79" y="15.3213816" z="0" width="2.45" length="11.53" height="1.74" heading="0" />
+      <Fitting kind="Strut" x="9.16" y="11.6433116" z="0" width="0.116" length="0" height="1.84" heading="0" />
+      <Fitting kind="Strut" x="9.16" y="11.6433116" z="1.84" width="0.104" length="1.36" height="0.42" heading="-90" />
+      <Fitting kind="Strut" x="7.8" y="11.6433116" z="1.12" width="0.04" length="0" height="1.14" heading="0" />
+      <Fitting kind="Strut" x="9.16" y="18.9994516" z="0" width="0.116" length="0" height="1.84" heading="0" />
+      <Fitting kind="Strut" x="9.16" y="18.9994516" z="1.84" width="0.104" length="1.36" height="0.42" heading="-90" />
+      <Fitting kind="Strut" x="7.8" y="18.9994516" z="1.12" width="0.04" length="0" height="1.14" heading="0" />
+      <Fitting kind="CoveredBoat" x="7.79" y="4.326636" z="0" width="2.28" length="9.13" height="1.53" heading="0" />
+      <Fitting kind="Strut" x="9.16" y="1.414166" z="0" width="0.116" length="0" height="1.84" heading="0" />
+      <Fitting kind="Strut" x="9.16" y="1.414166" z="1.84" width="0.104" length="1.36" height="0.42" heading="-90" />
+      <Fitting kind="Strut" x="7.8" y="1.414166" z="1.12" width="0.04" length="0" height="1.14" heading="0" />
+      <Fitting kind="Strut" x="9.16" y="7.239106" z="0" width="0.116" length="0" height="1.84" heading="0" />
+      <Fitting kind="Strut" x="9.16" y="7.239106" z="1.84" width="0.104" length="1.36" height="0.42" heading="-90" />
+      <Fitting kind="Strut" x="7.8" y="7.239106" z="1.12" width="0.04" length="0" height="1.14" heading="0" />
+      <Fitting kind="Launch" x="7.79" y="-8.8059768" z="0" width="2.7" length="15.95" height="2.65" heading="0" />
+      <Fitting kind="Strut" x="9.16" y="-13.8940268" z="0" width="0.116" length="0" height="1.84" heading="0" />
+      <Fitting kind="Strut" x="9.16" y="-13.8940268" z="1.84" width="0.104" length="1.36" height="0.42" heading="-90" />
+      <Fitting kind="Strut" x="7.8" y="-13.8940268" z="1.12" width="0.04" length="0" height="1.14" heading="0" />
+      <Fitting kind="Strut" x="9.16" y="-3.7179268" z="0" width="0.116" length="0" height="1.84" heading="0" />
+      <Fitting kind="Strut" x="9.16" y="-3.7179268" z="1.84" width="0.104" length="1.36" height="0.42" heading="-90" />
+      <Fitting kind="Strut" x="7.8" y="-3.7179268" z="1.12" width="0.04" length="0" height="1.14" heading="0" />
+      <Fitting kind="CowlVentilator" x="3.04" y="-22.651212" z="0" width="0.85" length="0.85" height="1.71" heading="110" />
+      <Fitting kind="CowlVentilator" x="3.04" y="-14.3033496" z="0" width="0.85" length="0.85" height="1.71" heading="110" />
+      <Fitting kind="Strut" x="0" y="52.8867624" z="-2.2" width="0.049" length="31.3553856" height="27.32" heading="180" />
+      <Fitting kind="Strut" x="0" y="55.0246296" z="-2.2" width="0.099" length="0" height="3.41" heading="0" />
+      <Fitting kind="Ladder" x="-5.48" y="27.5377656" z="-2.2" width="0.7" length="1.527048" height="2.2" heading="180" />
+      <Fitting kind="Ladder" x="5.48" y="27.5377656" z="-2.2" width="0.7" length="1.527048" height="2.2" heading="180" />
+     </fittings>
+    </ShipGraphicStructure>
+    <ShipGraphicStructure>
+     <objectId>48664d0f-a25f-55f4-8ab0-1b43cd31cb10</objectId>
+     <name>
+      <english>Admiral’s quarters</english>
+     </name>
+     <attachedToDeck>true</attachedToDeck>
+     <kind>Deckhouse</kind>
+     <x>0</x>
+     <y>-0.3995</y>
+     <z>0</z>
+     <width>1</width>
+     <length>0.179</length>
+     <height>2.2</height>
+     <topMaterial>WoodDeck</topMaterial>
+     <halfOutline>
+      <OutlineStation y="-0.5" x="0" />
+      <OutlineStation y="-0.4888268" x="0.071" />
+      <OutlineStation y="-0.4553073" x="0.134" />
+      <OutlineStation y="-0.3938547" x="0.195" />
+      <OutlineStation y="-0.2877095" x="0.256" />
+      <OutlineStation y="-0.1201117" x="0.297" />
+      <OutlineStation y="-0.1089385" x="0.306" followHull="true" />
+      <OutlineStation y="0.1648045" x="0.339" followHull="true" />
+      <OutlineStation y="0.5" x="0.346" />
+     </halfOutline>
+     <windowBand>true</windowBand>
+     <roofRail>true</roofRail>
+     <fittings>
+      <Fitting kind="OpenBoat" x="-7.62" y="5.344668" z="0" width="2.33" length="10.35" height="1.51" heading="0" />
+      <Fitting kind="Strut" x="-6.58" y="1.904668" z="0" width="0.13" length="0" height="1.9" heading="0" />
+      <Fitting kind="Strut" x="-6.58" y="1.904668" z="1.9" width="0.12" length="1.04" height="0.29" heading="-90" />
+      <Fitting kind="Strut" x="-7.62" y="1.904668" z="0.68" width="0.052" length="0" height="1.51" heading="0" />
+      <Fitting kind="Strut" x="-6.38" y="2.239668" z="0" width="0.15" length="1.92" height="0.055" heading="-90" />
+      <Fitting kind="Strut" x="-6.58" y="8.784668" z="0" width="0.13" length="0" height="1.9" heading="0" />
+      <Fitting kind="Strut" x="-6.58" y="8.784668" z="1.9" width="0.12" length="1.04" height="0.29" heading="-90" />
+      <Fitting kind="Strut" x="-7.62" y="8.784668" z="0.68" width="0.052" length="0" height="1.51" heading="0" />
+      <Fitting kind="Strut" x="-6.38" y="8.242668" z="0" width="0.15" length="1.92" height="0.055" heading="-90" />
+      <Fitting kind="OpenBoat" x="7.62" y="5.344668" z="0" width="2.33" length="10.35" height="1.51" heading="0" />
+      <Fitting kind="Strut" x="6.58" y="1.904668" z="0" width="0.13" length="0" height="1.9" heading="0" />
+      <Fitting kind="Strut" x="6.58" y="1.904668" z="1.9" width="0.12" length="1.04" height="0.29" heading="90" />
+      <Fitting kind="Strut" x="7.62" y="1.904668" z="0.68" width="0.052" length="0" height="1.51" heading="0" />
+      <Fitting kind="Strut" x="6.38" y="2.239668" z="0" width="0.15" length="1.92" height="0.055" heading="90" />
+      <Fitting kind="Strut" x="6.58" y="8.784668" z="0" width="0.13" length="0" height="1.9" heading="0" />
+      <Fitting kind="Strut" x="6.58" y="8.784668" z="1.9" width="0.12" length="1.04" height="0.29" heading="90" />
+      <Fitting kind="Strut" x="7.62" y="8.784668" z="0.68" width="0.052" length="0" height="1.51" heading="0" />
+      <Fitting kind="Strut" x="6.38" y="8.242668" z="0" width="0.15" length="1.92" height="0.055" heading="90" />
+      <Fitting kind="Strut" x="0" y="-8.1951576" z="0" width="0.042" length="25.1453904" height="19.3" heading="0" />
+      <Fitting kind="Strut" x="0" y="-8.1951576" z="0" width="0.1" length="0" height="4.43" heading="0" />
+     </fittings>
+    </ShipGraphicStructure>
+    <ShipGraphicStructure>
+     <objectId>93e544dd-6691-539a-aca1-ff41778e32b4</objectId>
+     <name>
+      <english>Wardroom gallery</english>
+     </name>
+     <attachedToDeck>true</attachedToDeck>
+     <kind>Deck</kind>
+     <x>0</x>
+     <y>-0.465</y>
+     <z>-2.66</z>
+     <width>1</width>
+     <length>0.092</length>
+     <height>0.15</height>
+     <topMaterial>WoodDeck</topMaterial>
+     <halfOutline>
+      <OutlineStation y="-0.5" x="0" />
+      <OutlineStation y="-0.4782609" x="0.07" />
+      <OutlineStation y="-0.423913" x="0.129" />
+      <OutlineStation y="-0.3043478" x="0.192" />
+      <OutlineStation y="-0.1413043" x="0.244" />
+      <OutlineStation y="0.076087" x="0.281" />
+      <OutlineStation y="0.3804348" x="0.316" />
+      <OutlineStation y="0.5" x="0.308" />
+     </halfOutline>
+     <roofRail>true</roofRail>
+     <fittings>
+      <Fitting kind="Strut" x="-1.38" y="-4.3775376" z="0" width="0.094" length="0" height="2.39" heading="0" />
+      <Fitting kind="Strut" x="-2.55" y="-3.8685216" z="0" width="0.094" length="0" height="2.39" heading="0" />
+      <Fitting kind="Strut" x="-3.84" y="-2.7486864" z="0" width="0.094" length="0" height="2.39" heading="0" />
+      <Fitting kind="Strut" x="-4.89" y="-1.2216384" z="0" width="0.094" length="0" height="2.39" heading="0" />
+      <Fitting kind="Strut" x="-5.63" y="0.8144256" z="0" width="0.094" length="0" height="2.39" heading="0" />
+      <Fitting kind="Strut" x="1.38" y="-4.3775376" z="0" width="0.094" length="0" height="2.39" heading="0" />
+      <Fitting kind="Strut" x="2.55" y="-3.8685216" z="0" width="0.094" length="0" height="2.39" heading="0" />
+      <Fitting kind="Strut" x="3.84" y="-2.7486864" z="0" width="0.094" length="0" height="2.39" heading="0" />
+      <Fitting kind="Strut" x="4.89" y="-1.2216384" z="0" width="0.094" length="0" height="2.39" heading="0" />
+      <Fitting kind="Strut" x="5.63" y="0.8144256" z="0" width="0.094" length="0" height="2.39" heading="0" />
+     </fittings>
+    </ShipGraphicStructure>
+    <ShipGraphicStructure>
+     <objectId>3361f8c6-d8fa-5a0e-95f9-7b8e22e51f49</objectId>
+     <name>
+      <english>Admiral’s gallery</english>
+     </name>
+     <attachedToDeck>true</attachedToDeck>
+     <kind>Deck</kind>
+     <x>0</x>
+     <y>-0.465</y>
+     <z>-0.12</z>
+     <width>1</width>
+     <length>0.092</length>
+     <height>0.15</height>
+     <topMaterial>WoodDeck</topMaterial>
+     <halfOutline>
+      <OutlineStation y="-0.5" x="0" />
+      <OutlineStation y="-0.4782609" x="0.07" />
+      <OutlineStation y="-0.423913" x="0.129" />
+      <OutlineStation y="-0.3043478" x="0.192" />
+      <OutlineStation y="-0.1413043" x="0.244" />
+      <OutlineStation y="0.076087" x="0.281" />
+      <OutlineStation y="0.3804348" x="0.316" />
+      <OutlineStation y="0.5" x="0.308" />
+     </halfOutline>
+     <roofRail>true</roofRail>
+     <fittings>
+      <Fitting kind="Strut" x="-1.38" y="-4.3775376" z="0" width="0.094" length="0" height="2.07" heading="0" />
+      <Fitting kind="Strut" x="-2.55" y="-3.8685216" z="0" width="0.094" length="0" height="2.07" heading="0" />
+      <Fitting kind="Strut" x="-3.84" y="-2.7486864" z="0" width="0.094" length="0" height="2.07" heading="0" />
+      <Fitting kind="Strut" x="-4.89" y="-1.2216384" z="0" width="0.094" length="0" height="2.07" heading="0" />
+      <Fitting kind="Strut" x="-5.63" y="0.8144256" z="0" width="0.094" length="0" height="2.07" heading="0" />
+      <Fitting kind="Strut" x="1.38" y="-4.3775376" z="0" width="0.094" length="0" height="2.07" heading="0" />
+      <Fitting kind="Strut" x="2.55" y="-3.8685216" z="0" width="0.094" length="0" height="2.07" heading="0" />
+      <Fitting kind="Strut" x="3.84" y="-2.7486864" z="0" width="0.094" length="0" height="2.07" heading="0" />
+      <Fitting kind="Strut" x="4.89" y="-1.2216384" z="0" width="0.094" length="0" height="2.07" heading="0" />
+      <Fitting kind="Strut" x="5.63" y="0.8144256" z="0" width="0.094" length="0" height="2.07" heading="0" />
+     </fittings>
+    </ShipGraphicStructure>
+    <ShipGraphicStructure>
+     <objectId>d30c3844-df1e-510b-95ed-3daecf4c2dec</objectId>
+     <name>
+      <english>Stern gallery canopy</english>
+     </name>
+     <attachedToDeck>true</attachedToDeck>
+     <kind>Deck</kind>
+     <x>0</x>
+     <y>-0.4655</y>
+     <z>2.1</z>
+     <width>1</width>
+     <length>0.091</length>
+     <height>0.14</height>
+     <topMaterial>WoodDeck</topMaterial>
+     <halfOutline>
+      <OutlineStation y="-0.5" x="0" />
+      <OutlineStation y="-0.478022" x="0.07" />
+      <OutlineStation y="-0.4230769" x="0.129" />
+      <OutlineStation y="-0.3021978" x="0.192" />
+      <OutlineStation y="-0.1373626" x="0.244" />
+      <OutlineStation y="0.0824176" x="0.281" />
+      <OutlineStation y="0.3351648" x="0.31" />
+      <OutlineStation y="0.5" x="0.297" />
+     </halfOutline>
+     <roofRail>true</roofRail>
+    </ShipGraphicStructure>
+    <ShipGraphicStructure>
+     <objectId>52cec18c-52c7-587e-ad6a-2dff1bbcb3e3</objectId>
+     <parentId>425f802b-fc0a-5694-8e84-c99e338aa5ca</parentId>
+     <name>
+      <english>Armoured conning tower</english>
+     </name>
+     <kind>Deckhouse</kind>
+     <x>0</x>
+     <y>0.2335</y>
+     <z>0</z>
+     <width>0.2179065</width>
+     <length>0.0442029</length>
+     <height>2.1</height>
+     <halfOutline>
+      <OutlineStation y="-0.5" x="0" />
+      <OutlineStation y="-0.4755283" x="0.1545085" />
+      <OutlineStation y="-0.4045085" x="0.2938926" />
+      <OutlineStation y="-0.2938926" x="0.4045085" />
+      <OutlineStation y="-0.1545085" x="0.4755283" />
+      <OutlineStation y="-0" x="0.5" />
+      <OutlineStation y="0.1545085" x="0.4755283" />
+      <OutlineStation y="0.2938926" x="0.4045085" />
+      <OutlineStation y="0.4045085" x="0.2938926" />
+      <OutlineStation y="0.4755283" x="0.1545085" />
+      <OutlineStation y="0.5" x="0" />
+     </halfOutline>
+    </ShipGraphicStructure>
+    <ShipGraphicStructure>
+     <objectId>c31d5be2-5245-5759-b50c-177aa61fbe11</objectId>
+     <parentId>52cec18c-52c7-587e-ad6a-2dff1bbcb3e3</parentId>
+     <name>
+      <english>Navigating bridge</english>
+     </name>
+     <kind>Deck</kind>
+     <x>0</x>
+     <y>-0.005</y>
+     <z>0</z>
+     <width>0.8495906</width>
+     <length>0.0609018</length>
+     <height>0.19</height>
+     <halfOutline>
+      <OutlineStation y="-0.5" x="0.155" />
+      <OutlineStation y="-0.33" x="0.208" />
+      <OutlineStation y="-0.26" x="0.5" />
+      <OutlineStation y="0.075" x="0.5" />
+      <OutlineStation y="0.146" x="0.24" />
+      <OutlineStation y="0.4" x="0.185" />
+      <OutlineStation y="0.5" x="0.125" />
+     </halfOutline>
+     <roofRail>true</roofRail>
+     <fittings>
+      <Fitting kind="Strut" x="-5.15" y="-1.3" z="-2.29" width="0.135" length="0" height="2.1" heading="0" />
+      <Fitting kind="Strut" x="-5.15" y="0.17" z="-2.29" width="0.135" length="0" height="2.1" heading="0" />
+      <Fitting kind="Strut" x="-7.68" y="-1.3" z="-2.29" width="0.135" length="0" height="2.1" heading="0" />
+      <Fitting kind="Strut" x="-7.68" y="0.17" z="-2.29" width="0.135" length="0" height="2.1" heading="0" />
+      <Fitting kind="Ladder" x="-3.18" y="-3.38" z="-2.29" width="0.61" length="1.92" height="2.29" heading="0" />
+      <Fitting kind="Strut" x="5.15" y="-1.3" z="-2.29" width="0.135" length="0" height="2.1" heading="0" />
+      <Fitting kind="Strut" x="5.15" y="0.17" z="-2.29" width="0.135" length="0" height="2.1" heading="0" />
+      <Fitting kind="Strut" x="7.68" y="-1.3" z="-2.29" width="0.135" length="0" height="2.1" heading="0" />
+      <Fitting kind="Strut" x="7.68" y="0.17" z="-2.29" width="0.135" length="0" height="2.1" heading="0" />
+      <Fitting kind="Ladder" x="3.18" y="-3.38" z="-2.29" width="0.61" length="1.92" height="2.29" heading="0" />
+     </fittings>
+    </ShipGraphicStructure>
+    <ShipGraphicStructure>
+     <objectId>ad58415b-24f2-5b46-b116-db561eba0401</objectId>
+     <parentId>c31d5be2-5245-5759-b50c-177aa61fbe11</parentId>
+     <name>
+      <english>Forward wheelhouse</english>
+     </name>
+     <kind>Deckhouse</kind>
+     <x>0</x>
+     <y>0.013</y>
+     <z>0</z>
+     <width>0.2281898</width>
+     <length>0.0319243</length>
+     <height>2.08</height>
+     <topMaterial>PaintedMetal</topMaterial>
+     <halfOutline>
+      <OutlineStation y="-0.5" x="0.46" />
+      <OutlineStation y="-0.415" x="0.5" />
+      <OutlineStation y="0.245" x="0.5" />
+      <OutlineStation y="0.427" x="0.388" />
+      <OutlineStation y="0.5" x="0.227" />
+     </halfOutline>
+     <windowBand>true</windowBand>
+     <fittings>
+      <Fitting kind="Searchlight" x="0" y="-0.32" z="0" width="0.88" length="0.84" height="1.49" heading="0" />
+     </fittings>
+    </ShipGraphicStructure>
+    <ShipGraphicStructure>
+     <objectId>d8948b39-5611-57d8-9d81-bbf3422bec3d</objectId>
+     <parentId>425f802b-fc0a-5694-8e84-c99e338aa5ca</parentId>
+     <name>
+      <english>Forward boiler casing</english>
+     </name>
+     <kind>Deckhouse</kind>
+     <x>0</x>
+     <y>0.1645</y>
+     <z>0</z>
+     <width>0.2913582</width>
+     <length>0.0754397</length>
+     <height>0.78</height>
+     <topMaterial>PaintedMetal</topMaterial>
+     <halfOutline>
+      <OutlineStation y="-0.5" x="0.36" />
+      <OutlineStation y="-0.35" x="0.5" />
+      <OutlineStation y="0.35" x="0.5" />
+      <OutlineStation y="0.5" x="0.36" />
+     </halfOutline>
+     <fittings>
+      <Fitting kind="Grille" x="-2.98" y="0" z="-0.68" width="4.15" length="0.13" height="0.55" heading="-90" />
+      <Fitting kind="CowlVentilator" x="-1.97" y="-2.42" z="0" width="1.22" length="1.18" height="2.89" heading="-75" />
+      <Fitting kind="CowlVentilator" x="-1.97" y="2.42" z="0" width="1.22" length="1.18" height="2.89" heading="-75" />
+      <Fitting kind="Strut" x="-1.65" y="0.36" z="0" width="0.138" length="0" height="7.96" heading="0" />
+      <Fitting kind="Grille" x="2.98" y="0" z="-0.68" width="4.15" length="0.13" height="0.55" heading="90" />
+      <Fitting kind="CowlVentilator" x="1.97" y="-2.42" z="0" width="1.22" length="1.18" height="2.89" heading="75" />
+      <Fitting kind="CowlVentilator" x="1.97" y="2.42" z="0" width="1.22" length="1.18" height="2.89" heading="75" />
+      <Fitting kind="Strut" x="1.65" y="0.36" z="0" width="0.138" length="0" height="7.96" heading="0" />
+     </fittings>
+    </ShipGraphicStructure>
+    <ShipGraphicStructure>
+     <objectId>9355d6c4-9a10-52d7-9025-97aebc6226c9</objectId>
+     <parentId>d8948b39-5611-57d8-9d81-bbf3422bec3d</parentId>
+     <name>
+      <english>Forward funnel</english>
+     </name>
+     <kind>Funnel</kind>
+     <x>0</x>
+     <y>0</y>
+     <z>0</z>
+     <width>0.1557175</width>
+     <length>0.0312367</length>
+     <height>8.38</height>
+     <style>RoundFunnel</style>
+    </ShipGraphicStructure>
+    <ShipGraphicStructure>
+     <objectId>70afd90f-6115-5167-9229-ee88fe6d0f48</objectId>
+     <parentId>425f802b-fc0a-5694-8e84-c99e338aa5ca</parentId>
+     <name>
+      <english>After boiler casing</english>
+     </name>
+     <kind>Deckhouse</kind>
+     <x>0</x>
+     <y>0.0325</y>
+     <z>0</z>
+     <width>0.2913582</width>
+     <length>0.0754397</length>
+     <height>0.78</height>
+     <topMaterial>PaintedMetal</topMaterial>
+     <halfOutline>
+      <OutlineStation y="-0.5" x="0.36" />
+      <OutlineStation y="-0.35" x="0.5" />
+      <OutlineStation y="0.35" x="0.5" />
+      <OutlineStation y="0.5" x="0.36" />
+     </halfOutline>
+     <fittings>
+      <Fitting kind="Grille" x="-2.98" y="0" z="-0.68" width="4.15" length="0.13" height="0.55" heading="-90" />
+      <Fitting kind="CowlVentilator" x="-1.97" y="-2.42" z="0" width="1.22" length="1.18" height="2.89" heading="-75" />
+      <Fitting kind="CowlVentilator" x="-1.97" y="2.42" z="0" width="1.22" length="1.18" height="2.89" heading="-75" />
+      <Fitting kind="Strut" x="-1.65" y="0.36" z="0" width="0.138" length="0" height="7.96" heading="0" />
+      <Fitting kind="Grille" x="2.98" y="0" z="-0.68" width="4.15" length="0.13" height="0.55" heading="90" />
+      <Fitting kind="CowlVentilator" x="1.97" y="-2.42" z="0" width="1.22" length="1.18" height="2.89" heading="75" />
+      <Fitting kind="CowlVentilator" x="1.97" y="2.42" z="0" width="1.22" length="1.18" height="2.89" heading="75" />
+      <Fitting kind="Strut" x="1.65" y="0.36" z="0" width="0.138" length="0" height="7.96" heading="0" />
+     </fittings>
+    </ShipGraphicStructure>
+    <ShipGraphicStructure>
+     <objectId>ea1a50d3-9f52-5c97-a6c3-3c308b7baed6</objectId>
+     <parentId>70afd90f-6115-5167-9229-ee88fe6d0f48</parentId>
+     <name>
+      <english>After funnel</english>
+     </name>
+     <kind>Funnel</kind>
+     <x>0</x>
+     <y>0</y>
+     <z>0</z>
+     <width>0.1557175</width>
+     <length>0.0312367</length>
+     <height>8.38</height>
+     <style>RoundFunnel</style>
+    </ShipGraphicStructure>
+    <ShipGraphicStructure>
+     <objectId>0f5d2e98-79cf-5beb-8eeb-ff2f8d9e3e62</objectId>
+     <parentId>425f802b-fc0a-5694-8e84-c99e338aa5ca</parentId>
+     <name>
+      <english>Engine room skylight and boat skids</english>
+     </name>
+     <kind>Deckhouse</kind>
+     <x>0</x>
+     <y>-0.0715</y>
+     <z>0</z>
+     <width>0.4240608</width>
+     <length>0.1276974</length>
+     <height>0.71</height>
+     <topMaterial>WoodDeck</topMaterial>
+     <halfOutline>
+      <OutlineStation y="-0.5" x="0.36" />
+      <OutlineStation y="-0.35" x="0.5" />
+      <OutlineStation y="0.35" x="0.5" />
+      <OutlineStation y="0.5" x="0.36" />
+     </halfOutline>
+     <fittings>
+      <Fitting kind="OpenBoat" x="0" y="0" z="0" width="2.53" length="11.42" height="1.47" heading="0" />
+      <Fitting kind="Grille" x="-4.32" y="0" z="-0.63" width="7.98" length="0.15" height="0.53" heading="-90" />
+      <Fitting kind="OpenBoat" x="-2.93" y="-0.08" z="0" width="1.99" length="8.61" height="1.42" heading="0" />
+      <Fitting kind="Grille" x="4.32" y="0" z="-0.63" width="7.98" length="0.15" height="0.53" heading="90" />
+      <Fitting kind="OpenBoat" x="2.93" y="-0.08" z="0" width="1.99" length="8.61" height="1.42" heading="0" />
+     </fittings>
+    </ShipGraphicStructure>
+    <ShipGraphicStructure>
+     <objectId>8ced5db8-09ce-52ed-9c4f-279e4233e775</objectId>
+     <parentId>425f802b-fc0a-5694-8e84-c99e338aa5ca</parentId>
+     <name>
+      <english>Skylight over the after companionway</english>
+     </name>
+     <kind>Deckhouse</kind>
+     <x>0</x>
+     <y>-0.2145</y>
+     <z>0</z>
+     <width>0.2007678</width>
+     <length>0.0335942</length>
+     <height>0.55</height>
+     <topMaterial>WoodDeck</topMaterial>
+     <halfOutline>
+      <OutlineStation y="-0.5" x="0.36" />
+      <OutlineStation y="-0.35" x="0.5" />
+      <OutlineStation y="0.35" x="0.5" />
+      <OutlineStation y="0.5" x="0.36" />
+     </halfOutline>
+     <fittings>
+      <Fitting kind="Grille" x="0" y="-1.71" z="-0.4785" width="2.788" length="0.09" height="0.4235" heading="0" />
+      <Fitting kind="Grille" x="0" y="1.71" z="-0.4785" width="2.788" length="0.09" height="0.4235" heading="180" />
+     </fittings>
+    </ShipGraphicStructure>
+    <ShipGraphicStructure>
+     <objectId>66718780-1377-55a1-8480-31cca753496a</objectId>
+     <parentId>48664d0f-a25f-55f4-8ab0-1b43cd31cb10</parentId>
+     <name>
+      <english>Skylight over the wardroom</english>
+     </name>
+     <kind>Deckhouse</kind>
+     <x>0</x>
+     <y>0.0305</y>
+     <z>0</z>
+     <width>0.1909743</width>
+     <length>0.027504</length>
+     <height>0.5</height>
+     <topMaterial>WoodDeck</topMaterial>
+     <halfOutline>
+      <OutlineStation y="-0.5" x="0.36" />
+      <OutlineStation y="-0.35" x="0.5" />
+      <OutlineStation y="0.35" x="0.5" />
+      <OutlineStation y="0.5" x="0.36" />
+     </halfOutline>
+     <fittings>
+      <Fitting kind="Grille" x="0" y="-1.4" z="-0.435" width="2.652" length="0.09" height="0.385" heading="0" />
+      <Fitting kind="Grille" x="0" y="1.4" z="-0.435" width="2.652" length="0.09" height="0.385" heading="180" />
+     </fittings>
+    </ShipGraphicStructure>
+    <ShipGraphicStructure>
+     <objectId>1e2f5a3c-a546-5fd6-80c1-276c76cf9567</objectId>
+     <parentId>48664d0f-a25f-55f4-8ab0-1b43cd31cb10</parentId>
+     <name>
+      <english>Skylight over the flag cabin</english>
+     </name>
+     <kind>Deckhouse</kind>
+     <x>0</x>
+     <y>-0.0445</y>
+     <z>0</z>
+     <width>0.1101775</width>
+     <length>0.0248519</length>
+     <height>0.44</height>
+     <topMaterial>WoodDeck</topMaterial>
+     <halfOutline>
+      <OutlineStation y="-0.5" x="0.36" />
+      <OutlineStation y="-0.35" x="0.5" />
+      <OutlineStation y="0.35" x="0.5" />
+      <OutlineStation y="0.5" x="0.36" />
+     </halfOutline>
+     <fittings>
+      <Fitting kind="Grille" x="0" y="-1.265" z="-0.3828" width="1.53" length="0.09" height="0.3388" heading="0" />
+      <Fitting kind="Grille" x="0" y="1.265" z="-0.3828" width="1.53" length="0.09" height="0.3388" heading="180" />
+     </fittings>
+    </ShipGraphicStructure>
+    <ShipGraphicStructure>
+     <objectId>a93f257d-8e7b-58db-aa3c-873217ebaa5f</objectId>
+     <parentId>425f802b-fc0a-5694-8e84-c99e338aa5ca</parentId>
+     <name>
+      <english>Foremast</english>
+     </name>
+     <kind>Mast</kind>
+     <x>0</x>
+     <y>0.2115</y>
+     <z>0</z>
+     <width>0.0274219</width>
+     <length>0.0055008</length>
+     <height>25.72</height>
+     <crossbarWidth>0.5787989</crossbarWidth>
+     <fittings>
+      <Fitting kind="Strut" x="0" y="0" z="-13.83736" width="0.15" length="8.3922" height="0.014" heading="-90" />
+      <Fitting kind="Strut" x="-8.3922" y="0" z="-13.83736" width="0.032" length="8.3922" height="5.144" heading="90" />
+      <Fitting kind="Strut" x="-5.7918" y="0" z="-7.716" width="0.031" length="5.7918" height="5.0154" heading="90" />
+      <Fitting kind="Strut" x="0" y="0" z="-13.83736" width="0.15" length="8.3922" height="0.014" heading="90" />
+      <Fitting kind="Strut" x="8.3922" y="0" z="-13.83736" width="0.032" length="8.3922" height="5.144" heading="-90" />
+      <Fitting kind="Strut" x="5.7918" y="0" z="-7.716" width="0.031" length="5.7918" height="5.0154" heading="-90" />
+     </fittings>
+    </ShipGraphicStructure>
+    <ShipGraphicStructure>
+     <objectId>f1650a20-b9d4-5dc4-802a-133a18fd39df</objectId>
+     <parentId>425f802b-fc0a-5694-8e84-c99e338aa5ca</parentId>
+     <name>
+      <english>Mainmast</english>
+     </name>
+     <kind>Mast</kind>
+     <x>0</x>
+     <y>-0.1785</y>
+     <z>0</z>
+     <width>0.0274219</width>
+     <length>0.0055008</length>
+     <height>26.22</height>
+     <crossbarWidth>0.5993654</crossbarWidth>
+     <fittings>
+      <Fitting kind="Strut" x="0" y="0" z="-14.10636" width="0.15" length="8.6904" height="0.014" heading="-90" />
+      <Fitting kind="Strut" x="-8.6904" y="0" z="-14.10636" width="0.032" length="8.6904" height="5.244" heading="90" />
+      <Fitting kind="Strut" x="-5.9976" y="0" z="-7.866" width="0.031" length="5.9976" height="5.1129" heading="90" />
+      <Fitting kind="Strut" x="0" y="0" z="-14.10636" width="0.15" length="8.6904" height="0.014" heading="90" />
+      <Fitting kind="Strut" x="8.6904" y="0" z="-14.10636" width="0.032" length="8.6904" height="5.244" heading="-90" />
+      <Fitting kind="Strut" x="5.9976" y="0" z="-7.866" width="0.031" length="5.9976" height="5.1129" heading="-90" />
+     </fittings>
+    </ShipGraphicStructure>
+    <ShipGraphicStructure>
+     <objectId>0e55d63b-bc69-59bd-97f7-d8f3471d9648</objectId>
+     <name>
+      <english>Forecastle capstan</english>
+     </name>
+     <attachedToDeck>true</attachedToDeck>
+     <kind>Deckhouse</kind>
+     <x>0</x>
+     <y>0.354</y>
+     <z>0</z>
+     <width>0.0695342</width>
+     <length>0.0139485</length>
+     <height>0.84</height>
+     <topMaterial>PaintedMetal</topMaterial>
+     <halfOutline>
+      <OutlineStation y="-0.5" x="0" />
+      <OutlineStation y="-0.4619398" x="0.1913417" />
+      <OutlineStation y="-0.3535534" x="0.3535534" />
+      <OutlineStation y="-0.1913417" x="0.4619398" />
+      <OutlineStation y="-0" x="0.5" />
+      <OutlineStation y="0.1913417" x="0.4619398" />
+      <OutlineStation y="0.3535534" x="0.3535534" />
+      <OutlineStation y="0.4619398" x="0.1913417" />
+      <OutlineStation y="0.5" x="0" />
+     </halfOutline>
+    </ShipGraphicStructure>
+    <ShipGraphicStructure>
+     <objectId>d610bd58-5a6a-5a2f-b8ca-faaeab908560</objectId>
+     <name>
+      <english>Fore hatch</english>
+     </name>
+     <attachedToDeck>true</attachedToDeck>
+     <kind>Deckhouse</kind>
+     <x>0</x>
+     <y>0.392</y>
+     <z>0</z>
+     <width>0.1229091</width>
+     <length>0.0208245</length>
+     <height>0.36</height>
+     <topMaterial>WoodDeck</topMaterial>
+     <halfOutline>
+      <OutlineStation y="-0.5" x="0.36" />
+      <OutlineStation y="-0.35" x="0.5" />
+      <OutlineStation y="0.35" x="0.5" />
+      <OutlineStation y="0.5" x="0.36" />
+     </halfOutline>
+    </ShipGraphicStructure>
+   </structures>
+   <mainBridgeId>ad58415b-24f2-5b46-b116-db561eba0401</mainBridgeId>
+   <mounts>
+    <ShipGraphicMountOverride>
+     <batteryId>9770ae51-f4f1-4309-b9cf-5136e6986c4f</batteryId>
+     <mountRecordId>c6dc4b1a-dd61-43a2-a12e-3b4b3055dc36</mountRecordId>
+     <x>0</x>
+     <y>0.243</y>
+     <z>6.53</z>
+     <heightMode>Manual</heightMode>
+     <width>0.3770517</width>
+     <length>0.0756361</length>
+     <height>1.86</height>
+     <exposedBarrelLength>4.73</exposedBarrelLength>
+     <restAngle>0</restAngle>
+     <appearance>Turret</appearance>
+     <housingShape>Circular</housingShape>
+     <barbetteDiameter>7.52</barbetteDiameter>
+    </ShipGraphicMountOverride>
+    <ShipGraphicMountOverride>
+     <batteryId>7de042af-923a-4c93-953a-c7948a1d6583</batteryId>
+     <mountRecordId>1ef92b2e-be95-4bad-ac49-6bd6f65f411b</mountRecordId>
+     <x>0.427</x>
+     <y>0.181</y>
+     <z>3.806</z>
+     <heightMode>Manual</heightMode>
+     <width>0.1380891</width>
+     <length>0.0404702</length>
+     <height>1.52</height>
+     <exposedBarrelLength>3.67</exposedBarrelLength>
+     <restAngle>63</restAngle>
+     <appearance>Casemate</appearance>
+    </ShipGraphicMountOverride>
+    <ShipGraphicMountOverride>
+     <batteryId>7de042af-923a-4c93-953a-c7948a1d6583</batteryId>
+     <mountRecordId>5f496f10-5f08-5b12-b669-95e5b19d80bd</mountRecordId>
+     <x>0.371</x>
+     <y>-0.257</y>
+     <z>3.806</z>
+     <heightMode>Manual</heightMode>
+     <width>0.1380891</width>
+     <length>0.0404702</length>
+     <height>1.52</height>
+     <exposedBarrelLength>3.67</exposedBarrelLength>
+     <restAngle>117</restAngle>
+     <appearance>Casemate</appearance>
+    </ShipGraphicMountOverride>
+    <ShipGraphicMountOverride>
+     <batteryId>b3fc5005-4d64-48c2-8893-504a0cb1e30f</batteryId>
+     <mountRecordId>eeb7abc1-244c-4649-ad95-5f148ae55467</mountRecordId>
+     <x>0.321</x>
+     <y>0.335</y>
+     <z>4.037</z>
+     <heightMode>Manual</heightMode>
+     <width>0.0949975</width>
+     <length>0.0221015</length>
+     <height>1.19</height>
+     <exposedBarrelLength>2.49</exposedBarrelLength>
+     <restAngle>75</restAngle>
+     <appearance>Casemate</appearance>
+    </ShipGraphicMountOverride>
+    <ShipGraphicMountOverride>
+     <batteryId>b3fc5005-4d64-48c2-8893-504a0cb1e30f</batteryId>
+     <mountRecordId>19d98790-0d7d-4f4a-bf97-f1a758f3f15d</mountRecordId>
+     <x>0.467</x>
+     <y>0.007</y>
+     <z>4.037</z>
+     <heightMode>Manual</heightMode>
+     <width>0.0949975</width>
+     <length>0.0221015</length>
+     <height>1.19</height>
+     <exposedBarrelLength>2.49</exposedBarrelLength>
+     <restAngle>90</restAngle>
+     <appearance>Casemate</appearance>
+    </ShipGraphicMountOverride>
+    <ShipGraphicMountOverride>
+     <batteryId>b3fc5005-4d64-48c2-8893-504a0cb1e30f</batteryId>
+     <mountRecordId>8da5795e-5b2a-57a9-a9e8-75d3ad05e756</mountRecordId>
+     <x>0.459</x>
+     <y>-0.119</y>
+     <z>4.037</z>
+     <heightMode>Manual</heightMode>
+     <width>0.0949975</width>
+     <length>0.0221015</length>
+     <height>1.19</height>
+     <exposedBarrelLength>2.49</exposedBarrelLength>
+     <restAngle>90</restAngle>
+     <appearance>Casemate</appearance>
+    </ShipGraphicMountOverride>
+    <ShipGraphicMountOverride>
+     <batteryId>b3fc5005-4d64-48c2-8893-504a0cb1e30f</batteryId>
+     <mountRecordId>df0cd2e7-44cd-45a9-b66d-31317aaa4d82</mountRecordId>
+     <x>0.298</x>
+     <y>-0.398</y>
+     <z>4.037</z>
+     <heightMode>Manual</heightMode>
+     <width>0.0949975</width>
+     <length>0.0221015</length>
+     <height>1.19</height>
+     <exposedBarrelLength>2.49</exposedBarrelLength>
+     <restAngle>105</restAngle>
+     <appearance>Casemate</appearance>
+    </ShipGraphicMountOverride>
+    <ShipGraphicMountOverride>
+     <batteryId>7de042af-923a-4c93-953a-c7948a1d6583</batteryId>
+     <mountRecordId>de29bd3e-4ae4-46b8-a751-301bc2613f02</mountRecordId>
+     <x>-0.427</x>
+     <y>0.181</y>
+     <z>3.806</z>
+     <heightMode>Manual</heightMode>
+     <width>0.1380891</width>
+     <length>0.0404702</length>
+     <height>1.52</height>
+     <exposedBarrelLength>3.67</exposedBarrelLength>
+     <restAngle>297</restAngle>
+     <appearance>Casemate</appearance>
+    </ShipGraphicMountOverride>
+    <ShipGraphicMountOverride>
+     <batteryId>7de042af-923a-4c93-953a-c7948a1d6583</batteryId>
+     <mountRecordId>5a7eed70-dc97-595e-bdb8-d72dd27b006a</mountRecordId>
+     <x>-0.371</x>
+     <y>-0.257</y>
+     <z>3.806</z>
+     <heightMode>Manual</heightMode>
+     <width>0.1380891</width>
+     <length>0.0404702</length>
+     <height>1.52</height>
+     <exposedBarrelLength>3.67</exposedBarrelLength>
+     <restAngle>243</restAngle>
+     <appearance>Casemate</appearance>
+    </ShipGraphicMountOverride>
+    <ShipGraphicMountOverride>
+     <batteryId>b3fc5005-4d64-48c2-8893-504a0cb1e30f</batteryId>
+     <mountRecordId>f98ba2d2-908f-4d15-96cb-3a8395ecb306</mountRecordId>
+     <x>-0.321</x>
+     <y>0.335</y>
+     <z>4.037</z>
+     <heightMode>Manual</heightMode>
+     <width>0.0949975</width>
+     <length>0.0221015</length>
+     <height>1.19</height>
+     <exposedBarrelLength>2.49</exposedBarrelLength>
+     <restAngle>285</restAngle>
+     <appearance>Casemate</appearance>
+    </ShipGraphicMountOverride>
+    <ShipGraphicMountOverride>
+     <batteryId>b3fc5005-4d64-48c2-8893-504a0cb1e30f</batteryId>
+     <mountRecordId>4b77781c-e499-5fc4-8cd5-70e28ca46ba9</mountRecordId>
+     <x>-0.467</x>
+     <y>0.007</y>
+     <z>4.037</z>
+     <heightMode>Manual</heightMode>
+     <width>0.0949975</width>
+     <length>0.0221015</length>
+     <height>1.19</height>
+     <exposedBarrelLength>2.49</exposedBarrelLength>
+     <restAngle>270</restAngle>
+     <appearance>Casemate</appearance>
+    </ShipGraphicMountOverride>
+    <ShipGraphicMountOverride>
+     <batteryId>b3fc5005-4d64-48c2-8893-504a0cb1e30f</batteryId>
+     <mountRecordId>f25c0cad-4ccd-4306-b1fd-89ec84d63e41</mountRecordId>
+     <x>-0.459</x>
+     <y>-0.119</y>
+     <z>4.037</z>
+     <heightMode>Manual</heightMode>
+     <width>0.0949975</width>
+     <length>0.0221015</length>
+     <height>1.19</height>
+     <exposedBarrelLength>2.49</exposedBarrelLength>
+     <restAngle>270</restAngle>
+     <appearance>Casemate</appearance>
+    </ShipGraphicMountOverride>
+    <ShipGraphicMountOverride>
+     <batteryId>b3fc5005-4d64-48c2-8893-504a0cb1e30f</batteryId>
+     <mountRecordId>ea7dcf71-3e2c-4a90-bbd3-95cc6877c8c0</mountRecordId>
+     <x>-0.298</x>
+     <y>-0.398</y>
+     <z>4.037</z>
+     <heightMode>Manual</heightMode>
+     <width>0.0949975</width>
+     <length>0.0221015</length>
+     <height>1.19</height>
+     <exposedBarrelLength>2.49</exposedBarrelLength>
+     <restAngle>255</restAngle>
+     <appearance>Casemate</appearance>
+    </ShipGraphicMountOverride>
+   </mounts>
+  </graphicParameters>
  </ShipClass>
  <ShipClass>
   <name>
