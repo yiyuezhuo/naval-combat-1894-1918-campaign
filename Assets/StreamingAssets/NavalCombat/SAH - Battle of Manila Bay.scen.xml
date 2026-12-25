@@ -793,11 +793,11 @@
         <headingDeg>145</headingDeg>
         <desiredHeadingDeg>145</desiredHeadingDeg>
         <position>
-          <LatDeg>14.5856282</LatDeg>
-          <LonDeg>120.8923884</LonDeg>
+          <LatDeg>14.5910208</LatDeg>
+          <LonDeg>120.8884868</LonDeg>
         </position>
         <controlMode>FollowTarget</controlMode>
-        <followedTargetObjectId>9b0cbd0e-2fb5-56d9-b566-9fe61ed88a58</followedTargetObjectId>
+        <followedTargetObjectId>e7b76248-9af5-5749-a4d8-57061fff66f5</followedTargetObjectId>
         <followDistanceYards>400</followDistanceYards>
         <batteryStatus>
           <BatteryStatus>
@@ -978,7 +978,7 @@
           <LonDeg>120.8904376</LonDeg>
         </position>
         <controlMode>FollowTarget</controlMode>
-        <followedTargetObjectId>16af80e3-0dd6-5aa9-9ed3-eea7972840d4</followedTargetObjectId>
+        <followedTargetObjectId>7f59e8b9-8eb2-501c-bba6-eccd9dc9032a</followedTargetObjectId>
         <followDistanceYards>400</followDistanceYards>
         <batteryStatus>
           <BatteryStatus>
@@ -1167,11 +1167,11 @@
         <headingDeg>145</headingDeg>
         <desiredHeadingDeg>145</desiredHeadingDeg>
         <position>
-          <LatDeg>14.5910208</LatDeg>
-          <LonDeg>120.8884868</LonDeg>
+          <LatDeg>14.5856282</LatDeg>
+          <LonDeg>120.8923884</LonDeg>
         </position>
         <controlMode>FollowTarget</controlMode>
-        <followedTargetObjectId>e7b76248-9af5-5749-a4d8-57061fff66f5</followedTargetObjectId>
+        <followedTargetObjectId>9b0cbd0e-2fb5-56d9-b566-9fe61ed88a58</followedTargetObjectId>
         <followDistanceYards>400</followDistanceYards>
         <batteryStatus>
           <BatteryStatus>
@@ -2479,9 +2479,9 @@
           <string>382e03bb-321c-58cd-a160-e323e94a5ad1</string>
           <string>593e76a4-2ffa-5a78-992f-aa08a9cff31d</string>
           <string>9b0cbd0e-2fb5-56d9-b566-9fe61ed88a58</string>
-          <string>16af80e3-0dd6-5aa9-9ed3-eea7972840d4</string>
-          <string>e7b76248-9af5-5749-a4d8-57061fff66f5</string>
           <string>7f59e8b9-8eb2-501c-bba6-eccd9dc9032a</string>
+          <string>e7b76248-9af5-5749-a4d8-57061fff66f5</string>
+          <string>16af80e3-0dd6-5aa9-9ed3-eea7972840d4</string>
         </childrenObjectIds>
         <doctrine>
           <objectId>4d727bba-a0fc-5dcc-ada1-486e53998583</objectId>
