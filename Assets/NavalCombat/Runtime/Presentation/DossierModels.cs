@@ -5,6 +5,7 @@ using System.Windows.Input;
 using CoreUtils;
 using Texture2D = UnityEngine.Texture2D;
 using NavalCombat.Application;
+using NavalCombat.Application.Editing;
 using NavalCombat.Avalonia.Services;
 using NavalCombatCore;
 
@@ -21,7 +22,8 @@ public enum DossierKind
 }
 
 public sealed record DossierReference(DossierKind Kind, string ObjectId, string Name);
-public sealed record DossierFactSnapshot(string Label, string Value);
+public sealed record DossierFactHelp(string Topic, string ReferenceCode, string[] Components = null);
+public sealed record DossierFactSnapshot(string Label, string Value, DossierFactHelp Help = null);
 public sealed record DossierLinkSnapshot(string Label, string Value, DossierReference Reference, string UnavailableReason = null);
 public sealed record DossierRowSnapshot(
     string Heading,
@@ -67,6 +69,7 @@ public sealed class DossierSnapshot : IDisposable
     public string Subtitle { get; init; } = "";
     public string Monogram { get; init; } = "";
     public double PlanHeadingDeg { get; init; }
+    public ArmorType? ArmorType { get; init; }
     public Texture2D PlanBitmap { get; init; }
     public WeaponDiagramSnapshot WeaponDiagram { get; init; }
     public IReadOnlyList<DossierLinkSnapshot> Links { get; init; } = [];
@@ -148,6 +151,8 @@ public static class DossierSnapshotFactory
         var torpedoRows = BuildClassTorpedoRows(shipClass);
         var noteRows = new List<DossierRowSnapshot>();
         AddTextRow(noteRows, NavalCombatStrings.Text("Ui.Shell.Notes"), Text(shipClass.remark));
+        AddTextRow(noteRows, NavalCombatStrings.Text("Ui.Shell.AppearanceSources"), NavalDisplayNames.AppearanceSources(shipClass.graphicParameters?.source));
+        AddTextRow(noteRows, NavalCombatStrings.Text("Ui.Shell.AppearanceNotes"), shipClass.graphicParameters?.notes);
         if (shipClass.isPoorlySupported)
             noteRows.Insert(0, new DossierRowSnapshot(NavalCombatStrings.Text("Ui.Shell.DataConfidence"), NavalCombatStrings.Text("Ui.Shell.LimitedSupportingData"), NavalCombatStrings.Text("Ui.Shell.ThisClassIsMarkedAsPoorlySupportedInTheSourceData")));
 
@@ -157,6 +162,7 @@ public static class DossierSnapshotFactory
             ObjectId = shipClass.objectId,
             Title = title,
             Subtitle = $"{Friendly(shipClass.type)} · {Friendly(shipClass.country)} · {shipClass.referenceYear}",
+            ArmorType = armor?.armorType,
             PlanBitmap = ShipDetailRenderer.RenderClassBitmap(shipClass),
             PlanHeadingDeg = 90d,
             Tabs =
@@ -165,13 +171,22 @@ public static class DossierSnapshotFactory
                 Tab(NavalCombatStrings.Text("Ui.Shell.Protection"), Section(
                     NavalCombatStrings.Text("Ui.Shell.ArmorScheme"),
                     armorFacts,
-                    armorTableRows: armorRows,
-                    note: NavalCombatStrings.Text("Ui.Shell.EffInAndThePenetrationValuesUsedByTheGameAreNormalizedAgainstWwiiEraCla1717320"))),
+                    armorTableRows: armorRows)),
                 Tab(NavalCombatStrings.Text("Ui.Shell.Armament"), Section(NavalCombatStrings.Text("Ui.Shell.Batteries"), rows: batteryRows), Section(NavalCombatStrings.Text("Ui.Shell.RapidFiringBatteries"), rows: rapidRows), Section(NavalCombatStrings.Text("Ui.Shell.Torpedoes"), rows: torpedoRows)),
                 Tab(NavalCombatStrings.Text("Ui.Shell.Notes"), Section(NavalCombatStrings.Text("Ui.Shell.RecordNotes"), rows: noteRows, note: noteRows.Count == 0 ? NavalCombatStrings.Text("Ui.Shell.NoAdditionalNotesAreRecorded") : "")),
             ],
         };
     }
+
+    public static DossierFactHelp FireControlHelp(BatteryRecord battery)
+    {
+        var fcs = battery.fireControlType;
+        return new("FireControlCode", FireControlTables.BuildFireControlFullCode(battery),
+            [Friendly(fcs?.gunSight), Friendly(fcs?.fireControlInstrument), Friendly(fcs?.rangeFinder),
+             Friendly(fcs?.directorControl), Friendly(fcs?.stabilization), Friendly(fcs?.powerRemoteControl)]);
+    }
+
+    public static DossierFactHelp TorpedoHelp(TorpedoDamageClass damageClass) => new("TorpedoDamageClass", damageClass.ToString());
 
     public static DossierSnapshot CreateBattery(BatteryRecord battery)
     {
@@ -186,6 +201,7 @@ public static class DossierSnapshotFactory
                 record.verticalPenetrationInchs,
                 record.horizontalPenetrationInchs))
             .ToList();
+        var fcs = battery.fireControlType;
         var facts = new List<DossierFactSnapshot>
         {
             Fact(NavalCombatStrings.Text("Ui.Shell.Caliber"), Inches(battery.shellSizeInch)),
@@ -193,7 +209,10 @@ public static class DossierSnapshotFactory
             Fact(NavalCombatStrings.Text("Ui.Shell.MaximumRange"), Yards(battery.rangeYards)),
             Fact(NavalCombatStrings.Text("Ui.Shell.MaximumRateOfFire"), NavalCombatStrings.Text("Ui.Shell.ValueRoundsMin", battery.maxRateOfFireShootPerMin)),
             Fact(NavalCombatStrings.Text("Ui.Shell.PenetrationBasis"), Friendly(battery.penetrationTableBaseType)),
-            Fact(NavalCombatStrings.Text("Ui.Shell.FireControl"), NavalCombatStrings.Text("Ui.Shell.ValuePositionsFcsValue", battery.fireControlPositions, battery.fireControlType?.code)),
+            new(NavalCombatStrings.Text("Ui.Shell.FireControl"),
+                NavalCombatStrings.Text("Ui.Shell.ValuePositionsFcsValue", battery.fireControlPositions,
+                    fcs?.code == FCSCode.Custom ? Friendly(FCSCode.Custom) : fcs?.code.ToString()),
+                FireControlHelp(battery)),
         };
         var mountRows = battery.mountLocationRecords.Select(record => new DossierRowSnapshot(
             Friendly(record.mountLocation),
@@ -236,7 +255,7 @@ public static class DossierSnapshotFactory
         {
             Fact(NavalCombatStrings.Text("Ui.Shell.Tubes"), sector.mountLocationRecords.Sum(mount => mount.barrels).ToString(invariant)),
             Fact(NavalCombatStrings.Text("Ui.Shell.TorpedoesCarried"), sector.ammunitionCapacity.ToString(invariant)),
-            Fact(NavalCombatStrings.Text("Ui.Shell.DamageClass"), Friendly(sector.damageClass)),
+            new(NavalCombatStrings.Text("Ui.Shell.DamageClass"), sector.damageClass.ToString(), TorpedoHelp(sector.damageClass)),
             Fact(NavalCombatStrings.Text("Ui.Pistol"), Friendly(sector.pistolType)),
             Fact(NavalCombatStrings.Text("Ui.Shell.DudProbability"), sector.dudProbability.ToString("P0", invariant)),
         };

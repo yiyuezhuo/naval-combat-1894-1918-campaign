@@ -29,6 +29,38 @@ public static class ShipyardValidation
             typeof(ShipyardController).GetProperty("Catalog").SetValue(y,new ShipClassFile(temp));
             var frame=Time.frameCount;await Task.Delay(120);Check(Time.frameCount>frame,"Play mode advances");
             var tabs=root.Q<TabView>("parameterTabs");
+            async Task CheckHelp(string id,int rows,string selected)
+            {
+                var button=tabs.activeTab.Q<Button>(id);
+                await Task.Delay(80);
+                Check(button.worldBound.xMax<=tabs.activeTab.Q<ScrollView>().contentViewport.worldBound.xMax+1,
+                    id+" stays inside the editor column");
+                var before=YYZ.XmlUtils.ToXML(y.Editing.Ship);
+                bool dirty=y.Editing.Dirty;
+                Click(button);
+                var body=root.Q<VisualElement>("modalBody");
+                if(body.Q<TabView>() is {} helpTabs)helpTabs.selectedTabIndex=1;
+                await Task.Delay(180);
+                var table=body.Q<MultiColumnListView>();
+                Check(y.Modal && table.itemsSource.Count==rows && table.selectedItem is string[] data && data[0]==selected &&
+                    table.GetRootElementForIndex(table.selectedIndex)?.worldBound.Overlaps(table.Q<ScrollView>().contentViewport.worldBound)==true,
+                    id+" shows the current selection");
+                Click(root.Q<Button>("dialogClose"));
+                Check(!y.Modal && tabs.activeTab.Q<Button>(id)==button && y.Editing.Dirty==dirty &&
+                    YYZ.XmlUtils.ToXML(y.Editing.Ship)==before,id+" preserves the draft and returns to the field");
+            }
+            y.Editing.Open(source.Classes.First(s=>s.batteryRecords.Any(b=>FireControlTables.BuildFireControlFullCode(b)=="2R2")));
+            tabs.activeTab=tabs.Q<Tab>("Armor");
+            tabs.activeTab.Q<PopupField<ArmorType>>().value=ArmorType.CompoundHardSteelFacedWroughtIron;
+            await CheckHelp("ArmorTypeHelpButton",32,NavalText.Instance.GetEnum(ArmorType.CompoundHardSteelFacedWroughtIron));
+            tabs.activeTab=tabs.Q<Tab>("Battery");
+            var secondary=y.Editing.Ship.batteryRecords.First(b=>FireControlTables.BuildFireControlFullCode(b)=="2R2");
+            y.ActivateMount(secondary.mountLocationRecords.First());
+            await CheckHelp("FireControlCodeHelpButton",65,"2R2");
+            tabs.activeTab=tabs.Q<Tab>("Torpedo");
+            tabs.activeTab.Q<PopupField<TorpedoDamageClass>>().value=TorpedoDamageClass.G;
+            await CheckHelp("TorpedoDamageClassHelpButton",9,"G");
+            y.Editing.Open(source.Classes[0]);
             tabs.selectedTabIndex=0;Click(root.Q<Button>("newClass"));await Task.Delay(150);
             Check(y.Editing.Dirty&&y.Editing.Automatic("lengthFoot"),"New class starts with automatic derived fields");
             Check(Camera.allCameras.Any(c=>c.enabled&&c.targetTexture==null&&c.cullingMask==0),"A screen camera renders the UI background without drawing the preview layer");
@@ -180,11 +212,32 @@ public static class ShipyardValidation
             Check(!margin.ClassListContains("yard-overweight") && originalTotal==total.text,"Normal load restores the total and clears the warning");
             root.Q<PopupField<DesignMachinery>>("designMachinery").value=DesignMachinery.SteamTurbine;
             Check(originalTotal!=total.text,"Propulsion override updates the weight estimate");
+            tabs.activeTab=tabs.Q<Tab>("Remarks");
+            const string references="Profile | https://example.org/ship_(1900).jpg";
+            const string reconstruction="First fit.\nBridge height estimated.";
+            Click(root.Q<Button>("setAppearanceSources"));
+            root.Q<TextField>("AppearanceSourcesInput").value=references;
+            Click(root.Q<Button>("dialogCancel"));
+            Check(string.IsNullOrEmpty(y.Editing.Ship.graphicParameters.source),"Cancel leaves appearance sources unchanged");
+            foreach(var (key,value) in new[]{("AppearanceSources",references),("AppearanceNotes",reconstruction)})
+            {
+                Click(root.Q<Button>("set"+key));
+                root.Q<TextField>(key+"Input").value=value;
+                Click(root.Q<Button>("dialogConfirm"));
+            }
+            Check(root.Q<MarkdownRenderer>("AppearanceSourcesValue").Query<Label>().ToList().Any(l=>l.text.Contains("<link=")),"Source URLs render as links");
             tabs.selectedTabIndex=0;Click(root.Q<Button>("saveClass"));await Task.Delay(80);
             Check(!y.Editing.Dirty && y.Catalog.Classes.Count==source.Classes.Count+1,"Save adds a class through the runtime file service");
             var saved=y.Editing.Ship.objectId;var reopened=new ShipClassFile(temp).Classes.Single(s=>s.objectId==saved);
             Check(reopened.authoring.mountPairs.Count==1&&reopened.graphicParameters.mounts.Count==2,"Reopening XML preserves paired exact positions");
             Check(reopened.authoring.machinery==DesignMachinery.SteamTurbine && !reopened.authoring.fuelLoadTons.HasValue,"Reopening XML preserves weight assumptions");
+            Check(reopened.graphicParameters.source==references && reopened.graphicParameters.notes==reconstruction,"Reopening XML preserves appearance documentation");
+            using(var dossier=NavalCombat.Avalonia.ViewModels.DossierSnapshotFactory.CreateShipClass(reopened))
+            {
+                var rows=dossier.Tabs.SelectMany(t=>t.Sections).SelectMany(s=>s.Rows).ToArray();
+                Check(rows.Any(r=>r.IsMarkdown && r.Summary.Contains("https://example.org/ship_(1900).jpg")) &&
+                    rows.Any(r=>r.Summary==reconstruction),"Ship class dossier includes both appearance fields");
+            }
             Click(root.Q<Button>("saveAs"));root.Q<VisualElement>("modalBody").Q<TextField>().value="Shipyard copy";Click(Text(root.Q<VisualElement>("modalActions"),ShipyardController.S("SaveAs")));
             Check(y.Editing.Ship.objectId!=saved&&y.Catalog.Classes.Count==source.Classes.Count+2,"Save As creates a separate class");
             Click(root.Q<Button>("openClass"));await Task.Delay(100);root.Q<VisualElement>("modalBody").Q<TextField>().value="Shipyard copy";

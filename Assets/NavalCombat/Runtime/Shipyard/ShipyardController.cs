@@ -1,5 +1,6 @@
 using CoreUtils;
 using NavalCombat.Application.Editing;
+using NavalCombat.Avalonia.ViewModels;
 using NavalCombatCore;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -162,7 +163,7 @@ public sealed partial class ShipyardController : MonoBehaviour
             case "Battery":Batteries(body);break;
             case "Rapid":Rapid(body);break;
             case "Torpedo":Torpedoes(body);break;
-            case "Remarks":Names(body,Ship.remark,true);break;
+            case "Remarks":Remarks(body);break;
             case "Appearance":Appearance(body);break;
             case "Weight":Weights(body);break;
         }
@@ -207,7 +208,8 @@ public sealed partial class ShipyardController : MonoBehaviour
     }
     void Armor(VisualElement p)
     {
-        EnumField(p,S("ArmorType"),Ship.armorRating.armorType,v=>Ship.armorRating.armorType=v);
+        ReferenceField(p,S("ArmorType"),Ship.armorRating.armorType,v=>Ship.armorRating.armorType=v,
+            "ArmorTypeHelpButton","ArmorHelp.Title",()=>ShipClassHelp.Armor(Ship.armorRating.armorType));
         var table=new VisualElement{name="armorTable"};table.AddToClassList("yard-armor-table");p.Add(table);
         var header=Row(table);header.AddToClassList("yard-armor-header");
         foreach(var (text,css) in new[]{(S("ArmorLocation"),"yard-armor-location"),(S("ActualArmor"),"yard-armor-value"),(S("EffectiveArmor"),"yard-armor-value"),(S("Automatic"),"yard-armor-auto")})
@@ -249,7 +251,8 @@ public sealed partial class ShipyardController : MonoBehaviour
         Number(p,S("Ammunition"),()=>bty.ammunitionCapacity,v=>bty.ammunitionCapacity=(int)v,integer:true);
         Number(p,S("FireControlPositions"),()=>bty.fireControlPositions,v=>bty.fireControlPositions=(int)v,integer:true);
         var f=bty.fireControlType;
-        var codeField=EnumField(p,S("FireControlCode"),f.code,v=>{f.code=v;f.SyncStatesByCode();Build();});
+        var codeField=ReferenceField(p,S("FireControlCode"),f.code,v=>{f.code=v;f.SyncStatesByCode();Build();},
+            "FireControlCodeHelpButton","FireControlCodeHelp.Title",()=>ShipClassHelp.Weapon(DossierSnapshotFactory.FireControlHelp(bty)));
         refresh.Add(()=>codeField.SetValueWithoutNotify(f.code));
         EnumField(p,S("FireControlRole"),f.role,v=>f.role=v);EnumField(p,S("FireControlEra"),f.era,v=>f.era=v);
         var detail=new Foldout {text=S("FireControlDetail"),value=false};p.Add(detail);
@@ -296,7 +299,9 @@ public sealed partial class ShipyardController : MonoBehaviour
     {
         var t=Ship.torpedoSector;Names(p,t.name);
         Number(p,S("Ammunition"),()=>t.ammunitionCapacity,v=>t.ammunitionCapacity=(int)v,integer:true);
-        EnumField(p,S("DamageRating"),t.damageClass,v=>t.damageClass=v);EnumField(p,S("Pistol"),t.pistolType,v=>t.pistolType=v);
+        ReferenceField(p,NavalText.Instance.Text("Ui.Shell.DamageClass"),t.damageClass,v=>t.damageClass=v,
+            "TorpedoDamageClassHelpButton","TorpedoDamageClassHelp.Title",()=>ShipClassHelp.Weapon(DossierSnapshotFactory.TorpedoHelp(t.damageClass)));
+        EnumField(p,S("Pistol"),t.pistolType,v=>t.pistolType=v);
         Number(p,S("Dud"),()=>t.dudProbability,v=>t.dudProbability=Math.Clamp(v,0,1));
         TableButton(p,S("TorpedoTable"),null,()=>t.torpedoSettings,v=>t.torpedoSettings=v,new[]{("rangeYards",S("TorpedoRange")),("speedKnots",S("SpeedAxis"))});
         Section(p,S("TorpedoPreviewHint"));
@@ -379,10 +384,12 @@ public sealed partial class ShipyardController : MonoBehaviour
         search.Focus();
         return list;
     }
-    VisualElement Dialog(string title)
+    VisualElement Dialog(string title,bool reference=false)
     {
         preview?.Suspend();Q<Label>("modalTitle").text=title;Q<VisualElement>("modalBody").Clear();Q<VisualElement>("modalActions").Clear();Q<Label>("modalError").text="";
-        if(Inspecting) Q<VisualElement>("modalActions").Add(new Button(Close){text="Close"});
+        Q<VisualElement>("modalBody").parent.EnableInClassList("yard-reference-dialog",reference);
+        if(Inspecting||reference)
+            Q<VisualElement>("modalActions").Add(new Button(Close){name="dialogClose",text=NavalText.Instance.Text("Ui.Shell.Close")});
         Q<VisualElement>("modal").RemoveFromClassList("yard-hidden");return Q<VisualElement>("modalBody");
     }
     void Close()=>Q<VisualElement>("modal").AddToClassList("yard-hidden");
@@ -415,6 +422,22 @@ public sealed partial class ShipyardController : MonoBehaviour
     {
         var field=new PopupField<T>(label,Enum.GetValues(typeof(T)).Cast<T>().ToList(),value,v=>EnumLabel((Enum)(object)v),v=>EnumLabel((Enum)(object)v));field.AddToClassList("yard-field");p.Add(field);
         field.RegisterValueChangedCallback(e=>{if(refreshing)return;set(e.newValue);Changed();});
+        return field;
+    }
+    PopupField<T> ReferenceField<T>(VisualElement p,string label,T value,Action<T> set,
+        string buttonName,string titleKey,Func<ShipClassHelp> build)where T:struct,Enum
+    {
+        var row=Row(p);
+        var field=EnumField(row,label,value,set);
+        field.AddToClassList("yard-reference-field");
+        var help=Button(row,"?",()=>
+        {
+            var reference=build();
+            Dialog(reference.Title,reference:true).Add(reference.Body);
+            Q<Button>("dialogClose").Focus();
+        },buttonName,browse:true);
+        help.tooltip=NavalText.Instance.Text("Ui.Shell."+titleKey);
+        help.AddToClassList("dossier-help-button");
         return field;
     }
     void Toggle(VisualElement p,string label,bool value,Action<bool> set)

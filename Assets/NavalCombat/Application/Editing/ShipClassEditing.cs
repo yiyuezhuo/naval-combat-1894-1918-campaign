@@ -70,6 +70,21 @@ public sealed partial class ShipClassEditing
         if (reviewedAppearance != null && AppearanceSnapshot() != reviewedAppearance)
             SetAppearanceReviewed(false);
     }
+    public void SetAppearanceDocumentation(string source, string notes)
+    {
+        source ??= "";
+        notes ??= "";
+        var g = Ship.graphicParameters;
+        if ((g?.source ?? "") == source && (g?.notes ?? "") == notes) return;
+        g = Ship.graphicParameters ??= Ship.AutomaticHull();
+        g.source = source;
+        g.notes = notes;
+        if (source.Length == 0 && notes.Length == 0 && !Ship.HasGraphicOverrides())
+            Ship.graphicParameters = null;
+        // The render input includes the citations. Editing them does not change the reviewed geometry.
+        if (reviewedAppearance != null) reviewedAppearance = AppearanceSnapshot();
+        Dirty = true;
+    }
     public void Saved() => Dirty=false;
     public void ApplyBallistics(BatteryRecord battery,BatteryCalculation result)
     {

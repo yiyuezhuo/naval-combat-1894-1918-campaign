@@ -361,17 +361,28 @@ public sealed partial class NavalGame
             foreach(var section in tab.Sections)
             {
                 var heading=new VisualElement();heading.AddToClassList("dossier-section-heading");
-                heading.Add(Text(section.Title,"dossier-eyebrow"));var rule=new VisualElement();rule.AddToClassList("dossier-rule");heading.Add(rule);content.Add(heading);
+                heading.Add(Text(section.Title,"dossier-eyebrow"));
+                if(section.ArmorRows is { Count: > 0 })
+                    AddDossierHelp(heading,"ArmorTypeHelpButton",L("ArmorHelp.Title"),()=>ShipClassHelp.Armor(snapshot.ArmorType));
+                var rule=new VisualElement();rule.AddToClassList("dossier-rule");heading.Add(rule);content.Add(heading);
                 if(section.ShowShipPlan&&snapshot.PlanBitmap!=null){var plan=new Image{image=snapshot.PlanBitmap,scaleMode=ScaleMode.ScaleToFit};plan.AddToClassList("dossier-plan");content.Add(plan);}
                 var facts=new VisualElement();facts.AddToClassList("dossier-facts");content.Add(facts);
                 foreach(var fact in section.Facts??Array.Empty<DossierFactSnapshot>())
                 {
-                    var cell=new VisualElement();cell.AddToClassList("dossier-fact");cell.Add(Text(fact.Label,"fact-label"));cell.Add(Text(fact.Value,"fact-value"));facts.Add(cell);
+                    var cell=new VisualElement();cell.AddToClassList("dossier-fact");
+                    if(fact.Help==null)cell.Add(Text(fact.Label,"fact-label"));
+                    else
+                    {
+                        var caption=new VisualElement();caption.AddToClassList("fact-caption");cell.Add(caption);
+                        caption.Add(Text(fact.Label,"fact-label"));
+                        AddDossierHelp(caption,fact.Help.Topic+"HelpButton",L(fact.Help.Topic+"Help.Title"),()=>ShipClassHelp.Weapon(fact.Help));
+                    }
+                    cell.Add(Text(fact.Value,"fact-value"));facts.Add(cell);
                 }
                 if(section.ArmorRows!=null && section.ArmorRows.Count>0)
                 {
                     var rows=section.ArmorRows.Select(a=>new[]{a.Location,a.ActualInches.ToString("0.##"),a.EffectiveInches.ToString("0.##")}).ToList();
-                    var table=new MultiColumnListView();ConfigureTable(table,rows,new[]{L("Location"),L("ActualIn"),L("EffIn")},new[]{250f,105f,105f});table.AddToClassList("armor-table");content.Add(table);
+                    var table=new MultiColumnListView();ConfigureTable(table,rows,new[]{L("Location"),L("ActualIn"),L("EffIn")},new[]{250f,170f,170f});table.AddToClassList("armor-table");content.Add(table);
                 }
                 if(section.HistoryChart!=null)content.Add(new NavalHistoryChart(section.HistoryChart));
                 void AddRow(VisualElement host,DossierRowSnapshot row)
@@ -396,6 +407,17 @@ public sealed partial class NavalGame
         }
         foreach(var tab in snapshot.Tabs)Show(tab);
         return body;
+    }
+    void AddDossierHelp(VisualElement parent,string name,string title,Func<ShipClassHelp> build)
+    {
+        var help=ActionButton(parent,"?",()=>
+        {
+            var reference=build();
+            PushDialog(reference.Title,reference.Body,size:"large");
+        });
+        help.name=name;
+        help.tooltip=title;
+        help.AddToClassList("dossier-help-button");
     }
     public void OpenTorpedoAnalysis(ShipLog ship)
     {

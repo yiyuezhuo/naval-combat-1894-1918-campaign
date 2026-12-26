@@ -1,4 +1,5 @@
 @import url("../../../../SharedUI/Styles/SharedUI.uss");
+@import url("ShipClassHelp.uss");
 
 .yard-root { flex-grow: 1; background-color: var(--ui-bg); color: var(--ui-text); padding: 12px; font-size: var(--ui-font); }
 .yard-columns { flex-direction: row; flex-grow: 1; min-height: 0; }
@@ -18,6 +19,9 @@
 .yard-scroll { flex-grow: 1; padding-top: 10px; }
 .yard-field { flex-grow: 1; min-width: 0; margin-top: 3px; margin-bottom: 4px; }
 .yard-field > .unity-base-field__label { min-width: 0; width: 44%; white-space: normal; }
+.yard-reference-field { flex-basis: 0; }
+.yard-reference-field .unity-base-popup-field__text { white-space: normal; }
+#Armor .yard-reference-field > .unity-base-field__label { width: 30%; }
 .yard-auto { width: 64px; flex-shrink: 0; margin-left: 6px; }
 .yard-section { border-bottom-width: 1px; border-bottom-color: var(--ui-border); padding-bottom: 6px; margin-top: 14px; margin-bottom: 8px; color: var(--ui-secondary); -unity-font-style: bold; }
 .yard-chart { height: 140px; margin-bottom: 8px; background-color: var(--ui-bg); border-width: 1px; border-color: var(--ui-border); }
@@ -25,6 +29,9 @@
 .yard-modal { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: var(--ui-backdrop); align-items: center; justify-content: center; }
 .yard-dialog { width: 88%; max-width: 1450px; max-height: 92%; padding: 18px; }
 .yard-modal-body { flex-shrink: 1; min-height: 60px; }
+.yard-reference-dialog { height: 88%; }
+.yard-reference-dialog .yard-modal-body { flex-grow: 1; flex-basis: 0; }
+.yard-reference-dialog .unity-collection-view__scroll-view { flex-grow: 1; flex-basis: 0; min-height: 0; }
 .yard-dialog-actions { flex-wrap: wrap; justify-content: flex-end; margin-top: 12px; }
 .yard-table { flex-grow: 1; min-width: 370px; max-height: 490px; }
 .yard-cell { width: 105px; min-width: 105px; margin-right: 5px; }
@@ -54,6 +61,9 @@
 .yard-name-value { border-radius: var(--ui-radius); flex-grow: 1; flex-basis: 0; white-space: normal; padding: 5px; background-color: var(--ui-bg); }
 .yard-name-row > Button { flex-shrink: 0; margin-left: 6px; }
 .yard-remarks { min-height: 100px; }
+.yard-documentation-input { height: 240px; min-height: 90px; flex-shrink: 1; }
+.yard-documentation-input .unity-base-text-field__input { white-space: normal; }
+.yard-scroll .markdown-renderer { flex-grow: 0; flex-shrink: 0; }
 .yard-language-fields { flex-shrink: 1; max-height: 600px; }
 .yard-language-remarks .unity-base-text-field__input { min-height: 90px; white-space: normal; }
 .yard-armor-header { color: var(--ui-secondary); white-space: normal; margin-top: 12px; }

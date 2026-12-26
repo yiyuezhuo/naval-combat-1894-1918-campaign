@@ -58,6 +58,48 @@ public sealed partial class ShipyardController
         Q<Label>("status").text=Editing.Dirty?S("Unsaved"):"";
         Build();
     }
+    void Remarks(VisualElement body)
+    {
+        Names(body,Ship.remark,true);
+        AppearanceField("AppearanceSources",()=>Ship.graphicParameters?.source,
+            text=>Editing.SetAppearanceDocumentation(text,Ship.graphicParameters?.notes??""),
+            NavalCombat.Avalonia.Resources.NavalDisplayNames.AppearanceSources);
+        AppearanceField("AppearanceNotes",()=>Ship.graphicParameters?.notes,
+            text=>Editing.SetAppearanceDocumentation(Ship.graphicParameters?.source??"",text));
+
+        void AppearanceField(string key,Func<string> read,Action<string> write,Func<string,string> format=null)
+        {
+            var title=NavalText.Instance.Text("Ui.Shell."+key);
+            var header=Row(body);
+            header.AddToClassList("yard-section");
+            var label=new Label(title);
+            label.AddToClassList("yard-grow");
+            header.Add(label);
+            var display=new MarkdownRenderer{name=key+"Value",selectable=true};
+            body.Add(display);
+            refresh.Add(()=>
+            {
+                var raw=read();
+                display.value=string.IsNullOrWhiteSpace(raw)?S("Empty"):format?.Invoke(raw)??raw;
+            });
+            Button(header,S("Set"),()=>
+            {
+                var modal=Dialog(title);
+                var input=new TextField{name=key+"Input",multiline=true,value=read()??"",
+                    verticalScrollerVisibility=ScrollerVisibility.Auto};
+                input.AddToClassList("yard-documentation-input");
+                modal.Add(input);
+                ActionButton(S("Confirm"),()=>
+                {
+                    write(input.value);
+                    Close();
+                    Refresh();
+                    if(Editing.Dirty)Q<Label>("status").text=S("Unsaved");
+                },"dialogConfirm");
+                ActionButton(S("Cancel"),Close,"dialogCancel");
+            },"set"+key);
+        }
+    }
     void Names(VisualElement p,GlobalString value,bool multiline=false)
     {
         var row=Row(p);row.AddToClassList("yard-name-row");

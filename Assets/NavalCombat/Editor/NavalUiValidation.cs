@@ -55,7 +55,7 @@ public static class NavalUiValidation
         var target=game.Session.GameState.shipLogs.Last(s=>!game.Session.IsPlayerShip(s));
         game.ShowTacticalMenu(target,new Vector2(200,200));
         Click(root.Q<Button>("contextShow"));
-        Click(root.Q<VisualElement>("contextShowMenu").Q<Button>());
+        Click(root.Q<VisualElement>("contextShowMenu").Query<Button>().ToList().Single(b=>b.text==NavalText.Instance.Text("Ui.Order of Battle")));
         await Task.Delay(100);
         tree=root.Q<TreeView>("units");
         var row=tree.GetRootElementForIndex(tree.selectedIndex);
@@ -73,7 +73,45 @@ public static class NavalUiValidation
         Check(root.Q<VisualElement>("modalBody").Query<MultiColumnListView>().ToList().Any(t=>t.columns.Count==3),"Armor uses a native multi-column table");
         root.Q<VisualElement>("modalBody").Q<TabView>().selectedTabIndex=1;await Task.Delay(80);
         var armor=root.Q<VisualElement>("modalBody").Q<MultiColumnListView>();var cells=armor.Q<VisualElement>(className:"unity-multi-column-view__row-container").Children().ToList();
-        Check(cells.Count==3&&cells[1].layout.x>cells[0].layout.x&&Math.Abs(cells[0].layout.y-cells[2].layout.y)<1,"Multi-column cells align horizontally without overlapping rows");Invoke("CloseDialog");
+        Check(cells.Count==3&&cells[1].layout.x>cells[0].layout.x&&Math.Abs(cells[0].layout.y-cells[2].layout.y)<1,"Multi-column cells align horizontally without overlapping rows");
+        var dossierTabs=root.Q<VisualElement>("modalBody").Q<TabView>();
+        Check(Enum.GetValues(typeof(CoreUtils.Country)).Cast<CoreUtils.Country>().All(c=>!NavalText.Instance.GetEnum(c).StartsWith("Country.")),"All country names resolve");
+        Click(dossierTabs.activeTab.Q<Button>("ArmorTypeHelpButton"));await Task.Delay(100);
+        var reference=root.Q<MultiColumnListView>("armorReferenceTable");
+        Check(reference?.columns.Count==6 && reference.itemsSource.Count==32,"Armor help lists all SK5 factors and their derivation");
+        Check(root.Q<MarkdownRenderer>("armorReferenceIntro").Query<Label>().ToList().Any(l=>l.text.Contains("<link=")),"Armor help links to Okun's reference");
+        Invoke("CloseDialog");await Task.Delay(60);
+        Check(root.Q<VisualElement>("modalBody").Q<TabView>()==dossierTabs && dossierTabs.selectedTabIndex==1,"Closing armor help restores the protection tab");
+        Invoke("CloseDialog");
+        var classes=game.Session.GameState.shipClasses;
+        var battery=classes.SelectMany(c=>c.batteryRecords).First(b=>b.fireControlType?.code==FCSCode.Q &&
+            b.fireControlType.role==FireControlSystemRole.Primary && b.fireControlType.era==FireControlSystemEra.Predreadnought);
+        var torpedo=classes.First(c=>c.torpedoSector?.damageClass==TorpedoDamageClass.G && c.torpedoSector.mountLocationRecords.Count>0);
+        async Task CheckWeaponHelp(DossierReference subject,string buttonName,string code,int count)
+        {
+            game.OpenDossier(subject);
+            var button=root.Q<Button>(buttonName);
+            Check(button?.text=="?" && !button.tooltip.StartsWith("Ui."),buttonName+" has a localized tooltip");
+            Click(button);
+            var body=root.Q<VisualElement>("modalBody");
+            if(subject.Kind==DossierKind.Battery)
+            {
+                var tabs=body.Q<TabView>();
+                Check(tabs.activeTab.Query(className:"markdown-heading-3").ToList().Count==6,"Fire control help illustrates all six components");
+                tabs.selectedTabIndex=1;
+            }
+            await Task.Delay(150);
+            var table=body.Q<MultiColumnListView>();
+            var current=table.GetRootElementForIndex(table.selectedIndex);
+            Check(table.itemsSource.Count==count && table.selectedItem is string[] values && values[0]==code &&
+                current!=null && current.worldBound.Overlaps(table.Q<ScrollView>().contentViewport.worldBound) &&
+                current.Query<Label>().ToList().Any(l=>l.text.Contains("<link=")),buttonName+" highlights the matching example with sources");
+            Invoke("CloseDialog");
+            Check(root.Q<Button>(buttonName)==button,buttonName+" returns to the same weapon dossier");
+            Invoke("CloseDialog");
+        }
+        await CheckWeaponHelp(new(DossierKind.Battery,battery.objectId,""),"FireControlCodeHelpButton","1Q1",65);
+        await CheckWeaponHelp(new(DossierKind.Torpedo,torpedo.objectId,""),"TorpedoDamageClassHelpButton","G",9);
         var markdown=new MarkdownRenderer{value="# Heading\n\n| Name | Value |\n| --- | --- |\n| **Armor** | 12 |\n\n- First\n- Second\n\n[Source](https://example.com)",selectable=true};root.Add(markdown);
         Check(markdown.Query<VisualElement>(className:"markdown-table-row").ToList().Count==2,"Markdig renders a real header and data row");
         Check(markdown.Query<Label>().ToList().Any(l=>l.text.Contains("<link=")),"Markdown links retain inline link tags");markdown.RemoveFromHierarchy();

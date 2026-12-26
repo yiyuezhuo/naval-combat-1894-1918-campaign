@@ -1,4 +1,5 @@
 @import url("CommandUI.uss");
+@import url("ShipClassHelp.uss");
 
 /* Naval screen layout. */
 .unity-ui-document__root { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
@@ -273,7 +274,10 @@ Button.context-expanded { background-color: var(--command-selected); color: var(
 .fact-value { flex-grow: 1; flex-basis: 0; white-space: normal; }
 .armor-row { flex-direction: row; padding: 8px; }
 .armor-value { width: 105px; -unity-text-align: middle-right; }
-.armor-table { height: 230px; flex-shrink: 0; }
+.armor-table { height: 300px; flex-shrink: 0; }
+.fact-caption { width: 45%; flex-direction: row; align-items: center; }
+.fact-caption .fact-label { width: auto; flex-shrink: 1; }
+.fact-caption .dossier-help-button { width: 26px; height: 26px; min-height: 26px; margin-top: -3px; margin-bottom: -3px; }
 .fault-details { flex-grow: 1; align-items: stretch; }
 .fault-details > .unity-base-field__input { white-space: normal; }
 

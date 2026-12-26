@@ -501,11 +501,17 @@
   <data name="Core.ControlSystemDisabledModifier({0}) ({1})" xml:space="preserve">
     <value>控制系统失效修正({0}) ({1})</value>
   </data>
+  <data name="Core.Country.Argentina" xml:space="preserve">
+    <value>阿根廷</value>
+  </data>
   <data name="Core.Country.AustriaHungary" xml:space="preserve">
     <value>奥匈帝国</value>
   </data>
   <data name="Core.Country.Britain" xml:space="preserve">
     <value>英国</value>
+  </data>
+  <data name="Core.Country.Chile" xml:space="preserve">
+    <value>智利</value>
   </data>
   <data name="Core.Country.China" xml:space="preserve">
     <value>中国</value>
@@ -518,6 +524,9 @@
   </data>
   <data name="Core.Country.Germany" xml:space="preserve">
     <value>德国</value>
+  </data>
+  <data name="Core.Country.Greece" xml:space="preserve">
+    <value>希腊</value>
   </data>
   <data name="Core.Country.Italy" xml:space="preserve">
     <value>意大利</value>
@@ -536,6 +545,9 @@
   </data>
   <data name="Core.Country.Spain" xml:space="preserve">
     <value>西班牙</value>
+  </data>
+  <data name="Core.Country.Turkey" xml:space="preserve">
+    <value>奥斯曼帝国</value>
   </data>
   <data name="Core.Country.UnitedStates" xml:space="preserve">
     <value>美国</value>
@@ -6642,6 +6654,12 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.AmmunitionValueFireControlHitsValue" xml:space="preserve">
     <value>弹药 {0} · 火控命中 {1}</value>
   </data>
+  <data name="Ui.Shell.AppearanceNotes" xml:space="preserve">
+    <value>外观还原说明</value>
+  </data>
+  <data name="Ui.Shell.AppearanceSources" xml:space="preserve">
+    <value>外观参考资料</value>
+  </data>
   <data name="Ui.Shell.ApplicationConfiguration" xml:space="preserve">
     <value>应用配置</value>
   </data>
@@ -6653,6 +6671,63 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   </data>
   <data name="Ui.Shell.Armament" xml:space="preserve">
     <value>武备</value>
+  </data>
+  <data name="Ui.Shell.ArmorHelp.AverageQuality" xml:space="preserve">
+    <value>平均品质</value>
+  </data>
+  <data name="Ui.Shell.ArmorHelp.Default" xml:space="preserve">
+    <value>直接采用或使用默认值</value>
+  </data>
+  <data name="Ui.Shell.ArmorHelp.Derivation" xml:space="preserve">
+    <value>取值方法</value>
+  </data>
+  <data name="Ui.Shell.ArmorHelp.Direct" xml:space="preserve">
+    <value>直接采用</value>
+  </data>
+  <data name="Ui.Shell.ArmorHelp.Estimated" xml:space="preserve">
+    <value>{0}（估计）</value>
+  </data>
+  <data name="Ui.Shell.ArmorHelp.Factor" xml:space="preserve">
+    <value>SK5 系数</value>
+  </data>
+  <data name="Ui.Shell.ArmorHelp.Field" xml:space="preserve">
+    <value>Okun 字段</value>
+  </data>
+  <data name="Ui.Shell.ArmorHelp.HighTensile" xml:space="preserve">
+    <value>1895 年 0.80，一战后 0.85</value>
+  </data>
+  <data name="Ui.Shell.ArmorHelp.Interpolated" xml:space="preserve">
+    <value>插值或选定</value>
+  </data>
+  <data name="Ui.Shell.ArmorHelp.Introduction" xml:space="preserve">
+    <value>装甲类型系数来自 Okun 的 [{0}]({1})。</value>
+  </data>
+  <data name="Ui.Shell.ArmorHelp.Material" xml:space="preserve">
+    <value>Okun 材料或规则</value>
+  </data>
+  <data name="Ui.Shell.ArmorHelp.MeanRounded" xml:space="preserve">
+    <value>取平均后舍入</value>
+  </data>
+  <data name="Ui.Shell.ArmorHelp.Placeholder" xml:space="preserve">
+    <value>游戏占位值</value>
+  </data>
+  <data name="Ui.Shell.ArmorHelp.Rounded" xml:space="preserve">
+    <value>舍入</value>
+  </data>
+  <data name="Ui.Shell.ArmorHelp.SelectedRounded" xml:space="preserve">
+    <value>选值后舍入</value>
+  </data>
+  <data name="Ui.Shell.ArmorHelp.SpecialCase" xml:space="preserve">
+    <value>Q / 特例</value>
+  </data>
+  <data name="Ui.Shell.ArmorHelp.Title" xml:space="preserve">
+    <value>装甲类型说明</value>
+  </data>
+  <data name="Ui.Shell.ArmorHelp.Truncated" xml:space="preserve">
+    <value>截尾</value>
+  </data>
+  <data name="Ui.Shell.ArmorHelp.Value" xml:space="preserve">
+    <value>Okun 数值</value>
   </data>
   <data name="Ui.Shell.ArmorScheme" xml:space="preserve">
     <value>装甲配置</value>
@@ -6963,9 +7038,6 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.EffIn" xml:space="preserve">
     <value>等效厚度（英寸）</value>
   </data>
-  <data name="Ui.Shell.EffInAndThePenetrationValuesUsedByTheGameAreNormalizedAgainstWwiiEraCla1717320" xml:space="preserve">
-    <value>游戏中的等效厚度和穿深值按二战时期 Class A／Class B 装甲标准归一化，用于游戏比较，不直接代表历史装甲板的实测厚度。</value>
-  </data>
   <data name="Ui.Shell.EffectivenessFactor" xml:space="preserve">
     <value>效能系数</value>
   </data>
@@ -7001,6 +7073,63 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   </data>
   <data name="Ui.Shell.FireControl" xml:space="preserve">
     <value>火控</value>
+  </data>
+  <data name="Ui.Shell.FireControlCodeHelp.Title" xml:space="preserve">
+    <value>火控代码说明</value>
+  </data>
+  <data name="Ui.Shell.FireControlCodeHelp.Components" xml:space="preserve">
+    <value>火控组件</value>
+  </data>
+  <data name="Ui.Shell.FireControlCodeHelp.Codes" xml:space="preserve">
+    <value>代码实例</value>
+  </data>
+  <data name="Ui.Shell.FireControlCodeHelp.Introduction" xml:space="preserve">
+    <value>在 SK5 中，每个火控代码代表一组火控组件。启用自动计算后，修改炮组角色、火控代码、时代或组件时，编辑器会优先采用对应的标准火控表。没有对应标准表时，可根据相近代码插值得到自定义表。战斗结算使用火控表，代码和组件的效果已包含在表中。</value>
+  </data>
+  <data name="Ui.Shell.FireControlCodeHelp.Tegetthoff" xml:space="preserve">
+    <value>2R2 的实例取自舰型数据库中的特格特霍夫（1913）。该舰副炮采用自定义火控表。</value>
+  </data>
+  <data name="Ui.Shell.FireControlCodeHelp.Legend" xml:space="preserve">
+    <value>首位数字表示炮组角色（1 主炮，2 副炮），字母表示火控组件组合，末位数字表示时代（1 前无畏舰时代，2 一战，3 二战）。</value>
+  </data>
+  <data name="Ui.Shell.FireControlCodeHelp.Examples" xml:space="preserve">
+    <value>### 瞄准镜 · {0}
+
+- 无 · [TING YUEN (定远)](https://en.wikipedia.org/wiki/Dingyuan-class_ironclad) 1885-1895
+- 光学瞄具 · [Bradley Fiske](https://en.wikipedia.org/wiki/Bradley_A._Fiske)'s [Yorktown](https://en.wikipedia.org/wiki/USS_Yorktown_(PG-1)) 1889-1909 (1892 年实验) &amp; [Percy Scott](https://en.wikipedia.org/wiki/Percy_Scott)'s [Scylla](https://en.wikipedia.org/wiki/Apollo-class_cruiser) 1892-1902 (1897 年实验)
+
+### 计算器 · {1}
+
+- 无 · [FUSO (扶桑)](https://en.wikipedia.org/wiki/Japanese_ironclad_Fus%C5%8D) 1878-1894
+- 简易 · [TING YUEN (定远)](https://en.wikipedia.org/wiki/Dingyuan-class_ironclad) 1885-1895
+- 机械计算机 · [DREADNOUGHT](https://en.wikipedia.org/wiki/HMS_Dreadnought_%281906%29) 1914-1916 ([德雷尔火控台](https://dreadnoughtproject.org/tfs/index.php/Dreyer_Fire_Control_Table), 1912-13 年改装后)
+- 高级机械计算机 · [Queen Elizabeth](https://en.wikipedia.org/wiki/HMS_Queen_Elizabeth_(1913)) 1941-1942 ([海军部火控台](https://en.wikipedia.org/wiki/Admiralty_Fire_Control_Table), 1937-1941 年改装后)
+
+### 测距器 · {2}
+
+- 无 · [TING YUEN (定远)](https://en.wikipedia.org/wiki/Dingyuan-class_ironclad) 1885-1895
+- 光学测距仪 · [YOSHINO (吉野)](https://en.wikipedia.org/wiki/Japanese_cruiser_Yoshino) 1893-1900 ([Barr &amp; Stroud FA1](https://dreadnoughtproject.org/tfs/index.php/Barr_and_Stroud_Rangefinders))
+
+### 指挥仪 · {3}
+
+- 无 · [MIKASA (三笠)](https://en.wikipedia.org/wiki/Japanese_battleship_Mikasa)
+- 随动指针 · [Borodino](https://en.wikipedia.org/wiki/Borodino-class_battleship) 1904-1905 ([盖斯勒系统（1894）](https://topwar.ru/182618-cusima-faktory-tochnosti-russkoj-artillerii.html), системы Гейслера)。表示使用电子或同等方式、超出声音与手动传递的信息传输 (观察员 -&gt; 射击中心 -&gt; 炮位) 系统。
+- 指挥仪 · [Thunderer](https://dreadnoughtproject.org/tfs/index.php/H.M.S._Thunderer_(1911)) 1912-1917 ([British Tripod Director Firing System](https://dreadnoughtproject.org/tfs/index.php/British_Tripod_Director_Firing_System), 1916 年改装后) (另见: [British Adoption of Director Firing](https://dreadnoughtproject.org/tfs/index.php/British_Adoption_of_Director_Firing))
+
+### 稳定化 · {4}
+
+- 手动 · [König](https://en.wikipedia.org/wiki/SMS_K%C3%B6nig "SMS König") 1914-1916
+- 陀螺仪辅助 · [König](https://en.wikipedia.org/wiki/SMS_K%C3%B6nig "SMS König") 1917-1919 ([Abfeuer-Gerät C/16 gyroscopic stabilizing system](https://tidsskrift.dk/frakrigogfred/article/download/27001/23754/62314) 1917 年改装后)
+- 稳定仪 · [Washington](https://en.wikipedia.org/wiki/USS_Washington_(BB-56)) 1941-1942 ([Stable-vertical gun directors Mk 41](https://www.eugeneleeslover.com/USNAVY/CHAPTER-20-A.html))
+
+### 遥控 · {5} · [比较](https://combinedfleet.com/b_fire.htm)
+
+- 无 · [YAMATO (大和)](https://en.wikipedia.org/wiki/Yamato-class_battleship) 1941-1943
+- 有限 · [BISMARCK](https://en.wikipedia.org/wiki/Bismarck-class_battleship) 1940-1941 (仅俯仰，无旋回)
+- 完全 · [IOWA](https://en.wikipedia.org/wiki/Iowa-class_battleship) 1943-1945</value>
+  </data>
+  <data name="Ui.Shell.FireControlCodeHelp.Header" xml:space="preserve">
+    <value>火控代码 | 舰型实例 | 时期 | 火炮</value>
   </data>
   <data name="Ui.Shell.FireControlDataNotRecorded" xml:space="preserve">
     <value>无火控数据记录</value>
@@ -7655,6 +7784,12 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   </data>
   <data name="Ui.Shell.TorpedoBatteryFiringRecord" xml:space="preserve">
     <value>鱼雷发射组 · 发射档案</value>
+  </data>
+  <data name="Ui.Shell.TorpedoDamageClassHelp.Title" xml:space="preserve">
+    <value>鱼雷伤害等级说明</value>
+  </data>
+  <data name="Ui.Shell.TorpedoDamageClassHelp.Header" xml:space="preserve">
+    <value>伤害等级 | 鱼雷型号示例 | 发射舰示例 | 年份 | 战斗部重量（磅） | 直径（英寸）</value>
   </data>
   <data name="Ui.Shell.TorpedoParticulars" xml:space="preserve">
     <value>鱼雷要目</value>

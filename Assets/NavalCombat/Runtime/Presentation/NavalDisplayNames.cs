@@ -22,6 +22,9 @@ public static class NavalDisplayNames
                 && !string.Equals(text.Trim(), "none", StringComparison.OrdinalIgnoreCase));
     }
 
+    // The catalog separates citations with pipes. Keep the original text for editing.
+    public static string AppearanceSources(string source) => source?.Replace(" | ", "\n\n");
+
     public static string Global(GlobalString value) => Text(value) ?? NavalCombatStrings.Text("Ui.Shell.Unnamed");
     public static string Compact(GlobalString value) => Global(value);
     public static string Ship(ShipLog ship) => Global(ship?.namedShip?.name);

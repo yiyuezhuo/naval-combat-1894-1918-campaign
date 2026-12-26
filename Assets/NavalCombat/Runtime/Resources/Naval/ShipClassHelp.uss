@@ -1,0 +1,8 @@
+.dossier-body .dossier-help-button, .yard-row .dossier-help-button { width: 32px; height: 32px; min-height: 32px; flex-shrink: 0; padding: 0; margin: 0 0 0 8px; border-radius: 16px; -unity-font-style: bold; color: var(--ui-link); }
+.ship-help-grow { flex-grow: 1; min-height: 0; }
+.ship-help-legend { white-space: normal; margin-bottom: 12px; flex-shrink: 0; }
+.weapon-reference .markdown-renderer { flex-shrink: 0; margin: 6px 0; }
+.weapon-reference .markdown-list-item { margin: 2px 0; }
+#armorReferenceIntro { flex-grow: 0; flex-shrink: 0; margin: 4px 0 10px 0; }
+.dossier-reference-table .unity-multi-column-view__cell Label { height: 100%; white-space: normal; -unity-text-align: middle-left; padding: 2px 6px; margin: 0; }
+.dossier-reference-table .markdown-renderer { height: 100%; }

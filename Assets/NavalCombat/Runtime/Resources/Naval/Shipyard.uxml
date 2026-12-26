@@ -1,5 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <ui:Style src="Shipyard.uss" />
+  <ui:Style src="Markdown.uss" />
   <ui:VisualElement name="shipyardRoot" class="yard-root">
     <ui:VisualElement class="yard-columns">
       <ui:VisualElement name="previewColumn" class="yard-preview">
