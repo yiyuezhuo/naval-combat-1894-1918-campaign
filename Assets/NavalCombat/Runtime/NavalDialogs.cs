@@ -363,7 +363,10 @@ public sealed partial class NavalGame
         if(snapshot.Tabs.Count>1){tabs=new TabView();tabs.AddToClassList("grow");body.Add(tabs);}
         void Show(DossierTabSnapshot tab)
         {
-            var content=new ScrollView(ScrollViewMode.Vertical);content.AddToClassList("grow");content.AddToClassList("dossier-content");
+            // A virtualized table needs a bounded viewport and handles its own scrolling.
+            bool tableTab=tab.Sections.Count==1 && tab.Sections[0].UseVirtualizedRows;
+            VisualElement content=tableTab ? new VisualElement() : new ScrollView(ScrollViewMode.Vertical);
+            content.AddToClassList("grow");content.AddToClassList("dossier-content");
             if(tabs!=null){var page=new Tab(tab.Title);tabs.Add(page);page.Add(content);}else body.Add(content);
             if(snapshot.WeaponDiagram!=null)content.Add(new NavalWeaponDiagram(snapshot.WeaponDiagram));
             foreach(var section in tab.Sections)
