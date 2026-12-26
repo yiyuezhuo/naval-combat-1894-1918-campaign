@@ -10044,4 +10044,30 @@ Threshold {3:0.00} (not a hit probability)</value>
   <data name="Ui.Tutorial.Gunnery" xml:space="preserve"><value>Press Space to resume. Guns will fire automatically.</value></data>
   <data name="Ui.Tutorial.Pause" xml:space="preserve"><value>Press Space again to pause.</value></data>
   <data name="Ui.Tutorial.Done" xml:space="preserve"><value>You have command. Continue the battle or return to the menu.</value></data>
+  <data name="Ui.Shell.AdvancedOrders" xml:space="preserve"><value>Advanced</value></data>
+  <data name="Ui.Shell.AdvancedFollow" xml:space="preserve"><value>Advanced follow</value></data>
+  <data name="Ui.Shell.AdvancedRelative" xml:space="preserve"><value>Advanced relative position</value></data>
+  <data name="Ui.Shell.PointMenu" xml:space="preserve"><value>Point menu</value></data>
+  <data name="Ui.Shell.PointMenuHint" xml:space="preserve"><value>Ctrl + right-click the map for point details or a bearing-only torpedo launch.</value></data>
+  <data name="Ui.Shell.PointDetails" xml:space="preserve"><value>Point details</value></data>
+  <data name="Ui.Shell.PointPosition" xml:space="preserve"><value>Coordinates</value></data>
+  <data name="Ui.Shell.PointLocalTime" xml:space="preserve"><value>Local time</value></data>
+  <data name="Ui.Shell.PointFrom" xml:space="preserve"><value>From {0}</value></data>
+  <data name="Ui.Shell.PointRange" xml:space="preserve"><value>{0:N0} yd ({1:0.00} nmi) · True bearing {2}</value></data>
+  <data name="Ui.Shell.PointSun" xml:space="preserve"><value>Sun</value></data>
+  <data name="Ui.Shell.PointMoon" xml:space="preserve"><value>Moon</value></data>
+  <data name="Ui.Shell.PointSkyAngles" xml:space="preserve"><value>Azimuth {0:0.0}° · Altitude {1:0.0}°</value></data>
+  <data name="Ui.Shell.PointMoonLight" xml:space="preserve"><value>{0:0.0}% illuminated · {1}</value></data>
+  <data name="Ui.Shell.BolLaunch" xml:space="preserve"><value>BOL torpedo launch</value></data>
+  <data name="Ui.Shell.BolSelectShip" xml:space="preserve"><value>Select an operational ship under your command.</value></data>
+  <data name="Ui.Shell.BolNoTubes" xml:space="preserve"><value>This ship has no torpedo tubes.</value></data>
+  <data name="Ui.Shell.BolSetting" xml:space="preserve"><value>{0:0.#} kn · {1:N0} yd maximum run. Fire one torpedo along this bearing.</value></data>
+  <data name="Ui.Shell.BolWait" xml:space="preserve"><value>Next salvo in {0} s</value></data>
+  <data name="Ui.Shell.BolTube" xml:space="preserve"><value>Tube {0}</value></data>
+  <data name="Ui.Shell.BolFire" xml:space="preserve"><value>Fire</value></data>
+  <data name="Ui.Shell.BolChoosePoint" xml:space="preserve"><value>Choose a point away from the ship.</value></data>
+  <data name="Ui.Shell.BolUnavailable" xml:space="preserve"><value>This tube can no longer fire. Reopen the menu to check its status.</value></data>
+  <data name="Ui.Shell.BolLaunched" xml:space="preserve"><value>{0} · Tube {1} fired on bearing {2:000.0}°</value></data>
+  <data name="Ui.TorpedoAnalysis.NoVisualContact" xml:space="preserve"><value>No visual contact from this ship</value></data>
+  <data name="Ui.TorpedoAnalysis.NoSetting" xml:space="preserve"><value>No valid speed and range setting</value></data>
 </root>

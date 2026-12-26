@@ -122,11 +122,11 @@ public sealed class PlanarShipCollisionService : IMaskCheckService
             };
     }
 
-    public bool IsSafeToFireTorpedoAt(ShipLog shooter, ShipLog target)
+    public bool IsSafeToFireTorpedoAt(ShipLog shooter, LatLon target)
     {
         if (shooter == null
             || target == null
-            || !TryBuildSegment(shooter.position, target.position, out var segment))
+            || !TryBuildSegment(shooter.position, target, out var segment))
         {
             return true;
         }

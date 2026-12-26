@@ -287,6 +287,7 @@ public sealed partial class NavalGame
 
         void CourseHint()=>Hint("right",Message("Sea → Set course","海面 → 針路設定","空海面 → 设置航向","空海面 → 設定航向"),
             Message("Right-click open water to set course","何もない海面を右クリックして針路を設定","右键点击空海面设置航向","右鍵點擊空海面設定航向"));
+        void PointHint()=>Hint("right",L("PointMenu"),L("PointMenuHint"),"Ctrl");
         void ZoomHint()=>Hint("scroll",Message("Zoom","ズーム","缩放","縮放")+" (R/F)",
             Message("Scroll to zoom, or press R to zoom in and F to zoom out","ホイールでズーム。Rで拡大、Fで縮小","滚轮缩放，R 放大，F 缩小","滾輪縮放，R 放大，F 縮小"));
         string look=Message("Drag to look","ドラッグで見回す","拖动环顾","拖動環顧");
@@ -297,6 +298,7 @@ public sealed partial class NavalGame
             Hint("left",Message("Turn character","人物を回転","旋转人物","旋轉人物"),
                 Message("Left-drag horizontally to turn your character","左ドラッグで人物の向きを変える","按住左键水平拖动，转动人物","按住左鍵水平拖動，轉動人物"));
             CourseHint();
+            PointHint();
             Hint("middle",look,U("Ui.Deck.LookHint"));
             ZoomHint();
             Hint(null,U("Ui.Deck.Back"),U("Ui.Deck.Return"),"Esc");
@@ -320,6 +322,7 @@ public sealed partial class NavalGame
             Hint("middle",Message("Orbit","回転","拖动旋转","拖動旋轉"),
                 U(rightDrag?"Ui.Tutorial.Orbit":"Ui.Tutorial.Orbit.Middle"),"Shift");
         }
+        PointHint();
         ZoomHint();
         Hint(null,Message("Pause","一時停止","暂停","暫停"),
             Message("Press Space to pause or resume","スペースキーで一時停止／再開","按空格键暂停或继续","按空白鍵暫停或繼續"),Message("Space","Space","空格","空白"));

@@ -9966,4 +9966,30 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Tutorial.Gunnery" xml:space="preserve"><value>按空格继续，舰炮会自动开火。</value></data>
   <data name="Ui.Tutorial.Pause" xml:space="preserve"><value>再按一次空格暂停。</value></data>
   <data name="Ui.Tutorial.Done" xml:space="preserve"><value>接下来由你指挥。</value></data>
+  <data name="Ui.Shell.AdvancedOrders" xml:space="preserve"><value>高级</value></data>
+  <data name="Ui.Shell.AdvancedFollow" xml:space="preserve"><value>高级跟随</value></data>
+  <data name="Ui.Shell.AdvancedRelative" xml:space="preserve"><value>高级相对</value></data>
+  <data name="Ui.Shell.PointMenu" xml:space="preserve"><value>地点菜单</value></data>
+  <data name="Ui.Shell.PointMenuHint" xml:space="preserve"><value>按住 Ctrl 右键点击地图，查看地点细节或按方位发射鱼雷。</value></data>
+  <data name="Ui.Shell.PointDetails" xml:space="preserve"><value>细节</value></data>
+  <data name="Ui.Shell.PointPosition" xml:space="preserve"><value>经纬度</value></data>
+  <data name="Ui.Shell.PointLocalTime" xml:space="preserve"><value>当地时间</value></data>
+  <data name="Ui.Shell.PointFrom" xml:space="preserve"><value>从{0}测量</value></data>
+  <data name="Ui.Shell.PointRange" xml:space="preserve"><value>{0:N0} 码（{1:0.00} 海里） · 真方位 {2}</value></data>
+  <data name="Ui.Shell.PointSun" xml:space="preserve"><value>太阳</value></data>
+  <data name="Ui.Shell.PointMoon" xml:space="preserve"><value>月亮</value></data>
+  <data name="Ui.Shell.PointSkyAngles" xml:space="preserve"><value>方位角 {0:0.0}° · 高度角 {1:0.0}°</value></data>
+  <data name="Ui.Shell.PointMoonLight" xml:space="preserve"><value>月面照亮 {0:0.0}% · {1}</value></data>
+  <data name="Ui.Shell.BolLaunch" xml:space="preserve"><value>BOL 发射鱼雷</value></data>
+  <data name="Ui.Shell.BolSelectShip" xml:space="preserve"><value>请选择你指挥的可作战舰艇。</value></data>
+  <data name="Ui.Shell.BolNoTubes" xml:space="preserve"><value>本舰没有鱼雷发射管。</value></data>
+  <data name="Ui.Shell.BolSetting" xml:space="preserve"><value>航速 {0:0.#} 节，最大射程 {1:N0} 码。每次沿此方位发射一枚鱼雷。</value></data>
+  <data name="Ui.Shell.BolWait" xml:space="preserve"><value>距下次齐射还有 {0} 秒</value></data>
+  <data name="Ui.Shell.BolTube" xml:space="preserve"><value>鱼雷管 {0}</value></data>
+  <data name="Ui.Shell.BolFire" xml:space="preserve"><value>发射</value></data>
+  <data name="Ui.Shell.BolChoosePoint" xml:space="preserve"><value>请选择与本舰位置不同的地点。</value></data>
+  <data name="Ui.Shell.BolUnavailable" xml:space="preserve"><value>该鱼雷管当前无法发射，请重新打开菜单查看状态。</value></data>
+  <data name="Ui.Shell.BolLaunched" xml:space="preserve"><value>{0} · 鱼雷管 {1} 已向 {2:000.0}° 方位发射</value></data>
+  <data name="Ui.TorpedoAnalysis.NoVisualContact" xml:space="preserve"><value>本舰未目视</value></data>
+  <data name="Ui.TorpedoAnalysis.NoSetting" xml:space="preserve"><value>无有效的鱼雷航速和射程设置</value></data>
 </root>

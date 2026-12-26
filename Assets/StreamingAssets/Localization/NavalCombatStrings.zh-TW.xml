@@ -9965,4 +9965,30 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo</value>
   <data name="Ui.Tutorial.Gunnery" xml:space="preserve"><value>按空白鍵繼續，艦砲會自動開火。</value></data>
   <data name="Ui.Tutorial.Pause" xml:space="preserve"><value>再按一次空白鍵暫停。</value></data>
   <data name="Ui.Tutorial.Done" xml:space="preserve"><value>接下來由你指揮。</value></data>
+  <data name="Ui.Shell.AdvancedOrders" xml:space="preserve"><value>進階</value></data>
+  <data name="Ui.Shell.AdvancedFollow" xml:space="preserve"><value>進階跟隨</value></data>
+  <data name="Ui.Shell.AdvancedRelative" xml:space="preserve"><value>進階相對</value></data>
+  <data name="Ui.Shell.PointMenu" xml:space="preserve"><value>地點選單</value></data>
+  <data name="Ui.Shell.PointMenuHint" xml:space="preserve"><value>按住 Ctrl 右鍵點擊地圖，查看地點細節或按方位發射魚雷。</value></data>
+  <data name="Ui.Shell.PointDetails" xml:space="preserve"><value>細節</value></data>
+  <data name="Ui.Shell.PointPosition" xml:space="preserve"><value>經緯度</value></data>
+  <data name="Ui.Shell.PointLocalTime" xml:space="preserve"><value>當地時間</value></data>
+  <data name="Ui.Shell.PointFrom" xml:space="preserve"><value>從{0}測量</value></data>
+  <data name="Ui.Shell.PointRange" xml:space="preserve"><value>{0:N0} 碼（{1:0.00} 海里） · 真方位 {2}</value></data>
+  <data name="Ui.Shell.PointSun" xml:space="preserve"><value>太陽</value></data>
+  <data name="Ui.Shell.PointMoon" xml:space="preserve"><value>月亮</value></data>
+  <data name="Ui.Shell.PointSkyAngles" xml:space="preserve"><value>方位角 {0:0.0}° · 高度角 {1:0.0}°</value></data>
+  <data name="Ui.Shell.PointMoonLight" xml:space="preserve"><value>月面照亮 {0:0.0}% · {1}</value></data>
+  <data name="Ui.Shell.BolLaunch" xml:space="preserve"><value>BOL 發射魚雷</value></data>
+  <data name="Ui.Shell.BolSelectShip" xml:space="preserve"><value>請選擇你指揮的可作戰艦艇。</value></data>
+  <data name="Ui.Shell.BolNoTubes" xml:space="preserve"><value>本艦沒有魚雷發射管。</value></data>
+  <data name="Ui.Shell.BolSetting" xml:space="preserve"><value>航速 {0:0.#} 節，最大射程 {1:N0} 碼。每次沿此方位發射一枚魚雷。</value></data>
+  <data name="Ui.Shell.BolWait" xml:space="preserve"><value>距下次齊射還有 {0} 秒</value></data>
+  <data name="Ui.Shell.BolTube" xml:space="preserve"><value>魚雷管 {0}</value></data>
+  <data name="Ui.Shell.BolFire" xml:space="preserve"><value>發射</value></data>
+  <data name="Ui.Shell.BolChoosePoint" xml:space="preserve"><value>請選擇與本艦位置不同的地點。</value></data>
+  <data name="Ui.Shell.BolUnavailable" xml:space="preserve"><value>該魚雷管目前無法發射，請重新開啟選單查看狀態。</value></data>
+  <data name="Ui.Shell.BolLaunched" xml:space="preserve"><value>{0} · 魚雷管 {1} 已向 {2:000.0}° 方位發射</value></data>
+  <data name="Ui.TorpedoAnalysis.NoVisualContact" xml:space="preserve"><value>本艦未目視</value></data>
+  <data name="Ui.TorpedoAnalysis.NoSetting" xml:space="preserve"><value>無有效的魚雷航速和射程設定</value></data>
 </root>

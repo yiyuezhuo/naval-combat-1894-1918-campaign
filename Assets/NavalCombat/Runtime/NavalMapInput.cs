@@ -74,6 +74,7 @@ public sealed partial class NavalGame
     VisualElement mapInput;
     Vector2? mapHover;
     readonly MapPointerDrag mapDrag=new();
+    bool pointMenuOnClick;
     bool RightDragEnabled=>World.OnDeck || RightDragPreference.Enabled;
     readonly KeyboardZoom keyboardZoom=new();
     void ZoomMap(float deltaY)=>World.Zoom(-deltaY*.2f);
@@ -93,10 +94,17 @@ public sealed partial class NavalGame
         if(ship==null)return;
         if(World.ViewMode=="Bridge")World.BridgeTargetId=ship.objectId;else Select(ship);
     }
-    void MapContext(Vector2 panel,bool touch=false)=>Execute(()=>
+    void MapContext(Vector2 panel,bool touch=false,bool pointMenu=false)=>Execute(()=>
     {
         if(World.OnDeck && touch)return;
-        var screen=PanelToScreen(panel);var hit=World.Pick(screen,touch?TouchPickRadius(panel):0);
+        var screen=PanelToScreen(panel);
+        if(pointMenu)
+        {
+            CloseContext();
+            if(World.SeaPoint(screen,out var location))ShowPointMenu(location,root.WorldToLocal(panel));
+            return;
+        }
+        var hit=World.Pick(screen,touch?TouchPickRadius(panel):0);
         if(hit!=null)ShowTacticalMenu(hit,root.WorldToLocal(panel));
         else{CloseContext();if(World.SeaPoint(screen,out var point))TryIssueMapCourse(point.LatDeg,point.LonDeg);}
     });
@@ -133,8 +141,9 @@ public sealed partial class NavalGame
                 mapInput.CapturePointer(e.pointerId);e.StopPropagation();return;
             }
             if(e.pointerType!=PointerType.mouse||mapDrag.Active)return;
+            pointMenuOnClick=e.button==1 && (e.ctrlKey || Keyboard.current?.ctrlKey.isPressed==true);
             if(e.button==0 && !World.OnDeck)MapSelect(point);
-            else if(e.button==1 && !RightDragEnabled){MapContext(point);e.StopPropagation();}
+            else if(e.button==1 && !RightDragEnabled){MapContext(point,pointMenu:pointMenuOnClick);e.StopPropagation();}
             else if(e.button is 0 or 1 or 2)mapDrag.Begin(mapInput,e);
         });
         mapInput.RegisterCallback<PointerMoveEvent>(e=>
@@ -190,7 +199,7 @@ public sealed partial class NavalGame
                 Vector2 point=e.position;
                 if(mapDrag.EndWithRightClick(e) && RightDragEnabled &&
                    !modal && !busy && CurrentScreen=="battle" && !IsHudTarget(root.panel.Pick(point)))
-                    MapContext(point);
+                    MapContext(point,pointMenu:pointMenuOnClick || e.ctrlKey);
                 return;
             }
             mapInput.ReleasePointer(e.pointerId);

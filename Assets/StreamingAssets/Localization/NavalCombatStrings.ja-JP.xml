@@ -9965,4 +9965,30 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Tutorial.Gunnery" xml:space="preserve"><value>スペースキーで再開すると、自動で砲撃します。</value></data>
   <data name="Ui.Tutorial.Pause" xml:space="preserve"><value>もう一度スペースキーを押して一時停止します。</value></data>
   <data name="Ui.Tutorial.Done" xml:space="preserve"><value>ここからは自由に指揮できます。</value></data>
+  <data name="Ui.Shell.AdvancedOrders" xml:space="preserve"><value>詳細命令</value></data>
+  <data name="Ui.Shell.AdvancedFollow" xml:space="preserve"><value>追従の詳細設定</value></data>
+  <data name="Ui.Shell.AdvancedRelative" xml:space="preserve"><value>相対位置の詳細設定</value></data>
+  <data name="Ui.Shell.PointMenu" xml:space="preserve"><value>地点メニュー</value></data>
+  <data name="Ui.Shell.PointMenuHint" xml:space="preserve"><value>Ctrl＋右クリックで地点の詳細を表示するか、方位指定で魚雷を発射します。</value></data>
+  <data name="Ui.Shell.PointDetails" xml:space="preserve"><value>地点の詳細</value></data>
+  <data name="Ui.Shell.PointPosition" xml:space="preserve"><value>緯度・経度</value></data>
+  <data name="Ui.Shell.PointLocalTime" xml:space="preserve"><value>現地時刻</value></data>
+  <data name="Ui.Shell.PointFrom" xml:space="preserve"><value>{0} から</value></data>
+  <data name="Ui.Shell.PointRange" xml:space="preserve"><value>{0:N0} ヤード（{1:0.00} 海里）・真方位 {2}</value></data>
+  <data name="Ui.Shell.PointSun" xml:space="preserve"><value>太陽</value></data>
+  <data name="Ui.Shell.PointMoon" xml:space="preserve"><value>月</value></data>
+  <data name="Ui.Shell.PointSkyAngles" xml:space="preserve"><value>方位角 {0:0.0}° ・ 高度 {1:0.0}°</value></data>
+  <data name="Ui.Shell.PointMoonLight" xml:space="preserve"><value>照明率 {0:0.0}% ・ {1}</value></data>
+  <data name="Ui.Shell.BolLaunch" xml:space="preserve"><value>方位指定魚雷発射（BOL）</value></data>
+  <data name="Ui.Shell.BolSelectShip" xml:space="preserve"><value>指揮下の行動可能な艦を選択してください。</value></data>
+  <data name="Ui.Shell.BolNoTubes" xml:space="preserve"><value>この艦には魚雷発射管がありません。</value></data>
+  <data name="Ui.Shell.BolSetting" xml:space="preserve"><value>{0:0.#} ノット・最大射程 {1:N0} ヤード。この方位に魚雷を1本発射します。</value></data>
+  <data name="Ui.Shell.BolWait" xml:space="preserve"><value>次の斉射まで {0} 秒</value></data>
+  <data name="Ui.Shell.BolTube" xml:space="preserve"><value>発射管 {0}</value></data>
+  <data name="Ui.Shell.BolFire" xml:space="preserve"><value>発射</value></data>
+  <data name="Ui.Shell.BolChoosePoint" xml:space="preserve"><value>艦から離れた地点を選択してください。</value></data>
+  <data name="Ui.Shell.BolUnavailable" xml:space="preserve"><value>この発射管は発射できません。メニューを開き直して状態を確認してください。</value></data>
+  <data name="Ui.Shell.BolLaunched" xml:space="preserve"><value>{0} ・ 発射管 {1} から方位 {2:000.0}° に発射</value></data>
+  <data name="Ui.TorpedoAnalysis.NoVisualContact" xml:space="preserve"><value>自艦から視認できず</value></data>
+  <data name="Ui.TorpedoAnalysis.NoSetting" xml:space="preserve"><value>有効な雷速と射程の設定なし</value></data>
 </root>

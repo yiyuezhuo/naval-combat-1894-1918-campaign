@@ -229,6 +229,11 @@
 .dialog-compact .unity-scroll-view { max-height: 430px; }
 .dialog-medium { width: 760px; height: 76%; }
 .dialog-large { width: 88%; height: 88%; }
+.point-fact { flex-direction: row; flex-shrink: 0; align-items: center; padding: 10px 2px; border-bottom-width: 1px; border-bottom-color: var(--ui-border); }
+.point-fact .point-caption { flex-basis: 32%; margin: 0 8px 0 0; color: var(--ui-secondary); white-space: normal; }
+.point-fact .point-value { flex-grow: 1; flex-basis: 0; min-width: 0; margin: 0; white-space: normal; }
+.point-fact .bol-ready { color: var(--ui-link); }
+.point-fact .bol-fire { min-width: 76px; margin: 0 0 0 8px; flex-shrink: 0; }
 #attackDetails .unity-foldout__toggle { min-height: 28px; align-items: center; flex-wrap: wrap; }
 #attackDetails .unity-toggle__text { white-space: normal; }
 #attackDetails .attack-score { margin-left: auto; padding-left: 10px; color: var(--ui-link); -unity-font-style: bold; white-space: normal; }

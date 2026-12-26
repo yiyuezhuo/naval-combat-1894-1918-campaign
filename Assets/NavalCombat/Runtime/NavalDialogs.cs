@@ -269,6 +269,9 @@ public sealed partial class NavalGame
         {
             Item(L("Follow"),()=>Session.SetFollowTarget(actor.objectId,hit.objectId));
             Item(L("Relative"),()=>Session.SetRelativeTarget(actor.objectId,hit.objectId));
+            var advanced=Group("contextAdvanced",L("AdvancedOrders"));
+            Item(L("AdvancedFollow"),()=>OpenFormation(actor,"FollowParameters",hit),parent:advanced).name="contextAdvancedFollow";
+            Item(L("AdvancedRelative"),()=>OpenFormation(actor,"RelativeParameters",hit),parent:advanced).name="contextAdvancedRelative";
             if(actor.controlMode==ControlMode.FollowTarget)Item(L("EditFollowParameter"),()=>OpenFormation(actor,"FollowParameters"));
             if(actor.controlMode==ControlMode.RelativeToTarget)Item(L("EditRelativeParameter"),()=>OpenFormation(actor,"RelativeParameters"));
         }
@@ -305,10 +308,11 @@ public sealed partial class NavalGame
         LayoutContextMenu(menu,panelPosition,groups);
         menu.Q<Button>()?.Focus();
     }
-    public void OpenFormation(ShipLog ship,string kind)
+    public void OpenFormation(ShipLog ship,string kind,ShipLog reference=null)
     {
         bool formation=kind.EndsWith("Formation"),relative=kind.StartsWith("Relative");
         var body=new ScrollView();body.AddToClassList("grow");
+        if(reference!=null)body.Add(Text($"{NavalDisplayNames.Ship(ship)} → {NavalDisplayNames.Ship(reference)}","section-title"));
         var distance=new DoubleField(L("DistanceYards")){name="orderDistance",value=formation?(relative?250:500):relative?ship.relativeToTargetDistanceYards:ship.followDistanceYards};body.Add(distance);
         var bearing=new DoubleField(L("BearingDegrees")){name="orderBearing",value=formation?90:ship.relativeToTargetAzimuth};
         var absolute=new Toggle(L("AbsoluteBearingFromTrueNorth")){name="orderAbsolute",value=!formation&&ship.relativeToAbsolute};
@@ -323,13 +327,19 @@ public sealed partial class NavalGame
         }
         else if(relative)body.Add(Text(L("ClearTheOptionToMeasureTheBearingFromTheReferenceShipSHeading")));
         var error=Text("","validation-error");error.name="orderValidation";body.Add(error);
-        var page=PushDialog(relative?(formation?U("Ui.Arrange formation in relative bearing"):L("EditRelativeParameter")):(formation?U("Ui.Arrange formation in follow chain"):L("EditFollowParameter")),body);
+        var title=reference!=null ? L(relative?"AdvancedRelative":"AdvancedFollow")
+            : formation ? U(relative?"Ui.Arrange formation in relative bearing":"Ui.Arrange formation in follow chain")
+            : L(relative?"EditRelativeParameter":"EditFollowParameter");
+        var page=PushDialog(title,body);
+        if(reference!=null)page.Actions.Q<Button>().text=L("Cancel");
         ActionButton(page.Actions,L("Apply"),()=>
         {
             try
             {
-                if(!double.IsFinite(distance.value)||distance.value<=0||!double.IsFinite(bearing.value))throw new ArgumentException(Message("Enter a positive distance and a finite bearing.","正の距離と有効な方位を入力してください。","请输入正数间距和有效方位角。","請輸入正數間距和有效方位角。"));
-                if(kind=="FollowParameters")Session.SetFollowParameters(ship.objectId,distance.value);
+                if(!double.IsFinite(distance.value)||distance.value<=0||(relative&&!double.IsFinite(bearing.value)))throw new ArgumentException(Message("Enter a positive distance and a finite bearing.","正の距離と有効な方位を入力してください。","请输入正数间距和有效方位角。","請輸入正數間距和有效方位角。"));
+                if(reference!=null && relative)Session.SetRelativeTarget(ship.objectId,reference.objectId,(distance.value,bearing.value,absolute.value));
+                else if(reference!=null)Session.SetFollowTarget(ship.objectId,reference.objectId,distance.value);
+                else if(kind=="FollowParameters")Session.SetFollowParameters(ship.objectId,distance.value);
                 else if(kind=="RelativeParameters")Session.SetRelativeParameters(ship.objectId,distance.value,bearing.value,absolute.value);
                 else if(kind=="FollowFormation")Session.ArrangeFollowFormation(ship.objectId,distance.value);
                 else Session.ArrangeRelativeFormation(ship.objectId,new RelativeFormationRequest{mode=modes[mode.index],distanceYards=distance.value,angleDeg=bearing.value,absolute=absolute.value,isSymmetric=symmetric.value});
@@ -430,12 +440,17 @@ public sealed partial class NavalGame
         help.tooltip=title;
         help.AddToClassList("dossier-help-button");
     }
+    static string TorpedoReadiness(TorpedoFireBlock blocks)
+    {
+        if(blocks==TorpedoFireBlock.None)return U("Ui.TorpedoAnalysis.Ready");
+        return string.Join(" · ",Enum.GetValues(typeof(TorpedoFireBlock)).Cast<TorpedoFireBlock>()
+            .Where(b=>b!=0 && blocks.HasFlag(b)).Select(b=>U("Ui.TorpedoAnalysis."+b)));
+    }
     public void OpenTorpedoAnalysis(ShipLog ship)
     {
         if(!Session.CanInspect(ship))return;
         var snapshot=TorpedoAnalysisSnapshot.Create(Session,ship);
         string T(string key,params object[] args)=>U("Ui.TorpedoAnalysis."+key,args);
-        string Reasons(TorpedoFireBlock blocks)=>blocks.HasFlag(TorpedoFireBlock.NoVisualContact)?Message("No visual contact from this ship","自艦から視認できず","本舰未目视","本艦未目視"):blocks==0?T("Ready"):string.Join(" · ",Enum.GetValues(typeof(TorpedoFireBlock)).Cast<TorpedoFireBlock>().Where(b=>b!=0&&blocks.HasFlag(b)).Select(b=>T(b.ToString())));
         var body=new VisualElement();body.AddToClassList("grow");body.Add(Text(T("Summary",snapshot.Time.ToString("yyyy-MM-dd HH:mm:ss 'UTC'"),snapshot.Remaining,snapshot.SalvoShots,snapshot.WaitSeconds)));
         var columns=new VisualElement();columns.AddToClassList("columns");body.Add(columns);
         var list=new ScrollView();list.AddToClassList("analysis-targets");columns.Add(list);
@@ -449,7 +464,7 @@ public sealed partial class NavalGame
         {
             if(selected==null||options.index<0||options.index>=selected.Options.Count)return;
             var option=selected.Options[options.index];var e=option.Evaluation;
-            details.text=T("Factors",e.TimeFactor,e.RangeFactor,e.Score,e.Threshold)+"\n"+Reasons(e.Blocks)+(e.HasSolution?"\n"+T("Geometry",e.CurrentDistanceYards,e.InterceptionYards,e.ArrivalSeconds):"");
+            details.text=T("Factors",e.TimeFactor,e.RangeFactor,e.Score,e.Threshold)+"\n"+TorpedoReadiness(e.Blocks)+(e.HasSolution?"\n"+T("Geometry",e.CurrentDistanceYards,e.InterceptionYards,e.ArrivalSeconds):"");
             diagram.SetSelection(snapshot.Heading,selected,option);
         }
         void Choose(TorpedoTargetSnapshot target)
@@ -461,7 +476,7 @@ public sealed partial class NavalGame
         foreach(var target in snapshot.Targets)
         {
             var e=target.Best?.Evaluation;
-            ActionButton(list,target.Name+(target.Assigned?" · "+T("Assigned"):"")+"\n"+(e==null?T("NoWeapon"):T("Row",e.CurrentDistanceYards,e.SpeedKnots,e.RangeYards,e.Score,e.Threshold)+"\n"+Reasons(e.Blocks)),()=>Choose(target));
+            ActionButton(list,target.Name+(target.Assigned?" · "+T("Assigned"):"")+"\n"+(e==null?T("NoWeapon"):T("Row",e.CurrentDistanceYards,e.SpeedKnots,e.RangeYards,e.Score,e.Threshold)+"\n"+TorpedoReadiness(e.Blocks)),()=>Choose(target));
         }
         if(snapshot.Targets.Count>0)Choose(snapshot.Targets[0]);else list.Add(Text(T("NoTargets")));
         body.Add(Text(T("Notice")));PushDialog(T("Title")+" — "+snapshot.ShooterName,body,size:"large");

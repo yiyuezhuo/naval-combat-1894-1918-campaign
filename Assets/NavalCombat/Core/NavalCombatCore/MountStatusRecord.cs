@@ -311,7 +311,7 @@ namespace NavalCombatCore
         // public static double torpedoFiringAngleErrorDeg = 0.1d;
         // public static double torpedoFiringRangeCoef = 0.95d;
 
-        public static bool disableTorpedoReload = false; // TODO: Add manual torpedo firing like JTS 
+        public static bool disableTorpedoReload = false;
         // Explicitly assign aw, submerged, deck torpedo. Of course this can be done by reloading limit as well.
 
         public void Step(double deltaSeconds)
@@ -362,15 +362,19 @@ namespace NavalCombatCore
             // fire on target
             var tgt = GetFiringTarget();
 
-            var classSector = platform.shipClass.torpedoSector;
-
             if (tgt == null || !IsOperational() || currentLoad <= 0 || !platform.torpedoSectorStatus.CanLaunch())
                 return;
             var evaluation = TorpedoFireEvaluation.BestEligible(TorpedoFireEvaluation.Evaluate(
                 platform, tgt, this, TorpedoAttackContext.GetCurrentOrCreateTemp()));
             if (evaluation == null) return;
+            Launch(platform, tgt, evaluation.Azimuth, evaluation.SpeedKnots, evaluation.RangeYards);
+        }
+
+        internal void Launch(ShipLog platform, ShipLog target, double bearing, double speedKnots, double rangeYards)
+        {
+            var classSector = platform.shipClass.torpedoSector;
             double angleError = platform.TorpedoAngleErrorDegrees();
-            var firingAngle = MeasureUtils.NormalizeAngle(evaluation.Azimuth
+            var firingAngle = MeasureUtils.NormalizeAngle(bearing
                 + RandomUtils.NextFloat(-angleError, angleError));
 
             // Launch Torpedo!
@@ -381,15 +385,15 @@ namespace NavalCombatCore
                 headingDeg = firingAngle,
                 position = platform.position.Clone(),
                 shooterId = platform.objectId,
-                desiredTargetObjectId = tgt.objectId,
+                desiredTargetObjectId = target?.objectId,
                 mapState = MapState.Deployed,
-                speedKnots = evaluation.SpeedKnots,
-                maxRangeYards = evaluation.RangeYards,
+                speedKnots = speedKnots,
+                maxRangeYards = rangeYards,
                 movedDistanceYards = 0
             };
             NavalGameState.Instance.launchedTorpedos.Add(newTorpedo);
             EntityManager.Instance.Register(newTorpedo, null);
-            tgt.MarkAttackedAtCurrentMinute();
+            target?.MarkAttackedAtCurrentMinute();
 
             currentLoad -= 1;
             platform.torpedoSectorStatus.RecordLaunch();

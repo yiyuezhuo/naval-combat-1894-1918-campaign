@@ -258,6 +258,13 @@ namespace NavalCombatCore
             }
         }
 
+        public static (double DistanceYards, double BearingDeg) MeasurePoint(LatLon origin, LatLon point)
+        {
+            Geodesic.WGS84.Inverse(origin.LatDeg, origin.LonDeg, point.LatDeg, point.LonDeg,
+                out var meters, out var bearing, out _);
+            return (meters * meterToYard, NormalizeAngle(bearing));
+        }
+
         public static double ApproximateDistanceSquaredYards(LatLon a, LatLon b)
         {
             var averageLatRad = (a.LatDeg + b.LatDeg) * 0.5d * (double)Math.PI / 180d;

@@ -9,7 +9,7 @@ public enum TorpedoFireBlock
 {
     None = 0, MountUnavailable = 1, Empty = 2, Doctrine = 4, Unsafe = 8,
     NoSolution = 16, Range = 32, Arc = 64, Surprise = 128,
-    Salvo = 256, Score = 512, Reserve = 1024, NoVisualContact = 2048
+    Salvo = 256, Score = 512, Reserve = 1024, NoVisualContact = 2048, NoSetting = 4096
 }
 
 /// <summary>Read-only evaluation shared by launch execution and inspection.</summary>
@@ -19,6 +19,17 @@ public sealed record TorpedoFireEvaluation(
     double TimeFactor, double RangeFactor, double Score, double Threshold, TorpedoFireBlock Blocks)
 {
     public bool CanFire => Blocks == TorpedoFireBlock.None;
+
+    internal static TorpedoFireBlock Readiness(ShipLog shooter, TorpedoMountStatusRecord mount, double distance)
+    {
+        var blocks = TorpedoFireBlock.None;
+        if (!mount.IsOperational()) blocks |= TorpedoFireBlock.MountUnavailable;
+        if (mount.currentLoad <= 0) blocks |= TorpedoFireBlock.Empty;
+        if (!shooter.doctrine.GetMaximumFiringDistanceYardsForTorpedo().IsGreaterThanIfSpecified(distance)) blocks |= TorpedoFireBlock.Doctrine;
+        if (!shooter.torpedoSectorStatus.CanLaunch()) blocks |= TorpedoFireBlock.Salvo;
+        if (shooter.IsSurpriseRestricted()) blocks |= TorpedoFireBlock.Surprise;
+        return blocks;
+    }
 
     public static IReadOnlyList<TorpedoFireEvaluation> Evaluate(
         ShipLog shooter, ShipLog target, TorpedoMountStatusRecord mount, TorpedoAttackContext context)
@@ -32,12 +43,8 @@ public sealed record TorpedoFireEvaluation(
             return shooter.shipClass.torpedoSector.torpedoSettings.Select(setting => new TorpedoFireEvaluation(
                 setting.speedKnots, setting.rangeYards, distance, false, 0, 0, 0, 0, 0, 0,
                 TorpedoFirePolicy.Threshold(remaining), TorpedoFireBlock.NoVisualContact)).ToList();
-        var common = TorpedoFireBlock.None;
-        if (!mount.IsOperational()) common |= TorpedoFireBlock.MountUnavailable;
-        if (mount.currentLoad <= 0 || remaining <= 0) common |= TorpedoFireBlock.Empty;
-        if (!shooter.doctrine.GetMaximumFiringDistanceYardsForTorpedo().IsGreaterThanIfSpecified(distance)) common |= TorpedoFireBlock.Doctrine;
-        if (!sector.CanLaunch()) common |= TorpedoFireBlock.Salvo;
-        if (shooter.IsSurpriseRestricted()) common |= TorpedoFireBlock.Surprise;
+        var common = Readiness(shooter, mount, distance);
+        if (remaining <= 0) common |= TorpedoFireBlock.Empty;
         var results = new List<TorpedoFireEvaluation>();
         foreach (var setting in shooter.shipClass.torpedoSector.torpedoSettings)
         {
@@ -68,4 +75,52 @@ public sealed record TorpedoFireEvaluation(
 
     public static TorpedoFireEvaluation BestEligible(IEnumerable<TorpedoFireEvaluation> evaluations)
         => evaluations.Where(e => e.CanFire).MaxBy(e => e.Score);
+}
+
+public sealed record BearingOnlyTube(int MountIndex, int TubeIndex, TorpedoFireBlock Blocks)
+{
+    public bool CanFire => Blocks == TorpedoFireBlock.None;
+}
+
+// The point defines a bearing, not a tracked target. No interception or AI opportunity test.
+public sealed record BearingOnlySolution(double DistanceYards, double BearingDeg, TorpedoSetting Setting,
+    IReadOnlyList<BearingOnlyTube> Tubes)
+{
+    public static BearingOnlySolution Evaluate(ShipLog shooter, LatLon point)
+    {
+        var (distance, bearing) = MeasureUtils.MeasurePoint(shooter.position, point);
+        var settings = shooter.shipClass.torpedoSector.torpedoSettings
+            .Where(s => s.speedKnots > 0 && s.rangeYards > 0 && double.IsFinite(s.speedKnots) && double.IsFinite(s.rangeYards))
+            .OrderByDescending(s => s.speedKnots).ToList();
+        var setting = settings.FirstOrDefault(s => distance < s.rangeYards);
+        var common = TorpedoFireBlock.None;
+        if (setting == null) common |= settings.Count == 0 ? TorpedoFireBlock.NoSetting : TorpedoFireBlock.Range;
+        if (!double.IsFinite(distance) || !double.IsFinite(bearing) || distance <= 0)
+            common |= TorpedoFireBlock.NoSolution;
+        else if (!NavalCombatServices.GetMaskCheckService().IsSafeToFireTorpedoAt(shooter, point))
+            common |= TorpedoFireBlock.Unsafe;
+
+        var tubes = new List<BearingOnlyTube>();
+        var mounts = shooter.torpedoSectorStatus.mountStatus;
+        for (int i = 0; i < mounts.Count; i++)
+        {
+            var mount = mounts[i];
+            var blocks = common | TorpedoFireEvaluation.Readiness(shooter, mount, distance);
+            if (!mount.MountRecord.IsInArc(MeasureUtils.NormalizeAngle(bearing - shooter.headingDeg)))
+                blocks |= TorpedoFireBlock.Arc;
+            // Loads are pooled by mount. Number its empty slots first as tubes are expended.
+            for (int j = 0; j < mount.barrels; j++)
+                tubes.Add(new(i, j, j < mount.barrels - mount.currentLoad ? blocks | TorpedoFireBlock.Empty : blocks));
+        }
+        return new(distance, bearing, setting, tubes.OrderByDescending(t => t.CanFire).ToArray());
+    }
+
+    public static void Launch(ShipLog shooter, LatLon point, int mountIndex, int tubeIndex)
+    {
+        var solution = Evaluate(shooter, point);
+        if (!solution.Tubes.Any(t => t.MountIndex == mountIndex && t.TubeIndex == tubeIndex && t.CanFire))
+            throw new InvalidOperationException("This tube cannot fire at the selected point.");
+        shooter.torpedoSectorStatus.mountStatus[mountIndex].Launch(shooter, null, solution.BearingDeg,
+            solution.Setting.speedKnots, solution.Setting.rangeYards);
+    }
 }

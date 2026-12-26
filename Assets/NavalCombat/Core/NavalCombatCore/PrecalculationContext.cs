@@ -236,7 +236,7 @@ namespace NavalCombatCore
                 {
                     shooter = shooter,
                     target = target,
-                    isSafeToFire = maskCheckService.IsSafeToFireTorpedoAt(shooter, target)
+                    isSafeToFire = maskCheckService.IsSafeToFireTorpedoAt(shooter, target.position)
                 };
             }
             return supplementary;

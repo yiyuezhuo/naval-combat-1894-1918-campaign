@@ -26,7 +26,7 @@ namespace NavalCombatCore
         MaskCheckResult Check(LatLon src, LatLon dst);
         MaskCheckResult Check(ShipLog observer, ShipLog target);
         CollideCheckResult CollideCheck(IObjectIdLabeled observer, double testDistanceYards);
-        bool IsSafeToFireTorpedoAt(ShipLog shooter, ShipLog target);
+        bool IsSafeToFireTorpedoAt(ShipLog shooter, LatLon target);
     }
 
 
@@ -37,7 +37,7 @@ namespace NavalCombatCore
         public MaskCheckResult Check(LatLon src, LatLon dst) => new();
         public MaskCheckResult Check(ShipLog observer, ShipLog target) => new();
         public CollideCheckResult CollideCheck(IObjectIdLabeled observer, double testDistanceYards) => null;
-        public bool IsSafeToFireTorpedoAt(ShipLog shooter, ShipLog target) => true;
+        public bool IsSafeToFireTorpedoAt(ShipLog shooter, LatLon target) => true;
     }
 
     public static class NavalCombatServices

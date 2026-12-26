@@ -461,21 +461,38 @@ public sealed class BattleSession
         NotifyChanged();
     }
 
-    public void SetFollowTarget(string shipId, string targetShipId)
+    public void LaunchBearingOnlyTorpedo(string shipId, LatLon point, int mountIndex, int tubeIndex)
     {
-        var ship = RequireCommandableShip(shipId);
-        var target = RequireFriendlyControlTarget(ship, targetShipId);
-        EnsureControlRelationshipIsValid(ship, target);
-        TakeManualManeuverControl(ship, ControlMode.FollowTarget);
-        ship.followedTargetObjectId = target.objectId;
+        if (Phase != BattlePhase.Running)
+            throw new InvalidOperationException("No battle is running.");
+        var ship = RequireDeployedPlayerShip(shipId);
+        if (point == null || !double.IsFinite(point.LatDeg) || Math.Abs(point.LatDeg) > 90 ||
+            !double.IsFinite(point.LonDeg) || Math.Abs(point.LonDeg) > 180)
+            throw new ArgumentException("Invalid map point.", nameof(point));
+        BearingOnlySolution.Launch(ship, point, mountIndex, tubeIndex);
         NotifyChanged();
     }
 
-    public void SetRelativeTarget(string shipId, string targetShipId)
+    public void SetFollowTarget(string shipId, string targetShipId, double? distanceYards = null)
     {
         var ship = RequireCommandableShip(shipId);
         var target = RequireFriendlyControlTarget(ship, targetShipId);
         EnsureControlRelationshipIsValid(ship, target);
+        if (distanceYards.HasValue) ValidatePositiveDistance(distanceYards.Value, "Follow distance");
+        TakeManualManeuverControl(ship, ControlMode.FollowTarget);
+        ship.followedTargetObjectId = target.objectId;
+        if (distanceYards.HasValue) ship.followDistanceYards = distanceYards.Value;
+        NotifyChanged();
+    }
+
+    public void SetRelativeTarget(string shipId, string targetShipId,
+        (double DistanceYards, double AzimuthDeg, bool Absolute)? station = null)
+    {
+        var ship = RequireCommandableShip(shipId);
+        var target = RequireFriendlyControlTarget(ship, targetShipId);
+        EnsureControlRelationshipIsValid(ship, target);
+        if (station is { } order)
+            AssignRelativeStation(ship, order.DistanceYards, order.AzimuthDeg, order.Absolute);
         TakeManualManeuverControl(ship, ControlMode.RelativeToTarget);
         ship.relativeTargetObjectId = target.objectId;
         NotifyChanged();
@@ -501,14 +518,19 @@ public sealed class BattleSession
         var ship = RequireCommandableShip(shipId);
         if (ship.GetEffectiveControlMode() != ControlMode.RelativeToTarget)
             throw new InvalidOperationException("The selected ship is not relative to another ship.");
+        AssignRelativeStation(ship, distanceYards, azimuthDeg, absolute);
+        SetManualManeuverDoctrine(ship);
+        NotifyChanged();
+    }
+
+    static void AssignRelativeStation(ShipLog ship, double distanceYards, double azimuthDeg, bool absolute)
+    {
         ValidatePositiveDistance(distanceYards, "Relative distance");
         if (!double.IsFinite(azimuthDeg))
             throw new ArgumentOutOfRangeException(nameof(azimuthDeg), "Relative bearing must be finite.");
         ship.relativeToTargetDistanceYards = distanceYards;
         ship.relativeToTargetAzimuth = MeasureUtils.NormalizeAngle(azimuthDeg);
         ship.relativeToAbsolute = absolute;
-        SetManualManeuverDoctrine(ship);
-        NotifyChanged();
     }
 
     public void ReverseControlChain(string shipId)
