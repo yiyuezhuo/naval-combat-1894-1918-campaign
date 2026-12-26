@@ -301,6 +301,7 @@ namespace NavalCombatCore
         public virtual string Summary() => $"{CoreParameter.Instance.GetReferenceTimeZoneDateTimeOffsetString(time)}: {SummaryContent()}";
         public virtual string SummaryContent() => $"{GetType()}";
 
+        protected static string FormatDamagePoints(double value) => value.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
         protected static string Localize(string key, params object[] args) => ServiceLocator.Get<ILocalizeService>().Get(key, args);
         protected static string LocalizeEnum<T>(T obj) => ServiceLocator.Get<ILocalizeService>().GetEnum(obj);
     }
@@ -355,7 +356,7 @@ namespace NavalCombatCore
                 "Bty Hit: {0} {1} DP:{2} DE:{3} (by {4})",
                 locStr,
                 LocalizeEnum(hitPenDetType),
-                damagePoint,
+                FormatDamagePoints(damagePoint),
                 damageEffectId,
                 EntityManager.Instance.Get<ShipLog>(shooterId)?.namedShip?.name?.GetShortName()
             );
@@ -373,7 +374,7 @@ namespace NavalCombatCore
         // public override string Summary() => $"{time}: RF Hit: DP: {damagePoint}";
         public override string SummaryContent() => Localize(
             "RF Hit: DP: {0} (by {1})",
-            damagePoint,
+            FormatDamagePoints(damagePoint),
             EntityManager.Instance.Get<ShipLog>(shooterId)?.namedShip?.name?.GetShortName()
         );
     }
@@ -394,7 +395,7 @@ namespace NavalCombatCore
         // public override string Summary() => $"{time}: Torpedo Hit: {GetTorpedo().sourceName.english} DP:{damagePoint} DE:{damageEffectId}";
         public override string SummaryContent() => Localize(
             "Torpedo Hit: {0} DP:{1} DE:{2}",
-            GetTorpedo()?.sourceName?.GetShortName(), damagePoint, damageEffectId
+            GetTorpedo()?.sourceName?.GetShortName(), FormatDamagePoints(damagePoint), damageEffectId
         ); // TODO: Record LaunchedTorpedo in the strategic game?
     }
 
