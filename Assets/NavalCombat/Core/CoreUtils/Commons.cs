@@ -19,6 +19,7 @@ namespace CoreUtils
         Chile,
         Argentina,
         Turkey, // Ottoman Empire
+        Greece,
         // Holland,
         // Korea
     }

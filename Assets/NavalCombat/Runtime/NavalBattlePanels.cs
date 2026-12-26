@@ -34,7 +34,7 @@ public sealed partial class NavalGame
         audioPlayer.EffectsVolume=PlayerPrefs.GetFloat("Naval.EffectsVolume",.3f);
         SetupNativeControls();
         SetupCatalogFilter();
-        var wars=Q<DropdownField>("warFilter");wars.choices=new(){U("Ui.Archive.AllWars"),U("Ui.Archive.SJ"),U("Ui.Archive.RJ"),U("Ui.Archive.BR"),Message("First World War","第一次世界大戦","第一次世界大战","第一次世界大戰")};wars.SetValueWithoutNotify(wars.choices[0]);wars.RegisterValueChangedCallback(_=>Filter());
+        var wars=Q<DropdownField>("warFilter");wars.choices=WarFilterChoices();wars.SetValueWithoutNotify(wars.choices[0]);wars.RegisterValueChangedCallback(_=>Filter());
         var history=Q<DropdownField>("historyFilter");history.choices=new(){U("Ui.Archive.AllTypes"),U("Ui.Archive.Historical"),U("Ui.Archive.NonHistorical")};history.SetValueWithoutNotify(history.choices[0]);history.RegisterValueChangedCallback(_=>Filter());
         fogOfWar=PlayerPrefs.GetInt("Naval.FogOfWar",0)!=0;
         debugMode=PlayerPrefs.GetInt("Naval.DebugMode",0)!=0;
@@ -68,7 +68,7 @@ public sealed partial class NavalGame
     bool MatchesFilters(ScenarioCatalogEntry s)
     {
         int war=Q<DropdownField>("warFilter").index,history=Q<DropdownField>("historyFilter").index;
-        return (s.IsTutorial?debugMode:MatchesRecommendation(s)) && (war<=0||s.WarCode==new[]{"","SJ","RJ","BR","WW"}[war])&&(history<=0||s.HistoryCode==new[]{"","H","S"}[history]);
+        return (s.IsTutorial?debugMode:MatchesRecommendation(s)) && (war<=0||s.WarCode==ScenarioCatalogEntry.WarCodes[war-1])&&(history<=0||s.HistoryCode==new[]{"","H","S"}[history]);
     }
     string displayedViewMode;
     void RefreshPanels()

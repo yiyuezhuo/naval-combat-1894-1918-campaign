@@ -28,6 +28,7 @@ namespace Campaign3
             "JP" => Country.Japan,
             "US" => Country.UnitedStates,
             "TR" => Country.Turkey,
+            "GR" => Country.Greece,
             _ => Country.General,
         };
 

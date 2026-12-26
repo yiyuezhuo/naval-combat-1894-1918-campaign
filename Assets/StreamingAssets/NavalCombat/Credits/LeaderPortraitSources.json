@@ -4002,5 +4002,57 @@
     "licenseUrl": "https://commons.wikimedia.org/wiki/File:Kurooka_Tatewaki.jpg",
     "changes": "Original source file from the Meiji character collection.",
     "retrieved": "2026-12-03"
+  },
+  {
+    "leader": "Pavlos Kountouriotis",
+    "leaderObjectId": "d44ecde8-2649-5d72-9a8d-3d3b495272a3",
+    "path": "Pictures/Leaders/Pavlos_Kountouriotis.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Admiral_Kountouriotis.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Admiral_Kountouriotis.jpg/500px-Admiral_Kountouriotis.jpg",
+    "author": "Royal Hellenic Navy",
+    "credit": "Admiral Pavlos Kountouriotis, 1920. Hellenic Maritime Museum, Piraeus.",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Admiral_Kountouriotis.jpg",
+    "changes": "Wikimedia Commons 500 px JPEG rendition.",
+    "retrieved": "2026-12-25"
+  },
+  {
+    "leader": "Petros Ginis",
+    "leaderObjectId": "3c1c117d-1e2e-540e-9ccd-5c7b74e283d6",
+    "path": "Pictures/Leaders/Petros_Ginis.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Petros_Ginis.tif",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Petros_Ginis.tif/lossy-page1-500px-Petros_Ginis.tif.jpg",
+    "author": "Maroulitsa",
+    "credit": "Petros Ginis, Greek naval officer and politician. Dated 1920 by the contributor.",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "Wikimedia Commons 500 px JPEG rendition.",
+    "retrieved": "2026-12-25"
+  },
+  {
+    "leader": "Sofoklis Dousmanis",
+    "leaderObjectId": "e8f8dae6-dbda-5bdd-8d81-191d4899e433",
+    "path": "Pictures/Leaders/Sofoklis_Dousmanis.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Aspiotis_306.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Aspiotis_306.jpg/500px-Aspiotis_306.jpg",
+    "author": "Aspiotis (publisher)",
+    "credit": "Captain Sofoklis Dousmanis on Averof, circa 1915. Nikos D. Karabelas postcard collection, Actia Nicopolis Foundation, Preveza.",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Aspiotis_306.jpg",
+    "changes": "Wikimedia Commons 500 px JPEG rendition.",
+    "retrieved": "2026-12-25"
+  },
+  {
+    "leader": "Georgios Kakoulidis",
+    "leaderObjectId": "cb9adb51-0f98-53f2-9b7a-36cd9802ef2e",
+    "path": "Pictures/Leaders/Georgios_Kakoulidis.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Georgios_Kakoulidis_Thessaloniki.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Georgios_Kakoulidis_Thessaloniki.jpg",
+    "author": "Unknown photographer",
+    "credit": "Georgios Kakoulidis in Thessaloniki, before October 1905.",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Georgios_Kakoulidis_Thessaloniki.jpg",
+    "changes": "Unmodified Wikimedia Commons JPEG.",
+    "retrieved": "2026-12-25"
   }
 ]

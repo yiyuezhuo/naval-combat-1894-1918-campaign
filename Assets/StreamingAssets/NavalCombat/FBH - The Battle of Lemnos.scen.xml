@@ -1,0 +1,3194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FullState>
+  <streamingAssetReference>
+    <leadersPath>Leaders.xml</leadersPath>
+    <shipClassesPath>ShipClasses.xml</shipClassesPath>
+    <namedShipsPath>NamedShips.xml</namedShipsPath>
+  </streamingAssetReference>
+  <navalGameState>
+    <leadersBuiltin>false</leadersBuiltin>
+    <shipClassesBuiltin>false</shipClassesBuiltin>
+    <namedShipsBuiltin>false</namedShipsBuiltin>
+    <shipLogs>
+      <ShipLog>
+        <objectId>aefd0fe2-4d3a-5b01-b097-40001a42282f</objectId>
+        <namedShipObjectId>fdf25125-2f26-55c3-8afc-86958fafed45</namedShipObjectId>
+        <parentObjectId>e1e36fde-d565-5d98-bf21-c7b251590f07</parentObjectId>
+        <mapState>Deployed</mapState>
+        <operationalState>Operational</operationalState>
+        <speedKnots>0</speedKnots>
+        <desiredSpeedKnots>0</desiredSpeedKnots>
+        <desiredSpeedKnotsForBoilerRoom>0</desiredSpeedKnotsForBoilerRoom>
+        <headingDeg>175</headingDeg>
+        <desiredHeadingDeg>175</desiredHeadingDeg>
+        <followDistanceYards>500</followDistanceYards>
+        <controlMode>Independent</controlMode>
+        <position>
+          <LatDeg>39.851</LatDeg>
+          <LonDeg>25.228</LonDeg>
+        </position>
+        <doctrine>
+          <objectId>1d4ac2e4-b890-59b9-9276-189eb8c35434</objectId>
+        </doctrine>
+        <batteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>53c54a59-2cb6-5a0a-9b1c-1747943c484e</objectId>
+            <ammunition>
+              <ArmorPiercing>200</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>200</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>235a8b55-d733-5804-9561-d61180e0128e</objectId>
+                <mountRecordId>1f482cd7-1a93-5825-bf2d-ae30e8ddb629</mountRecordId>
+                <status>Operational</status>
+                <barrels>2</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>dcc55e2b-d6f9-50f1-bc03-de92974cf9f2</objectId>
+                <mountRecordId>8b8ce4f9-c6e2-5c3a-944d-ef14728be2e9</mountRecordId>
+                <status>Operational</status>
+                <barrels>2</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>d84b8a62-9c24-5cea-b400-c83b8931d957</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>fc9417cb-541c-53c5-85d1-b19396b7e9a8</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>5b0a558b-6f4c-50a2-8122-c43378d98e83</objectId>
+            <ammunition>
+              <ArmorPiercing>720</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>720</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>0bcb1cd8-e181-5cdf-a138-0d319b823fa1</objectId>
+                <mountRecordId>8e91a889-8839-5647-a96e-93a3e197be26</mountRecordId>
+                <status>Operational</status>
+                <barrels>2</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>232a3c33-92ac-5231-ab39-74c549db0306</objectId>
+                <mountRecordId>bdcd33a7-709d-524e-86d4-b63d28d807a4</mountRecordId>
+                <status>Operational</status>
+                <barrels>2</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>7524b7d7-b8cb-5a75-93bd-fc8e46a2cb1f</objectId>
+                <mountRecordId>6a9ab5f8-efa9-516b-bc26-a231b09c94ea</mountRecordId>
+                <status>Operational</status>
+                <barrels>2</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>dd0bd96c-f21d-5a16-8577-8bdccf010b0d</objectId>
+                <mountRecordId>f5b61ab5-d76f-503e-8cc6-90c2734e6a24</mountRecordId>
+                <status>Operational</status>
+                <barrels>2</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>84219a2e-0681-558e-9ff9-60144610e047</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>d1c670f5-7d51-57e7-ae73-bb9bdc593752</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+        </batteryStatus>
+        <rapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>240</ammunition>
+            <logs />
+            <objectId>6c627cb6-257b-5ed7-a70e-c0e0a6ceb4d2</objectId>
+          </RapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>60</ammunition>
+            <logs />
+            <objectId>14b8738a-4652-5583-b9aa-ed8991397ed9</objectId>
+          </RapidFiringStatus>
+        </rapidFiringStatus>
+        <torpedoSectorStatus>
+          <ammunition>9</ammunition>
+          <mountStatus>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>9fad8403-d60d-5142-9bf1-96d393f27631</objectId>
+              <mountRecordId>445dda31-7e1d-5d8d-b9a3-c1dbbbab824e</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>60366fe1-69f8-5d15-b110-5766f3bb24bf</objectId>
+              <mountRecordId>123fcb3c-c4a7-5b1a-b01d-05a988bbadbf</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>77b94db8-b911-578d-afdf-61220d6852b6</objectId>
+              <mountRecordId>8b01075e-9a9a-511e-875d-842363e0e526</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+          </mountStatus>
+          <salvoReassessmentSeconds>0</salvoReassessmentSeconds>
+          <salvoShots>0</salvoShots>
+        </torpedoSectorStatus>
+        <dynamicStatus>
+          <maxSpeedKnotsOffset>0</maxSpeedKnotsOffset>
+          <accelerationOffset>0</accelerationOffset>
+          <engineRoomHits>0</engineRoomHits>
+          <propulsionShaftHits>0</propulsionShaftHits>
+          <boilerRoomHits>0</boilerRoomHits>
+          <engineRoomFloodingHits>0</engineRoomFloodingHits>
+          <boilerRoomFloodingHits>0</boilerRoomFloodingHits>
+        </dynamicStatus>
+      </ShipLog>
+      <ShipLog>
+        <objectId>66cc4e28-696e-5342-9b3c-b05968d18ee0</objectId>
+        <namedShipObjectId>e7b420cc-4a72-524c-8f8c-aee683b93b9d</namedShipObjectId>
+        <parentObjectId>e1e36fde-d565-5d98-bf21-c7b251590f07</parentObjectId>
+        <mapState>Deployed</mapState>
+        <operationalState>Operational</operationalState>
+        <speedKnots>0</speedKnots>
+        <desiredSpeedKnots>0</desiredSpeedKnots>
+        <desiredSpeedKnotsForBoilerRoom>0</desiredSpeedKnotsForBoilerRoom>
+        <headingDeg>175</headingDeg>
+        <desiredHeadingDeg>175</desiredHeadingDeg>
+        <followDistanceYards>500</followDistanceYards>
+        <controlMode>FollowTarget</controlMode>
+        <followedTargetObjectId>aefd0fe2-4d3a-5b01-b097-40001a42282f</followedTargetObjectId>
+        <position>
+          <LatDeg>39.85510195</LatDeg>
+          <LonDeg>25.22753374</LonDeg>
+        </position>
+        <doctrine>
+          <objectId>cfb0c46e-bce0-5499-8f4b-066625eb2732</objectId>
+        </doctrine>
+        <batteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>9d0e2739-5607-545d-9500-bd09cf84df41</objectId>
+            <ammunition>
+              <ArmorPiercing>100</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>100</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>b82253be-3bcc-5d27-9004-910e3288df25</objectId>
+                <mountRecordId>e3759300-66cf-538d-85fd-23d00c251e8d</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>e19c78c1-5c8b-5b70-8436-d613345d1617</objectId>
+                <mountRecordId>0faf077e-9a8d-55c8-b59b-a8ad33c2c9fa</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>3e56c3b4-2198-5810-bae7-fd322ec402f5</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>01800b14-b660-5cca-b112-89dffdc75bb3</objectId>
+            <ammunition>
+              <ArmorPiercing>50</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>50</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>80f11de2-6357-5d55-8585-56750d0e0657</objectId>
+                <mountRecordId>1f8c9a3c-ff62-526e-b460-07eac865af9c</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>ec71b001-b127-5ec3-885f-55eb9dc01bd6</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>9a7a8608-9ce4-5f6c-84c9-0f0347251265</objectId>
+            <ammunition>
+              <ArmorPiercing>375</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>375</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>150c63c5-a129-574b-803f-46f03c069611</objectId>
+                <mountRecordId>f4820986-9a81-5eb9-917e-52faf35b2a52</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>69332ee2-8557-55d1-a96b-617285611532</objectId>
+                <mountRecordId>c89d7756-eff6-506e-af34-0cc1bd01cfb5</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>403aa0db-2411-574f-9977-9ed65728439a</objectId>
+                <mountRecordId>b29a1b44-6a77-5dd5-8f78-81b917be2b69</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>9aeb1fc3-6419-5b95-aa55-5ac74696287f</objectId>
+                <mountRecordId>5c8ffec3-c746-5415-b2f6-7d9fc4e883dd</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>9dac7259-aafe-5bde-9b5c-9b45e327b8a1</objectId>
+                <mountRecordId>d0ea827c-3cc5-57d2-8b01-393d54bcbeee</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>a99baf49-bae4-58d8-87c6-fe9c4f413e68</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+        </batteryStatus>
+        <rapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>30</ammunition>
+            <logs />
+            <objectId>112dcc0c-369e-5ac5-9369-8d7e4122e773</objectId>
+          </RapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>120</ammunition>
+            <logs />
+            <objectId>528f922d-9bc2-545d-bb90-2f946ca46298</objectId>
+          </RapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>150</ammunition>
+            <logs />
+            <objectId>b2e34556-d1d7-5b46-b89b-258fc2fd3463</objectId>
+          </RapidFiringStatus>
+        </rapidFiringStatus>
+        <torpedoSectorStatus>
+          <ammunition>9</ammunition>
+          <mountStatus>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>d82d6496-8a8a-5b55-840e-1bcfb3211d20</objectId>
+              <mountRecordId>7af5628a-2386-5ff3-aa88-2d1cf43cffbc</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>4065e2f3-ad55-5bd4-b9d9-50cfe045c089</objectId>
+              <mountRecordId>d54b89ff-ec19-5a8b-a09f-6338b8784088</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>9a6c4980-d6d2-526f-9ef1-7846ecdb93ac</objectId>
+              <mountRecordId>60134279-9158-50a2-89f7-a7cdd27a27d4</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+          </mountStatus>
+          <salvoReassessmentSeconds>0</salvoReassessmentSeconds>
+          <salvoShots>0</salvoShots>
+        </torpedoSectorStatus>
+        <dynamicStatus>
+          <maxSpeedKnotsOffset>0</maxSpeedKnotsOffset>
+          <accelerationOffset>0</accelerationOffset>
+          <engineRoomHits>0</engineRoomHits>
+          <propulsionShaftHits>0</propulsionShaftHits>
+          <boilerRoomHits>0</boilerRoomHits>
+          <engineRoomFloodingHits>0</engineRoomFloodingHits>
+          <boilerRoomFloodingHits>0</boilerRoomFloodingHits>
+        </dynamicStatus>
+      </ShipLog>
+      <ShipLog>
+        <objectId>8ca8abe6-5ba0-5262-b237-dc4562d69eec</objectId>
+        <namedShipObjectId>6a3a5e80-d208-5db3-b335-98605cbc52fa</namedShipObjectId>
+        <parentObjectId>e1e36fde-d565-5d98-bf21-c7b251590f07</parentObjectId>
+        <mapState>Deployed</mapState>
+        <operationalState>Operational</operationalState>
+        <speedKnots>0</speedKnots>
+        <desiredSpeedKnots>0</desiredSpeedKnots>
+        <desiredSpeedKnotsForBoilerRoom>0</desiredSpeedKnotsForBoilerRoom>
+        <headingDeg>175</headingDeg>
+        <desiredHeadingDeg>175</desiredHeadingDeg>
+        <followDistanceYards>500</followDistanceYards>
+        <controlMode>FollowTarget</controlMode>
+        <followedTargetObjectId>66cc4e28-696e-5342-9b3c-b05968d18ee0</followedTargetObjectId>
+        <position>
+          <LatDeg>39.8592039</LatDeg>
+          <LonDeg>25.22706748</LonDeg>
+        </position>
+        <doctrine>
+          <objectId>960af1ce-f300-58a7-8b69-f5b00ea0bca7</objectId>
+        </doctrine>
+        <batteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>ad4828a8-8789-5406-8524-bea8d47db875</objectId>
+            <ammunition>
+              <ArmorPiercing>100</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>100</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>567605b3-ee78-50fd-b4ac-70b6c6f9a566</objectId>
+                <mountRecordId>e3759300-66cf-538d-85fd-23d00c251e8d</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>8c387e6e-da51-5484-bf9d-3a4987dd3540</objectId>
+                <mountRecordId>0faf077e-9a8d-55c8-b59b-a8ad33c2c9fa</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>6c53955e-c43b-58fd-bb29-19774966e4e2</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>e0b3ddb0-4783-5660-a703-7eb542823b51</objectId>
+            <ammunition>
+              <ArmorPiercing>50</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>50</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>d83b6b6d-0a82-517f-9fda-b6312d505ae3</objectId>
+                <mountRecordId>1f8c9a3c-ff62-526e-b460-07eac865af9c</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>31bebf6d-aad7-550f-8484-1a60f025eacd</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>5a67b2fc-ffd6-5d17-ad14-0f89c085c37a</objectId>
+            <ammunition>
+              <ArmorPiercing>375</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>375</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>3d63b27a-d287-5806-9c59-dca9cab092b1</objectId>
+                <mountRecordId>f4820986-9a81-5eb9-917e-52faf35b2a52</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>deeac1f2-190a-5703-924f-5d05b062703f</objectId>
+                <mountRecordId>c89d7756-eff6-506e-af34-0cc1bd01cfb5</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>9ff3da43-4b88-5804-a0ee-1f019557e523</objectId>
+                <mountRecordId>b29a1b44-6a77-5dd5-8f78-81b917be2b69</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>e8f840d8-acc9-52aa-aaf5-35886b7b78c0</objectId>
+                <mountRecordId>5c8ffec3-c746-5415-b2f6-7d9fc4e883dd</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>169f863e-b271-593d-a1f4-34ffbbb61373</objectId>
+                <mountRecordId>d0ea827c-3cc5-57d2-8b01-393d54bcbeee</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>9f4f3bcc-9b07-5e34-90ce-2209bdc3c411</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+        </batteryStatus>
+        <rapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>30</ammunition>
+            <logs />
+            <objectId>8e7e0400-393b-5027-8aff-c965491f5677</objectId>
+          </RapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>120</ammunition>
+            <logs />
+            <objectId>e29d98d0-8848-5097-9c8c-65906001a015</objectId>
+          </RapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>150</ammunition>
+            <logs />
+            <objectId>02ea89f7-ae20-5eda-857a-c67b24c46fa9</objectId>
+          </RapidFiringStatus>
+        </rapidFiringStatus>
+        <torpedoSectorStatus>
+          <ammunition>9</ammunition>
+          <mountStatus>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>72df36a5-6cf0-575f-9d3d-8f8cbd72ae4f</objectId>
+              <mountRecordId>7af5628a-2386-5ff3-aa88-2d1cf43cffbc</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>f44eebef-9a0f-559c-91ad-b72ee54b0e84</objectId>
+              <mountRecordId>d54b89ff-ec19-5a8b-a09f-6338b8784088</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>70e0825c-93c9-5c73-99fa-0fb1155daf7d</objectId>
+              <mountRecordId>60134279-9158-50a2-89f7-a7cdd27a27d4</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+          </mountStatus>
+          <salvoReassessmentSeconds>0</salvoReassessmentSeconds>
+          <salvoShots>0</salvoShots>
+        </torpedoSectorStatus>
+        <dynamicStatus>
+          <maxSpeedKnotsOffset>0</maxSpeedKnotsOffset>
+          <accelerationOffset>0</accelerationOffset>
+          <engineRoomHits>0</engineRoomHits>
+          <propulsionShaftHits>0</propulsionShaftHits>
+          <boilerRoomHits>0</boilerRoomHits>
+          <engineRoomFloodingHits>0</engineRoomFloodingHits>
+          <boilerRoomFloodingHits>0</boilerRoomFloodingHits>
+        </dynamicStatus>
+      </ShipLog>
+      <ShipLog>
+        <objectId>8066d415-d4ff-5506-8a57-165461748ee6</objectId>
+        <namedShipObjectId>ae3707fa-c795-515e-ad0f-7af3df96ca91</namedShipObjectId>
+        <parentObjectId>e1e36fde-d565-5d98-bf21-c7b251590f07</parentObjectId>
+        <mapState>Deployed</mapState>
+        <operationalState>Operational</operationalState>
+        <speedKnots>0</speedKnots>
+        <desiredSpeedKnots>0</desiredSpeedKnots>
+        <desiredSpeedKnotsForBoilerRoom>0</desiredSpeedKnotsForBoilerRoom>
+        <headingDeg>175</headingDeg>
+        <desiredHeadingDeg>175</desiredHeadingDeg>
+        <followDistanceYards>500</followDistanceYards>
+        <controlMode>FollowTarget</controlMode>
+        <followedTargetObjectId>8ca8abe6-5ba0-5262-b237-dc4562d69eec</followedTargetObjectId>
+        <position>
+          <LatDeg>39.86330586</LatDeg>
+          <LonDeg>25.22660121</LonDeg>
+        </position>
+        <doctrine>
+          <objectId>bcb0523a-4ea8-5935-a171-cc469238199e</objectId>
+        </doctrine>
+        <batteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>2a7d4ceb-969e-52be-9475-632c191666db</objectId>
+            <ammunition>
+              <ArmorPiercing>100</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>100</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>c9bdac31-d960-5ad6-9458-eea0c5a7889d</objectId>
+                <mountRecordId>e3759300-66cf-538d-85fd-23d00c251e8d</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>ebef4829-6128-5e43-8c3e-66cb1f756aeb</objectId>
+                <mountRecordId>0faf077e-9a8d-55c8-b59b-a8ad33c2c9fa</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>0823c349-f936-5e72-ad55-beef26a2b5cb</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>c2856fd8-f2f8-57a2-9947-88e6bb6526ec</objectId>
+            <ammunition>
+              <ArmorPiercing>50</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>50</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>6f6aa5c1-b62d-511e-bb9a-cb11fc8adef5</objectId>
+                <mountRecordId>1f8c9a3c-ff62-526e-b460-07eac865af9c</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>43d3a62e-9082-522e-a217-2c5c7ee31982</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>3ac453be-f5b6-5e6c-aad6-d311db954e06</objectId>
+            <ammunition>
+              <ArmorPiercing>375</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>375</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>5ce49d9e-fcad-52c0-beed-5611086df106</objectId>
+                <mountRecordId>f4820986-9a81-5eb9-917e-52faf35b2a52</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>18f270d5-2131-53d6-9d3a-6d0caee29f50</objectId>
+                <mountRecordId>c89d7756-eff6-506e-af34-0cc1bd01cfb5</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>55d1197c-4c3d-587c-a8bf-5c5d73392b02</objectId>
+                <mountRecordId>b29a1b44-6a77-5dd5-8f78-81b917be2b69</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>a5927e73-921b-507e-9d1e-40bff396340a</objectId>
+                <mountRecordId>5c8ffec3-c746-5415-b2f6-7d9fc4e883dd</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>1998760f-5fce-51c5-94a8-a6b9e432aa3f</objectId>
+                <mountRecordId>d0ea827c-3cc5-57d2-8b01-393d54bcbeee</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>2d35a22f-1001-5237-b5ea-08888020859f</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+        </batteryStatus>
+        <rapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>30</ammunition>
+            <logs />
+            <objectId>c6e6d91f-62f1-5243-945e-ccc7f5276fdc</objectId>
+          </RapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>120</ammunition>
+            <logs />
+            <objectId>c6df8ed7-4e0b-5be3-97e4-4945cd821e0a</objectId>
+          </RapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>150</ammunition>
+            <logs />
+            <objectId>8a7d5dc9-0037-55f5-a00b-a42cf32f7ada</objectId>
+          </RapidFiringStatus>
+        </rapidFiringStatus>
+        <torpedoSectorStatus>
+          <ammunition>9</ammunition>
+          <mountStatus>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>55ce923c-ca4f-537f-ba8f-8a00e4c736b3</objectId>
+              <mountRecordId>7af5628a-2386-5ff3-aa88-2d1cf43cffbc</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>34f28bdd-a1db-5244-952b-0f8f85acf2e7</objectId>
+              <mountRecordId>d54b89ff-ec19-5a8b-a09f-6338b8784088</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>fffc19cc-86e9-5758-aca9-dc8c2462300c</objectId>
+              <mountRecordId>60134279-9158-50a2-89f7-a7cdd27a27d4</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+          </mountStatus>
+          <salvoReassessmentSeconds>0</salvoReassessmentSeconds>
+          <salvoShots>0</salvoShots>
+        </torpedoSectorStatus>
+        <dynamicStatus>
+          <maxSpeedKnotsOffset>0</maxSpeedKnotsOffset>
+          <accelerationOffset>0</accelerationOffset>
+          <engineRoomHits>0</engineRoomHits>
+          <propulsionShaftHits>0</propulsionShaftHits>
+          <boilerRoomHits>0</boilerRoomHits>
+          <engineRoomFloodingHits>0</engineRoomFloodingHits>
+          <boilerRoomFloodingHits>0</boilerRoomFloodingHits>
+        </dynamicStatus>
+      </ShipLog>
+      <ShipLog>
+        <objectId>86e5e7b7-c4d9-59e5-8da4-402b30113bc9</objectId>
+        <namedShipObjectId>fa299bf6-637e-5cc6-b297-53f04ab096e9</namedShipObjectId>
+        <parentObjectId>678c59cd-360b-586f-8574-28b3cadb2916</parentObjectId>
+        <mapState>Deployed</mapState>
+        <operationalState>Operational</operationalState>
+        <speedKnots>12</speedKnots>
+        <desiredSpeedKnots>12</desiredSpeedKnots>
+        <desiredSpeedKnotsForBoilerRoom>12</desiredSpeedKnotsForBoilerRoom>
+        <headingDeg>280</headingDeg>
+        <desiredHeadingDeg>280</desiredHeadingDeg>
+        <followDistanceYards>500</followDistanceYards>
+        <controlMode>Independent</controlMode>
+        <position>
+          <LatDeg>40.034</LatDeg>
+          <LonDeg>26.218</LonDeg>
+        </position>
+        <doctrine>
+          <objectId>1e0176ab-8756-53a1-aac0-164680c751e0</objectId>
+        </doctrine>
+        <batteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>57dda668-9959-579d-829f-4061dd488a62</objectId>
+            <ammunition>
+              <ArmorPiercing>120</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>120</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>e9609cfe-2f87-55ce-9d44-96a415076bdb</objectId>
+                <mountRecordId>da1ef25a-54ed-593e-8aeb-831bbea15fa5</mountRecordId>
+                <status>Operational</status>
+                <barrels>2</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>63966dc5-3fde-591c-81f6-7809807e9afe</objectId>
+                <mountRecordId>31bb8de1-83a3-5e70-8788-40797295c1d9</mountRecordId>
+                <status>Operational</status>
+                <barrels>2</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>c43fd86e-c35a-58ea-a6cb-60b4b2782d29</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>c0ff4560-020a-577f-a08a-41ce9f3dada3</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>a9d9b557-6266-5f77-ab26-7e2acd2a5d26</objectId>
+            <ammunition>
+              <ArmorPiercing>100</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>100</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>24549388-7240-5f5b-a60c-6c71bbe87c5c</objectId>
+                <mountRecordId>e27c770e-68c8-5f13-b9bd-003e94c8fd8a</mountRecordId>
+                <status>Operational</status>
+                <barrels>2</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>cddfae4e-e805-5a5f-86f4-cc7e0908d722</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>a07eece0-4b06-5d56-b220-8a2320b57f97</objectId>
+            <ammunition>
+              <ArmorPiercing>300</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>300</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>25e6c820-0060-52b5-9490-971f0abc04a8</objectId>
+                <mountRecordId>60e59232-13ba-53e3-ad6d-0333cbc3534e</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>fdd8c4bd-fdf9-53ff-9619-560c0244c558</objectId>
+                <mountRecordId>da5add3b-d25c-5feb-886f-747185783ea0</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>6c227964-c995-5114-8fec-200ab2602371</objectId>
+                <mountRecordId>05de0a38-bee0-5fbd-860d-ac5ee4e2d913</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>1b78f55f-507b-53fd-98db-a78df742a58e</objectId>
+                <mountRecordId>284d9d6a-0115-5262-9df4-16282be73f22</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>e03745fc-1a64-5430-b148-99a648a115f0</objectId>
+                <mountRecordId>0b74ab4c-e64f-51db-9fe4-720f67d4037a</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>9f13c611-5410-53c9-b483-17956d518fe3</objectId>
+                <mountRecordId>8288db4b-d592-5539-b1aa-cde2a0fb5400</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>a8a0846b-0465-5639-a40a-0636ea7564bb</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>ffe58274-b127-5479-a565-659b5693be24</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+        </batteryStatus>
+        <rapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>90</ammunition>
+            <logs />
+            <objectId>385038ed-7c36-5654-9381-3da15b17869e</objectId>
+          </RapidFiringStatus>
+        </rapidFiringStatus>
+        <torpedoSectorStatus>
+          <ammunition>7</ammunition>
+          <mountStatus>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>a000f992-207f-5cb5-9279-45211ea33c25</objectId>
+              <mountRecordId>7f13c72c-465b-55e9-97ab-f1922615692d</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>a1551f2b-a008-5233-897d-e80acdcddae8</objectId>
+              <mountRecordId>237bdeb0-8f2c-54ed-b48e-822f7d9e65fc</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>74e501c4-1331-5a4a-95ea-9f5466569592</objectId>
+              <mountRecordId>3b5e1aa4-c125-5110-b1b0-f6a2dea25f8a</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+          </mountStatus>
+          <salvoReassessmentSeconds>0</salvoReassessmentSeconds>
+          <salvoShots>0</salvoShots>
+        </torpedoSectorStatus>
+        <dynamicStatus>
+          <maxSpeedKnotsOffset>0</maxSpeedKnotsOffset>
+          <accelerationOffset>0</accelerationOffset>
+          <engineRoomHits>0</engineRoomHits>
+          <propulsionShaftHits>0</propulsionShaftHits>
+          <boilerRoomHits>0</boilerRoomHits>
+          <engineRoomFloodingHits>0</engineRoomFloodingHits>
+          <boilerRoomFloodingHits>0</boilerRoomFloodingHits>
+        </dynamicStatus>
+      </ShipLog>
+      <ShipLog>
+        <objectId>0e89abc7-2904-507e-84d8-a45c2df647fe</objectId>
+        <namedShipObjectId>c8d7be50-7b65-5ac6-85ec-23cb461c2928</namedShipObjectId>
+        <parentObjectId>678c59cd-360b-586f-8574-28b3cadb2916</parentObjectId>
+        <mapState>Deployed</mapState>
+        <operationalState>Operational</operationalState>
+        <speedKnots>12</speedKnots>
+        <desiredSpeedKnots>12</desiredSpeedKnots>
+        <desiredSpeedKnotsForBoilerRoom>12</desiredSpeedKnotsForBoilerRoom>
+        <headingDeg>280</headingDeg>
+        <desiredHeadingDeg>280</desiredHeadingDeg>
+        <followDistanceYards>500</followDistanceYards>
+        <controlMode>FollowTarget</controlMode>
+        <followedTargetObjectId>86e5e7b7-c4d9-59e5-8da4-402b30113bc9</followedTargetObjectId>
+        <position>
+          <LatDeg>40.03328498</LatDeg>
+          <LonDeg>26.22328259</LonDeg>
+        </position>
+        <doctrine>
+          <objectId>3b20ee6f-a521-5aaa-a5d6-d375cf82cfe6</objectId>
+        </doctrine>
+        <batteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>6f8bc24f-a88c-5310-9fd0-d4fe395349d9</objectId>
+            <ammunition>
+              <ArmorPiercing>120</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>120</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>80f82bdf-2c3e-5f0f-ab36-2ac90e95fd8e</objectId>
+                <mountRecordId>da1ef25a-54ed-593e-8aeb-831bbea15fa5</mountRecordId>
+                <status>Operational</status>
+                <barrels>2</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>6e5cea89-b325-5f23-976d-1fa0fd4af08a</objectId>
+                <mountRecordId>31bb8de1-83a3-5e70-8788-40797295c1d9</mountRecordId>
+                <status>Operational</status>
+                <barrels>2</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>155e73b8-1ef9-5697-827b-60f5fa8d03d9</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>426b4896-dd4f-52f1-8f09-9133b371371f</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>bf47f808-a2f8-56a6-b65a-70bf7a16d20a</objectId>
+            <ammunition>
+              <ArmorPiercing>100</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>100</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>0c6445bd-f69d-52e0-9c44-d085edd59780</objectId>
+                <mountRecordId>e27c770e-68c8-5f13-b9bd-003e94c8fd8a</mountRecordId>
+                <status>Operational</status>
+                <barrels>2</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>ee9b4ab7-489e-50fd-a085-c5f5a6a647ad</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>0b5dd6fd-e366-5f05-a936-f8e5ea119b90</objectId>
+            <ammunition>
+              <ArmorPiercing>300</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>300</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>20b65136-6883-571b-a773-c1b6c9cbd83e</objectId>
+                <mountRecordId>60e59232-13ba-53e3-ad6d-0333cbc3534e</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>656347cb-6e3a-5e60-bf55-d4a3808b6099</objectId>
+                <mountRecordId>da5add3b-d25c-5feb-886f-747185783ea0</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>d4a50f00-2862-503e-a7f1-40689efd21b3</objectId>
+                <mountRecordId>05de0a38-bee0-5fbd-860d-ac5ee4e2d913</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>b1fc58bf-6ef0-5d25-9965-11c65e9c7d07</objectId>
+                <mountRecordId>284d9d6a-0115-5262-9df4-16282be73f22</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>9ba2fc0b-e168-5b74-8937-13d53a5ace3a</objectId>
+                <mountRecordId>0b74ab4c-e64f-51db-9fe4-720f67d4037a</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>2a73afdb-96e2-5c18-aaa0-7cf83c4d08b9</objectId>
+                <mountRecordId>8288db4b-d592-5539-b1aa-cde2a0fb5400</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>091e9fc3-e17d-59eb-be19-5b9a4fcb465c</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>01011081-b57a-5984-bf36-de2586033cb8</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+        </batteryStatus>
+        <rapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>90</ammunition>
+            <logs />
+            <objectId>e5dcc49f-157b-5d51-bdf0-04ec0e4ce82c</objectId>
+          </RapidFiringStatus>
+        </rapidFiringStatus>
+        <torpedoSectorStatus>
+          <ammunition>7</ammunition>
+          <mountStatus>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>120cff5c-ca5d-5c28-bdf0-d55fff6470c5</objectId>
+              <mountRecordId>7f13c72c-465b-55e9-97ab-f1922615692d</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>407e1e72-e5a7-546e-abe1-e6275f561fab</objectId>
+              <mountRecordId>237bdeb0-8f2c-54ed-b48e-822f7d9e65fc</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>814908d8-8cb9-5817-8250-31a50255d2e0</objectId>
+              <mountRecordId>3b5e1aa4-c125-5110-b1b0-f6a2dea25f8a</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+          </mountStatus>
+          <salvoReassessmentSeconds>0</salvoReassessmentSeconds>
+          <salvoShots>0</salvoShots>
+        </torpedoSectorStatus>
+        <dynamicStatus>
+          <maxSpeedKnotsOffset>0</maxSpeedKnotsOffset>
+          <accelerationOffset>0</accelerationOffset>
+          <engineRoomHits>0</engineRoomHits>
+          <propulsionShaftHits>0</propulsionShaftHits>
+          <boilerRoomHits>0</boilerRoomHits>
+          <engineRoomFloodingHits>0</engineRoomFloodingHits>
+          <boilerRoomFloodingHits>0</boilerRoomFloodingHits>
+        </dynamicStatus>
+      </ShipLog>
+      <ShipLog>
+        <objectId>16b9b43d-b5c3-5b4a-bcd1-c51e2e42ba97</objectId>
+        <namedShipObjectId>ac49e8a8-362b-5d08-8570-864c65c3ba27</namedShipObjectId>
+        <parentObjectId>678c59cd-360b-586f-8574-28b3cadb2916</parentObjectId>
+        <mapState>Deployed</mapState>
+        <operationalState>Operational</operationalState>
+        <speedKnots>12</speedKnots>
+        <desiredSpeedKnots>12</desiredSpeedKnots>
+        <desiredSpeedKnotsForBoilerRoom>12</desiredSpeedKnotsForBoilerRoom>
+        <headingDeg>280</headingDeg>
+        <desiredHeadingDeg>280</desiredHeadingDeg>
+        <followDistanceYards>500</followDistanceYards>
+        <controlMode>FollowTarget</controlMode>
+        <followedTargetObjectId>0e89abc7-2904-507e-84d8-a45c2df647fe</followedTargetObjectId>
+        <position>
+          <LatDeg>40.03256997</LatDeg>
+          <LonDeg>26.22856518</LonDeg>
+        </position>
+        <doctrine>
+          <objectId>ebfa1e3f-caf2-529a-9c3f-b8c2755d7d57</objectId>
+        </doctrine>
+        <batteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>1b984f2e-0513-5560-a6f1-31d1f646cdcc</objectId>
+            <ammunition>
+              <ArmorPiercing>600</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>600</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>2eaa0381-0cc8-5c85-afba-7d86bf5d676e</objectId>
+                <mountRecordId>69ffed65-41b0-5858-9f31-76d50a9e1f6d</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>0659f96a-717b-5370-83ec-61c8f5f2799a</objectId>
+                <mountRecordId>c381d5fb-cb71-5a1c-92ad-04711496da9b</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>8fab0a32-efa5-53da-be6e-32de620abf0f</objectId>
+                <mountRecordId>04f09873-bbe5-5a94-b56b-028d53dd29c6</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>e3959e4b-151f-5cf4-b078-d345c6e490c5</objectId>
+                <mountRecordId>bd915f1d-1dbe-5036-8fc0-f0df757f7898</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>9e05c7b0-3a74-5933-82b9-c13ccf2a5aaa</objectId>
+                <mountRecordId>8a5645f8-92ee-5879-be82-810fc4b7e3e2</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>bf2934d5-bada-56a6-a23d-1fe88d5f6722</objectId>
+                <mountRecordId>9721f606-c1f8-5fc5-ad82-827e3f18fca4</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>86f90487-3783-5d92-a494-896db0e89e23</objectId>
+                <mountRecordId>c0679ef3-8143-5c70-a40b-a64148a418d4</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>bc448120-9f65-5f49-a15f-4c2eb964c80c</objectId>
+                <mountRecordId>f82490b8-f2da-51c4-86b2-edb24bee7cb8</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>b8eb86f4-cbf6-5c4c-a4db-f2a7b5c1e458</objectId>
+                <mountRecordId>730bd9c3-f117-5bb4-9611-9b2aef6a5144</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>7e892ea6-165f-5dd5-8864-9f6ecc83f49b</objectId>
+                <mountRecordId>a1504399-4be5-53cb-99ab-1466645c196a</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>8e22aa03-c807-52bf-b8ba-36a552fa0621</objectId>
+                <mountRecordId>d17f554b-8467-5eda-bb76-22147a603111</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>2c08c085-8e3a-5b3d-a0b1-d06d933d4f25</objectId>
+                <mountRecordId>9f709e2f-1886-54c7-902d-35c38b9b148f</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>cae4fe8f-89bb-51b7-b184-51e8935143bd</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+        </batteryStatus>
+        <rapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>210</ammunition>
+            <logs />
+            <objectId>be2c5404-0871-523e-b08b-7bea2395ef0c</objectId>
+          </RapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>150</ammunition>
+            <logs />
+            <objectId>cfbf9b50-ffb6-5650-9f5c-9b0be2a40dab</objectId>
+          </RapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>30</ammunition>
+            <logs />
+            <objectId>bdabcd8d-15f1-53b9-b706-7b22be0f639f</objectId>
+          </RapidFiringStatus>
+        </rapidFiringStatus>
+        <torpedoSectorStatus>
+          <ammunition>0</ammunition>
+          <mountStatus />
+          <salvoReassessmentSeconds>0</salvoReassessmentSeconds>
+          <salvoShots>0</salvoShots>
+        </torpedoSectorStatus>
+        <dynamicStatus>
+          <maxSpeedKnotsOffset>0</maxSpeedKnotsOffset>
+          <accelerationOffset>0</accelerationOffset>
+          <engineRoomHits>0</engineRoomHits>
+          <propulsionShaftHits>0</propulsionShaftHits>
+          <boilerRoomHits>0</boilerRoomHits>
+          <engineRoomFloodingHits>0</engineRoomFloodingHits>
+          <boilerRoomFloodingHits>0</boilerRoomFloodingHits>
+        </dynamicStatus>
+      </ShipLog>
+      <ShipLog>
+        <objectId>7b11638b-6138-52de-9520-084e3999c288</objectId>
+        <namedShipObjectId>98933cf0-a3e8-5c93-a0a6-86d9f33d9c36</namedShipObjectId>
+        <parentObjectId>3080e811-93cf-5784-9a6b-0bf1ce3b18e1</parentObjectId>
+        <mapState>Deployed</mapState>
+        <operationalState>Operational</operationalState>
+        <speedKnots>10</speedKnots>
+        <desiredSpeedKnots>10</desiredSpeedKnots>
+        <desiredSpeedKnotsForBoilerRoom>10</desiredSpeedKnotsForBoilerRoom>
+        <headingDeg>350</headingDeg>
+        <desiredHeadingDeg>350</desiredHeadingDeg>
+        <followDistanceYards>500</followDistanceYards>
+        <controlMode>Independent</controlMode>
+        <position>
+          <LatDeg>40.044</LatDeg>
+          <LonDeg>26.047</LonDeg>
+        </position>
+        <doctrine>
+          <objectId>a013b7a7-ece5-59a7-8186-c68d8ec38b5c</objectId>
+        </doctrine>
+        <batteryStatus />
+        <rapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>30</ammunition>
+            <logs />
+            <objectId>c084d756-e4da-5b99-bbf6-a0456c9522ff</objectId>
+          </RapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>60</ammunition>
+            <logs />
+            <objectId>ed7fb580-352e-510c-93b1-79d0f7707545</objectId>
+          </RapidFiringStatus>
+        </rapidFiringStatus>
+        <torpedoSectorStatus>
+          <ammunition>0</ammunition>
+          <mountStatus>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>85c7e36f-7d87-5705-9c94-1071650c63dc</objectId>
+              <mountRecordId>9832bc10-2a8b-5b4a-bd45-02230aed8145</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>785466a8-5c2b-5f62-90b6-5aea5d7e7be9</objectId>
+              <mountRecordId>7d580b7a-2972-5956-8cc1-6126d90c543c</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+          </mountStatus>
+          <salvoReassessmentSeconds>0</salvoReassessmentSeconds>
+          <salvoShots>0</salvoShots>
+        </torpedoSectorStatus>
+        <dynamicStatus>
+          <maxSpeedKnotsOffset>0</maxSpeedKnotsOffset>
+          <accelerationOffset>0</accelerationOffset>
+          <engineRoomHits>0</engineRoomHits>
+          <propulsionShaftHits>0</propulsionShaftHits>
+          <boilerRoomHits>0</boilerRoomHits>
+          <engineRoomFloodingHits>0</engineRoomFloodingHits>
+          <boilerRoomFloodingHits>0</boilerRoomFloodingHits>
+        </dynamicStatus>
+      </ShipLog>
+      <ShipLog>
+        <objectId>87f8b50f-2c65-5149-8d21-f00c3c18a96f</objectId>
+        <namedShipObjectId>5f9dfab4-11e0-513d-9ec7-616397e3f461</namedShipObjectId>
+        <parentObjectId>3080e811-93cf-5784-9a6b-0bf1ce3b18e1</parentObjectId>
+        <mapState>Deployed</mapState>
+        <operationalState>Operational</operationalState>
+        <speedKnots>10</speedKnots>
+        <desiredSpeedKnots>10</desiredSpeedKnots>
+        <desiredSpeedKnotsForBoilerRoom>10</desiredSpeedKnotsForBoilerRoom>
+        <headingDeg>350</headingDeg>
+        <desiredHeadingDeg>350</desiredHeadingDeg>
+        <followDistanceYards>500</followDistanceYards>
+        <controlMode>FollowTarget</controlMode>
+        <followedTargetObjectId>7b11638b-6138-52de-9520-084e3999c288</followedTargetObjectId>
+        <position>
+          <LatDeg>40.03994494</LatDeg>
+          <LonDeg>26.0479316</LonDeg>
+        </position>
+        <doctrine>
+          <objectId>f9935269-7dae-533e-b634-b17c09f66a90</objectId>
+        </doctrine>
+        <batteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>5549b5d7-a06c-5d12-a5ca-b8dd202f8974</objectId>
+            <ammunition>
+              <ArmorPiercing>200</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>200</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>b1d4d50f-2851-516c-a731-abe33fef40e0</objectId>
+                <mountRecordId>6e5c967b-25d6-5e39-ab05-b2b81ef63d38</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>4198e63e-546b-578f-bc40-8d839111b434</objectId>
+                <mountRecordId>b42fa518-73ee-5ab8-81d9-f8e708fa5e8c</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>a1f45c15-70a6-5116-9bc7-80fc54aae66c</objectId>
+                <mountRecordId>4e1256bd-3e8b-5f7f-8b9b-1e66981872b9</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>b245c265-8af7-58c1-a153-696bd5bafea5</objectId>
+                <mountRecordId>50679018-5265-5c3b-b4d4-560dd3f9ab46</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>92670196-6cf3-5c8e-9cdd-fb6924a3d42c</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+        </batteryStatus>
+        <rapidFiringStatus />
+        <torpedoSectorStatus>
+          <ammunition>4</ammunition>
+          <mountStatus>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>e0b6a365-7fe8-5e14-ab41-7e8701a03ff3</objectId>
+              <mountRecordId>e5a138d9-c9f3-5386-8779-2b32db11039f</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>afbd45cb-9593-572f-aa13-d17690d24c90</objectId>
+              <mountRecordId>8cdc4264-0c73-5eae-b386-3088c2162c87</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>b1277453-f979-53fe-86de-0446a8f95916</objectId>
+              <mountRecordId>01872081-1b95-5afb-94db-c7a8ceedfb02</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>8449e110-b246-53b2-a87f-f3228760ecc8</objectId>
+              <mountRecordId>f354f709-cf2f-57c4-8293-5dc5540b63f5</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+          </mountStatus>
+          <salvoReassessmentSeconds>0</salvoReassessmentSeconds>
+          <salvoShots>0</salvoShots>
+        </torpedoSectorStatus>
+        <dynamicStatus>
+          <maxSpeedKnotsOffset>0</maxSpeedKnotsOffset>
+          <accelerationOffset>0</accelerationOffset>
+          <engineRoomHits>0</engineRoomHits>
+          <propulsionShaftHits>0</propulsionShaftHits>
+          <boilerRoomHits>0</boilerRoomHits>
+          <engineRoomFloodingHits>0</engineRoomFloodingHits>
+          <boilerRoomFloodingHits>0</boilerRoomFloodingHits>
+        </dynamicStatus>
+      </ShipLog>
+      <ShipLog>
+        <objectId>232e8219-2cbf-5f3c-8911-198095fb7c9d</objectId>
+        <namedShipObjectId>2e2450f0-94df-5595-a691-498450b71dd6</namedShipObjectId>
+        <parentObjectId>5844cbbc-893a-5757-9728-d0c3edacac00</parentObjectId>
+        <mapState>Deployed</mapState>
+        <operationalState>Operational</operationalState>
+        <speedKnots>14</speedKnots>
+        <desiredSpeedKnots>14</desiredSpeedKnots>
+        <desiredSpeedKnotsForBoilerRoom>14</desiredSpeedKnotsForBoilerRoom>
+        <headingDeg>280</headingDeg>
+        <desiredHeadingDeg>280</desiredHeadingDeg>
+        <followDistanceYards>500</followDistanceYards>
+        <controlMode>Independent</controlMode>
+        <position>
+          <LatDeg>40.03471502</LatDeg>
+          <LonDeg>26.21271741</LonDeg>
+        </position>
+        <doctrine>
+          <objectId>0cc83160-671e-5181-a463-46bde375afd9</objectId>
+        </doctrine>
+        <batteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>4c0511d6-8c3c-5bdf-ac4c-db01beac2e30</objectId>
+            <ammunition>
+              <ArmorPiercing>100</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>100</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>16a1d4b7-e10d-5ec2-8e47-c5e0e3aa8284</objectId>
+                <mountRecordId>79d1afae-8d74-5b8c-970b-e3b52f535f9c</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>32d4d876-33a3-583f-875b-3d23253fe0b8</objectId>
+                <mountRecordId>8a489560-8fc6-59fd-8033-3cc874e4f86d</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>4db92920-0b7a-5948-8f4d-f54d47146bac</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>92e16c2b-5ce6-5ff9-a268-971519b9c888</objectId>
+            <ammunition>
+              <ArmorPiercing>400</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>400</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>68300a41-e385-531c-81a5-c91bcd43a614</objectId>
+                <mountRecordId>f8ce5194-517e-57ad-b37d-9f0cd4ab30d3</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>8ccef6a7-fcfc-59eb-83e9-5dc84a0bee12</objectId>
+                <mountRecordId>6816917e-0730-59f2-bf56-96e6c5798ee9</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>1ce31d43-532c-560e-b138-42b3766e6bff</objectId>
+                <mountRecordId>d71f20d0-9049-510c-9e20-d5aa55c3d4bf</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>a04d9ef1-0c44-5da3-b849-a344f619fa2c</objectId>
+                <mountRecordId>22990284-15dd-5138-98cc-d557e3fb4b3e</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>42de67e5-a66b-5050-80f8-b0a53950c669</objectId>
+                <mountRecordId>f3146bda-4517-5132-9d55-dec9735610f3</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>e17f284b-40c7-51ac-85ad-f58cc531205c</objectId>
+                <mountRecordId>6db8ea8d-7b32-50a1-b8de-d77871ef321b</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>1e7e567a-145a-54fb-becb-81b1ae32ba4f</objectId>
+                <mountRecordId>63b46bb2-7297-5fa1-82fa-dc7b5d8ccd37</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>f0be6dea-0bb5-52ec-b3a3-f506eaea7a06</objectId>
+                <mountRecordId>484bff57-2643-5a65-9f45-d06bf929d815</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>f54fdb17-d7c1-5273-a906-095513e9ba52</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+        </batteryStatus>
+        <rapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>90</ammunition>
+            <logs />
+            <objectId>524d6110-cc70-5665-9767-aca0d983e806</objectId>
+          </RapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>90</ammunition>
+            <logs />
+            <objectId>0c8c10d0-ce68-5118-96dd-24c921c349fe</objectId>
+          </RapidFiringStatus>
+        </rapidFiringStatus>
+        <torpedoSectorStatus>
+          <ammunition>4</ammunition>
+          <mountStatus>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>6117185c-2f89-5ae3-9cf1-62c9fdd2eed9</objectId>
+              <mountRecordId>9dafa5bb-1e0a-5bdd-88b2-6643c1d3ee1d</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>2dc92a3d-a3df-5be7-b594-2ff77ef079d8</objectId>
+              <mountRecordId>c1846013-186d-59cf-ae8d-049765daf268</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+          </mountStatus>
+          <salvoReassessmentSeconds>0</salvoReassessmentSeconds>
+          <salvoShots>0</salvoShots>
+        </torpedoSectorStatus>
+        <dynamicStatus>
+          <maxSpeedKnotsOffset>0</maxSpeedKnotsOffset>
+          <accelerationOffset>0</accelerationOffset>
+          <engineRoomHits>0</engineRoomHits>
+          <propulsionShaftHits>0</propulsionShaftHits>
+          <boilerRoomHits>0</boilerRoomHits>
+          <engineRoomFloodingHits>0</engineRoomFloodingHits>
+          <boilerRoomFloodingHits>0</boilerRoomFloodingHits>
+        </dynamicStatus>
+      </ShipLog>
+      <ShipLog>
+        <objectId>e61d583b-be61-5856-8499-bd824d044f55</objectId>
+        <namedShipObjectId>77aa5bce-94de-5b40-b0f3-45b4581bf283</namedShipObjectId>
+        <parentObjectId>5844cbbc-893a-5757-9728-d0c3edacac00</parentObjectId>
+        <mapState>Deployed</mapState>
+        <operationalState>Operational</operationalState>
+        <speedKnots>14</speedKnots>
+        <desiredSpeedKnots>14</desiredSpeedKnots>
+        <desiredSpeedKnotsForBoilerRoom>14</desiredSpeedKnotsForBoilerRoom>
+        <headingDeg>280</headingDeg>
+        <desiredHeadingDeg>280</desiredHeadingDeg>
+        <followDistanceYards>500</followDistanceYards>
+        <controlMode>RelativeToTarget</controlMode>
+        <relativeTargetObjectId>232e8219-2cbf-5f3c-8911-198095fb7c9d</relativeTargetObjectId>
+        <relativeToTargetDistanceYards>400</relativeToTargetDistanceYards>
+        <relativeToTargetAzimuth>270</relativeToTargetAzimuth>
+        <relativeToAbsolute>false</relativeToAbsolute>
+        <position>
+          <LatDeg>40.03147097</LatDeg>
+          <LonDeg>26.21197223</LonDeg>
+        </position>
+        <doctrine>
+          <objectId>3a5c1e9b-4c84-523e-accd-13827c9e055b</objectId>
+        </doctrine>
+        <batteryStatus />
+        <rapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>30</ammunition>
+            <logs />
+            <objectId>8be45db9-f88a-51b9-a5e5-90a4d95cc2dd</objectId>
+          </RapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>90</ammunition>
+            <logs />
+            <objectId>4172c1d2-dc30-5d35-a06c-43f11bdaf22b</objectId>
+          </RapidFiringStatus>
+        </rapidFiringStatus>
+        <torpedoSectorStatus>
+          <ammunition>4</ammunition>
+          <mountStatus>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>735be9e8-da85-574a-b0d7-7139bec7ef71</objectId>
+              <mountRecordId>213cf026-e3fd-5027-aeb3-9829fe4d6251</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>64bcfcdd-3648-5154-b0e2-e715736dcf19</objectId>
+              <mountRecordId>bfa90dce-02a5-58c9-a974-d3d627a4a16b</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+          </mountStatus>
+          <salvoReassessmentSeconds>0</salvoReassessmentSeconds>
+          <salvoShots>0</salvoShots>
+        </torpedoSectorStatus>
+        <dynamicStatus>
+          <maxSpeedKnotsOffset>0</maxSpeedKnotsOffset>
+          <accelerationOffset>0</accelerationOffset>
+          <engineRoomHits>0</engineRoomHits>
+          <propulsionShaftHits>0</propulsionShaftHits>
+          <boilerRoomHits>0</boilerRoomHits>
+          <engineRoomFloodingHits>0</engineRoomFloodingHits>
+          <boilerRoomFloodingHits>0</boilerRoomFloodingHits>
+        </dynamicStatus>
+      </ShipLog>
+      <ShipLog>
+        <objectId>102a1ec8-cf80-54c3-9ecd-0e10b6c48090</objectId>
+        <namedShipObjectId>5ba2269e-db70-5181-a75b-8e071c2bf981</namedShipObjectId>
+        <parentObjectId>5844cbbc-893a-5757-9728-d0c3edacac00</parentObjectId>
+        <mapState>Deployed</mapState>
+        <operationalState>Operational</operationalState>
+        <speedKnots>14</speedKnots>
+        <desiredSpeedKnots>14</desiredSpeedKnots>
+        <desiredSpeedKnotsForBoilerRoom>14</desiredSpeedKnotsForBoilerRoom>
+        <headingDeg>280</headingDeg>
+        <desiredHeadingDeg>280</desiredHeadingDeg>
+        <followDistanceYards>500</followDistanceYards>
+        <controlMode>RelativeToTarget</controlMode>
+        <relativeTargetObjectId>232e8219-2cbf-5f3c-8911-198095fb7c9d</relativeTargetObjectId>
+        <relativeToTargetDistanceYards>400</relativeToTargetDistanceYards>
+        <relativeToTargetAzimuth>90</relativeToTargetAzimuth>
+        <relativeToAbsolute>false</relativeToAbsolute>
+        <position>
+          <LatDeg>40.03795907</LatDeg>
+          <LonDeg>26.21346259</LonDeg>
+        </position>
+        <doctrine>
+          <objectId>0eac8e2c-712a-50ea-9da1-d4b345d37a28</objectId>
+        </doctrine>
+        <batteryStatus />
+        <rapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>30</ammunition>
+            <logs />
+            <objectId>af9c2e59-0e16-593f-97c6-599846c26188</objectId>
+          </RapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>90</ammunition>
+            <logs />
+            <objectId>43ae7948-6c15-5fed-9f95-916cae518171</objectId>
+          </RapidFiringStatus>
+        </rapidFiringStatus>
+        <torpedoSectorStatus>
+          <ammunition>4</ammunition>
+          <mountStatus>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>40c9ba78-65f6-5544-bff4-27304d87c62d</objectId>
+              <mountRecordId>213cf026-e3fd-5027-aeb3-9829fe4d6251</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+            <TorpedoMountStatusRecord>
+              <subStates />
+              <objectId>b63f56d2-2af4-54d3-8ed7-a60ab53ce673</objectId>
+              <mountRecordId>bfa90dce-02a5-58c9-a974-d3d627a4a16b</mountRecordId>
+              <status>Operational</status>
+              <barrels>1</barrels>
+              <currentLoad>1</currentLoad>
+              <reloadingSeconds>0</reloadingSeconds>
+              <reloadedLoad>1</reloadedLoad>
+            </TorpedoMountStatusRecord>
+          </mountStatus>
+          <salvoReassessmentSeconds>0</salvoReassessmentSeconds>
+          <salvoShots>0</salvoShots>
+        </torpedoSectorStatus>
+        <dynamicStatus>
+          <maxSpeedKnotsOffset>0</maxSpeedKnotsOffset>
+          <accelerationOffset>0</accelerationOffset>
+          <engineRoomHits>0</engineRoomHits>
+          <propulsionShaftHits>0</propulsionShaftHits>
+          <boilerRoomHits>0</boilerRoomHits>
+          <engineRoomFloodingHits>0</engineRoomFloodingHits>
+          <boilerRoomFloodingHits>0</boilerRoomFloodingHits>
+        </dynamicStatus>
+      </ShipLog>
+      <ShipLog>
+        <objectId>9047f91a-e276-5494-9047-d75eae90a75c</objectId>
+        <namedShipObjectId>a7eaf27f-fb41-5595-902a-161527cabe3f</namedShipObjectId>
+        <parentObjectId>1521b029-edb4-5595-a945-95911df146bd</parentObjectId>
+        <mapState>Deployed</mapState>
+        <operationalState>Operational</operationalState>
+        <speedKnots>0</speedKnots>
+        <desiredSpeedKnots>0</desiredSpeedKnots>
+        <desiredSpeedKnotsForBoilerRoom>0</desiredSpeedKnotsForBoilerRoom>
+        <headingDeg>0</headingDeg>
+        <desiredHeadingDeg>0</desiredHeadingDeg>
+        <followDistanceYards>500</followDistanceYards>
+        <controlMode>Independent</controlMode>
+        <position>
+          <LatDeg>40.0519</LatDeg>
+          <LonDeg>26.1813</LonDeg>
+        </position>
+        <doctrine>
+          <objectId>e43216cd-cc3e-5b60-a362-1f6e39b56e7e</objectId>
+        </doctrine>
+        <batteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>fbc894cd-9050-58cf-aebe-3f54e9b6a0d8</objectId>
+            <ammunition>
+              <ArmorPiercing>60</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>60</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>b61fb40b-27e0-52c6-bac0-56e37c38970f</objectId>
+                <mountRecordId>8750d24d-dccb-5ae1-8ba4-bf2202b8e71b</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>a01a589e-ee78-5e8a-97dd-20a2f63b78e3</objectId>
+                <mountRecordId>85cefe8a-b60f-54a4-bd5d-fc9f38b83233</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>70e30843-83e1-5c62-950e-51cda6f1e4ed</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>72f421a5-86ec-59ad-9d53-65b10c22b5ee</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>2fcf40ea-3fbe-5b97-b664-e841d583b8ae</objectId>
+            <ammunition>
+              <ArmorPiercing>80</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>80</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>3ab98dc6-a7cf-532f-bd2c-2547b38ab26f</objectId>
+                <mountRecordId>8edd09c1-44bb-556b-bf22-5e72d3a00408</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>548fd76d-5a9d-5e05-b7f0-bbafe78c214f</objectId>
+                <mountRecordId>9e9a5e5e-8f0f-5ceb-b775-f3f209b0daa3</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>84fe960f-a017-51af-a3e3-552dd154448c</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>70516454-4756-57ed-81fe-82fadcfa288c</objectId>
+            <ammunition>
+              <ArmorPiercing>80</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>80</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>f0717928-0537-5630-90b6-55c2c57af5fd</objectId>
+                <mountRecordId>3ad2d8fb-418c-552e-9f10-759674044d3b</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>ad1d9ff0-1e21-54c9-9f0d-1513070e18fb</objectId>
+                <mountRecordId>17edcb3b-e6ce-572b-b508-bcc438965093</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>e13a53bc-1dac-58b9-968b-cc3eb90dc2b8</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>e2a93eab-4378-5481-991a-5ee4f4581fc1</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+        </batteryStatus>
+        <rapidFiringStatus>
+          <RapidFiringStatus>
+            <portMountHits>0</portMountHits>
+            <starboardMountHits>0</starboardMountHits>
+            <fireControlHits>0</fireControlHits>
+            <targettingRecords />
+            <ammunition>120</ammunition>
+            <logs />
+            <objectId>48167f29-477c-534a-8d1a-20b4bd5318bd</objectId>
+          </RapidFiringStatus>
+        </rapidFiringStatus>
+        <torpedoSectorStatus>
+          <ammunition>0</ammunition>
+          <mountStatus />
+          <salvoReassessmentSeconds>0</salvoReassessmentSeconds>
+          <salvoShots>0</salvoShots>
+        </torpedoSectorStatus>
+        <dynamicStatus>
+          <maxSpeedKnotsOffset>0</maxSpeedKnotsOffset>
+          <accelerationOffset>0</accelerationOffset>
+          <engineRoomHits>0</engineRoomHits>
+          <propulsionShaftHits>0</propulsionShaftHits>
+          <boilerRoomHits>0</boilerRoomHits>
+          <engineRoomFloodingHits>0</engineRoomFloodingHits>
+          <boilerRoomFloodingHits>0</boilerRoomFloodingHits>
+        </dynamicStatus>
+      </ShipLog>
+      <ShipLog>
+        <objectId>83e14959-d09e-5489-8002-ff21dcab54e1</objectId>
+        <namedShipObjectId>c1047e70-7912-5321-a4ec-0dddee47e68f</namedShipObjectId>
+        <parentObjectId>1521b029-edb4-5595-a945-95911df146bd</parentObjectId>
+        <mapState>Deployed</mapState>
+        <operationalState>Operational</operationalState>
+        <speedKnots>0</speedKnots>
+        <desiredSpeedKnots>0</desiredSpeedKnots>
+        <desiredSpeedKnotsForBoilerRoom>0</desiredSpeedKnotsForBoilerRoom>
+        <headingDeg>0</headingDeg>
+        <desiredHeadingDeg>0</desiredHeadingDeg>
+        <followDistanceYards>500</followDistanceYards>
+        <controlMode>Independent</controlMode>
+        <position>
+          <LatDeg>40.0529</LatDeg>
+          <LonDeg>26.1655</LonDeg>
+        </position>
+        <doctrine>
+          <objectId>8922c127-dab7-51c7-8780-682d185cb2f7</objectId>
+        </doctrine>
+        <batteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>c5e352a1-a9fb-5459-b650-01723c3502e8</objectId>
+            <ammunition>
+              <ArmorPiercing>60</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>60</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>0d05ebb4-284b-5628-a677-6edd516417fb</objectId>
+                <mountRecordId>05d85e2f-e10f-54ee-aaee-7607799bac96</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>25c72a76-8e22-5558-91d0-24bb827e3b68</objectId>
+                <mountRecordId>57412465-4aa8-5314-8d73-35c5ea76fcb5</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>479ef2ba-50e2-582b-b44c-b185f0d63cef</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>f79c9ccc-0b95-5202-bd5a-2df54a2ce3ca</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+        </batteryStatus>
+        <rapidFiringStatus />
+        <torpedoSectorStatus>
+          <ammunition>0</ammunition>
+          <mountStatus />
+          <salvoReassessmentSeconds>0</salvoReassessmentSeconds>
+          <salvoShots>0</salvoShots>
+        </torpedoSectorStatus>
+        <dynamicStatus>
+          <maxSpeedKnotsOffset>0</maxSpeedKnotsOffset>
+          <accelerationOffset>0</accelerationOffset>
+          <engineRoomHits>0</engineRoomHits>
+          <propulsionShaftHits>0</propulsionShaftHits>
+          <boilerRoomHits>0</boilerRoomHits>
+          <engineRoomFloodingHits>0</engineRoomFloodingHits>
+          <boilerRoomFloodingHits>0</boilerRoomFloodingHits>
+        </dynamicStatus>
+      </ShipLog>
+      <ShipLog>
+        <objectId>811279e0-0e17-5f33-ba44-17149098039a</objectId>
+        <namedShipObjectId>0495948e-ee72-5a82-85ae-c825a56229b4</namedShipObjectId>
+        <parentObjectId>1521b029-edb4-5595-a945-95911df146bd</parentObjectId>
+        <mapState>Deployed</mapState>
+        <operationalState>Operational</operationalState>
+        <speedKnots>0</speedKnots>
+        <desiredSpeedKnots>0</desiredSpeedKnots>
+        <desiredSpeedKnotsForBoilerRoom>0</desiredSpeedKnotsForBoilerRoom>
+        <headingDeg>0</headingDeg>
+        <desiredHeadingDeg>0</desiredHeadingDeg>
+        <followDistanceYards>500</followDistanceYards>
+        <controlMode>Independent</controlMode>
+        <position>
+          <LatDeg>40.0063</LatDeg>
+          <LonDeg>26.1984</LonDeg>
+        </position>
+        <doctrine>
+          <objectId>68878133-c467-5934-adf5-af0b5e864e5c</objectId>
+        </doctrine>
+        <batteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>19fb8372-41d1-58f1-9376-2a9fe0bd34ac</objectId>
+            <ammunition>
+              <ArmorPiercing>60</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>60</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>01a1c423-c61d-5aad-91aa-86eb19efe88d</objectId>
+                <mountRecordId>bc0c0552-9957-5d17-b559-a0a334142e8b</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>f7961f27-7b4b-5a3d-878f-07bc2b4d9c1c</objectId>
+                <mountRecordId>b8a2ed6d-08e2-5f43-8807-10c9b0434b7c</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>9433c35b-9507-5b67-b529-40b9e603b97c</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>6bb86c0a-f4e4-50f3-abdd-930d7c4cbfef</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>a586fac7-0fc7-59bc-97ed-a21e480c72e7</objectId>
+            <ammunition>
+              <ArmorPiercing>80</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>80</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>5567d76b-354c-5457-8c96-bb8e2391b210</objectId>
+                <mountRecordId>97f962f7-4956-50cd-9ec3-d4843d653c64</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>47010622-10b6-5929-90ad-647e5db254a5</objectId>
+                <mountRecordId>eb34808b-0cc2-57af-8e68-325e4866af3b</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>46abf838-d41f-5ab1-9499-5462af074b2d</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>d3968295-2cf9-523e-a035-749415f4d991</objectId>
+            <ammunition>
+              <ArmorPiercing>80</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>80</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>4b03a5dd-73a4-5aa3-bd5a-93970650f0cb</objectId>
+                <mountRecordId>5d1e6765-4c7f-504a-b577-edd2ddd1f1f9</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>6ec8d47d-c542-5560-a7d3-7b69ff5eece6</objectId>
+                <mountRecordId>3e0c859e-c120-501b-8f0c-5fb61f9a9774</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>e6d91ad1-0bab-509b-91a9-a682e4a3c44c</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>3db8e993-3d11-5336-956b-07e5698ac88a</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>3ceb2153-302e-5976-8f88-b106442dc645</objectId>
+            <ammunition>
+              <ArmorPiercing>25</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>25</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>152465d9-6245-5482-9a16-240ddbea13ba</objectId>
+                <mountRecordId>1f0fcc41-e3c5-5e3e-960f-94ccd338a81e</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>9e376eac-adef-5f6c-a8dc-2d8254291b59</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>c506d481-4f54-55bb-901d-fae3f10e6dd7</objectId>
+            <ammunition>
+              <ArmorPiercing>17</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>17</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>e89dd33a-279d-5dc1-b322-9ac4fdc94dde</objectId>
+                <mountRecordId>035baa44-7aff-56a4-a1c4-7add7a649e59</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>4a1a74b6-7cf3-55af-b4cd-b43e77ac890a</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>1340a0c9-e7d8-58a8-8a12-d2f17e16feb1</objectId>
+            <ammunition>
+              <ArmorPiercing>176</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>176</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>857d4208-6ded-5f73-94f9-aebca0d2080a</objectId>
+                <mountRecordId>f3e54c9e-eb83-5261-96de-cbea033d1b86</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>77a21858-40a9-5b9a-afb0-cd75eb882760</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+        </batteryStatus>
+        <rapidFiringStatus />
+        <torpedoSectorStatus>
+          <ammunition>0</ammunition>
+          <mountStatus />
+          <salvoReassessmentSeconds>0</salvoReassessmentSeconds>
+          <salvoShots>0</salvoShots>
+        </torpedoSectorStatus>
+        <dynamicStatus>
+          <maxSpeedKnotsOffset>0</maxSpeedKnotsOffset>
+          <accelerationOffset>0</accelerationOffset>
+          <engineRoomHits>0</engineRoomHits>
+          <propulsionShaftHits>0</propulsionShaftHits>
+          <boilerRoomHits>0</boilerRoomHits>
+          <engineRoomFloodingHits>0</engineRoomFloodingHits>
+          <boilerRoomFloodingHits>0</boilerRoomFloodingHits>
+        </dynamicStatus>
+      </ShipLog>
+      <ShipLog>
+        <objectId>c94b349f-d1ce-580c-a019-565648be13ed</objectId>
+        <namedShipObjectId>6cf73577-6c88-5fd8-8bb8-7f1bc6151bcb</namedShipObjectId>
+        <parentObjectId>1521b029-edb4-5595-a945-95911df146bd</parentObjectId>
+        <mapState>Deployed</mapState>
+        <operationalState>Operational</operationalState>
+        <speedKnots>0</speedKnots>
+        <desiredSpeedKnots>0</desiredSpeedKnots>
+        <desiredSpeedKnotsForBoilerRoom>0</desiredSpeedKnotsForBoilerRoom>
+        <headingDeg>0</headingDeg>
+        <desiredHeadingDeg>0</desiredHeadingDeg>
+        <followDistanceYards>500</followDistanceYards>
+        <controlMode>Independent</controlMode>
+        <position>
+          <LatDeg>39.9926</LatDeg>
+          <LonDeg>26.18608</LonDeg>
+        </position>
+        <doctrine>
+          <objectId>761da3cd-01c9-5bb0-aa48-0ff0dddf276b</objectId>
+        </doctrine>
+        <batteryStatus>
+          <BatteryStatus>
+            <subStates />
+            <objectId>a29d8f73-070b-597d-bc8d-87e433ada422</objectId>
+            <ammunition>
+              <ArmorPiercing>60</ArmorPiercing>
+              <semiArmorPiercing>0</semiArmorPiercing>
+              <common>60</common>
+              <highExplosive>0</highExplosive>
+            </ammunition>
+            <mountStatus>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>139104e5-7188-55a4-b3c2-9d0cf0f9f844</objectId>
+                <mountRecordId>227cd6ac-fc9c-5bfd-9d29-dc5e2d369932</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+              <MountStatusRecord>
+                <subStates />
+                <objectId>2c16ff56-b578-5a1e-9d34-31cd7283b092</objectId>
+                <mountRecordId>03e2f5c9-54a9-5d42-9c31-a9aa6c77d36a</mountRecordId>
+                <status>Operational</status>
+                <barrels>1</barrels>
+                <processSeconds>0</processSeconds>
+                <ammunitionType>ArmorPiercing</ammunitionType>
+                <logs />
+              </MountStatusRecord>
+            </mountStatus>
+            <fireControlSystemStatusRecords>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>be5853cb-b25c-5736-a79e-40270b6ea4b1</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+              <FireControlSystemStatusRecord>
+                <subStates />
+                <objectId>ac8b08eb-b4db-53ee-9f6a-39bb9b5a8658</objectId>
+                <trackingState>Idle</trackingState>
+                <trackingSeconds>0</trackingSeconds>
+                <hittingRemainSeconds>0</hittingRemainSeconds>
+              </FireControlSystemStatusRecord>
+            </fireControlSystemStatusRecords>
+            <fireControlRadarDisabled>false</fireControlRadarDisabled>
+          </BatteryStatus>
+        </batteryStatus>
+        <rapidFiringStatus />
+        <torpedoSectorStatus>
+          <ammunition>0</ammunition>
+          <mountStatus />
+          <salvoReassessmentSeconds>0</salvoReassessmentSeconds>
+          <salvoShots>0</salvoShots>
+        </torpedoSectorStatus>
+        <dynamicStatus>
+          <maxSpeedKnotsOffset>0</maxSpeedKnotsOffset>
+          <accelerationOffset>0</accelerationOffset>
+          <engineRoomHits>0</engineRoomHits>
+          <propulsionShaftHits>0</propulsionShaftHits>
+          <boilerRoomHits>0</boilerRoomHits>
+          <engineRoomFloodingHits>0</engineRoomFloodingHits>
+          <boilerRoomFloodingHits>0</boilerRoomFloodingHits>
+        </dynamicStatus>
+      </ShipLog>
+    </shipLogs>
+    <shipGroups>
+      <ShipGroup>
+        <name>
+          <english>Greek Aegean Fleet</english>
+          <japanese>ギリシャ・エーゲ海艦隊</japanese>
+          <chineseSimplified>希腊爱琴海舰队</chineseSimplified>
+          <chineseTraditional>希臘愛琴海艦隊</chineseTraditional>
+        </name>
+        <objectId>fa2b256d-6383-5e08-b8c9-197e96b5f96d</objectId>
+        <type>Fleet</type>
+        <formation>General</formation>
+        <leaderReference>
+          <referenceObjectId>d44ecde8-2649-5d72-9a8d-3d3b495272a3</referenceObjectId>
+        </leaderReference>
+        <childrenObjectIds>
+          <string>e1e36fde-d565-5d98-bf21-c7b251590f07</string>
+          <string>3080e811-93cf-5784-9a6b-0bf1ce3b18e1</string>
+        </childrenObjectIds>
+        <doctrine>
+          <objectId>1ae8314e-1855-5026-b396-e1287a071133</objectId>
+        </doctrine>
+      </ShipGroup>
+      <ShipGroup>
+        <name>
+          <english>Ottoman Fleet</english>
+          <japanese>オスマン艦隊</japanese>
+          <chineseSimplified>奥斯曼舰队</chineseSimplified>
+          <chineseTraditional>奧斯曼艦隊</chineseTraditional>
+        </name>
+        <objectId>aa64bdf1-bd54-53ed-8c68-767814ef1c13</objectId>
+        <type>Fleet</type>
+        <formation>General</formation>
+        <leaderReference>
+          <referenceObjectId>ce34551f-89d2-5a58-9ac1-c6f16f76b04b</referenceObjectId>
+        </leaderReference>
+        <childrenObjectIds>
+          <string>678c59cd-360b-586f-8574-28b3cadb2916</string>
+          <string>5844cbbc-893a-5757-9728-d0c3edacac00</string>
+          <string>1521b029-edb4-5595-a945-95911df146bd</string>
+        </childrenObjectIds>
+        <doctrine>
+          <objectId>9ac692ff-aa67-5797-8285-fb1675af86ab</objectId>
+        </doctrine>
+      </ShipGroup>
+      <ShipGroup>
+        <name>
+          <english>Greek Main Body</english>
+          <japanese>ギリシャ主力部隊</japanese>
+          <chineseSimplified>希腊主力</chineseSimplified>
+          <chineseTraditional>希臘主力</chineseTraditional>
+        </name>
+        <objectId>e1e36fde-d565-5d98-bf21-c7b251590f07</objectId>
+        <type>Squadron</type>
+        <formation>LineAhead</formation>
+        <parentObjectId>fa2b256d-6383-5e08-b8c9-197e96b5f96d</parentObjectId>
+        <childrenObjectIds>
+          <string>aefd0fe2-4d3a-5b01-b097-40001a42282f</string>
+          <string>66cc4e28-696e-5342-9b3c-b05968d18ee0</string>
+          <string>8ca8abe6-5ba0-5262-b237-dc4562d69eec</string>
+          <string>8066d415-d4ff-5506-8a57-165461748ee6</string>
+        </childrenObjectIds>
+        <doctrine>
+          <objectId>d2f5dcd9-faa7-5028-bda5-aaca4c0d648b</objectId>
+        </doctrine>
+      </ShipGroup>
+      <ShipGroup>
+        <name>
+          <english>Ottoman Battle Line</english>
+          <japanese>オスマン戦艦部隊</japanese>
+          <chineseSimplified>奥斯曼战列舰队</chineseSimplified>
+          <chineseTraditional>奧斯曼戰艦隊</chineseTraditional>
+        </name>
+        <objectId>678c59cd-360b-586f-8574-28b3cadb2916</objectId>
+        <type>Squadron</type>
+        <formation>LineAhead</formation>
+        <parentObjectId>aa64bdf1-bd54-53ed-8c68-767814ef1c13</parentObjectId>
+        <childrenObjectIds>
+          <string>86e5e7b7-c4d9-59e5-8da4-402b30113bc9</string>
+          <string>0e89abc7-2904-507e-84d8-a45c2df647fe</string>
+          <string>16b9b43d-b5c3-5b4a-bcd1-c51e2e42ba97</string>
+        </childrenObjectIds>
+        <doctrine>
+          <objectId>88c34945-ce49-5fa9-8ccf-feffdd646322</objectId>
+        </doctrine>
+      </ShipGroup>
+      <ShipGroup>
+        <name>
+          <english>Straits Patrol</english>
+          <japanese>海峡哨戒隊</japanese>
+          <chineseSimplified>海峡警戒队</chineseSimplified>
+          <chineseTraditional>海峽警戒隊</chineseTraditional>
+        </name>
+        <objectId>3080e811-93cf-5784-9a6b-0bf1ce3b18e1</objectId>
+        <type>Division</type>
+        <formation>LineAhead</formation>
+        <parentObjectId>fa2b256d-6383-5e08-b8c9-197e96b5f96d</parentObjectId>
+        <childrenObjectIds>
+          <string>7b11638b-6138-52de-9520-084e3999c288</string>
+          <string>87f8b50f-2c65-5149-8d21-f00c3c18a96f</string>
+        </childrenObjectIds>
+        <doctrine>
+          <objectId>7425ffe3-8d44-5645-9eec-7315918d5c50</objectId>
+        </doctrine>
+      </ShipGroup>
+      <ShipGroup>
+        <name>
+          <english>Ottoman Vanguard</english>
+          <japanese>オスマン前衛部隊</japanese>
+          <chineseSimplified>奥斯曼前卫</chineseSimplified>
+          <chineseTraditional>奧斯曼前衛</chineseTraditional>
+        </name>
+        <objectId>5844cbbc-893a-5757-9728-d0c3edacac00</objectId>
+        <type>Division</type>
+        <formation>LineAbreast</formation>
+        <parentObjectId>aa64bdf1-bd54-53ed-8c68-767814ef1c13</parentObjectId>
+        <childrenObjectIds>
+          <string>232e8219-2cbf-5f3c-8911-198095fb7c9d</string>
+          <string>e61d583b-be61-5856-8499-bd824d044f55</string>
+          <string>102a1ec8-cf80-54c3-9ecd-0e10b6c48090</string>
+        </childrenObjectIds>
+        <doctrine>
+          <objectId>1c568f9c-5f0e-50eb-86e1-493049360648</objectId>
+        </doctrine>
+      </ShipGroup>
+      <ShipGroup>
+        <name>
+          <english>Dardanelles Entrance Forts</english>
+          <japanese>ダーダネルス海峡入口砲台群</japanese>
+          <chineseSimplified>达达尼尔海峡入口炮台群</chineseSimplified>
+          <chineseTraditional>達達尼爾海峽入口砲臺群</chineseTraditional>
+        </name>
+        <objectId>1521b029-edb4-5595-a945-95911df146bd</objectId>
+        <type>Force</type>
+        <formation>General</formation>
+        <parentObjectId>aa64bdf1-bd54-53ed-8c68-767814ef1c13</parentObjectId>
+        <childrenObjectIds>
+          <string>9047f91a-e276-5494-9047-d75eae90a75c</string>
+          <string>83e14959-d09e-5489-8002-ff21dcab54e1</string>
+          <string>811279e0-0e17-5f33-ba44-17149098039a</string>
+          <string>c94b349f-d1ce-580c-a019-565648be13ed</string>
+        </childrenObjectIds>
+        <doctrine>
+          <objectId>98488189-73a0-5459-a1db-03cd1b5875cb</objectId>
+        </doctrine>
+      </ShipGroup>
+    </shipGroups>
+    <leaderAppointments>
+      <LeaderAppointment>
+        <leaderObjectId>d44ecde8-2649-5d72-9a8d-3d3b495272a3</leaderObjectId>
+        <shipObjectId>aefd0fe2-4d3a-5b01-b097-40001a42282f</shipObjectId>
+        <commandObjectId>fa2b256d-6383-5e08-b8c9-197e96b5f96d</commandObjectId>
+        <post>Commander</post>
+      </LeaderAppointment>
+      <LeaderAppointment>
+        <leaderObjectId>ce34551f-89d2-5a58-9ac1-c6f16f76b04b</leaderObjectId>
+        <shipObjectId>86e5e7b7-c4d9-59e5-8da4-402b30113bc9</shipObjectId>
+        <commandObjectId>aa64bdf1-bd54-53ed-8c68-767814ef1c13</commandObjectId>
+        <post>Commander</post>
+      </LeaderAppointment>
+      <LeaderAppointment>
+        <leaderObjectId>3c1c117d-1e2e-540e-9ccd-5c7b74e283d6</leaderObjectId>
+        <shipObjectId>66cc4e28-696e-5342-9b3c-b05968d18ee0</shipObjectId>
+        <commandObjectId>e1e36fde-d565-5d98-bf21-c7b251590f07</commandObjectId>
+        <post>DeputyCommander</post>
+        <title>
+          <english>Battleship Division Commander</english>
+          <japanese>戦艦戦隊司令官</japanese>
+          <chineseSimplified>战列舰分队司令</chineseSimplified>
+          <chineseTraditional>戰艦分隊司令</chineseTraditional>
+        </title>
+      </LeaderAppointment>
+      <LeaderAppointment>
+        <leaderObjectId>cb9adb51-0f98-53f2-9b7a-36cd9802ef2e</leaderObjectId>
+        <shipObjectId>8066d415-d4ff-5506-8a57-165461748ee6</shipObjectId>
+        <commandObjectId>8066d415-d4ff-5506-8a57-165461748ee6</commandObjectId>
+        <post>DeputyCommander</post>
+        <title>
+          <english>Executive Officer</english>
+          <japanese>副長</japanese>
+          <chineseSimplified>副舰长</chineseSimplified>
+          <chineseTraditional>副艦長</chineseTraditional>
+        </title>
+      </LeaderAppointment>
+      <LeaderAppointment>
+        <leaderObjectId>0d303b19-629e-5209-8685-486ab63802d1</leaderObjectId>
+        <shipObjectId>7b11638b-6138-52de-9520-084e3999c288</shipObjectId>
+        <commandObjectId>7b11638b-6138-52de-9520-084e3999c288</commandObjectId>
+        <post>DeputyCommander</post>
+        <title>
+          <english>Executive Officer</english>
+          <japanese>副長</japanese>
+          <chineseSimplified>副舰长</chineseSimplified>
+          <chineseTraditional>副艦長</chineseTraditional>
+        </title>
+      </LeaderAppointment>
+    </leaderAppointments>
+    <scenarioState>
+      <dateTime>1913-01-18T06:00:00Z</dateTime>
+      <beginDateTime>1913-01-18T06:00:00Z</beginDateTime>
+      <visibility>VeryClear2</visibility>
+      <seaStateBeaufort>2</seaStateBeaufort>
+      <automaticMoonlight>true</automaticMoonlight>
+      <hasEndDateTime>true</hasEndDateTime>
+      <endDateTime>1913-01-18T12:42:00Z</endDateTime>
+      <locationLabels>
+        <LocationLabel latitude="40.093" longitude="26.296">
+          <name>
+            <english>Dardanelles</english>
+            <japanese>ダーダネルス海峡</japanese>
+            <chineseSimplified>达达尼尔海峡</chineseSimplified>
+            <chineseTraditional>達達尼爾海峽</chineseTraditional>
+          </name>
+        </LocationLabel>
+        <LocationLabel latitude="40.159" longitude="25.86">
+          <name>
+            <english>Imbros</english>
+            <japanese>インブロス島</japanese>
+            <chineseSimplified>因布罗斯岛</chineseSimplified>
+            <chineseTraditional>因布羅斯島</chineseTraditional>
+          </name>
+        </LocationLabel>
+        <LocationLabel latitude="40.074" longitude="26.153">
+          <name>
+            <english>Cape Helles</english>
+            <japanese>ヘレス岬</japanese>
+            <chineseSimplified>海勒斯角</chineseSimplified>
+            <chineseTraditional>海勒斯角</chineseTraditional>
+          </name>
+        </LocationLabel>
+        <LocationLabel latitude="39.895" longitude="25.22">
+          <name>
+            <english>Mudros</english>
+            <japanese>ムドロス</japanese>
+            <chineseSimplified>穆德罗斯</chineseSimplified>
+            <chineseTraditional>穆德羅斯</chineseTraditional>
+          </name>
+        </LocationLabel>
+        <LocationLabel latitude="39.94" longitude="25.15">
+          <name>
+            <english>Lemnos</english>
+            <japanese>レムノス島</japanese>
+            <chineseSimplified>利姆诺斯岛</chineseSimplified>
+            <chineseTraditional>利姆諾斯島</chineseTraditional>
+          </name>
+        </LocationLabel>
+      </locationLabels>
+      <globalDescription>
+        <english>On 18 January 1913, Ramiz Bey sailed for the Greek base at Mudros on Lemnos. The Ottoman cruiser Hamidiye had slipped past the blockade, but Kountouriotis had kept Georgios Averof with the fleet. Alerted by the destroyers off the Dardanelles, the Greeks put to sea and drove the Ottoman squadron back to the strait.
+
+https://en.wikipedia.org/wiki/Battle_of_Lemnos_(1913)
+
+Christoph Kluxen, “The First Balkan War (1912 - 13)”, The Naval SITREP #27 (October 2004), pp. 12–17.</english>
+        <japanese>1913年1月18日、ラミズ・ベイはレムノス島のギリシャ海軍基地ムドロスに向けて出撃した。オスマン巡洋艦ハミディイェが封鎖を突破した後も、クンドゥリオティスは旗艦イェロギオス・アヴェロフを手元に残していた。ダーダネルス海峡を監視する駆逐艦からの通報を受け、ギリシャ艦隊は出港し、敵艦隊を海峡まで追い返した。
+
+https://en.wikipedia.org/wiki/Battle_of_Lemnos_(1913)
+
+Christoph Kluxen, “The First Balkan War (1912 - 13)”, The Naval SITREP #27 (October 2004), pp. 12–17.</japanese>
+        <chineseSimplified>1913年1月18日，拉米兹贝伊率奥斯曼舰队向利姆诺斯岛的希腊海军基地穆德罗斯进发。尽管巡洋舰哈米迪耶号已突破封锁，昆图里奥蒂斯仍将旗舰乔治·阿韦罗夫号留在主力舰队。接到海峡外警戒驱逐舰的报告后，希腊舰队出港迎战，将奥斯曼舰队逐回达达尼尔海峡。
+
+https://en.wikipedia.org/wiki/Battle_of_Lemnos_(1913)
+
+Christoph Kluxen, “The First Balkan War (1912 - 13)”, The Naval SITREP #27 (October 2004), pp. 12–17.</chineseSimplified>
+        <chineseTraditional>1913年1月18日，拉米茲貝伊率奧斯曼艦隊向利姆諾斯島的希臘海軍基地穆德羅斯進發。儘管巡洋艦哈米迪耶號已突破封鎖，昆圖里奧蒂斯仍將旗艦喬治·阿韋羅夫號留在主力艦隊。接到海峽外警戒驅逐艦的報告後，希臘艦隊出港迎戰，將奧斯曼艦隊逐回達達尼爾海峽。
+
+https://en.wikipedia.org/wiki/Battle_of_Lemnos_(1913)
+
+Christoph Kluxen, “The First Balkan War (1912 - 13)”, The Naval SITREP #27 (October 2004), pp. 12–17.</chineseTraditional>
+      </globalDescription>
+      <remark>
+        <english>18 January 1913, 0800 local (UTC+2). Wind from 065° at 8 knots, 50% cloud at 2,000–3,000 m. Sunrise 0737, sunset 1720. The Greek ships at X start stopped, facing the harbor exit. The pickets at Z patrol at 10 knots. The vanguard is 500 yards ahead of the battle line. Visibility 75%, sea state 2. Positions are approximated from the map on p. 12. Line spacing is 500 yards.
+Historical end at 1442 local, when the retreating Ottoman fleet reached the Dardanelles. Floating Naval Museum Georgios Averof, The Naval Battle of Lemnos. https://averof.hellenicnavy.gr/en/battleship-g-averof/history/the-naval-battle-of-lemnos/</english>
+      </remark>
+    </scenarioState>
+  </navalGameState>
+  <viewState>
+    <xRotation>39.961</xRotation>
+    <yRotation>-25.725</yRotation>
+    <orthographicSize>33</orthographicSize>
+  </viewState>
+</FullState>

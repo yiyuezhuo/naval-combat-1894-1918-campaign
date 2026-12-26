@@ -22696,4 +22696,324 @@ https://www.jstage.jst.go.jp/article/jeigakushi1969/1972/4/1972_4_64/_pdf/-char/
    <LeaderBackground>Politics</LeaderBackground>
   </backgrounds>
  </Leader>
+ <Leader>
+  <name>
+   <english>Pavlos Kountouriotis</english>
+   <japanese>パヴロス・クンドゥリオティス</japanese>
+   <chineseSimplified>帕夫洛斯·昆图里奥蒂斯</chineseSimplified>
+   <chineseTraditional>帕夫洛斯·昆圖里奧蒂斯</chineseTraditional>
+  </name>
+  <objectId>d44ecde8-2649-5d72-9a8d-3d3b495272a3</objectId>
+  <historicalCountry>Greece</historicalCountry>
+  <navalOperational>Outstanding</navalOperational>
+  <navalTactical>AboveAverage</navalTactical>
+  <backgrounds>
+   <LeaderBackground>Navy</LeaderBackground>
+  </backgrounds>
+  <remark>
+   <english>Commanded the Greek Aegean Fleet from Georgios Averof at Elli and Lemnos.
+https://averof.hellenicnavy.gr/en/battleship-g-averof/history/biography-of-adminral-pavlos-kountouriotis/</english>
+  </remark>
+  <portraitReference>
+   <path>Pictures/Leaders/Pavlos_Kountouriotis.jpg</path>
+   <isBuiltin>true</isBuiltin>
+  </portraitReference>
+ </Leader>
+ <Leader>
+  <name>
+   <english>Ramiz Numan Bey</english>
+   <japanese>ラミズ・ヌマン・ベイ</japanese>
+   <chineseSimplified>拉米兹·努曼贝伊</chineseSimplified>
+   <chineseTraditional>拉米茲·努曼貝伊</chineseTraditional>
+  </name>
+  <objectId>ce34551f-89d2-5a58-9ac1-c6f16f76b04b</objectId>
+  <historicalCountry>Turkey</historicalCountry>
+  <navalOperational>Average</navalOperational>
+  <navalTactical>Average</navalTactical>
+  <backgrounds>
+   <LeaderBackground>Navy</LeaderBackground>
+  </backgrounds>
+  <remark>
+   <english>Acting commander of the Ottoman battle fleet from 7 December 1912. Flew his flag in Barbaros Hayreddin.
+https://www.academia.edu/90217354/Balkan_Harbinde_Türk_Deniz_Harekâtı_Ve_Korvet_Kapudanı_Ali_Rıza_Beyin_hatıratı_ELVEDA</english>
+  </remark>
+ </Leader>
+ <Leader>
+  <name>
+   <english>Petros Ginis</english>
+   <japanese>ペトロス・ギニス</japanese>
+   <chineseSimplified>彼得罗斯·吉尼斯</chineseSimplified>
+   <chineseTraditional>彼得羅斯·吉尼斯</chineseTraditional>
+  </name>
+  <objectId>3c1c117d-1e2e-540e-9ccd-5c7b74e283d6</objectId>
+  <historicalCountry>Greece</historicalCountry>
+  <navalOperational>Average</navalOperational>
+  <navalTactical>Average</navalTactical>
+  <backgrounds>
+   <LeaderBackground>Navy</LeaderBackground>
+  </backgrounds>
+  <remark>
+   <english>Commanded the battleship division from Spetsai in the First Balkan War.
+https://balkanwars.gr/spetse.html</english>
+  </remark>
+  <portraitReference>
+   <path>Pictures/Leaders/Petros_Ginis.jpg</path>
+   <isBuiltin>true</isBuiltin>
+  </portraitReference>
+ </Leader>
+ <Leader>
+  <name>
+   <english>Sofoklis Dousmanis</english>
+   <japanese>ソフォクリス・ドゥスマニス</japanese>
+   <chineseSimplified>索福克利斯·杜斯马尼斯</chineseSimplified>
+   <chineseTraditional>索福克利斯·杜斯馬尼斯</chineseTraditional>
+  </name>
+  <objectId>e8f8dae6-dbda-5bdd-8d81-191d4899e433</objectId>
+  <historicalCountry>Greece</historicalCountry>
+  <navalOperational>AboveAverage</navalOperational>
+  <navalTactical>AboveAverage</navalTactical>
+  <backgrounds>
+   <LeaderBackground>Navy</LeaderBackground>
+  </backgrounds>
+  <remark>
+   <english>Captain of Georgios Averof and chief of staff to Kountouriotis during the Balkan Wars.
+https://en.wikipedia.org/wiki/Sofoklis_Dousmanis</english>
+  </remark>
+  <portraitReference>
+   <path>Pictures/Leaders/Sofoklis_Dousmanis.jpg</path>
+   <isBuiltin>true</isBuiltin>
+  </portraitReference>
+ </Leader>
+ <Leader>
+  <name>
+   <english>Andreas Miaoulis</english>
+   <japanese>アンドレアス・ミアウリス</japanese>
+   <chineseSimplified>安德烈亚斯·米奥利斯</chineseSimplified>
+   <chineseTraditional>安德烈亞斯·米奧利斯</chineseTraditional>
+  </name>
+  <objectId>23c1479f-22e8-575c-b966-e68a6f3bf53d</objectId>
+  <historicalCountry>Greece</historicalCountry>
+  <navalOperational>Average</navalOperational>
+  <navalTactical>Average</navalTactical>
+  <backgrounds>
+   <LeaderBackground>Navy</LeaderBackground>
+  </backgrounds>
+  <remark>
+   <english>Commanded Psara at Elli and Lemnos.
+https://www.balkanwars.gr/psara.html</english>
+  </remark>
+ </Leader>
+ <Leader>
+  <name>
+   <english>Dimitrios Papachristos</english>
+   <japanese>ディミトリオス・パパフリストス</japanese>
+   <chineseSimplified>季米特里奥斯·帕帕赫里斯托斯</chineseSimplified>
+   <chineseTraditional>季米特里奧斯·帕帕赫里斯托斯</chineseTraditional>
+  </name>
+  <objectId>0e88051f-a5b7-543d-a866-0f590b3e201a</objectId>
+  <historicalCountry>Greece</historicalCountry>
+  <navalOperational>Average</navalOperational>
+  <navalTactical>Average</navalTactical>
+  <backgrounds>
+   <LeaderBackground>Navy</LeaderBackground>
+  </backgrounds>
+  <remark>
+   <english>Led the Greek scouts aboard Leon during the Balkan Wars.
+https://hellenicnavy.gr/yponayarchos-dimitrios-papachristos-pn/</english>
+  </remark>
+ </Leader>
+ <Leader>
+  <name>
+   <english>D. Dimopoulos</english>
+   <japanese>D・ディモプロス</japanese>
+   <chineseSimplified>D. 迪莫普洛斯</chineseSimplified>
+   <chineseTraditional>D. 迪莫普洛斯</chineseTraditional>
+  </name>
+  <objectId>fcd4c344-6d09-5fab-b618-199d7ee950d8</objectId>
+  <historicalCountry>Greece</historicalCountry>
+  <navalOperational>Average</navalOperational>
+  <navalTactical>Average</navalTactical>
+  <backgrounds>
+   <LeaderBackground>Navy</LeaderBackground>
+  </backgrounds>
+  <remark>
+   <english>Commanded Aspis on patrol off the Dardanelles.
+https://methormisakathektou.blog/ελληνικη-ιστορια/ο-τορπιλικός-μας-εν-όψει-των-βαλκανικώ/17/11/2024/</english>
+  </remark>
+ </Leader>
+ <Leader>
+  <name>
+   <english>Georgios Kakoulidis</english>
+   <japanese>ゲオルギオス・カクリディス</japanese>
+   <chineseSimplified>乔治·卡库利季斯</chineseSimplified>
+   <chineseTraditional>喬治·卡庫利季斯</chineseTraditional>
+  </name>
+  <objectId>cb9adb51-0f98-53f2-9b7a-36cd9802ef2e</objectId>
+  <historicalCountry>Greece</historicalCountry>
+  <navalOperational>Average</navalOperational>
+  <navalTactical>Average</navalTactical>
+  <backgrounds>
+   <LeaderBackground>Navy</LeaderBackground>
+  </backgrounds>
+  <remark>
+   <english>Executive officer of Hydra at Elli and Lemnos.
+https://hellenicnavy.gr/diatelesantes-archigoi-gen/ploiarchos-georgios-kakoylidis-pn/</english>
+  </remark>
+  <portraitReference>
+   <path>Pictures/Leaders/Georgios_Kakoulidis.jpg</path>
+   <isBuiltin>true</isBuiltin>
+  </portraitReference>
+ </Leader>
+ <Leader>
+  <name>
+   <english>Georgios Panas</english>
+   <japanese>ゲオルギオス・パナス</japanese>
+   <chineseSimplified>乔治·帕纳斯</chineseSimplified>
+   <chineseTraditional>喬治·帕納斯</chineseTraditional>
+  </name>
+  <objectId>0d303b19-629e-5209-8685-486ab63802d1</objectId>
+  <historicalCountry>Greece</historicalCountry>
+  <navalOperational>Average</navalOperational>
+  <navalTactical>Average</navalTactical>
+  <backgrounds>
+   <LeaderBackground>Navy</LeaderBackground>
+  </backgrounds>
+  <remark>
+   <english>Executive officer of Aspis at Lemnos.
+https://hellenicnavy.gr/diatelesantes-archigoi-gen/yponayarchos-georgios-panas-pn/</english>
+  </remark>
+ </Leader>
+ <Leader>
+  <name>
+   <english>Süleyman Remzi Mehmet</english>
+   <japanese>スレイマン・レムズィ・メフメト</japanese>
+   <chineseSimplified>苏莱曼·雷姆齐·穆罕默德</chineseSimplified>
+   <chineseTraditional>蘇萊曼·雷姆齊·穆罕默德</chineseTraditional>
+  </name>
+  <objectId>6bad82d5-4830-54cf-b349-490c187cc1d8</objectId>
+  <historicalCountry>Turkey</historicalCountry>
+  <navalOperational>Average</navalOperational>
+  <navalTactical>Average</navalTactical>
+  <backgrounds>
+   <LeaderBackground>Navy</LeaderBackground>
+  </backgrounds>
+  <remark>
+   <english>Commanded Barbaros Hayreddin from 25 October 1912.
+https://www.academia.edu/90217354/Balkan_Harbinde_Türk_Deniz_Harekâtı_Ve_Korvet_Kapudanı_Ali_Rıza_Beyin_hatıratı_ELVEDA</english>
+  </remark>
+ </Leader>
+ <Leader>
+  <name>
+   <english>İsmail Ahmet</english>
+   <japanese>イスマイル・アフメト</japanese>
+   <chineseSimplified>伊斯梅尔·艾哈迈德</chineseSimplified>
+   <chineseTraditional>伊斯梅爾·艾哈邁德</chineseTraditional>
+  </name>
+  <objectId>f22a53f9-ebd4-5edc-aef1-015cd0e12786</objectId>
+  <historicalCountry>Turkey</historicalCountry>
+  <navalOperational>Average</navalOperational>
+  <navalTactical>Average</navalTactical>
+  <backgrounds>
+   <LeaderBackground>Navy</LeaderBackground>
+  </backgrounds>
+  <remark>
+   <english>Commanded Turgut Reis until February 1913.
+https://www.academia.edu/90217354/Balkan_Harbinde_Türk_Deniz_Harekâtı_Ve_Korvet_Kapudanı_Ali_Rıza_Beyin_hatıratı_ELVEDA</english>
+  </remark>
+ </Leader>
+ <Leader>
+  <name>
+   <english>Şükrü Süleyman</english>
+   <japanese>シュクリュ・スレイマン</japanese>
+   <chineseSimplified>许克吕·苏莱曼</chineseSimplified>
+   <chineseTraditional>許克呂·蘇萊曼</chineseTraditional>
+  </name>
+  <objectId>3e27fda6-3bd4-5dec-9b25-75a9f3848d8a</objectId>
+  <historicalCountry>Turkey</historicalCountry>
+  <navalOperational>Average</navalOperational>
+  <navalTactical>Average</navalTactical>
+  <backgrounds>
+   <LeaderBackground>Navy</LeaderBackground>
+  </backgrounds>
+  <remark>
+   <english>Commanded Mesudiye from 28 October 1912.
+https://www.academia.edu/90217354/Balkan_Harbinde_Türk_Deniz_Harekâtı_Ve_Korvet_Kapudanı_Ali_Rıza_Beyin_hatıratı_ELVEDA</english>
+  </remark>
+ </Leader>
+ <Leader>
+  <name>
+   <english>İsmail Hüseyin</english>
+   <japanese>イスマイル・ヒュセイン</japanese>
+   <chineseSimplified>伊斯梅尔·侯赛因</chineseSimplified>
+   <chineseTraditional>伊斯梅爾·侯賽因</chineseTraditional>
+  </name>
+  <objectId>a62835de-d8e3-5cc9-bb39-4687d9f19638</objectId>
+  <historicalCountry>Turkey</historicalCountry>
+  <navalOperational>Average</navalOperational>
+  <navalTactical>Average</navalTactical>
+  <backgrounds>
+   <LeaderBackground>Navy</LeaderBackground>
+  </backgrounds>
+  <remark>
+   <english>Commanded Asar-i Tevfik from 26 October 1912.
+https://www.academia.edu/90217354/Balkan_Harbinde_Türk_Deniz_Harekâtı_Ve_Korvet_Kapudanı_Ali_Rıza_Beyin_hatıratı_ELVEDA</english>
+  </remark>
+ </Leader>
+ <Leader>
+  <name>
+   <english>Muzaffer Adil</english>
+   <japanese>ムザッフェル・アディル</japanese>
+   <chineseSimplified>穆扎费尔·阿迪尔</chineseSimplified>
+   <chineseTraditional>穆扎費爾·阿迪爾</chineseTraditional>
+  </name>
+  <objectId>ddf22e4f-db03-5668-9b85-3394e90ffbb9</objectId>
+  <historicalCountry>Turkey</historicalCountry>
+  <navalOperational>Average</navalOperational>
+  <navalTactical>Average</navalTactical>
+  <backgrounds>
+   <LeaderBackground>Navy</LeaderBackground>
+  </backgrounds>
+  <remark>
+   <english>Commanded Mecidiye from 15 November 1912.
+https://www.academia.edu/90217354/Balkan_Harbinde_Türk_Deniz_Harekâtı_Ve_Korvet_Kapudanı_Ali_Rıza_Beyin_hatıratı_ELVEDA</english>
+  </remark>
+ </Leader>
+ <Leader>
+  <name>
+   <english>Tahir Osman</english>
+   <japanese>ターヒル・オスマン</japanese>
+   <chineseSimplified>塔希尔·奥斯曼</chineseSimplified>
+   <chineseTraditional>塔希爾·奧斯曼</chineseTraditional>
+  </name>
+  <objectId>af750592-1ff1-5c6b-a3d5-1a6e412a2c15</objectId>
+  <historicalCountry>Turkey</historicalCountry>
+  <navalOperational>Average</navalOperational>
+  <navalTactical>Average</navalTactical>
+  <backgrounds>
+   <LeaderBackground>Navy</LeaderBackground>
+  </backgrounds>
+  <remark>
+   <english>Commanded Yarhisar during the Balkan Wars.
+https://www.academia.edu/90217354/Balkan_Harbinde_Türk_Deniz_Harekâtı_Ve_Korvet_Kapudanı_Ali_Rıza_Beyin_hatıratı_ELVEDA</english>
+  </remark>
+ </Leader>
+ <Leader>
+  <name>
+   <english>Hüseyin Vasfi Hasan</english>
+   <japanese>ヒュセイン・ヴァスフィ・ハサン</japanese>
+   <chineseSimplified>侯赛因·瓦斯菲·哈桑</chineseSimplified>
+   <chineseTraditional>侯賽因·瓦斯菲·哈桑</chineseTraditional>
+  </name>
+  <objectId>40869c92-593a-5753-8beb-75a6f3d0b9fb</objectId>
+  <historicalCountry>Turkey</historicalCountry>
+  <navalOperational>Average</navalOperational>
+  <navalTactical>Average</navalTactical>
+  <backgrounds>
+   <LeaderBackground>Navy</LeaderBackground>
+  </backgrounds>
+  <remark>
+   <english>Commanded Basra from 18 December 1912.
+https://www.academia.edu/90217354/Balkan_Harbinde_Türk_Deniz_Harekâtı_Ve_Korvet_Kapudanı_Ali_Rıza_Beyin_hatıratı_ELVEDA</english>
+  </remark>
+ </Leader>
 </ArrayOfLeader>

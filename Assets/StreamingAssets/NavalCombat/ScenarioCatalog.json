@@ -193,6 +193,30 @@
       }
     },
     {
+      "file": "FBH - The Battle of Cape Helles.scen.xml",
+      "historical": true,
+      "startUtc": "1912-12-16T07:00:00Z",
+      "recommendation": "neutral",
+      "names": {
+        "english": "FBH - The Battle of Cape Helles",
+        "japanese": "FBH - ヘレス岬沖海戦",
+        "chineseSimplified": "FBH - 海勒斯角海战",
+        "chineseTraditional": "FBH - 海勒斯角海戰"
+      }
+    },
+    {
+      "file": "FBH - The Battle of Lemnos.scen.xml",
+      "historical": true,
+      "startUtc": "1913-01-18T06:00:00Z",
+      "recommendation": "neutral",
+      "names": {
+        "english": "FBH - The Battle of Lemnos",
+        "japanese": "FBH - レムノス島沖海戦",
+        "chineseSimplified": "FBH - 利姆诺斯海战",
+        "chineseTraditional": "FBH - 利姆諾斯海戰"
+      }
+    },
+    {
       "file": "WWH - Battle of Coronel.scen.xml",
       "historical": true,
       "startUtc": "1914-11-02T00:00:00Z",

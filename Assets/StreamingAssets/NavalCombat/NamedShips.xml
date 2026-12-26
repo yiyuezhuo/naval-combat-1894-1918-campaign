@@ -17218,4 +17218,301 @@ https://ru.wikipedia.org/wiki/%D0%98%D0%B7%D1%83%D0%BC%D1%80%D1%83%D0%B4_(%D0%B1
    <english>https://en.wikipedia.org/wiki/Bustamante-class_destroyer</english>
   </remark>
  </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Georgios Averof</english>
+   <japanese>イェロギオス・アヴェロフ</japanese>
+   <chineseSimplified>乔治·阿韦罗夫</chineseSimplified>
+   <chineseTraditional>喬治·阿韋羅夫</chineseTraditional>
+  </name>
+  <objectId>fdf25125-2f26-55c3-8afc-86958fafed45</objectId>
+  <shipClassObjectId>8b8740d3-845a-596d-8265-0c8a122d2292</shipClassObjectId>
+  <applicableYearBegin>1911</applicableYearBegin>
+  <applicableYearEnd>1913</applicableYearEnd>
+  <builderDesc>
+   <english>Orlando, Livorno</english>
+  </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>e8f8dae6-dbda-5bdd-8d81-191d4899e433</referenceObjectId>
+  </defaultLeaderReference>
+  <remark>
+   <english>Georgios Averoff in Naval SITREP #27.</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Spetsai</english>
+   <japanese>スペツェ</japanese>
+   <chineseSimplified>斯佩察</chineseSimplified>
+   <chineseTraditional>斯佩察</chineseTraditional>
+  </name>
+  <objectId>e7b420cc-4a72-524c-8f8c-aee683b93b9d</objectId>
+  <shipClassObjectId>2503512c-15a4-59ba-b4fc-2e4e3efa06ab</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1913</applicableYearEnd>
+  <builderDesc>
+   <english>Graville, Le Havre</english>
+  </builderDesc>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Psara</english>
+   <japanese>プサラ</japanese>
+   <chineseSimplified>普萨拉</chineseSimplified>
+   <chineseTraditional>普薩拉</chineseTraditional>
+  </name>
+  <objectId>6a3a5e80-d208-5db3-b335-98605cbc52fa</objectId>
+  <shipClassObjectId>2503512c-15a4-59ba-b4fc-2e4e3efa06ab</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1913</applicableYearEnd>
+  <builderDesc>
+   <english>Ateliers et Chantiers de la Loire, Saint-Nazaire</english>
+  </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>23c1479f-22e8-575c-b966-e68a6f3bf53d</referenceObjectId>
+  </defaultLeaderReference>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Hydra</english>
+   <japanese>イドラ</japanese>
+   <chineseSimplified>伊兹拉</chineseSimplified>
+   <chineseTraditional>伊茲拉</chineseTraditional>
+  </name>
+  <objectId>ae3707fa-c795-515e-ad0f-7af3df96ca91</objectId>
+  <shipClassObjectId>2503512c-15a4-59ba-b4fc-2e4e3efa06ab</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1913</applicableYearEnd>
+  <builderDesc>
+   <english>Graville, Le Havre</english>
+  </builderDesc>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Aspis</english>
+   <japanese>アスピス</japanese>
+   <chineseSimplified>阿斯皮斯</chineseSimplified>
+   <chineseTraditional>阿斯皮斯</chineseTraditional>
+  </name>
+  <objectId>98933cf0-a3e8-5c93-a0a6-86d9f33d9c36</objectId>
+  <shipClassObjectId>1f21fa7e-1225-58fd-955c-4469c5430135</shipClassObjectId>
+  <applicableYearBegin>1907</applicableYearBegin>
+  <applicableYearEnd>1924</applicableYearEnd>
+  <builderDesc>
+   <english>Vulcan, Stettin</english>
+  </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>fcd4c344-6d09-5fab-b618-199d7ee950d8</referenceObjectId>
+  </defaultLeaderReference>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Leon</english>
+   <japanese>レオン</japanese>
+   <chineseSimplified>利昂</chineseSimplified>
+   <chineseTraditional>利昂</chineseTraditional>
+  </name>
+  <objectId>5f9dfab4-11e0-513d-9ec7-616397e3f461</objectId>
+  <shipClassObjectId>f923e990-9b48-5bec-ac55-517fb18439ad</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1916</applicableYearEnd>
+  <builderDesc>
+   <english>Cammell Laird, Birkenhead</english>
+  </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>0e88051f-a5b7-543d-a866-0f590b3e201a</referenceObjectId>
+  </defaultLeaderReference>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Barbaros Hayreddin</english>
+   <japanese>バルバロス・ハイレッディン</japanese>
+   <chineseSimplified>巴巴罗萨·海雷丁</chineseSimplified>
+   <chineseTraditional>巴巴羅薩·海雷丁</chineseTraditional>
+  </name>
+  <objectId>fa299bf6-637e-5cc6-b297-53f04ab096e9</objectId>
+  <shipClassObjectId>a847ce43-fbf6-57e6-9985-22c3db4b8fdb</shipClassObjectId>
+  <applicableYearBegin>1911</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <builderDesc>
+   <english>Kaiserliche Werft, Wilhelmshaven</english>
+  </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>6bad82d5-4830-54cf-b349-490c187cc1d8</referenceObjectId>
+  </defaultLeaderReference>
+  <remark>
+   <english>Former German Kurfürst Friedrich Wilhelm. Barbaros Hayr-ed Din in Naval SITREP #27.</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Turgut Reis</english>
+   <japanese>トゥルグート・レイス</japanese>
+   <chineseSimplified>图尔古特·雷伊斯</chineseSimplified>
+   <chineseTraditional>圖爾古特·雷伊斯</chineseTraditional>
+  </name>
+  <objectId>c8d7be50-7b65-5ac6-85ec-23cb461c2928</objectId>
+  <shipClassObjectId>a847ce43-fbf6-57e6-9985-22c3db4b8fdb</shipClassObjectId>
+  <applicableYearBegin>1911</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <builderDesc>
+   <english>Vulcan, Stettin</english>
+  </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>f22a53f9-ebd4-5edc-aef1-015cd0e12786</referenceObjectId>
+  </defaultLeaderReference>
+  <remark>
+   <english>Former German Weissenburg. Torgud Reis in Naval SITREP #27.</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Mesudiye</english>
+   <japanese>メスディイェ</japanese>
+   <chineseSimplified>梅苏迪耶</chineseSimplified>
+   <chineseTraditional>梅蘇迪耶</chineseTraditional>
+  </name>
+  <objectId>ac49e8a8-362b-5d08-8570-864c65c3ba27</objectId>
+  <shipClassObjectId>f0cc5bef-e795-56d7-9eec-e878e72a8486</shipClassObjectId>
+  <applicableYearBegin>1903</applicableYearBegin>
+  <applicableYearEnd>1914</applicableYearEnd>
+  <builderDesc>
+   <english>Thames Iron Works, Blackwall</english>
+  </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>3e27fda6-3bd4-5dec-9b25-75a9f3848d8a</referenceObjectId>
+  </defaultLeaderReference>
+  <remark>
+   <english>Messudieh in Naval SITREP #27.</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Asar-i Tevfik</english>
+   <japanese>アサル・テヴフィク</japanese>
+   <chineseSimplified>阿萨尔·特夫菲克</chineseSimplified>
+   <chineseTraditional>阿薩爾·特夫菲克</chineseTraditional>
+  </name>
+  <objectId>2bc1cc94-a535-561b-8d88-7125f3ba2eb4</objectId>
+  <shipClassObjectId>e8ba7b9a-42ea-5453-9670-61abe191479a</shipClassObjectId>
+  <applicableYearBegin>1906</applicableYearBegin>
+  <applicableYearEnd>1913</applicableYearEnd>
+  <builderDesc>
+   <english>Forges et Chantiers de la Méditerranée, La Seyne</english>
+  </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>a62835de-d8e3-5cc9-bb39-4687d9f19638</referenceObjectId>
+  </defaultLeaderReference>
+  <remark>
+   <english>Rebuilt in Kiel. Lost in the Black Sea in February 1913.</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Mecidiye</english>
+   <japanese>メジディイェ</japanese>
+   <chineseSimplified>梅吉迪耶</chineseSimplified>
+   <chineseTraditional>梅吉迪耶</chineseTraditional>
+  </name>
+  <objectId>2e2450f0-94df-5595-a691-498450b71dd6</objectId>
+  <shipClassObjectId>eba8f833-4e01-5cc6-904e-48bc15dc0e39</shipClassObjectId>
+  <applicableYearBegin>1903</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <builderDesc>
+   <english>Cramp, Philadelphia</english>
+  </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>ddf22e4f-db03-5668-9b85-3394e90ffbb9</referenceObjectId>
+  </defaultLeaderReference>
+  <remark>
+   <english>Medjidije in Naval SITREP #27.</english>
+  </remark>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Yarhisar</english>
+   <japanese>ヤルヒサル</japanese>
+   <chineseSimplified>亚尔希萨尔</chineseSimplified>
+   <chineseTraditional>亞爾希薩爾</chineseTraditional>
+  </name>
+  <objectId>77aa5bce-94de-5b40-b0f3-45b4581bf283</objectId>
+  <shipClassObjectId>1c486091-33bb-5dbc-8bc2-4eba1c08637a</shipClassObjectId>
+  <applicableYearBegin>1907</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <builderDesc>
+   <english>Chantiers de la Gironde, Bordeaux</english>
+  </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>af750592-1ff1-5c6b-a3d5-1a6e412a2c15</referenceObjectId>
+  </defaultLeaderReference>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Basra</english>
+   <japanese>バスラ</japanese>
+   <chineseSimplified>巴士拉</chineseSimplified>
+   <chineseTraditional>巴士拉</chineseTraditional>
+  </name>
+  <objectId>5ba2269e-db70-5181-a75b-8e071c2bf981</objectId>
+  <shipClassObjectId>1c486091-33bb-5dbc-8bc2-4eba1c08637a</shipClassObjectId>
+  <applicableYearBegin>1907</applicableYearBegin>
+  <applicableYearEnd>1915</applicableYearEnd>
+  <builderDesc>
+   <english>Chantiers de la Gironde, Bordeaux</english>
+  </builderDesc>
+  <defaultLeaderReference>
+   <referenceObjectId>40869c92-593a-5753-8beb-75a6f3d0b9fb</referenceObjectId>
+  </defaultLeaderReference>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Sedd el Bahr Fort</english>
+   <japanese>セッデュルバヒル砲台</japanese>
+   <chineseSimplified>塞迪尔巴希尔炮台</chineseSimplified>
+   <chineseTraditional>塞迪爾巴希爾砲臺</chineseTraditional>
+  </name>
+  <objectId>a7eaf27f-fb41-5595-902a-161527cabe3f</objectId>
+  <shipClassObjectId>d59af623-c1b9-5e38-9881-3a8c63862412</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1913</applicableYearEnd>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Cape Helles Fort</english>
+   <japanese>ヘレス岬砲台</japanese>
+   <chineseSimplified>海勒斯角炮台</chineseSimplified>
+   <chineseTraditional>海勒斯角砲臺</chineseTraditional>
+  </name>
+  <objectId>c1047e70-7912-5321-a4ec-0dddee47e68f</objectId>
+  <shipClassObjectId>7387809e-1e2e-576f-95bd-9839e6fabb4b</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1913</applicableYearEnd>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Kum Kale Fort</english>
+   <japanese>クムカレ砲台</japanese>
+   <chineseSimplified>库姆卡莱炮台</chineseSimplified>
+   <chineseTraditional>庫姆卡萊砲臺</chineseTraditional>
+  </name>
+  <objectId>0495948e-ee72-5a82-85ae-c825a56229b4</objectId>
+  <shipClassObjectId>a2c1737a-e0f1-501e-a6b2-bb8c3a5bdf96</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1913</applicableYearEnd>
+ </NamedShip>
+ <NamedShip>
+  <name>
+   <english>Orhaniye Fort</english>
+   <japanese>オルハニエ砲台</japanese>
+   <chineseSimplified>奥尔哈尼耶炮台</chineseSimplified>
+   <chineseTraditional>奧爾哈尼耶砲臺</chineseTraditional>
+  </name>
+  <objectId>6cf73577-6c88-5fd8-8bb8-7f1bc6151bcb</objectId>
+  <shipClassObjectId>1bfa4a29-e2a9-549a-afd2-e514a872faf9</shipClassObjectId>
+  <applicableYearBegin>1912</applicableYearBegin>
+  <applicableYearEnd>1913</applicableYearEnd>
+  <remark>
+   <english>Orkanie in Naval SITREP #27.</english>
+  </remark>
+ </NamedShip>
 </ArrayOfNamedShip>

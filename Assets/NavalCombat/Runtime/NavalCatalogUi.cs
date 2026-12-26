@@ -5,6 +5,19 @@ namespace NavalCombat.Unity
 {
 public sealed partial class NavalGame
 {
+    List<string> WarFilterChoices()
+    {
+        var choices = new List<string> { U("Ui.Archive.AllWars") };
+        foreach (var code in ScenarioCatalogEntry.WarCodes)
+            choices.Add(code switch
+            {
+                "FB" => Message("First Balkan War","第一次バルカン戦争","第一次巴尔干战争","第一次巴爾幹戰爭"),
+                "WW" => Message("First World War","第一次世界大戦","第一次世界大战","第一次世界大戰"),
+                _ => U("Ui.Archive." + code)
+            });
+        return choices;
+    }
+
     void SetupCatalogFilter()
     {
         var filter=Q<DropdownField>("recommendationFilter");
@@ -18,7 +31,7 @@ public sealed partial class NavalGame
             var field=Q<DropdownField>(name);int selected=Math.Clamp(field.index,0,choices.Count-1);
             field.choices=choices;field.SetValueWithoutNotify(choices[selected]);
         }
-        Relabel("warFilter",new(){U("Ui.Archive.AllWars"),U("Ui.Archive.SJ"),U("Ui.Archive.RJ"),U("Ui.Archive.BR"),Message("First World War","第一次世界大戦","第一次世界大战","第一次世界大戰")});
+        Relabel("warFilter",WarFilterChoices());
         Relabel("historyFilter",new(){U("Ui.Archive.AllTypes"),U("Ui.Archive.Historical"),U("Ui.Archive.NonHistorical")});
         var filter=Q<DropdownField>("recommendationFilter");int index=Math.Clamp(filter.index,0,2);
         filter.choices=new(){Message("Recommended only","推奨のみ","仅推荐","僅推薦"),Message("Exclude not recommended","非推奨を除く","非不推荐","非不推薦"),Message("Include not recommended","非推奨を含む","包含不推荐","包含不推薦")};
