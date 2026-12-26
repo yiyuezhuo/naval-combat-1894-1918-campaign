@@ -159,7 +159,7 @@ public sealed partial class NavalGame
         tree.SetRootItems(dynamic?DynamicNodes():Session.RootGroups.Where(Session.CanInspect).Select(StaticNode).ToList());
         openFleetTree=tree;
         var page=PushDialog(dynamic?L("DynamicControl"):U("Ui.Order of Battle"),tree,()=>openFleetTree=null,"medium");
-        Button doctrine=null;
+        Button doctrine=null,shipState=null;
         if(!dynamic)
         {
             doctrine=ActionButton(page.Actions,Message("Set doctrine","ドクトリン設定","设置条令","設定條令"),()=>
@@ -167,17 +167,24 @@ public sealed partial class NavalGame
                 if(tree.selectedItem is IShipGroupMember member)OpenDoctrineDialog(member);
             });
             doctrine.name="fleetDoctrine";
+            shipState=ActionButton(page.Actions,U("Ui.Ship State"),()=>OpenShipState(tree.selectedItem as ShipLog));
+            shipState.name="fleetShipState";
+        }
+        void UpdateActions(IShipGroupMember member)
+        {
+            doctrine?.SetEnabled(member!=null);
+            shipState?.SetEnabled(member is ShipLog ship && Session.CanInspect(ship));
         }
         tree.selectionChanged+=items=>
         {
             if(openFleetTree!=tree)return;
             var member=items.OfType<IShipGroupMember>().FirstOrDefault();
-            doctrine?.SetEnabled(member!=null);
+            UpdateActions(member);
             if(member!=null && selection!=member)Select(member);
         };
         if(reveal!=null)Select(reveal);
         SyncTreeSelection(selection);
-        doctrine?.SetEnabled(tree.selectedItem!=null);
+        UpdateActions(tree.selectedItem as IShipGroupMember);
         if(tree.selectedItem!=null)
         {
             int id=TreeId((IShipGroupMember)tree.selectedItem);

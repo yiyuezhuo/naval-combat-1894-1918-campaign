@@ -285,7 +285,7 @@ public sealed partial class NavalGame
             {
                 Item(U("Ui.Ship Class"),()=>OpenDossier(new(DossierKind.ShipClass,hit.shipClass.objectId,"")),parent:show);
                 Item(U("Ui.Named Ship"),()=>OpenDossier(new(DossierKind.NamedShip,hit.namedShip.objectId,"")),hit.namedShip!=null,show);
-                Item(U("Ui.Ship State"),()=>OpenDossier(new(DossierKind.ShipState,hit.objectId,"")),parent:show);
+                Item(U("Ui.Ship State"),()=>OpenShipState(hit),parent:show);
                 var aboard=LeadersAboard(hit);
                 var leader=aboard.FirstOrDefault(person=>person.objectId==previewLeaderId)??aboard.FirstOrDefault()??hit.leader;
                 Item(U("Ui.Leader"),()=>OpenDossier(new(DossierKind.Leader,leader.objectId,"")),leader!=null,show);
@@ -334,6 +334,11 @@ public sealed partial class NavalGame
             }
             catch(Exception e) when(e is ArgumentException or InvalidOperationException){error.text=e.Message;}
         });
+    }
+    void OpenShipState(ShipLog ship)
+    {
+        if(ship!=null && Session.CanInspect(ship))
+            OpenDossier(new(DossierKind.ShipState,ship.objectId,""));
     }
     public void OpenDossier(DossierReference reference)
     {

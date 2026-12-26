@@ -56,7 +56,6 @@ public sealed class ShipClassPlaceholderRenderInput
     public List<PlaceholderBatteryRenderRecord> batteryRecords = new();
     public List<PlaceholderMountRenderRecord> torpedoMountRecords = new();
     public double torpedoDiameterIn;
-    public List<PlaceholderRapidFireRenderRecord> rapidFireBatteryRecords = new();
 }
 
 public sealed class PlaceholderBatteryRenderRecord
@@ -89,12 +88,6 @@ public sealed class PlaceholderMountArcRenderRecord
     public double startDeg;
     public double CoverageDeg;
     public bool isCrossDeckFire;
-}
-
-public sealed class PlaceholderRapidFireRenderRecord
-{
-    public List<int> barrelsLevelPort = new();
-    public List<int> barrelsLevelStarboard = new();
 }
 
 public readonly struct RgbaImage
@@ -313,7 +306,6 @@ public static class ShipClassPlaceholderImageRendererCore
         public RgbaColor detailFill;
         public RgbaColor torpedoBaseFill;
         public RgbaColor mountFill;
-        public RgbaColor rapidFire;
         public RgbaColor funnelFill;
         public RgbaColor funnelOutline;
         public RgbaColor mastLine;
@@ -682,6 +674,7 @@ public static class ShipClassPlaceholderImageRendererCore
                         for(int i=1;i<=5;i++)
                             canvas.DrawLine(At(-f.width/2,f.length*i/5),At(f.width/2,f.length*i/5),1,palette.hullOutline);
                     }
+                    // Broadside totals give no positions. Draw only individually placed light guns.
                     else if(f.kind==ShipFittingKind.PedestalGun)
                     {
                         double r=Math.Max(1,f.width*.5*shipPixelRect.height/dims.Beam);
@@ -704,9 +697,6 @@ public static class ShipClassPlaceholderImageRendererCore
                 }
             }
         }
-        if((layers & RenderLayer.WeaponsAndDetails)!=0)
-            DrawRapidFireDetails(canvas,shipClass,shipPixelRect,centerY,settings,palette,topEdge,bottomEdge);
-
         return layout == null ? canvas.ToImage() : default;
     }
 
@@ -957,69 +947,6 @@ public static class ShipClassPlaceholderImageRendererCore
                 }
             }
         }
-    }
-
-    static void DrawRapidFireDetails(PixelCanvas canvas, ShipClassPlaceholderRenderInput shipClass, PixelRect shipPixelRect, double centerY, ShipClassPlaceholderImageRenderSettings settings, RenderPalette palette, double[] topEdge, double[] bottomEdge)
-    {
-        var rapidFireRecords = shipClass.rapidFireBatteryRecords ?? new List<PlaceholderRapidFireRenderRecord>();
-        var portBarrels = rapidFireRecords.Sum(r => (r.barrelsLevelPort ?? new List<int>()).FirstOrDefault());
-        var starboardBarrels = rapidFireRecords.Sum(r => (r.barrelsLevelStarboard ?? new List<int>()).FirstOrDefault());
-        DrawRapidFireSide(canvas, shipClass, shipPixelRect, centerY, topEdge, bottomEdge, portBarrels, false, palette.rapidFire, settings.weaponScale);
-        DrawRapidFireSide(canvas, shipClass, shipPixelRect, centerY, topEdge, bottomEdge, starboardBarrels, true, palette.rapidFire, settings.weaponScale);
-    }
-
-    static void DrawRapidFireSide(PixelCanvas canvas, ShipClassPlaceholderRenderInput shipClass, PixelRect shipPixelRect, double centerY, double[] topEdge, double[] bottomEdge, int count, bool starboard, RgbaColor color, double weaponScale)
-    {
-        if (count <= 0)
-            return;
-
-        var range = ResolveRapidFireDistributionRange(shipClass);
-        var inboardRatio = ResolveRapidFireInboardRatio(shipClass);
-        for (var i = 0; i < count; i++)
-        {
-            var t = count == 1 ? 0.5d : i / (double)(count - 1);
-            var x = shipPixelRect.xMin + shipPixelRect.width * PixelMath.Lerp(range.x, range.y, t);
-            var halfBreadth = SampleHullHalfBreadth(topEdge, bottomEdge, PixelMath.RoundToInt(x));
-            var sideSign = starboard ? 1d : -1d;
-            var y = centerY + sideSign * halfBreadth * inboardRatio;
-            DrawRapidFireGun(canvas, new PixelVector2(x, y), sideSign, color, weaponScale);
-        }
-    }
-
-    static PixelVector2 ResolveRapidFireDistributionRange(ShipClassPlaceholderRenderInput shipClass)
-    {
-        var isSmallCombatant = shipClass.type == PlaceholderShipType.Destroyer || shipClass.type == PlaceholderShipType.TorpedoBoat;
-        if (isSmallCombatant)
-            return BuildCenteredRange(PixelMath.Clamp(shipClass.lengthFoot / 620d, 0.28d, 0.38d));
-
-        if (shipClass.type == PlaceholderShipType.Transport || shipClass.type == PlaceholderShipType.Repair || shipClass.type == PlaceholderShipType.ArmedMerchantCruiser)
-            return BuildCenteredRange(PixelMath.Clamp(shipClass.lengthFoot / 760d, 0.44d, 0.56d));
-
-        return BuildCenteredRange(PixelMath.Clamp(shipClass.lengthFoot / 600d, 0.50d, 0.68d));
-    }
-
-    static PixelVector2 BuildCenteredRange(double span)
-    {
-        var halfSpan = span * 0.5d;
-        return new PixelVector2(0.5d - halfSpan, 0.5d + halfSpan);
-    }
-
-    static double ResolveRapidFireInboardRatio(ShipClassPlaceholderRenderInput shipClass)
-    {
-        return shipClass.type == PlaceholderShipType.Destroyer || shipClass.type == PlaceholderShipType.TorpedoBoat
-            ? 0.58d
-            : 0.78d;
-    }
-
-    static void DrawRapidFireGun(PixelCanvas canvas, PixelVector2 pos, double sideSign, RgbaColor color, double weaponScale)
-    {
-        if (canvas.Capture(ShipGraphicPartKind.RapidFire, pos, 4.8 * weaponScale, 8.4 * weaponScale, new PixelVector2(0, sideSign), 1)) return;
-        var mountRadius = PixelMath.Clamp(2.4d * weaponScale, 2d, 4.4d);
-        var barrelLength = PixelMath.Clamp(8.4d * weaponScale, 6d, 13d);
-        var barrelStart = pos;
-        var barrelEnd = pos + new PixelVector2(0d, sideSign * barrelLength);
-        canvas.FillEllipse(pos, mountRadius, mountRadius, color);
-        canvas.DrawLine(barrelStart, barrelEnd, 1, color);
     }
 
     static void DrawMasts(PixelCanvas canvas, ShipClassPlaceholderRenderInput shipClass, PixelRect shipPixelRect, double centerY, ShipClassPlaceholderImageRenderSettings settings, RenderPalette palette, double[] topEdge, double[] bottomEdge)
@@ -1888,7 +1815,6 @@ public static class ShipClassPlaceholderImageRendererCore
                 detailFill = new RgbaColor(25, 46, 63, 255),
                 torpedoBaseFill = new RgbaColor(52, 83, 102, 255),
                 mountFill = new RgbaColor(197, 224, 240, 255),
-                rapidFire = new RgbaColor(178, 209, 225, 255),
                 funnelFill = new RgbaColor(25, 46, 63, 255),
                 funnelOutline = new RgbaColor(197, 224, 240, 255),
                 mastLine = new RgbaColor(178, 209, 225, 255),
@@ -1902,7 +1828,6 @@ public static class ShipClassPlaceholderImageRendererCore
                 detailFill = new RgbaColor(255, 255, 255, 255),
                 torpedoBaseFill = new RgbaColor(210, 210, 210, 255),
                 mountFill = new RgbaColor(36, 36, 36, 255),
-                rapidFire = new RgbaColor(0, 0, 0, 255),
                 funnelFill = new RgbaColor(255, 255, 255, 255),
                 funnelOutline = new RgbaColor(52, 52, 52, 255),
                 mastLine = new RgbaColor(44, 44, 44, 230),
@@ -1916,7 +1841,6 @@ public static class ShipClassPlaceholderImageRendererCore
                 detailFill = new RgbaColor(255, 255, 255, 255),
                 torpedoBaseFill = new RgbaColor(220, 220, 220, 255),
                 mountFill = new RgbaColor(0, 0, 0, 255),
-                rapidFire = new RgbaColor(0, 0, 0, 255),
                 funnelFill = new RgbaColor(255, 255, 255, 255),
                 funnelOutline = new RgbaColor(0, 0, 0, 235),
                 mastLine = new RgbaColor(0, 0, 0, 220),
@@ -1930,7 +1854,6 @@ public static class ShipClassPlaceholderImageRendererCore
                 detailFill = new RgbaColor(255, 255, 255, 220),
                 torpedoBaseFill = new RgbaColor(210, 210, 210, 230),
                 mountFill = new RgbaColor(0, 0, 0, 255),
-                rapidFire = new RgbaColor(0, 0, 0, 220),
                 funnelFill = new RgbaColor(255, 255, 255, 230),
                 funnelOutline = new RgbaColor(0, 0, 0, 220),
                 mastLine = new RgbaColor(0, 0, 0, 190),

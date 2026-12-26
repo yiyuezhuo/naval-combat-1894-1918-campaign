@@ -210,6 +210,7 @@
 .victory-count { flex-shrink: 0; color: var(--ui-secondary); -unity-font-style: bold; }
 .victory-ship { padding: 8px 6px 10px 0; border-top-width: 1px; border-top-color: var(--ui-border); flex-shrink: 0; }
 .victory-ship .section-title, .victory-ship .prose { margin: 0; }
+.victory-ship .dossier-inline-link { align-self: flex-start; max-width: 100%; -unity-text-align: middle-left; }
 .victory-ship .sunk { color: var(--ui-danger); }
 .victory-damage { height: 10px; margin: 5px 2px; flex-direction: row; background-color: var(--ui-border); }
 

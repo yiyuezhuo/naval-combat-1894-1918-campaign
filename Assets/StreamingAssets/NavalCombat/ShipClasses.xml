@@ -400249,7 +400249,7 @@ SEEKRIEG 5, GRE-CA-AverofClass1911.pdf, p. 1–2.</english>
     </remark>
     <graphicParameters>
       <source>Brassey’s Naval Annual 1923, Giorgios Averoff, plan and elevation. https://commons.wikimedia.org/wiki/File:Giorgios_Averoff_cruiser_diagrams_Brasseys_1923.jpg | 1913 dark grey photograph https://commons.wikimedia.org/wiki/File:"Averof"_in_dark_gray_paint,_c.1913.jpg | Averof 1911, diagram and photograph https://myownonpmirror.com/ships/greece/gr_cr_averof.html</source>
-      <notes>1912–13. Matched the main and four wing rings and the waisted shelter deck to the pre-reconstruction plan. Two lightly braced masts, low two-level bridge and three separated stacks. No interwar director or enlarged foretop. Platform depths, boat stowage, small gun details and rake are interpretations. Submerged end tube retains the scenario stern position.</notes>
+      <notes>1912–13. Matched the main and four wing rings and the waisted shelter deck to the pre-reconstruction plan. Two lightly braced masts, low two-level bridge and three separated stacks. No interwar director or enlarged foretop. Brassey’s plan shows one 3-inch gun on the centerline of each main turret roof. Other light gun positions, platform depths, boat stowage and rake are approximate. Submerged end tube retains the scenario stern position.</notes>
       <freeboard>5.05</freeboard>
       <hullDeckMaterial>WoodDeck</hullDeckMaterial>
       <addHullRails>true</addHullRails>
@@ -400719,7 +400719,7 @@ SEEKRIEG 5, GRE-CA-AverofClass1911.pdf, p. 1–2.</english>
           <x>0.0</x>
           <y>0.2485485</y>
           <z>3.8</z>
-          <width>0.1806839</width>
+          <width>0.0732245</width>
           <length>0.0109361</length>
           <height>0.08</height>
           <topMaterial>PaintedMetal</topMaterial>
@@ -400730,8 +400730,7 @@ SEEKRIEG 5, GRE-CA-AverofClass1911.pdf, p. 1–2.</english>
             <OutlineStation x="0.32" y="0.5" />
           </halfOutline>
           <fittings>
-            <Fitting kind="PedestalGun" x="-1.15" y="0" z="0" heading="0" width="0.52" length="2.496" height="0.992" />
-            <Fitting kind="PedestalGun" x="1.15" y="0" z="0" heading="0" width="0.52" length="2.496" height="0.992" />
+            <Fitting kind="PedestalGun" x="0" y="0" z="0" heading="0" width="0.52" length="2.496" height="0.992" />
           </fittings>
         </ShipGraphicStructure>
         <ShipGraphicStructure>
@@ -400744,7 +400743,7 @@ SEEKRIEG 5, GRE-CA-AverofClass1911.pdf, p. 1–2.</english>
           <x>0.0</x>
           <y>-0.261331</y>
           <z>3.8</z>
-          <width>0.1806839</width>
+          <width>0.0732245</width>
           <length>0.0109361</length>
           <height>0.08</height>
           <topMaterial>PaintedMetal</topMaterial>
@@ -400755,8 +400754,7 @@ SEEKRIEG 5, GRE-CA-AverofClass1911.pdf, p. 1–2.</english>
             <OutlineStation x="0.32" y="0.5" />
           </halfOutline>
           <fittings>
-            <Fitting kind="PedestalGun" x="-1.15" y="0.0" z="0" heading="-180" width="0.52" length="2.496" height="0.992" />
-            <Fitting kind="PedestalGun" x="1.15" y="0.0" z="0" heading="180" width="0.52" length="2.496" height="0.992" />
+            <Fitting kind="PedestalGun" x="0" y="0.0" z="0" heading="180" width="0.52" length="2.496" height="0.992" />
           </fittings>
         </ShipGraphicStructure>
         <ShipGraphicStructure>

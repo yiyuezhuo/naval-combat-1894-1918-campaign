@@ -34,13 +34,6 @@ public static class ShipClassPlaceholderRenderAdapter
             torpedoDiameterIn = shipClass.torpedoSector?.metaInfo?.diameterIn ?? 0,
             torpedoMountRecords = (shipClass.torpedoSector?.mountLocationRecords ?? [])
                 .Select(CreateMountRecord)
-                .ToList(),
-            rapidFireBatteryRecords = (shipClass.rapidFireBatteryRecords ?? [])
-                .Select(record => new PlaceholderRapidFireRenderRecord
-                {
-                    barrelsLevelPort = new List<int>(record.barrelsLevelPort ?? []),
-                    barrelsLevelStarboard = new List<int>(record.barrelsLevelStarboard ?? [])
-                })
                 .ToList()
         };
     }

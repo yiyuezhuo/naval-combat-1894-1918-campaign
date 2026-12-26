@@ -72,6 +72,7 @@ public static class NavalUiValidation
         Check(selectedShip.doctrine.GetManeuverAutomaticType()==AutomaticType.Automatic,"Apply delegates maneuver to AI");
         tree.ExpandAll();var item=tree.GetItemDataForIndex<IShipGroupMember>(0);tree.SetSelection(0);await Task.Delay(50);
         Check(game.Session.SelectedObjectId==item.objectId,"Native TreeView selection updates the battle selection");
+        Check(!root.Q<Button>("fleetShipState").enabledSelf,"A formation has no ship state");
         Click(root.Q<Button>("fleetDoctrine"));
         Check(item is ShipGroup && root.Q<Button>("applyDoctrine")!=null,"Fleet command can edit a formation's doctrine");
         Invoke("CloseDialog");Invoke("CloseDialog");
@@ -146,6 +147,38 @@ public static class NavalUiValidation
         }
         Check(maxError<1,"Map labels track camera movement within one pixel between status refreshes");
         game.World.Fit();
+        var entry=new ShipLogStringLog{time=game.Session.GameState.scenarioState.dateTime,description="Ship lost"};
+        own.logs.Add(entry);
+        own.mapState=MapState.Destroyed;
+        try
+        {
+            Click(root.Q<Button>("fleetOob"));
+            var fleet=root.Q<TreeView>("units");
+            Check(fleet.selectedItem==own && root.Q<Button>("fleetShipState").enabledSelf,"A sunk ship can be inspected from the order of battle");
+            Click(root.Q<Button>("fleetShipState"));
+            Check(root.Q<Label>("modalTitle").text==NavalDisplayNames.Ship(own) && root.Q<NavalHistoryChart>()!=null &&
+                root.Q<MultiColumnListView>(className:"dossier-log").itemsSource.Cast<string[]>().Any(r=>r[1].Contains(entry.description)),
+                "The sunk ship retains its history and ship log");
+            Invoke("CloseDialog");
+            Check(root.Q<TreeView>("units")==fleet && fleet.selectedItem==own,"Closing ship state preserves the fleet selection");
+            Invoke("CloseDialog");
+            Click(root.Q<Button>("report"));
+            var report=root.Q("victoryReport").Q<TabView>();
+            report.selectedTabIndex=1;
+            var link=report.Q<Button>("reportShipState-"+own.objectId);
+            Check(link!=null && link.ClassListContains("sunk"),"The report links the sunk ship by ID");
+            Click(link);
+            Check(root.Q<Label>("modalTitle").text==NavalDisplayNames.Ship(own) && root.Q<NavalHistoryChart>()!=null,
+                "The detail link opens the corresponding ship state");
+            Invoke("CloseDialog");
+            Check(root.Q("victoryReport").Q<TabView>()==report && report.selectedTabIndex==1,"Closing ship state restores the detail tab");
+            Invoke("CloseDialog");
+        }
+        finally
+        {
+            own.mapState=MapState.Deployed;
+            own.logs.Remove(entry);
+        }
         var result="PASS\n"+string.Join("\n",results)+"\nMaximum label error: "+maxError;System.IO.File.WriteAllText(".artifacts/naval-native-ui-validation.txt",result);return result;
     }
     static void CheckManeuverOrders(NavalGame game, VisualElement root, Action<bool,string> check)

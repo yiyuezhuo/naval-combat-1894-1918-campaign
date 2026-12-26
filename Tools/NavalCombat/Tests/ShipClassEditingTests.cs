@@ -9,6 +9,29 @@ public sealed class ShipClassEditingTests
     static ShipClassEditing New(){var e=new ShipClassEditing();e.New();return e;}
 
     [Fact]
+    public void ClassPlanShowsPlacedLightGunsAndIgnoresBroadsideTotals()
+    {
+        var ship=New().Ship;
+        var roof=new ShipGraphicStructure {objectId="roof",attachedToDeck=true};
+        ship.graphicParameters=new() {replaceStructures=true,structures={roof}};
+        var settings=new ShipClassPlaceholderImageRenderSettings {
+            canvasWidth=640,canvasHeight=160,lineWidth=1,weaponScale=1,bowSharpness=1,sternFullness=1
+        };
+        byte[] Plan()=>ShipClassPlaceholderImageRendererCore.Render(
+            ShipClassPlaceholderRenderAdapter.CreateRenderInput(ship),settings,
+            ShipClassPlaceholderImageRendererCore.RenderVariant.Blueprint).pixels;
+
+        var empty=Plan();
+        ship.rapidFireBatteryRecords.Add(new() {barrelsLevelPort=[8],barrelsLevelStarboard=[8]});
+        Assert.Equal(empty,Plan());
+        roof.fittings=[ShipDeckFitting.Create(ShipFittingKind.PedestalGun)];
+        var fitted=Plan();
+        Assert.NotEqual(empty,fitted);
+        ship.rapidFireBatteryRecords.Clear();
+        Assert.Equal(fitted,Plan());
+    }
+
+    [Fact]
     public void AppearanceReviewSurvivesSaveAndRequiresRenewalAfterVisualEdits()
     {
         var e=New();

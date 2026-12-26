@@ -1,3 +1,4 @@
+using CoreUtils;
 using NavalCombatCore;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -43,7 +44,7 @@ public sealed partial class NavalGame
         return body;
     }
 
-    static VisualElement VictoryDetailColumn(SideVictoryStatus side, bool restricted)
+    VisualElement VictoryDetailColumn(SideVictoryStatus side, bool restricted)
     {
         var column = new VisualElement();
         column.AddToClassList("victory-side");
@@ -62,9 +63,24 @@ public sealed partial class NavalGame
             var row = new VisualElement();
             row.AddToClassList("victory-ship");
             list.Add(row);
-            var title = Text(ship.isSunk ? ship.name + " · " + sunk : ship.name, "section-title");
+            var label = ship.isSunk ? ship.name + " · " + sunk : ship.name;
+            var log = EntityManager.Instance.Get<ShipLog>(ship.shipObjectId);
+            TextElement title;
+            if (log != null && Session.CanInspect(log))
+            {
+                var link = ActionButton(row, label, () => OpenShipState(log));
+                link.name = "reportShipState-" + ship.shipObjectId;
+                link.tooltip = U("Ui.Ship State");
+                link.AddToClassList("dossier-inline-link");
+                title = link;
+            }
+            else
+            {
+                title = new Label(label);
+                row.Add(title);
+            }
+            title.AddToClassList("section-title");
             title.EnableInClassList("sunk", ship.isSunk);
-            row.Add(title);
             var bar = new VisualElement();
             bar.AddToClassList("victory-damage");
             row.Add(bar);
