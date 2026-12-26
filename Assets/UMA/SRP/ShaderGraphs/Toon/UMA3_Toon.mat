@@ -107,6 +107,7 @@ Material:
     - _QueueOffset: 0
     - _RenderQueueType: 1
     - _Saturation: 1.154
+    - _ScreenSpaceReflectionsContributeTransparent: 1
     - _ShadowMatteFilter: 2.006836
     - _ShadowStrength: 1
     - _ShadowThreshold: 0.361
@@ -129,6 +130,7 @@ Material:
     - _TransparentZWrite: 0
     - _UseRamp: 0.032
     - _UseShadowThreshold: 0
+    - _WritesColor: 1
     - _ZTestDepthEqualForOpaque: 3
     - _ZTestTransparent: 4
     - _ZWrite: 1
@@ -154,4 +156,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
-  version: 10
+  version: 11

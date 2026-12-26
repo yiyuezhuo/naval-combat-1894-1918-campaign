@@ -498,9 +498,9 @@
       <subStates />
       <objectId>62110964-7e5c-42f4-9b85-380b5f7a67cd</objectId>
       <ammunition>
-       <ArmorPiercing>500</ArmorPiercing>
+       <ArmorPiercing>750</ArmorPiercing>
        <semiArmorPiercing>0</semiArmorPiercing>
-       <common>500</common>
+       <common>750</common>
        <highExplosive>0</highExplosive>
       </ammunition>
       <mountStatus>
@@ -518,6 +518,16 @@
         <mountRecordId>127af46a-65b4-46c9-8e92-9164b741673f</mountRecordId>
         <subStates />
         <objectId>48ce7584-7a6b-40ff-9fe6-4c1ac14887d6</objectId>
+        <status>Operational</status>
+        <barrels>1</barrels>
+        <processSeconds>0</processSeconds>
+        <ammunitionType>ArmorPiercing</ammunitionType>
+        <logs />
+       </MountStatusRecord>
+       <MountStatusRecord>
+        <mountRecordId>cf4b880a-a7e9-565d-8c11-ca87fcdb63c9</mountRecordId>
+        <subStates />
+        <objectId>a221f463-4803-5181-b5b2-1fe971756de4</objectId>
         <status>Operational</status>
         <barrels>1</barrels>
         <processSeconds>0</processSeconds>
@@ -558,6 +568,16 @@
         <mountRecordId>6041682a-3f1d-4bd9-a934-8e0bbf85d7dd</mountRecordId>
         <subStates />
         <objectId>5a2ba6a3-ba8e-4c1e-a813-9cfc38bbc7e9</objectId>
+        <status>Operational</status>
+        <barrels>1</barrels>
+        <processSeconds>0</processSeconds>
+        <ammunitionType>ArmorPiercing</ammunitionType>
+        <logs />
+       </MountStatusRecord>
+       <MountStatusRecord>
+        <mountRecordId>270cb2a9-2e92-503a-826c-422fc1da251b</mountRecordId>
+        <subStates />
+        <objectId>43a423e3-ecfc-522b-80be-b88ce57ed3f1</objectId>
         <status>Operational</status>
         <barrels>1</barrels>
         <processSeconds>0</processSeconds>

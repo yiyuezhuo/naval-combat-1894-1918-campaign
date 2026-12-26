@@ -2,6 +2,19 @@
 
 This list holds unresolved decisions. The [guide](ShipAppearance.md) explains the recurring checks. Use the [scenario audit](Editor/ShipAppearanceAudit.cs) to refresh counts from disk. When an item is resolved, update the class source and notes, then remove the item or link the correcting commit. Keep the decisions about weapons and visual review separate.
 
+## Pacific Fleet in the First Sino-Japanese War, 17 September 1894
+
+All nine ships in [SJS](../StreamingAssets/NavalCombat/SJS%20-%20Pacific%20Fleet%20in%20the%20First%20Sino-Japanese%20War.scen.xml) have manual structures and gun positions. The four early Russian cruiser fits passed the Editor mesh audit and shipyard and battle checks. Their class sources and visual assumptions are in `graphicParameters`. Preserve the distinction between the early batteries and the later Nakhimov and Monomakh classes.
+
+- **Admiral Nakhimov (1887)** now carries ten 152 mm guns as listed by [Suliga](https://military.wikireading.ru/21539) and SK5 RUS-CA p. 32. SJS loads 150 rounds per gun. The middle casemates inherit different arcs on the two sides. Check the port overrides against a firing diagram. A dated September 1894 photograph could settle when the upper spars were removed between the [1893](https://navsource.narod.ru/photos/02/010/02010012.jpg) and [1895](https://navsource.narod.ru/photos/02/010/02010026.jpg) views.
+- **Pamiat Azova (1890)** has the twelve broadside 152 mm guns in SK5 RUS-CA p. 36. [Melnikov, appendix 3](https://wunderwaffe.narod.ru/Magazine/BKM/Pamat_Azova/13.htm) also describes a bow chaser. Check whether it was carried in September 1894.
+- **Vladimir Monomakh (1883)** retains its original battery. Check the 203 mm and 152 mm model designations against SK5 RUS-CA p. 28 and contemporary records. The [1894 plate](https://commons.wikimedia.org/wiki/File:Vladimir_Monomakh_-_Brassey%27s_Naval_Annual_1894.png) and [armament summary](https://en.wikipedia.org/wiki/Russian_cruiser_Vladimir_Monomakh) differ on the aftermost 152 mm station.
+- **Admiral Kornilov (1888)** has asymmetric forward and after firing-sector labels despite a [symmetrical plan](https://miniflot.ru/plans/PAR_PAR/AdmKorn/AdmKorn2.png). Also check the six side tube records against the [description of two end tubes and four broadside tubes](https://military.wikireading.ru/amp26750). Torpedo installations remain automatic on all four ships. Check the above-water openings separately, especially on Nakhimov and Monomakh.
+
+## Imperator Nicolai I at Tsushima
+
+The May 1904 Six-Six Fleet scenario and May 1905 Tsushima share the 1901 class and the same named ship. The 1901 model shows the lower quarterdeck and single gallery after the training refit. [Melnikov's account](https://tsushima.su/RU/libru/i/Page_6/page_13/melnikov-nicolay1/) dates the after navigating house, rangefinder bridge, closure of the torpedo ports and an additional 152 mm gun to preparations for the 1905 voyage. Check the late fit against a dated plan before splitting the Tsushima version. Reconcile torpedo availability, aft gun arcs, ammunition and scenario damage records separately from the appearance.
+
 ## First Balkan War, 1912–13
 
 The [Cape Helles](../StreamingAssets/NavalCombat/FBH%20-%20The%20Battle%20of%20Cape%20Helles.scen.xml) and [Lemnos](../StreamingAssets/NavalCombat/FBH%20-%20The%20Battle%20of%20Lemnos.scen.xml) scenarios share seven new manual fits across eleven individual ships. The class sources and assumptions are in `graphicParameters`. Editor mesh audits and plan, profile and quarter views cover all seven. They remain unreviewed pending a normal-zoom battle check.
