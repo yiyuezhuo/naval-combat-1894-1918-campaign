@@ -143,6 +143,13 @@ public sealed class ShipGraphicStructure
     [System.ComponentModel.DefaultValue(false)] public bool screenedRail;
     [System.ComponentModel.DefaultValue(false)] public bool forwardWindscreen;
     public double wingWidth, crossbarWidth, rakeDegrees;
+    [System.Xml.Serialization.XmlArrayItem("Section")] public ShipMastSection[] mastSections;
+    [System.Xml.Serialization.XmlArrayItem("Yard")] public ShipMastYard[] yards;
+    [System.Xml.Serialization.XmlArrayItem("Line")] public ShipRiggingLine[] rigging;
+
+    public bool ShouldSerializemastSections() => mastSections is { Length: > 0 };
+    public bool ShouldSerializeyards() => yards is { Length: > 0 };
+    public bool ShouldSerializerigging() => rigging is { Length: > 0 };
 }
 
 public sealed class ShipGraphicMountOverride
@@ -184,6 +191,9 @@ public sealed record ShipGraphicPart(ShipGraphicPartKind Kind, double X, double 
     // Maps authored handles onto the expanded runtime path. Never saved to the catalog.
     public int[] OutlineControlIndices { get; init; }
     public ShipDeckFitting[] Fittings { get; init; }
+    public ShipMastSection[] MastSections { get; init; }
+    public ShipMastYard[] Yards { get; init; }
+    public ShipRiggingLine[] Rigging { get; init; }
     public bool WindowBand { get; init; }
     public bool RoofRail { get; init; }
     public bool ScreenedRail { get; init; }

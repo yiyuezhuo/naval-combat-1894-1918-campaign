@@ -43,6 +43,17 @@ Use this guide when adding an appearance, reviewing an existing model or changin
 - For procedural improvements, compare a reviewed ship against a copy with its visual overrides cleared, including torpedo overrides. Then test another ship of similar era, role and size. Keep the source class untouched. Prefer a shared rule for a repeated structural relationship. A unique refit belongs in the ship data.
 - For colour issues, check the surface role, lighting, shadows and [paint mode](Runtime/NavalPaintPreferences.cs) separately. Enhanced uses an approximate national transition year. Compare matching year and owner in the editor and battle. Keep deck finish independent of hull paint.
 
+## Masts and rigging
+
+In the shipyard, select a mast under Appearance. Each list is optional and independent. Select an entry to highlight it in the preview. Dimensions in [ShipMast.cs](Core/NavalCombatCore/ShipMast.cs) are metres, including diameters and the full span of a yard.
+
+- `mastSections` stacks tapered sections from the foot upwards. Each section has a vertical height and two diameters. The sum sets the resolved height, including the reference height for attached platforms. Retain a deck child for a fighting top and use a negative Z offset from the masthead. Use the pole style for full control of platforms.
+- `yards` places spars at heights above the foot. Zero degrees runs athwartships. Positive angles turn the starboard end aft. A zero tip diameter keeps the centre diameter. Shortening a mast hides yards above its head until they fit again.
+- `rigging` stores two endpoints per line. Z is height above the foot, X points starboard and Y points forward from the raked axis at that Z. Sag is the drop at midspan. Enter a stay between masts only once. The endpoints move with their owning mast. Recheck them when moving the other mast or changing a yard. Hide fittings also hides these lines. Use rigid strut fittings for gaffs, spreaders and braces.
+- Empty lists restore the respective legacy settings for dimensions, the single yard at 70% height and automatic rigging. An authored rig replaces automatic shrouds and any automatic connection to an adjacent mast. Mirroring reverses the yard angles and the X coordinates of both line ends.
+
+Run [ShipStructureValidation](Editor/ShipStructureValidation.cs) in the ShipClassEditor scene in Play Mode to exercise mast editing, geometry, mirroring and XML round trips. Check the plan and the main battle camera as well as the shipyard preview.
+
 ## Review and verification
 
 The [status logic](Core/NavalCombatCore/ShipClassAuthoring.cs) treats even a torpedo-only override as manual input. Report the following separately.

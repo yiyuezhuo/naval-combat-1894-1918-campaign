@@ -123,13 +123,73 @@ public static class ShipStructureValidation
             planBefore=Plan();var upright=((Mesh)Field("mesh")).vertices;
             root.Q<DoubleField>("structureRake").value=12;await Task.Delay(160);
             Check(yard.Editing.StructurePart(mast.objectId).LongitudinalSlope<0 && !upright.SequenceEqual(((Mesh)Field("mesh")).vertices) && Plan()!=planBefore,"Aft rake moves a pole mast in the model and on the top plan");
+            ClickId("mastSectionsAdd");
+            root.Q<DoubleField>("mastSectionHeight").value=14;
+            root.Q<DoubleField>("mastBottom").value=.86;
+            root.Q<DoubleField>("mastTop").value=.56;
+            ClickId("mastSectionsAdd");
+            root.Q<DoubleField>("mastSectionHeight").value=9;
+            root.Q<DoubleField>("mastTop").value=.23;
+            ClickId("mastSectionsLower");
+            Check(mast.mastSections[0].height==9,"Mast sections can change order");
+            ClickId("mastSectionsRaise");
+            var stepped=yard.Editing.StructurePart(mast.objectId);
+            Check(stepped.Height==23 && stepped.MastSections[0].height==14 && stepped.MastSections[1].topDiameter==.23,
+                "Section heights stack from the foot and retain the taper");
+            ClickId("yardsAdd");
+            root.Q<DoubleField>("yardHeight").value=12;
+            root.Q<DoubleField>("yardSpan").value=17;
+            root.Q<DoubleField>("yardDiameter").value=.38;
+            root.Q<DoubleField>("yardTip").value=.2;
+            await Task.Delay(180);
+            planBefore=Plan();upright=((Mesh)Field("mesh")).vertices;
+            ClickId("yardsCopy");
+            root.Q<DoubleField>("yardHeight").value=20;
+            root.Q<DoubleField>("yardSpan").value=11;
+            root.Q<DoubleField>("yardAngle").value=24;
+            root.Q<PopupField<int>>("yardsIndex").value=0;
+            Check(root.Q<DoubleField>("yardHeight").value==12 && ReferenceEquals(yard.ActiveMastItem,mast.yards[0]),
+                "Choosing a yard selects the matching spar for editing and highlighting");
+            ClickId("riggingAdd");
+            root.Q<DoubleField>("lineY1").value=-4;
+            root.Q<DoubleField>("lineZ2").value=21;
+            root.Q<DoubleField>("lineSag").value=.6;
+            ClickId("riggingCopy");ClickId("riggingDelete");
+            await Task.Delay(200);
+            var caption=root.Q<Foldout>("rigging").Q<Label>(className:"unity-foldout__text");
+            Check(caption!=null && caption.parent.worldBound.width>100 && caption.worldBound.xMax<=caption.parent.worldBound.xMax+1,
+                "Mast list captions have space beside the foldout arrow");
+            var rigged=yard.Editing.StructurePart(mast.objectId);
+            var stay=rigged.Rigging.Single();
+            Check(rigged.Yards.Length==2 && rigged.Yards[0].height==12 && rigged.Yards[1].Tip(1,0).Y<0 &&
+                Math.Abs(stay.Point(.5,0).Z-9.9)<.0001 && !upright.SequenceEqual(((Mesh)Field("mesh")).vertices) && Plan()!=planBefore,
+                "Independent yards and a sagging stay update the mesh and plan");
+            var detailedCount=((Mesh)Field("mesh")).vertexCount;
+            root.Q<Toggle>("hideFittings").value=true;await Task.Delay(180);
+            Check(((Mesh)Field("mesh")).vertexCount<detailedCount && mast.rigging.Length==1,
+                "Hiding fittings removes the line geometry and keeps the authored stay");
+            root.Q<Toggle>("hideFittings").value=false;
+            var clone=yard.Editing.DuplicateStructure(mast);
+            clone.x=.25;
+            yard.Editing.SetStructureSymmetry(clone,true);
+            var opposite=yard.Editing.StructurePartner(clone);
+            Check(opposite.yards[1].angle==-24 && opposite.rigging[0].x1==-stay.x1 &&
+                !ReferenceEquals(opposite.mastSections[0],clone.mastSections[0]),"Mirrored masts have separate sections and reflected yards and stays");
+            clone.mastSections[0].height=1;
+            Check(yard.Editing.StructurePart(clone.objectId).Yards is {Length:0} && mast.mastSections[0].height==14,
+                "Shortening a duplicate hides out-of-range yards without changing the original");
+            yard.Editing.DeleteStructure(clone);
             var deck=await Add(ShipGraphicPartKind.Deck);
+            Check(yard.Editing.CanAttachStructure(deck,mast),"A fighting top can be attached to a mast");
             Check(root.Q<DoubleField>("structureStart")!=null&&root.Q<DoubleField>("structureEnd")!=null,"Raised decks expose fore and aft extent controls");
             yard.ActivateStructure(selected.objectId);root.Q<Toggle>("mainBridge").value=true;
             ClickId("saveClass");await Task.Delay(100);Check(!yard.Editing.Dirty,"Custom appearance saves through the runtime file service");
             var loaded=new ShipClassFile(temporary).Classes.Single(s=>s.objectId==yard.Editing.Ship.objectId);
             var loadedFunnel=loaded.graphicParameters.structures.Single(s=>s.objectId==funnel.objectId);
             Check(loaded.graphicParameters.structures.Single(s=>s.objectId==mast.objectId).rakeDegrees==12,"Pole mast rake survives a shipyard save and reload");
+            var savedMast=loaded.graphicParameters.structures.Single(s=>s.objectId==mast.objectId);
+            Check(savedMast.mastSections.SequenceEqual(mast.mastSections) && savedMast.yards.SequenceEqual(mast.yards)
+                && savedMast.rigging.SequenceEqual(mast.rigging),"Mast sections, yards and rigging survive a shipyard save");
             Check(loadedFunnel.parentId==support.objectId&&loadedFunnel.mirrorId==mate.objectId&&loadedFunnel.style==ShipStructureStyle.RoundFunnel&&loaded.graphicParameters.mainBridgeId==selected.objectId,"Saved XML retains attachment, symmetry, styles and main bridge");
             yard.ActivateStructure(support.objectId);childBefore=yard.Editing.StructurePart(funnel.objectId);ClickId("deleteStructure");Click(root.Q<VisualElement>("modalActions").Query<Button>().ToList().First());await Task.Delay(160);
             var childAfter=yard.Editing.StructurePart(funnel.objectId);

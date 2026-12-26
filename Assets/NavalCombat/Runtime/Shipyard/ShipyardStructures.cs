@@ -402,18 +402,20 @@ public sealed partial class ShipyardController
         }
         Section(p,S("Structure.Dimensions"));
         double Beam()=>Ship.beamFoot*.3048;double Length()=>Ship.lengthFoot*.3048;
-        Number(p,S("Structure.Width"),()=>s.width*Beam(),v=>s.width=Math.Max(.01,v)/Beam(),id:"structureWidth");
+        bool sectional=s.kind==ShipGraphicPartKind.Mast && s.mastSections is {Length:>0};
+        if(!sectional)Number(p,S("Structure.Width"),()=>s.width*Beam(),v=>s.width=Math.Max(.01,v)/Beam(),id:"structureWidth");
         if(s.kind==ShipGraphicPartKind.Deck)
         {
             Number(p,S("Structure.Start"),()=>(s.y-s.length/2)*100,v=>{var end=s.y+s.length/2;var start=Math.Min(end-.001,v/100);s.y=(start+end)/2;s.length=end-start;},signed:true,id:"structureStart");
             Number(p,S("Structure.End"),()=>(s.y+s.length/2)*100,v=>{var start=s.y-s.length/2;var end=Math.Max(start+.001,v/100);s.y=(start+end)/2;s.length=end-start;},signed:true,id:"structureEnd");
         }
-        else if(s.style!=ShipStructureStyle.RoundFunnel)Number(p,S("Structure.Length"),()=>s.length*Length(),v=>s.length=Math.Max(.01,v)/Length(),id:"structureLength");
-        Number(p,S("Structure.Height"),()=>s.height,v=>s.height=Math.Max(.01,v),id:"structureHeight");
+        else if(!sectional && s.style!=ShipStructureStyle.RoundFunnel)Number(p,S("Structure.Length"),()=>s.length*Length(),v=>s.length=Math.Max(.01,v)/Length(),id:"structureLength");
+        if(!sectional)Number(p,S("Structure.Height"),()=>s.height,v=>s.height=Math.Max(.01,v),id:"structureHeight");
         if(s.kind==ShipGraphicPartKind.Bridge && s.halfOutline==null)Number(p,S("Structure.WingWidth"),()=>(s.wingWidth>0?s.wingWidth:s.width)*Beam(),v=>s.wingWidth=Math.Max(.01,v)/Beam(),id:"structureWingWidth");
-        if(s.kind==ShipGraphicPartKind.Mast)Number(p,S("Structure.Crossbar"),()=>(s.crossbarWidth>0?s.crossbarWidth:.45)*Beam(),v=>s.crossbarWidth=Math.Max(.01,v)/Beam(),id:"structureCrossbar");
+        if(s.kind==ShipGraphicPartKind.Mast && s.yards is not {Length:>0})Number(p,S("Structure.Crossbar"),()=>(s.crossbarWidth>0?s.crossbarWidth:.45)*Beam(),v=>s.crossbarWidth=Math.Max(.01,v)/Beam(),id:"structureCrossbar");
         if(s.kind==ShipGraphicPartKind.Funnel || (s.kind==ShipGraphicPartKind.Mast && s.style==ShipStructureStyle.PoleMast))
             Number(p,S("Structure.Rake"),()=>s.rakeDegrees,v=>s.rakeDegrees=Math.Clamp(v,-45,45),signed:true,id:"structureRake");
+        if(s.kind==ShipGraphicPartKind.Mast)MastEditor(p,s,Beam());
         Section(p,S("Structure.Position"));
         var parents=new List<string>{"@deck","@water"};parents.AddRange(Ship.graphicParameters.structures.Where(v=>Editing.CanAttachStructure(s,v)).Select(v=>v.objectId));
         string ParentName(string id)=>id=="@deck"?S("Structure.MainDeck"):id=="@water"?S("Structure.Waterline"):StructureName(layout.Parts.First(v=>v.StructureId==id));
@@ -428,7 +430,7 @@ public sealed partial class ShipyardController
         var symmetric=new Toggle(S("Structure.Mirror")){name="structureSymmetric",value=Editing.StructurePartner(s)!=null};p.Add(symmetric);
         symmetric.RegisterValueChangedCallback(e=>Safe(()=>{if(refreshing)return;Editing.SetStructureSymmetry(s,e.newValue);Changed();Build();}));
         refresh.Add(()=>{symmetric.SetValueWithoutNotify(Editing.StructurePartner(s)!=null);symmetric.SetEnabled(Editing.StructurePartner(s)!=null||Math.Abs(Editing.StructurePart(s.objectId).X)>.0001);});
-        if(ShipGraphicLayoutBuilder.CanBeBridge(s.kind)||s.fittings?.Length>0)FittingEditor(p,s);
+        if(ShipGraphicLayoutBuilder.CanBeBridge(s.kind)||s.kind==ShipGraphicPartKind.Mast||s.fittings?.Length>0)FittingEditor(p,s);
         foreach(var field in p.Query<DoubleField>().ToList())field.formatString="0.###";
         var help=new Label(S("Structure.PositionHint"));help.AddToClassList("yard-caption");p.Add(help);
     }

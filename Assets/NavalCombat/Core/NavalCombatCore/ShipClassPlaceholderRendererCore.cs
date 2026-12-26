@@ -601,8 +601,23 @@ public static class ShipClassPlaceholderImageRendererCore
             {
                 var offset=part.LongitudinalSlope*part.Height/ShipGraphicLayoutBuilder.Dimensions(shipClass).Length*shipPixelRect.width;
                 if(offset!=0)canvas.DrawLine(pos,new(pos.x+offset,pos.y),Math.Max((int)Math.Ceiling(w),settings.lineWidth),palette.hullOutline);
-                var yardX=pos.x+offset*.7;
-                canvas.DrawLine(new(yardX,pos.y-shipPixelRect.height*part.CrossbarWidth/2),new(yardX,pos.y+shipPixelRect.height*part.CrossbarWidth/2),Math.Max(2,settings.lineWidth),palette.hullOutline);
+                var dims=ShipGraphicLayoutBuilder.Dimensions(shipClass);
+                PixelVector2 Project((double X,double Y,double Z) v)=>new(
+                    pos.x+v.Y*shipPixelRect.width/dims.Length,pos.y+v.X*shipPixelRect.height/dims.Beam);
+                if(!settings.hideFittings && part.Rigging!=null)
+                    foreach(var line in part.Rigging)
+                        canvas.DrawLine(Project(line.Point(0,part.LongitudinalSlope)),Project(line.Point(1,part.LongitudinalSlope)),1,palette.hullOutline);
+                if(part.Yards!=null)
+                {
+                    foreach(var yard in part.Yards)
+                        canvas.DrawLine(Project(yard.Tip(-1,part.LongitudinalSlope)),Project(yard.Tip(1,part.LongitudinalSlope)),
+                            Math.Max(settings.lineWidth,(int)Math.Ceiling(yard.diameter*shipPixelRect.height/dims.Beam)),palette.hullOutline);
+                }
+                else
+                {
+                    var yardX=pos.x+offset*.7;
+                    canvas.DrawLine(new(yardX,pos.y-shipPixelRect.height*part.CrossbarWidth/2),new(yardX,pos.y+shipPixelRect.height*part.CrossbarWidth/2),Math.Max(2,settings.lineWidth),palette.hullOutline);
+                }
                 canvas.FillEllipse(pos,Math.Max(2,l/2),Math.Max(2,w/2),palette.hullOutline);
                 if(part.StructureStyle==ShipStructureStyle.TripodMast)
                     foreach(var side in new[]{-1,1})canvas.DrawLine(pos,new(pos.x-Math.Max(part.Length,.1*ShipGraphicLayoutBuilder.Dimensions(shipClass).Beam/ShipGraphicLayoutBuilder.Dimensions(shipClass).Length)*shipPixelRect.width,pos.y+side*Math.Max(part.Width*3,.1)*shipPixelRect.height),settings.lineWidth,palette.hullOutline);

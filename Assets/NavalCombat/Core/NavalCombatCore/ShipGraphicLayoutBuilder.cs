@@ -27,6 +27,8 @@ public static class ShipGraphicLayoutBuilder
                 .Select(p=>new ShipGraphicStructure {objectId=p.StructureId,kind=p.Kind,x=p.X,y=p.Y,z=p.Z,width=BoundSource(p)?.width??p.Width,length=p.Length,height=p.Height,style=p.StructureStyle,topMaterial=p.TopMaterial,
                     halfOutline=(BoundSource(p)?.halfOutline??p.HalfOutline)?.ToArray(),windowBand=p.WindowBand,roofRail=p.RoofRail,screenedRail=p.ScreenedRail,forwardWindscreen=p.ForwardWindscreen,
                     fittings=p.Fittings?.Select(f=>f with {}).ToArray(),
+                    mastSections=p.MastSections?.Select(v=>v with {}).ToArray(),
+                    yards=p.Yards?.Select(v=>v with {}).ToArray(),rigging=p.Rigging?.Select(v=>v with {}).ToArray(),
                     wingWidth=p.WingWidth,crossbarWidth=p.CrossbarWidth,rakeDegrees=p.RakeDegrees}).ToList(),
             mounts=layout.Parts.Where(p=>p.Kind==ShipGraphicPartKind.Gun)
                 .Select(p=>new ShipGraphicMountOverride {batteryId=p.BatteryId,mountRecordId=p.MountRecordId,
@@ -526,7 +528,38 @@ public static class ShipGraphicLayoutBuilder
                 handles=FollowHull(result,beam,x,y,l,ref w,ref outline);
                 if(handles==null)result.Warnings.Add("Invalid hull edge binding. Using manual outline: "+s.objectId);
             }
-            found=new(s.kind,x,y,w,l,0,1,0) { Z=z,Height=Positive(s.height,1),
+            double height=Positive(s.height,1);
+            ShipMastSection[] sections=null;
+            ShipMastYard[] yards=null;
+            ShipRiggingLine[] lines=null;
+            if(s.kind==ShipGraphicPartKind.Mast)
+            {
+                // Resolve dimensions before attaching children, such as fighting tops.
+                if(s.mastSections is { Length: > 0 })
+                {
+                    if(s.mastSections.All(v=>v?.IsValid==true) && double.IsFinite(s.mastSections.Sum(v=>v.height)))
+                    {
+                        sections=s.mastSections.Select(v=>v with {}).ToArray();
+                        height=sections.Sum(v=>v.height);
+                        double diameter=sections.Max(v=>Math.Max(v.bottomDiameter,v.topDiameter));
+                        w=diameter/beam;
+                        l=diameter/length;
+                    }
+                    else result.Warnings.Add("Invalid mast section: "+s.objectId);
+                }
+                if(s.yards is { Length: > 0 })
+                {
+                    yards=s.yards.Where(v=>v?.IsValid==true && v.height<=height+.00001).Select(v=>v with {}).ToArray();
+                    if(yards.Length!=s.yards.Length)result.Warnings.Add("Invalid yard or height outside mast: "+s.objectId);
+                }
+                if(s.rigging is { Length: > 0 })
+                {
+                    lines=s.rigging.Where(v=>v?.IsValid==true).Select(v=>v with {}).ToArray();
+                    if(lines.Length!=s.rigging.Length)result.Warnings.Add("Invalid rigging line: "+s.objectId);
+                }
+            }
+            found=new(s.kind,x,y,w,l,0,1,0) { Z=z,Height=height,
+                MastSections=sections,Yards=yards,Rigging=lines,
                 StructureId=string.IsNullOrEmpty(s.objectId)?"legacy-"+authored.IndexOf(s):s.objectId,SourceStructure=s,
                 HalfOutline=outline?.ToArray(),OutlineControlIndices=handles,WindowBand=s.windowBand,RoofRail=s.roofRail,ScreenedRail=s.screenedRail,
                 ForwardWindscreen=s.forwardWindscreen,

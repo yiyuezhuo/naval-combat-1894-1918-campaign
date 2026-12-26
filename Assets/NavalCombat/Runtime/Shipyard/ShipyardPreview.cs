@@ -32,6 +32,7 @@ public sealed class ShipyardPreview : MonoBehaviour
     readonly List<Mesh> pickMeshes=new();
     string selectedStructure;
     float length=100,beam=16,yaw=225,pitch=32,zoom=1,nextRefresh;
+    float tallRigMargin,yardExtent;
     Vector3 target;
     bool dirty=true,placing,exact,dragging,draggingView,topView;
     int pointerId=-1,axis=-1;
@@ -73,9 +74,11 @@ public sealed class ShipyardPreview : MonoBehaviour
     void Resize()
     {
         int w=Mathf.Clamp(Mathf.RoundToInt(viewport.contentRect.width*1.5f),64,2048),h=Mathf.Clamp(Mathf.RoundToInt(viewport.contentRect.height*1.5f),64,2048);
-        if(texture!=null && texture.width==w && texture.height==h)return;
+        // The fine stays can be smaller than a single pixel at the initial zoom.
+        var samples=layout?.Parts.Any(p=>p.Rigging?.Length>0)==true?4:1;
+        if(texture!=null && texture.width==w && texture.height==h && texture.antiAliasing==samples)return;
         if(texture!=null){cameraView.targetTexture=null;texture.Release();Destroy(texture);}
-        texture=new RenderTexture(w,h,24){name="Shipyard preview"};texture.Create();cameraView.targetTexture=texture;viewport.image=texture;CameraPose();
+        texture=new RenderTexture(w,h,24){name="Shipyard preview",antiAliasing=samples};texture.Create();cameraView.targetTexture=texture;viewport.image=texture;CameraPose();
     }
     void ZoomView(float deltaY)
     {
@@ -102,6 +105,15 @@ public sealed class ShipyardPreview : MonoBehaviour
         layout=generated.Layout;
         cameraView.clearFlags=ship.type==ShipType.LandBattery?CameraClearFlags.SolidColor:CameraClearFlags.Skybox;
         (length,beam)=NavalShipMesh.Dimensions(ship);
+        tallRigMargin=yardExtent=0;
+        foreach(var mast in layout.Parts.Where(p=>p.MastSections!=null||p.Yards!=null||p.Rigging!=null))
+        {
+            tallRigMargin=Mathf.Max(tallRigMargin,((float)(mast.Z+mast.Height)-length*.30f)*.5f);
+            if(mast.Yards!=null)
+                foreach(var yard in mast.Yards)
+                    yardExtent=Mathf.Max(yardExtent,(float)(Math.Abs(mast.X)*beam+yard.span*.5));
+        }
+        Resize();
         if(modelRoot!=null){modelRoot.SetActive(false);Destroy(modelRoot);}if(mesh!=null)Destroy(mesh);colliders.Clear();structureColliders.Clear();foreach(var pick in pickMeshes)Destroy(pick);pickMeshes.Clear();
         modelRoot=new GameObject("Shipyard vessel");modelRoot.transform.SetParent(transform);modelRoot.layer=Layer;
         var activeIds=owner.Editing.Mounts.Where(owner.ActiveMount).Select(m=>m.objectId).ToHashSet();
@@ -140,11 +152,14 @@ public sealed class ShipyardPreview : MonoBehaviour
         cameraView.orthographic=topView;
         if(topView)
         {
-            cameraView.orthographicSize=Mathf.Max(beam*.65f,length*.58f/Mathf.Max(.1f,cameraView.aspect))*zoom;
+            cameraView.orthographicSize=Mathf.Max(beam*.65f,yardExtent*1.1f,length*.58f/Mathf.Max(.1f,cameraView.aspect))*zoom;
             cameraView.transform.SetPositionAndRotation(target+Vector3.up*distance,Quaternion.LookRotation(Vector3.down,Vector3.left));
             overlay?.MarkDirtyRepaint();return;
         }
-        cameraView.transform.position=target+Quaternion.Euler(pitch,yaw,0)*new Vector3(0,0,-distance);cameraView.transform.LookAt(target+Vector3.up*3);
+        var center=target+Vector3.up*tallRigMargin;
+        distance+=tallRigMargin*zoom;
+        cameraView.transform.position=center+Quaternion.Euler(pitch,yaw,0)*new Vector3(0,0,-distance);
+        cameraView.transform.LookAt(center+Vector3.up*3);
         overlay?.MarkDirtyRepaint();
     }
     Vector2 Screen(Vector3 world)
@@ -239,6 +254,52 @@ public sealed class ShipyardPreview : MonoBehaviour
         last=current;
     }
     void Up(PointerUpEvent e){if(pointerId==e.pointerId){viewport.ReleasePointer(pointerId);pointerId=-1;}dragging=draggingView=false;}
+    // Show the exact spar or stay being edited even inside a dense set of shrouds.
+    void DrawMastItem(Painter2D painter, ShipGraphicPart part)
+    {
+        if(owner.ActiveStructure is not { } mast || owner.ActiveMastItem is not { } item)return;
+        var origin=World(part);
+        double slope=part.LongitudinalSlope;
+        bool first=true;
+        bool Point((double X,double Y,double Z) v)
+        {
+            var world=origin+new Vector3((float)v.X,(float)v.Z,(float)v.Y);
+            if(cameraView.WorldToViewportPoint(world).z<=cameraView.nearClipPlane)return false;
+            if(first)painter.MoveTo(Screen(world));else painter.LineTo(Screen(world));
+            first=false;
+            return true;
+        }
+        painter.BeginPath();
+        switch(item)
+        {
+            case ShipRiggingLine line when !owner.HideFittings && line.IsValid && mast.rigging?.Any(v=>ReferenceEquals(v,line))==true:
+                for(int i=0;i<=8;i++)if(!Point(line.Point(i/8d,slope)))return;
+                break;
+            case ShipMastYard yard when yard.IsValid && yard.height<=part.Height+.00001 && mast.yards?.Any(v=>ReferenceEquals(v,yard))==true:
+                if(!Point(yard.Tip(-1,slope))||!Point(yard.Tip(1,slope)))return;
+                break;
+            case ShipMastSection section when part.MastSections!=null && mast.mastSections!=null:
+                double z=0;
+                foreach(var step in mast.mastSections)
+                {
+                    double end=z+step.height;
+                    if(ReferenceEquals(step,section))
+                    {
+                        if(!Point((0,z*slope,z))||!Point((0,end*slope,end)))return;
+                        break;
+                    }
+                    z=end;
+                }
+                break;
+        }
+        if(first)return;
+        var color=painter.strokeColor;
+        painter.strokeColor=new Color(1,.39f,.08f);
+        painter.lineWidth=3;
+        painter.Stroke();
+        painter.strokeColor=color;
+        painter.lineWidth=2;
+    }
     void DrawOverlay(MeshGenerationContext context)
     {
         if(layout==null||cameraView==null)return;var painter=context.painter2D;
@@ -246,7 +307,7 @@ public sealed class ShipyardPreview : MonoBehaviour
         painter.strokeColor=new Color(.2f,.95f,.85f,.9f);painter.lineWidth=2;
         foreach(var part in layout.Parts.Where(p=>activeIds.Contains(p.MountRecordId)||owner.HighlightStructure(p.StructureId)))
         {
-            var origin=World(part);var halfWidth=Mathf.Max(1,(float)(part.Kind==ShipGraphicPartKind.Bridge?Math.Max(part.Width,part.WingWidth):part.Kind==ShipGraphicPartKind.Mast?Math.Max(part.Width,part.CrossbarWidth):part.Width)*beam)/2;var halfLength=Mathf.Max(1,(float)part.Length*length)/2;
+            var origin=World(part);var halfWidth=Mathf.Max(1,(float)(part.Kind==ShipGraphicPartKind.Bridge?Math.Max(part.Width,part.WingWidth):part.Kind==ShipGraphicPartKind.Mast && part.Yards==null?Math.Max(part.Width,part.CrossbarWidth):part.Width)*beam)/2;var halfLength=Mathf.Max(1,(float)part.Length*length)/2;
             var corners=new List<Vector2>();bool behind=false;
             foreach(var x in new[]{-halfWidth,halfWidth})foreach(var z in new[]{-halfLength,halfLength})foreach(var y in new[]{0f,Mathf.Max(.5f,(float)part.Height)})
             {
@@ -254,11 +315,21 @@ public sealed class ShipyardPreview : MonoBehaviour
                 if(cameraView.WorldToViewportPoint(world).z<=cameraView.nearClipPlane){behind=true;break;}
                 corners.Add(Screen(world));
             }
+            if(part.Yards!=null)
+                foreach(var yard in part.Yards)
+                    for(int side=-1;side<=1;side+=2)
+                    {
+                        var tip=yard.Tip(side,part.LongitudinalSlope);
+                        var world=origin+new Vector3((float)tip.X,(float)tip.Z,(float)tip.Y);
+                        if(cameraView.WorldToViewportPoint(world).z<=cameraView.nearClipPlane)behind=true;
+                        else corners.Add(Screen(world));
+                    }
             if(behind||corners.Count==0)continue;
             float left=corners.Min(p=>p.x)-5,right=corners.Max(p=>p.x)+5,top=corners.Min(p=>p.y)-5,bottom=corners.Max(p=>p.y)+5;
             float arm=Mathf.Min(10,Mathf.Min(right-left,bottom-top)/3);
             foreach(var (x,dx) in new[]{(left,arm),(right,-arm)})foreach(var (y,dy) in new[]{(top,arm),(bottom,-arm)})
             {painter.BeginPath();painter.MoveTo(new(x+dx,y));painter.LineTo(new(x,y));painter.LineTo(new(x,y+dy));painter.Stroke();}
+            if(part.Kind==ShipGraphicPartKind.Mast && part.StructureId==owner.ActiveStructureId)DrawMastItem(painter,part);
         }
         if(owner.MountEditing&&(placing||exact))
         {

@@ -411,9 +411,44 @@ internal static class ShipLayoutMesh
                     case ShipGraphicPartKind.Mast:
                         var mastSlope=(float)p.LongitudinalSlope;
                         var mastRadius=Math.Max(.12f,w/2);
-                        if(mastSlope==0)structure.Cylinder(pos,mastRadius,h,paint.Spar,8);
+                        if(p.MastSections is { Length: > 0 })
+                        {
+                            float z=0;
+                            foreach(var section in p.MastSections)
+                            {
+                                float next=z+(float)section.height;
+                                Spar(structure,pos+new Vector3(0,mastSlope*z,z),pos+new Vector3(0,mastSlope*next,next),
+                                    (float)section.bottomDiameter/2,(float)section.topDiameter/2,paint.Spar);
+                                z=next;
+                            }
+                        }
+                        else if(mastSlope==0)structure.Cylinder(pos,mastRadius,h,paint.Spar,8);
                         else Ellipse(structure,pos,mastRadius,mastRadius,h,paint.Spar,mastSlope);
-                        structure.Box(pos+new Vector3(0,mastSlope*h*.7f,h*.7f),new((float)p.CrossbarWidth*beam,.14f,.14f),paint.Spar);
+
+                        Vector3 Local((double X,double Y,double Z) v)=>pos+new Vector3((float)v.X,(float)v.Y,(float)v.Z);
+                        if(p.Yards!=null)
+                        {
+                            foreach(var yard in p.Yards)
+                            {
+                                var hub=Local(yard.Tip(0,mastSlope));
+                                float outer=(float)(yard.tipDiameter>0?yard.tipDiameter:yard.diameter)/2;
+                                for(int sign=-1;sign<=1;sign+=2)
+                                    Spar(structure,hub,Local(yard.Tip(sign,mastSlope)),(float)yard.diameter/2,outer,paint.Spar);
+                            }
+                        }
+                        else structure.Box(pos+new Vector3(0,mastSlope*h*.7f,h*.7f),new((float)p.CrossbarWidth*beam,.14f,.14f),paint.Spar);
+                        if(!hideFittings && p.Rigging!=null)
+                            foreach(var line in p.Rigging)
+                            {
+                                int steps=line.sag>0?8:1;
+                                var last=Local(line.Point(0,mastSlope));
+                                for(int j=1;j<=steps;j++)
+                                {
+                                    var point=Local(line.Point((double)j/steps,mastSlope));
+                                    Rod(structure,last,point,(float)line.diameter/2,rigging);
+                                    last=point;
+                                }
+                            }
                         if(p.StructureStyle==ShipStructureStyle.PoleMast) break;
                         if(p.StructureStyle==ShipStructureStyle.TripodMast)
                             foreach(var side in new[]{-1,1})Rod(structure,pos+new Vector3(side*Math.Max(w*3,beam*.1f),-Math.Max(l,beam*.1f),0),pos+new Vector3(0,0,h*.8f),Math.Max(.10f,w*.3f),paint.Spar);
@@ -423,7 +458,7 @@ internal static class ShipLayoutMesh
                             float radius=Math.Clamp(w*2.6f,1,2);
                             structure.Cylinder(platform,radius,.75f,paint.Spar,12);
                             structure.Cylinder(platform+Vector3.UnitZ*.72f,radius*1.04f,.12f,paint.Spar,12,topColor:surface);
-                            if(Math.Abs(p.X)<.06 && Math.Abs(p.Y)<.32)
+                            if(p.Rigging==null && Math.Abs(p.X)<.06 && Math.Abs(p.Y)<.32)
                                 foreach(int side in new[]{-1,1})
                                 foreach(int end in new[]{-1,1})
                                 {
@@ -497,7 +532,9 @@ internal static class ShipLayoutMesh
                 if(!hideFittings)
                 {
                     if(p.Fittings!=null)
-                        foreach(var f in p.Fittings)DrawFitting(structure,f,pos+Vector3.UnitZ*h,surface);
+                        foreach(var f in p.Fittings)
+                            DrawFitting(structure,f,pos+Vector3.UnitZ*h,
+                                p.MastSections!=null && f.kind==ShipFittingKind.Strut?paint.Spar:surface);
                     else if(p.HalfOutline==null && p.Kind==ShipGraphicPartKind.Deckhouse && w>=9 && l>=25)
                         StowedBoats(structure,p,pos+Vector3.UnitZ*h,w,l);
                 }
@@ -507,6 +544,8 @@ internal static class ShipLayoutMesh
                 .OrderBy(p=>p.Y).ToArray();
             for(int i=1;i<masts.Length;i++)
             {
+                // Authored stays replace the automatic span touching either endpoint.
+                if(masts[i-1].Rigging!=null || masts[i].Rigging!=null)continue;
                 Vector3 Tip(ShipGraphicPart p)=>new((float)p.X*beam,(float)p.Y*length+(float)(p.LongitudinalSlope*p.Height*.96),(float)(p.Z+p.Height*.96));
                 var a=Tip(masts[i-1]);var b=Tip(masts[i]);
                 if(b.Y-a.Y<8)continue;
@@ -1161,6 +1200,24 @@ internal static class ShipLayoutMesh
             {
                 var n=Vector3.Normalize(new Vector3(m.Vertices[i+6]/rx,m.Vertices[i+7]/ry,m.Vertices[i+8]-rake*m.Vertices[i+7]/ry));
                 mesh.Vertices.AddRange([position.X+m.Vertices[i]*rx,position.Y+m.Vertices[i+1]*ry+rake*m.Vertices[i+2],position.Z+m.Vertices[i+2],color.X,color.Y,color.Z,n.X,n.Y,n.Z]);
+            }
+        }
+        static void Spar(NavalMesh mesh,Vector3 start,Vector3 end,float bottom,float top,Vector3 color)
+        {
+            var axis=end-start;
+            if(axis.LengthSquared()<1e-10f)return;
+            axis=Vector3.Normalize(axis);
+            var across=Vector3.Normalize(Vector3.Cross(MathF.Abs(axis.Z)>.99f?Vector3.UnitY:Vector3.UnitZ,axis));
+            var along=Vector3.Cross(axis,across);
+            Vector3 Rim(int i)=>across*MathF.Cos(i*MathF.PI/5)+along*MathF.Sin(i*MathF.PI/5);
+            var a=Rim(0);
+            for(int i=1;i<=10;i++)
+            {
+                var b=Rim(i);
+                mesh.Quad(start+a*bottom,start+b*bottom,end+b*top,end+a*top,color);
+                mesh.Triangle(end,end+a*top,end+b*top,color);
+                mesh.Triangle(start,start+b*bottom,start+a*bottom,color);
+                a=b;
             }
         }
         static void Rod(NavalMesh mesh,Vector3 start,Vector3 end,float radius,Vector3 color)

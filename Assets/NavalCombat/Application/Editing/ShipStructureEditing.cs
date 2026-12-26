@@ -97,7 +97,8 @@ public sealed partial class ShipClassEditing
     public bool CanAttachStructure(ShipGraphicStructure s,ShipGraphicStructure parent)
     {
         if(parent==null)return true;
-        if(parent.kind is not (ShipGraphicPartKind.Deck or ShipGraphicPartKind.Deckhouse))return false;
+        if(parent.kind is not (ShipGraphicPartKind.Deck or ShipGraphicPartKind.Deckhouse)
+            && !(parent.kind==ShipGraphicPartKind.Mast && s.kind==ShipGraphicPartKind.Deck))return false;
         var visited=new HashSet<string>();
         for(var p=parent;p!=null;p=Structure(p.parentId))
             if(p==s||p.objectId==s.mirrorId||!visited.Add(p.objectId))return false;
@@ -150,6 +151,9 @@ public sealed partial class ShipClassEditing
             var world=StructurePart(s.objectId);
             mate.kind=s.kind;mate.name=Copy(s.name);mate.width=s.width;mate.length=s.length;mate.height=s.height;
             mate.fittings=s.fittings?.Select(f=>f with {x=-f.x,heading=-f.heading}).ToArray();
+            mate.mastSections=s.mastSections?.Select(v=>v with {}).ToArray();
+            mate.yards=s.yards?.Select(v=>v with {angle=-v.angle}).ToArray();
+            mate.rigging=s.rigging?.Select(v=>v with {x1=-v.x1,x2=-v.x2}).ToArray();
             mate.halfOutline=s.halfOutline?.ToArray();mate.windowBand=s.windowBand;mate.roofRail=s.roofRail;
             mate.screenedRail=s.screenedRail;mate.forwardWindscreen=s.forwardWindscreen;mate.topMaterial=s.topMaterial;
             mate.style=s.style;mate.wingWidth=s.wingWidth;mate.crossbarWidth=s.crossbarWidth;mate.rakeDegrees=s.rakeDegrees;

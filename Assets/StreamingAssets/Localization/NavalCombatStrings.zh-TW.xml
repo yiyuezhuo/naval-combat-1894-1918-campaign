@@ -9296,6 +9296,60 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo</value>
   <data name="Ui.Shipyard.Structure.WingWidth" xml:space="preserve">
     <value>橋翼總寬（公尺）</value>
   </data>
+  <data name="Ui.Shipyard.Mast.mastSections" xml:space="preserve">
+    <value>桅桿分段</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.yards" xml:space="preserve">
+    <value>橫桁</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.rigging" xml:space="preserve">
+    <value>索具</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Add" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Raise" xml:space="preserve">
+    <value>向上移</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Lower" xml:space="preserve">
+    <value>向下移</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Base" xml:space="preserve">
+    <value>底徑（公尺）</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Top" xml:space="preserve">
+    <value>頂徑（公尺）</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.YardHeight" xml:space="preserve">
+    <value>距桅腳高度（公尺）</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Diameter" xml:space="preserve">
+    <value>直徑（公尺）</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Tip" xml:space="preserve">
+    <value>端徑（公尺，0 為等粗）</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Angle" xml:space="preserve">
+    <value>相對正橫轉角（°）</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.From" xml:space="preserve">
+    <value>起點</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.To" xml:space="preserve">
+    <value>終點</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Sag" xml:space="preserve">
+    <value>中點下垂量（公尺）</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Hint" xml:space="preserve">
+    <value>桅高 {0} 公尺。桅段由下往上排列，空清單沿用原設定。</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.TooHigh" xml:space="preserve">
+    <value>高於桅頂的橫桁已隱藏。</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Axes" xml:space="preserve">
+    <value>Z 為距桅腳高度。以該高度的桅軸為原點，X 向右舷，Y 向艦艏。</value>
+  </data>
   <data name="Ui.Shipyard.Structure.Crossbar" xml:space="preserve">
     <value>橫桁總寬（公尺）</value>
   </data>

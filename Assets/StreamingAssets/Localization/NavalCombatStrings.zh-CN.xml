@@ -9297,6 +9297,60 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shipyard.Structure.WingWidth" xml:space="preserve">
     <value>桥翼总宽（米）</value>
   </data>
+  <data name="Ui.Shipyard.Mast.mastSections" xml:space="preserve">
+    <value>桅杆分段</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.yards" xml:space="preserve">
+    <value>横桁</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.rigging" xml:space="preserve">
+    <value>索具</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Add" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Raise" xml:space="preserve">
+    <value>向上移</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Lower" xml:space="preserve">
+    <value>向下移</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Base" xml:space="preserve">
+    <value>底径（米）</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Top" xml:space="preserve">
+    <value>顶径（米）</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.YardHeight" xml:space="preserve">
+    <value>距桅脚高度（米）</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Diameter" xml:space="preserve">
+    <value>直径（米）</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Tip" xml:space="preserve">
+    <value>端径（米，0 为等粗）</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Angle" xml:space="preserve">
+    <value>相对正横转角（°）</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.From" xml:space="preserve">
+    <value>起点</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.To" xml:space="preserve">
+    <value>终点</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Sag" xml:space="preserve">
+    <value>中点下垂量（米）</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Hint" xml:space="preserve">
+    <value>桅高 {0} 米。桅段从下往上排列，空列表沿用原设置。</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.TooHigh" xml:space="preserve">
+    <value>高于桅顶的横桁已隐藏。</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Axes" xml:space="preserve">
+    <value>Z 为距桅脚高度。以该高度的桅轴为原点，X 向右舷，Y 向舰艏。</value>
+  </data>
   <data name="Ui.Shipyard.Structure.Crossbar" xml:space="preserve">
     <value>横桁总宽（米）</value>
   </data>

@@ -9296,6 +9296,60 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shipyard.Structure.WingWidth" xml:space="preserve">
     <value>艦橋翼幅 (m)</value>
   </data>
+  <data name="Ui.Shipyard.Mast.mastSections" xml:space="preserve">
+    <value>マストの区間</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.yards" xml:space="preserve">
+    <value>ヤード</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.rigging" xml:space="preserve">
+    <value>索具</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Add" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Raise" xml:space="preserve">
+    <value>上へ</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Lower" xml:space="preserve">
+    <value>下へ</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Base" xml:space="preserve">
+    <value>下端直径（m）</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Top" xml:space="preserve">
+    <value>上端直径（m）</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.YardHeight" xml:space="preserve">
+    <value>マスト基部からの高さ（m）</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Diameter" xml:space="preserve">
+    <value>直径（m）</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Tip" xml:space="preserve">
+    <value>端部直径（m、0 で均一）</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Angle" xml:space="preserve">
+    <value>正横からの角度（°）</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.From" xml:space="preserve">
+    <value>始点</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.To" xml:space="preserve">
+    <value>終点</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Sag" xml:space="preserve">
+    <value>中央のたるみ（m）</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Hint" xml:space="preserve">
+    <value>マスト高 {0} m。下から順に積み上げます。空欄の項目には元の設定を使います。</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.TooHigh" xml:space="preserve">
+    <value>マスト上端を超えるヤードは表示されません。</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Axes" xml:space="preserve">
+    <value>Z はマスト基部からの高さ。その高さのマスト軸を基準に X は右舷、Y は船首方向です。</value>
+  </data>
   <data name="Ui.Shipyard.Structure.Crossbar" xml:space="preserve">
     <value>ヤード幅 (m)</value>
   </data>

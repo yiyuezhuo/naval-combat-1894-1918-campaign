@@ -9375,6 +9375,60 @@ Threshold {3:0.00} (not a hit probability)</value>
   <data name="Ui.Shipyard.Structure.WingWidth" xml:space="preserve">
     <value>Bridge wing span (m)</value>
   </data>
+  <data name="Ui.Shipyard.Mast.mastSections" xml:space="preserve">
+    <value>Mast sections</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.yards" xml:space="preserve">
+    <value>Yards</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.rigging" xml:space="preserve">
+    <value>Rigging</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Raise" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Lower" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Base" xml:space="preserve">
+    <value>Bottom diameter (m)</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Top" xml:space="preserve">
+    <value>Top diameter (m)</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.YardHeight" xml:space="preserve">
+    <value>Height above mast foot (m)</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Diameter" xml:space="preserve">
+    <value>Diameter (m)</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Tip" xml:space="preserve">
+    <value>Tip diameter (0 = uniform)</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Angle" xml:space="preserve">
+    <value>Angle from beam (°)</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.From" xml:space="preserve">
+    <value>Start point</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.To" xml:space="preserve">
+    <value>End point</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Sag" xml:space="preserve">
+    <value>Midspan sag (m)</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Hint" xml:space="preserve">
+    <value>Mast height {0} m. Sections stack from the foot. Empty lists use the original settings.</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.TooHigh" xml:space="preserve">
+    <value>Yards above the masthead are hidden.</value>
+  </data>
+  <data name="Ui.Shipyard.Mast.Axes" xml:space="preserve">
+    <value>Z is height above the foot. At that height X runs to starboard and Y forward from the mast axis.</value>
+  </data>
   <data name="Ui.Shipyard.Structure.Crossbar" xml:space="preserve">
     <value>Yard span (m)</value>
   </data>

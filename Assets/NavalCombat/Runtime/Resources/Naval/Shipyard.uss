@@ -44,6 +44,8 @@
 .yard-hidden { display: none; }
 .yard-root .unity-tab-view__content-container, .yard-root .unity-tab, .yard-root .unity-tab__content-container { flex-grow: 1; flex-basis: 0; min-height: 0; }
 .yard-root .unity-toggle__input { flex-grow: 0; min-width: 20px; }
+/* The foldout caption lives inside the toggle input, next to its arrow. */
+.yard-root .unity-foldout__toggle > .unity-toggle__input { flex-grow: 1; }
 .yard-root .unity-toggle__label { min-width: 0; width: auto; flex-shrink: 1; margin-right: 6px; }
 
 .yard-root .unity-tab-view__next-button, .yard-root .unity-tab-view__previous-button { display: none; }
