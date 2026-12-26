@@ -162,28 +162,26 @@ namespace NavalCombatCore
 
         public void SetFiringTargetAutomatic(ShipLog target) // For automatic fire
         {
-
             if (target == null)
             {
-                foreach (var mnt in mountStatus)
-                {
-                    mnt.SetFiringTarget(null);
-                }
-                foreach (var fcs in fireControlSystemStatusRecords)
-                {
-                    fcs.SetTrackingTarget(null);
-                }
+                ResetFiringTarget();
                 return;
             }
 
             var shipLog = EntityManager.Instance.GetParent<ShipLog>(this);
-            if (shipLog == null)
+            var batteryRecord = GetBatteryRecord();
+            if (shipLog == null || batteryRecord == null)
+            {
+                ResetFiringTarget();
                 return;
+            }
 
             var stats = MeasureStats.Measure(shipLog, target);
-
-            if (!IsMaxDistanceDoctrineRespected(stats.distanceYards))
+            if (stats.distanceYards > batteryRecord.rangeYards || !IsMaxDistanceDoctrineRespected(stats.distanceYards))
+            {
+                ResetFiringTarget();
                 return;
+            }
 
             foreach (var fcs in fireControlSystemStatusRecords)
             {
@@ -195,7 +193,6 @@ namespace NavalCombatCore
                 if (mnt.IsOperational() &&
                     mnt.MountRecord.IsInArc(stats.observerToTargetBearingRelativeToBowDeg))
                 {
-                    // TODO: Check Range? Though effect of range shoul have been handled in the evaluation. 
                     mnt.SetFiringTarget(target);
                 }
                 else
@@ -212,7 +209,6 @@ namespace NavalCombatCore
             foreach (var fcs in fireControlSystemStatusRecords)
             {
                 fcs.SetTrackingTarget(null);
-                // fcs.
             }
 
             foreach (var mnt in mountStatus)

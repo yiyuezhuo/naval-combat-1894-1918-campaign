@@ -231,9 +231,9 @@ namespace NavalCombatCore
                     if (currentTargetObject != null)
                     {
                         battery.currentTarget = oriToTarget.GetValueOrDefault(currentTargetObject);
-                        battery.isChangeTargetBlocked = battery.original.IsChangeTargetBlocked();
                         if (battery.currentTarget != null)
                         {
+                            battery.isChangeTargetBlocked = battery.original.IsChangeTargetBlocked();
                             battery.currentTargetFireEffectivenessFactor = GetCurrentTargetFireEffectivenessFactor(battery);
                         }
                     }
@@ -252,13 +252,19 @@ namespace NavalCombatCore
 
                     foreach (var battery in shooter.batteries)
                     {
+                        var requiredTarget = battery.isChangeTargetBlocked ? battery.currentTarget : shooter.manualFireTarget;
+                        if (requiredTarget != null && requiredTarget != target)
+                            continue;
+
                         var firepowerScore = battery.original.EvaluateFirepowerScore(
                                 stats.distanceYards,
                                 stats.targetPresentAspectFromObserver,
                                 target.speedKnots,
                                 stats.observerToTargetBearingRelativeToBowDeg)
                             * GetSubjectiveCloseRangePreferenceFactor(stats.distanceYards);
-                        battery.firepowerScoreMap[target] = firepowerScore;
+                        // A powerless battery must not earn the under-fire bonus on another battery's fire.
+                        if (firepowerScore > 0d)
+                            battery.firepowerScoreMap[target] = firepowerScore;
                     }
                 }
             }
@@ -282,11 +288,10 @@ namespace NavalCombatCore
                     if (battery.assignedTarget != null)
                         continue;
 
-                    if (battery.currentTarget != null && battery.isChangeTargetBlocked && shooter.measurements.ContainsKey(battery.currentTarget))
+                    if (battery.currentTarget != null && battery.isChangeTargetBlocked &&
+                        battery.firepowerScoreMap.TryGetValue(battery.currentTarget, out var firepowerScore))
                     {
-                        battery.assignedTarget = battery.currentTarget; // TODO: Is it too harsh to a battery which is capable to shoot multiply targets?
-                        battery.currentTarget.underFirepower += battery.firepowerScoreMap[battery.currentTarget] * battery.currentTargetFireEffectivenessFactor;
-                        battery.currentTarget.overConcentrationScore += battery.overConcentrationCoef;
+                        ApplyDecision(battery, battery.currentTarget, firepowerScore * battery.currentTargetFireEffectivenessFactor);
                     }
                 }
             }
@@ -309,10 +314,10 @@ namespace NavalCombatCore
 
                     foreach (var target in state.targets)
                     {
-                        if (!shooter.measurements.ContainsKey(target) || (shooter.manualFireTarget != null && shooter.manualFireTarget != target))
+                        if (!battery.firepowerScoreMap.TryGetValue(target, out var firepowerScore))
                             continue;
 
-                        var evaluation = EvaluateCandidate(shooter, battery, target);
+                        var evaluation = EvaluateCandidate(shooter, battery, target, firepowerScore);
                         if (!hasDecision || evaluation.finalGain > bestGain)
                         {
                             hasDecision = true;
@@ -345,11 +350,11 @@ namespace NavalCombatCore
 
                     foreach (var target in state.targets)
                     {
-                        if (!shooter.measurements.ContainsKey(target) || (shooter.manualFireTarget != null && shooter.manualFireTarget != target))
+                        if (!battery.firepowerScoreMap.TryGetValue(target, out var firepowerScore))
                             continue;
 
                         scanOrder++;
-                        var evaluation = EvaluateCandidate(shooter, battery, target);
+                        var evaluation = EvaluateCandidate(shooter, battery, target, firepowerScore);
                         var row = new WeaponTargetAssignmentGainRow
                         {
                             scanOrder = scanOrder,
@@ -391,12 +396,11 @@ namespace NavalCombatCore
             return rows;
         }
 
-        CandidateEvaluation EvaluateCandidate(ShooterRecord shooter, BatteryRecord battery, TargetRecord target)
+        CandidateEvaluation EvaluateCandidate(ShooterRecord shooter, BatteryRecord battery, TargetRecord target, double tryAddedFirepowerScoreBase)
         {
             var stats = shooter.measurements[target];
             var threatDistanceFactor = GetThreatDistanceFactor(stats.distanceYards);
             var targetUrgencyFactor = GetTargetUrgencyFactor(stats.distanceYards);
-            var tryAddedFirepowerScoreBase = battery.firepowerScoreMap[target];
             var isCurrentTarget = battery.currentTarget == target;
             var tryAddedFirepowerScoreEffective = tryAddedFirepowerScoreBase;
             if (isCurrentTarget)
