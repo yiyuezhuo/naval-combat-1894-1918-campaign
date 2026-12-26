@@ -2658,7 +2658,7 @@
       <seaStateBeaufort>2</seaStateBeaufort>
       <automaticMoonlight>true</automaticMoonlight>
       <hasEndDateTime>true</hasEndDateTime>
-      <endDateTime>1912-12-16T08:30:00Z</endDateTime>
+      <endDateTime>1912-12-16T10:00:00Z</endDateTime>
       <locationLabels>
         <LocationLabel latitude="40.093" longitude="26.296">
           <name>
@@ -2721,7 +2721,8 @@ BG: [S. I. Dousmanis · Averof, Pl. 1](https://www.navalhistory.gr/wp-content/up
       </globalDescription>
       <remark>
         <english>16 December 1912, 0900 local (UTC+2). Wind from 285° at 9 knots, 75% cloud at 1,000–3,000 m. Sunrise 0731, sunset 1652. The Greek line starts at the northern position (g) on course 200°. Visibility 75%, sea state 2. Positions are approximated from the map on p. 12. Line spacing is 500 yards.
-Historical end at 1030 local, the close of the engagement after Averof turned away from the shore batteries. Romanian Military Thinking 4/2013, p. 183. https://en-gmr.mapn.ro/webroot/fileslib/upload/files/revista_4%20rmt%202013.pdf#page=185</english>
+The scenario ends at 1200 local to allow 90 extra minutes for maneuver and combat after contact.
+The historical engagement ended at 1030 local. Romanian Military Thinking 4/2013, p. 183. https://en-gmr.mapn.ro/webroot/fileslib/upload/files/revista_4%20rmt%202013.pdf#page=185</english>
       </remark>
     </scenarioState>
   </navalGameState>
