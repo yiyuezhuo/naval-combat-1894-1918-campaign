@@ -11,6 +11,12 @@ All nine ships in [SJS](../StreamingAssets/NavalCombat/SJS%20-%20Pacific%20Fleet
 - **Vladimir Monomakh (1883)** retains its original battery. Check the 203 mm and 152 mm model designations against SK5 RUS-CA p. 28 and contemporary records. The [1894 plate](https://commons.wikimedia.org/wiki/File:Vladimir_Monomakh_-_Brassey%27s_Naval_Annual_1894.png) and [armament summary](https://en.wikipedia.org/wiki/Russian_cruiser_Vladimir_Monomakh) differ on the aftermost 152 mm station.
 - **Admiral Kornilov (1888)** has asymmetric forward and after firing-sector labels despite a [symmetrical plan](https://miniflot.ru/plans/PAR_PAR/AdmKorn/AdmKorn2.png). Also check the six side tube records against the [description of two end tubes and four broadside tubes](https://military.wikireading.ru/amp26750). Torpedo installations remain automatic on all four ships. Check the above-water openings separately, especially on Nakhimov and Monomakh.
 
+## Admiral Nakhimov after the 1898-99 refit
+
+RJH and RJS use the 1900 class through the named ship Admiral Nakhimov (1903). [Arbuzov](https://military.wikireading.ru/20382) records the decision to retain the 203 mm and 152 mm guns. [Suliga](https://military.wikireading.ru/21539) explains why the 152 mm barrels can disappear behind the ports in photographs. The 1900 model shows all ten run out. Both scenarios use the early game allowance of 150 rounds per gun, divided equally between AP and Common. SK5 RUS-CA p. 34 omits the entire battery. Check the allowance and split against a 1904 or 1905 ammunition return. The same midship sector question as for 1887 applies here.
+
+The [1904 port view](https://navsource.narod.ru/photos/02/010/02010019.jpg) helps locate the fighting tops and the bridge over the wing guns. Check the light gun and searchlight stations and the heights of the three above-water tube openings against a post-refit deck plan.
+
 ## Imperator Nicolai I at Tsushima
 
 The May 1904 Six-Six Fleet scenario and May 1905 Tsushima share the 1901 class and the same named ship. The 1901 model shows the lower quarterdeck and single gallery after the training refit. [Melnikov's account](https://tsushima.su/RU/libru/i/Page_6/page_13/melnikov-nicolay1/) dates the after navigating house, rangefinder bridge, closure of the torpedo ports and an additional 152 mm gun to preparations for the 1905 voyage. Check the late fit against a dated plan before splitting the Tsushima version. Reconcile torpedo availability, aft gun arcs, ammunition and scenario damage records separately from the appearance.

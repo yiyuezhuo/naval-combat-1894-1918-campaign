@@ -14946,6 +14946,128 @@
       </fireControlSystemStatusRecords>
       <fireControlRadarDisabled>false</fireControlRadarDisabled>
      </BatteryStatus>
+     <BatteryStatus>
+      <subStates />
+      <objectId>1d8f461d-a382-5331-9faf-0797e5ac3c36</objectId>
+      <ammunition>
+       <ArmorPiercing>750</ArmorPiercing>
+       <semiArmorPiercing>0</semiArmorPiercing>
+       <common>750</common>
+       <highExplosive>0</highExplosive>
+      </ammunition>
+      <mountStatus>
+       <MountStatusRecord>
+        <mountRecordId>a0874caf-1df5-558a-ab8c-abb963067293</mountRecordId>
+        <subStates />
+        <objectId>58a3cbfd-2210-5b12-916f-7449041fbf7c</objectId>
+        <status>Operational</status>
+        <barrels>1</barrels>
+        <processSeconds>0</processSeconds>
+        <ammunitionType>ArmorPiercing</ammunitionType>
+        <logs />
+       </MountStatusRecord>
+       <MountStatusRecord>
+        <mountRecordId>63eae0f3-0ee1-5d86-9cb0-76d9312c21ff</mountRecordId>
+        <subStates />
+        <objectId>7080c98c-d719-5371-9ae9-6af611bf27c2</objectId>
+        <status>Operational</status>
+        <barrels>1</barrels>
+        <processSeconds>0</processSeconds>
+        <ammunitionType>ArmorPiercing</ammunitionType>
+        <logs />
+       </MountStatusRecord>
+       <MountStatusRecord>
+        <mountRecordId>d4f0c2de-f707-53d1-8856-6f4d7a213694</mountRecordId>
+        <subStates />
+        <objectId>00e42f74-2b8b-5be9-a955-31ec1a54a018</objectId>
+        <status>Operational</status>
+        <barrels>1</barrels>
+        <processSeconds>0</processSeconds>
+        <ammunitionType>ArmorPiercing</ammunitionType>
+        <logs />
+       </MountStatusRecord>
+       <MountStatusRecord>
+        <mountRecordId>55bcdabc-bf92-58bb-948c-9fe8fa83dc40</mountRecordId>
+        <subStates />
+        <objectId>013bad1c-0270-5e16-bb65-c1928e86d44f</objectId>
+        <status>Operational</status>
+        <barrels>1</barrels>
+        <processSeconds>0</processSeconds>
+        <ammunitionType>ArmorPiercing</ammunitionType>
+        <logs />
+       </MountStatusRecord>
+       <MountStatusRecord>
+        <mountRecordId>b4373fce-bc5a-5511-a080-4b00d73cc3be</mountRecordId>
+        <subStates />
+        <objectId>f9a02eb4-f4b5-59b8-a671-ca1cc26ab812</objectId>
+        <status>Operational</status>
+        <barrels>1</barrels>
+        <processSeconds>0</processSeconds>
+        <ammunitionType>ArmorPiercing</ammunitionType>
+        <logs />
+       </MountStatusRecord>
+       <MountStatusRecord>
+        <mountRecordId>3af434c0-dda9-5341-9772-4511e4f3007f</mountRecordId>
+        <subStates />
+        <objectId>735392ab-c716-54db-b0d1-da1c7a79d817</objectId>
+        <status>Operational</status>
+        <barrels>1</barrels>
+        <processSeconds>0</processSeconds>
+        <ammunitionType>ArmorPiercing</ammunitionType>
+        <logs />
+       </MountStatusRecord>
+       <MountStatusRecord>
+        <mountRecordId>83ae6807-06a3-582e-b230-a343eca731f8</mountRecordId>
+        <subStates />
+        <objectId>9dbbf206-b424-5bf9-a909-2f128d8c7b42</objectId>
+        <status>Operational</status>
+        <barrels>1</barrels>
+        <processSeconds>0</processSeconds>
+        <ammunitionType>ArmorPiercing</ammunitionType>
+        <logs />
+       </MountStatusRecord>
+       <MountStatusRecord>
+        <mountRecordId>d092581a-71cc-572a-8309-eaa93943b20a</mountRecordId>
+        <subStates />
+        <objectId>84985b91-c052-5d94-9f6d-8aef56d17027</objectId>
+        <status>Operational</status>
+        <barrels>1</barrels>
+        <processSeconds>0</processSeconds>
+        <ammunitionType>ArmorPiercing</ammunitionType>
+        <logs />
+       </MountStatusRecord>
+       <MountStatusRecord>
+        <mountRecordId>2188fa99-5fa7-5db8-8a2c-1c014d6e27f1</mountRecordId>
+        <subStates />
+        <objectId>39d2c6a4-c741-5dd4-be74-d96e83fb3b33</objectId>
+        <status>Operational</status>
+        <barrels>1</barrels>
+        <processSeconds>0</processSeconds>
+        <ammunitionType>ArmorPiercing</ammunitionType>
+        <logs />
+       </MountStatusRecord>
+       <MountStatusRecord>
+        <mountRecordId>85b35216-b1f5-5b36-8eb9-ab3fe6371f51</mountRecordId>
+        <subStates />
+        <objectId>b25b8756-bf32-5b46-bcd0-ecc07c772de0</objectId>
+        <status>Operational</status>
+        <barrels>1</barrels>
+        <processSeconds>0</processSeconds>
+        <ammunitionType>ArmorPiercing</ammunitionType>
+        <logs />
+       </MountStatusRecord>
+      </mountStatus>
+      <fireControlSystemStatusRecords>
+       <FireControlSystemStatusRecord>
+        <subStates />
+        <objectId>16213700-f466-51af-bf13-e68fd2469815</objectId>
+        <trackingState>Idle</trackingState>
+        <trackingSeconds>0</trackingSeconds>
+        <hittingRemainSeconds>0</hittingRemainSeconds>
+       </FireControlSystemStatusRecord>
+      </fireControlSystemStatusRecords>
+      <fireControlRadarDisabled>false</fireControlRadarDisabled>
+     </BatteryStatus>
     </batteryStatus>
     <torpedoSectorStatus>
      <ammunition>3</ammunition>
