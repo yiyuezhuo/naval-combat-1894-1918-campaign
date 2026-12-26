@@ -40,17 +40,57 @@ public sealed partial class NavalGame
         debugMode=PlayerPrefs.GetInt("Naval.DebugMode",0)!=0;
         Q<Label>("archiveSystemLanguage").text=$"Application.systemLanguage: {UnityEngine.Application.systemLanguage}";
         Q<Label>("archiveSystemLanguage").EnableInClassList("hidden",!debugMode);
-        var heading=Q<Slider>("headingSlider");var speed=Q<Slider>("speedSlider");
-        heading.RegisterValueChangedCallback(e=>{if(!refreshing&&CanManeuver())Tactical(()=>Session.SetDesiredHeading(SelectedShip.objectId,e.newValue));});
-        speed.RegisterValueChangedCallback(e=>{if(!refreshing&&CanManeuver())Tactical(()=>Session.SetDesiredSpeed(SelectedShip.objectId,e.newValue));});
-        Q<FloatField>("heading").isDelayed=true;Q<FloatField>("speed").isDelayed=true;
-        Q<FloatField>("heading").RegisterValueChangedCallback(e=>{if(!refreshing&&CanManeuver())Tactical(()=>Session.SetDesiredHeading(SelectedShip.objectId,e.newValue));});
-        Q<FloatField>("speed").RegisterValueChangedCallback(e=>{if(!refreshing&&CanManeuver())Tactical(()=>Session.SetDesiredSpeed(SelectedShip.objectId,e.newValue));});
+        BindOrder("heading",(id,value)=>Session.SetDesiredHeading(id,value));
+        BindOrder("speed",(id,value)=>Session.SetDesiredSpeed(id,value));
         Click("bridgeExit",()=>World.SetMode("Chart"));Click("bridgeAhead",World.BridgeAhead);
         Q<Toggle>("bridgeLock").RegisterValueChangedCallback(e=>World.BridgeLock=e.newValue);
         Q<Toggle>("bridgeLabels").RegisterValueChangedCallback(e=>World.BridgeLabels=e.newValue);
         Q<FloatField>("bridgeHeight").RegisterValueChangedCallback(e=>World.BridgeHeight=Mathf.Clamp(e.newValue,0,30));
         Click("resetView",World.ResetView);Click("zoomIn",()=>World.Zoom(1));Click("zoomOut",()=>World.Zoom(-1));
+    }
+    (FloatField field, ShipLog ship) pendingOrder;
+
+    void FinishOrderEdit()
+    {
+        if(root.focusController?.focusedElement is not FloatField field ||
+            !Q<VisualElement>("maneuverOrders").Contains(field) || pendingOrder.field==field)return;
+
+        // Map selection runs inside PointerDown. Blur and its change event can be
+        // queued until after Select has switched ships and refreshed the inspector.
+        var previous=field.value;
+        field.Blur();
+        if(root.focusController.focusedElement!=field)return;
+        pendingOrder=(field,SelectedShip);
+        field.RegisterCallbackOnce<BlurEvent>(_=>
+        {
+            // FloatField has parsed the text now. Only a changed value will
+            // send a ChangeEvent to finish the refresh.
+            if(pendingOrder.field!=field || !field.value.Equals(previous))return;
+            pendingOrder=default;
+            RefreshSelection(false);
+        });
+    }
+
+    void BindOrder(string name, Action<string,float> issue)
+    {
+        var slider=Q<Slider>(name+"Slider");
+        var field=Q<FloatField>(name);
+        field.isDelayed=true;
+        void Apply(BaseField<float> control, ChangeEvent<float> e)
+        {
+            // A queued change can arrive after the control has been refreshed for another ship.
+            if(refreshing || e.target!=control || !control.value.Equals(e.newValue))return;
+            var ship=SelectedShip;
+            if(control==pendingOrder.field)
+            {
+                ship=pendingOrder.ship;
+                pendingOrder=default;
+            }
+            if(!CanManeuver(ship))return;
+            Tactical(()=>issue(ship.objectId,e.newValue));
+        }
+        slider.RegisterValueChangedCallback(e=>Apply(slider,e));
+        field.RegisterValueChangedCallback(e=>Apply(field,e));
     }
     void SaveDisplaySettings()
     {
@@ -64,7 +104,7 @@ public sealed partial class NavalGame
         PlayerPrefs.SetInt("Naval.SceneStyle",World.SceneStyle);PlayerPrefs.SetInt("Naval.Projectiles",(int)World.ProjectileMode);
         PlayerPrefs.SetFloat("Naval.EffectsVolume",audioPlayer.EffectsVolume);PlayerPrefs.Save();
     }
-    bool CanManeuver()=>SelectedShip!=null&&Session?.Phase==BattlePhase.Running&&Session.IsPlayerShip(SelectedShip)&&SelectedShip.mapState==MapState.Deployed&&SelectedShip.operationalState==ShipOperationalState.Operational&&!SelectedShip.IsLandBattery();
+    bool CanManeuver(ShipLog ship)=>ship!=null&&Session?.Phase==BattlePhase.Running&&Session.IsPlayerShip(ship)&&ship.mapState==MapState.Deployed&&ship.operationalState==ShipOperationalState.Operational&&!ship.IsLandBattery();
     bool MatchesFilters(ScenarioCatalogEntry s)
     {
         int war=Q<DropdownField>("warFilter").index,history=Q<DropdownField>("historyFilter").index;
@@ -95,15 +135,18 @@ public sealed partial class NavalGame
         Q<VisualElement>("maneuverOrders").EnableInClassList("hidden",!showShip);
         if(showShip)
         {
-            // Changing slider limits can dispatch a value change for the previous ship.
             var wasRefreshing=refreshing;refreshing=true;
             try
             {
-                Q<VisualElement>("maneuverOrders").SetEnabled(CanManeuver());
+                Q<VisualElement>("maneuverOrders").SetEnabled(CanManeuver(SelectedShip));
                 Q<Slider>("headingSlider").SetValueWithoutNotify((float)SelectedShip.desiredHeadingDeg);
                 var speed=Q<Slider>("speedSlider");
-                speed.lowValue=(float)MinimumOrderSpeed;
-                speed.highValue=(float)Math.Max(MinimumOrderSpeed+.1,MaximumOrderSpeed);
+                var min=MinimumOrderSpeed;
+                var max=(float)Math.Max(min+.1,MaximumOrderSpeed);
+                // Both ranges include zero. Avoid queuing a clamp event when narrowing either limit.
+                if(speed.value<(float)min || speed.value>max)speed.SetValueWithoutNotify(0);
+                speed.lowValue=(float)min;
+                speed.highValue=max;
                 speed.SetValueWithoutNotify((float)SelectedShip.desiredSpeedKnots);
             }
             finally{refreshing=wasRefreshing;}

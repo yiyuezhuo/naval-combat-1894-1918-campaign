@@ -266,7 +266,13 @@ public sealed partial class NavalWorld : MonoBehaviour
         shipMaterial.SetFloat("_Style",SceneStyle);
         var selected=Session.GameState.shipLogs.FirstOrDefault(s=>s.objectId==(ViewMode=="Bridge"?BridgeObserverId:SelectedId));
         if(selected!=null && !Session.CanDisplay(selected))selected=null;
-        if(Follow && selected!=null && selected.IsOnMap())CenterOn(selected);
+        if(ViewMode=="Bridge" && selected!=null && (!selected.IsOnMap() || selected.operationalState==ShipOperationalState.FloodingObstruction))
+        {
+            CenterOn(selected,Mathf.Max(200,NavalShipMesh.Dimensions(selected.shipClass).Length*DisplayScale*2));
+            SetMode("3D");
+        }
+        if(selected!=null && !selected.IsOnMap())selected=null;
+        if(Follow && selected!=null)CenterOn(selected);
         if (walker!=null && (!CanWalkDeck(selected) || !walker.Valid || walker.TimedOut))
         {
             EndDeckWalk(walker.TimedOut);

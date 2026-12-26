@@ -537,6 +537,7 @@ namespace NavalCombatCore
                     ctx.subject.operationalState = MaxEnum(ctx.subject.operationalState, ShipOperationalState.FloodingObstruction);
                     var damageEffect = new SinkingState()
                     {
+                        kind = SinkingKind.Explosion,
                         lifeCycle = StateLifeCycle.DieRollPassed,
                         dieRollThreshold = 25,
                         // cause = "DE100 (A/B): Magazine explosion."
@@ -2834,7 +2835,7 @@ namespace NavalCombatCore
                     var damageTier = ctx.subject.GetDamageTier();
                     if(damageTier >= 8)
                     {
-                        ctx.subject.mapState = MapState.Destroyed; // capsize
+                        ctx.subject.Sink(SinkingKind.Capsize);
                         AddDescription(ctx, Localize(
                             "Sunk due to capsize (DE 167)"
                         ));
@@ -4350,6 +4351,7 @@ namespace NavalCombatCore
 
                     var DE = new SinkingState()
                     {
+                        kind = SinkingKind.Structural,
                         lifeCycle = StateLifeCycle.DieRollPassed,
                         dieRollThreshold = 25,
                         cause=Localize(
@@ -4455,7 +4457,7 @@ namespace NavalCombatCore
                     "DE 800, ship destroyed"
                 ));
 
-                ctx.subject.mapState = MapState.Destroyed;
+                ctx.subject.Sink(SinkingKind.Structural);
             }},
 
             // DE 801, Damage to rudder
@@ -4706,6 +4708,7 @@ namespace NavalCombatCore
                     ctx.subject.operationalState = MaxEnum(ctx.subject.operationalState, ShipOperationalState.FloodingObstruction);
                     var damageEffect = new SinkingState()
                     {
+                        kind = SinkingKind.Explosion,
                         lifeCycle = StateLifeCycle.DieRollPassed,
                         dieRollThreshold = 20,
                         // cause = "DE100 (A/B): Magazine explosion."
@@ -4866,6 +4869,7 @@ namespace NavalCombatCore
                     ctx.subject.operationalState = MaxEnum(ctx.subject.operationalState, ShipOperationalState.FloodingObstruction);
                     var damageEffect = new SinkingState()
                     {
+                        kind = SinkingKind.Flooding,
                         lifeCycle = StateLifeCycle.DieRollPassed,
                         dieRollThreshold = 25,
                         cause = Localize(
@@ -4888,7 +4892,7 @@ namespace NavalCombatCore
 
                     if(prevExcessiveFloodingCount > 0)
                     {
-                        ctx.subject.mapState = MapState.Destroyed; // capsize
+                        ctx.subject.Sink(SinkingKind.Capsize);
                         AddDescription(ctx, Localize(
                             "Sunk due to capsize by excessive flooding (DE 909)"
                         ));
@@ -4899,7 +4903,7 @@ namespace NavalCombatCore
 
                     if(damagePercent > 0.5d)
                     {
-                        ctx.subject.mapState = MapState.Destroyed; // capsize
+                        ctx.subject.Sink(SinkingKind.Capsize);
                         AddDescription(ctx, Localize(
                             "Sunk due to capsize by excessive flooding (DE 909)"
                         ));

@@ -105,9 +105,17 @@ Editor verification: 157 frames advanced during the pause/run check; the paused 
 
 ## Unity ship transforms
 
-The runtime no longer flattens ship parts with AddInstances each frame. Ship views cache their MeshFilters and Transforms, create geometry nodes lazily on first model display, and retain them across chart detail-level changes. Layout revision changes rebuild only the affected Model subtree. Destroyed vessels switch to hull geometry and hide Weapons; scenario replacement releases owned views and shared scene meshes. The existing geometry generator and battle-state angle/recoil adapter remain independent of Unity scene ownership.
+Ship views cache their MeshFilters and Transforms, create geometry nodes lazily on first display and retain them across chart detail changes. Layout revisions rebuild only the affected Model subtree. Scenario replacement releases owned views and shared scene meshes. The geometry generator and battle-state angle and recoil adapter remain independent of Unity scene ownership.
 
-Editor validation: 120 mount comparisons across three headings and two scales matched the previous coordinate formulas to within 0.001 metres, with zero angular difference. Local barrel recoil, stationary wake ownership, model/marker switching, unchanged object identity after LOD round trips, destroyed-vessel weapon hiding and scenario cleanup were checked. A load-time UI clock null access found during reload testing was guarded while session data is loading. See `.artifacts/naval-hierarchy-validation.txt`. No Windows build was run.
+The original hierarchy checks compared 120 mount poses across three headings and two scales. Positions matched the previous formulas within 0.001 metres and angles matched exactly. See `.artifacts/naval-hierarchy-validation.txt` for the original tests of recoil, stationary wakes, model reuse and scenario cleanup.
+
+### Ship sinking
+
+`SinkingMotion` uses the interpolated simulation clock and a stable ship ID. Structural loss takes 10–20 simulated minutes, flooding 5–15 minutes, settling 15–30 minutes, capsize 2–5 minutes and explosion 30–120 seconds. At ×60 each simulated minute takes one second of playback. The effect uses no combat random draws.
+
+The ship lists and settles for the first 60%, takes water over the deck until 85% and plunges in the last 15%. If a `SinkingState` is already active, its elapsed time counts toward the sequence. A flooding obstruction waits at 85% until the rules remove it, so a delayed roll can extend the total duration. The loss record preserves the cause, time and prior progress across saves. The presentation never postpones combat removal.
+
+The hull, weapons, masts and fittings sink together. Once submerged, the model disappears in 3D and the chart retains a dim symbol or dot subject to contact visibility. Older saves with no loss record show destroyed ships in this final state. Destroyed land batteries keep their original static ruins.
 
 ## Battle HUD redesign
 

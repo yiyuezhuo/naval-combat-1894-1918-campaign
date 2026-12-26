@@ -8,8 +8,12 @@ public sealed partial class NavalWorld
 {
     // Locations in the rules are regions, not individual mesh triangles. Pick
     // once in unscaled ship coordinates, sharing the anchor with the projectile.
-    Vector3 DamagePoint(ShipLog ship,Vector3 local) =>
-        DisplayPosition(ship)+Quaternion.Euler(0,DisplayHeading(ship),0)*local*ShipScale(ship);
+    Vector3 DamagePoint(ShipLog ship,Vector3 local)
+    {
+        if(shipViews.TryGetValue(ship,out var view) && view.SinkProgress>0 && view.Model && view.Model.gameObject.activeInHierarchy)
+            return view.Model.TransformPoint(local);
+        return DisplayPosition(ship)+Quaternion.Euler(0,DisplayHeading(ship),0)*local*ShipScale(ship);
+    }
 
     readonly struct DamageHull
     {

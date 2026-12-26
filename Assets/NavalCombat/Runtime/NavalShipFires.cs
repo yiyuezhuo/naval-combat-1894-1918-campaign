@@ -76,7 +76,7 @@ public sealed partial class NavalWorld
         {
             var site=pair.Value;
             if(!site.Burning)site.Fade-=dt/1.5f;
-            if(site.Fade<=0||!visibleShips.Contains(site.Owner))
+            if(site.Fade<=0||!visibleShips.Contains(site.Owner)||shipViews[site.Owner].SinkProgress>=1)
             {
                 deadFires.Add(pair.Key);
                 continue;
@@ -96,6 +96,7 @@ public sealed partial class NavalWorld
         float phase=fireTime+site.Phase;
         float pulse=1+.11f*Mathf.Sin(phase*9)+.08f*Mathf.Sin(phase*17.8f);
         var root=DamagePoint(site.Owner,site.Local);
+        if(root.y<0)return;
         int count=1+2*tier;
         for(int i=0;i<count&&flameVertices.Count<8192;i++)
         {

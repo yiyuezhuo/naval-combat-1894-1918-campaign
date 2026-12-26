@@ -189,6 +189,17 @@ namespace NavalCombatCore
         Destroyed // Sunk
     }
 
+    public enum SinkingKind { Structural, Flooding, Settling, Capsize, Explosion }
+
+    // A snapshot for presentation after the damage effect has been removed.
+    // No timer here can delay combat removal or change the next damage roll.
+    public sealed class ShipLoss
+    {
+        [XmlAttribute] public SinkingKind kind;
+        [XmlAttribute] public DateTime time;
+        [XmlAttribute] public double secondsAlreadySinking;
+    }
+
     public enum BattleMobility { Mobile, Recoverable, Immobile }
 
     public enum ShipOperationalState // general performance evaluation,
@@ -535,6 +546,8 @@ namespace NavalCombatCore
         public double desiredSpeedKnots;
         public double desiredHeadingDeg;
         public MapState mapState;
+        public ShipLoss loss;
+
         // DCR Modifier or DCR modifier type?
 
         public ShipOperationalState operationalState = ShipOperationalState.Operational;
@@ -1151,6 +1164,34 @@ namespace NavalCombatCore
 
         public bool IsOnMap() => mapState == MapState.Deployed;
 
+        public SinkingState PendingSinking()
+        {
+            SinkingState first = null;
+            foreach (var state in subStates)
+                if (state is SinkingState sinking &&
+                    (first == null || sinking.turnClock.elapsedSeconds > first.turnClock.elapsedSeconds))
+                    first = sinking;
+            return first;
+        }
+
+        internal void Sink(SinkingKind kind, double elapsed = 0)
+        {
+            if (mapState == MapState.Destroyed) return;
+            // A second hit can finish a ship before its original sinking roll.
+            var pending = PendingSinking();
+            if (pending != null && pending.turnClock.elapsedSeconds >= elapsed)
+            {
+                kind = pending.kind;
+                elapsed = pending.turnClock.elapsedSeconds;
+            }
+            loss = new ShipLoss
+            {
+                kind = kind, time = NavalGameState.Instance.scenarioState.dateTime,
+                secondsAlreadySinking = elapsed
+            };
+            mapState = MapState.Destroyed;
+        }
+
         // The method sync list, reset damage and expenditures and misc dynamic states (like processing seconds).
         public void ResetDamageExpenditureState(ResetDamageExpenditureStateContext ctx, bool ignoreDisableDamageInReset = false)
         {
@@ -1166,6 +1207,7 @@ namespace NavalCombatCore
             // desiredSpeedKnotsForBoilerRoom = speedKnots;
 
             damagePoint = 0;
+            loss = null;
             subStates.Clear();
             ClearLogs();
             timeLocLogs.Clear();
@@ -2206,7 +2248,7 @@ namespace NavalCombatCore
 
             damagePoint += pendingDamagePoint;
             pendingDamagePoint = 0;
-            mapState = MapState.Destroyed;
+            Sink(SinkingKind.Structural);
             AddStringLog(Localize("Sunk due to structural damage (>1000% damage)"));
             return true;
         }
@@ -2273,7 +2315,7 @@ namespace NavalCombatCore
 
             if (crossingDamageTierSinking)
             {
-                mapState = MapState.Destroyed;
+                Sink(SinkingKind.Structural);
                 AddStringLog(Localize(
                     "Sunk due to Catastrophic damage (crossing 8 damage tier in 1 turn)"
                 ));
@@ -2289,7 +2331,7 @@ namespace NavalCombatCore
                 var sinkingProbability = NavalCombatCoreUtils.CalibrateSurviceProbFromTurnProb(0.75, deltaSeconds);
                 if (RandomUtils.NextFloat() < sinkingProbability)
                 {
-                    mapState = MapState.Destroyed;
+                    Sink(SinkingKind.Flooding);
                     AddStringLog(Localize(
                         "Sunk due to flooded machinery spaces"
                     ));

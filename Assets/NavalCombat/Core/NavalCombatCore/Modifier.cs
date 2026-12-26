@@ -495,12 +495,15 @@ namespace NavalCombatCore
 
     public class SinkingState : SubState
     {
+        [System.ComponentModel.DefaultValue(SinkingKind.Structural)]
+        public SinkingKind kind;
+
         public override void DoEndAt(ISubject subject)
         {
             var shipLog = subject as ShipLog; // This state can only be attached to a ShipLog
             if (shipLog != null)
             {
-                shipLog.mapState = MapState.Destroyed; // Sunk
+                shipLog.Sink(kind, turnClock.elapsedSeconds);
                 shipLog.AddStringLog(Localize(
                     "Sunk due to sinking process finished"
                 ));
@@ -659,6 +662,7 @@ namespace NavalCombatCore
                     var DE = new SinkingState()
                     {
                         lifeCycle = StateLifeCycle.DieRollPassed,
+                        kind = SinkingKind.Explosion,
                         dieRollThreshold = sinkingThreshold
                     };
                     DE.BeginAt(shipLog);
@@ -1335,6 +1339,7 @@ namespace NavalCombatCore
                     shipLog.operationalState = ShipOperationalState.FloodingObstruction;
                     var state = new SinkingState()
                     {
+                        kind = SinkingKind.Capsize,
                         lifeCycle = StateLifeCycle.DieRollPassed,
                         dieRollThreshold = 25,
                     };
@@ -1537,7 +1542,7 @@ namespace NavalCombatCore
             {
                 if (subject is ShipLog shipLog)
                 {
-                    shipLog.mapState = MapState.Destroyed;
+                    shipLog.Sink(SinkingKind.Settling);
                     shipLog.AddStringLog(Localize(
                         "Sunk due to settle's sinking roll"
                     ));
@@ -1737,6 +1742,7 @@ namespace NavalCombatCore
                     subjectShip.operationalState = DamageEffectChart.MaxEnum(subjectShip.operationalState, ShipOperationalState.FloodingObstruction);
                     var damageEffect = new SinkingState()
                     {
+                        kind = SinkingKind.Explosion,
                         lifeCycle = StateLifeCycle.DieRollPassed,
                         dieRollThreshold = 40,
                         cause = Localize(
@@ -1799,7 +1805,7 @@ namespace NavalCombatCore
                 var shipLog = subject as ShipLog; // This state can only be attached to a ShipLog
                 if (shipLog != null)
                 {
-                    shipLog.mapState = MapState.Destroyed; // Sunk
+                    shipLog.Sink(SinkingKind.Flooding);
                     shipLog.AddStringLog(Localize(
                         "Sunk due to sinking process finished (Uncontrolled Flooding)"
                     ));

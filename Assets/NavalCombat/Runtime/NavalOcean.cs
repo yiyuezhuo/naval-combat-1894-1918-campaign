@@ -111,22 +111,36 @@ public sealed partial class NavalWorld
     void UpdateWakes()
     {
         foreach(var trail in wakes.Values)trail.Object.SetActive(false);
-        foreach(var ship in Session.GameState.shipLogsOnMap.Where(Session.CanDisplay))
+        foreach(var ship in visibleShips)
         {
+            var view=shipViews[ship];
+            bool sinking=!ship.IsOnMap() || ship.operationalState==ShipOperationalState.FloodingObstruction;
+            if(sinking && (view.SinkProgress is <=.32f or >=1 || !view.Model || !view.Model.gameObject.activeSelf ||
+                (!InWakeView(view.Model.position) && !NearPreview(view.Model.position))))continue;
             if(ship.IsLandBattery())continue;
             float speed=Mathf.Abs((float)ship.speedKnots),strength=Mathf.Clamp01(speed/12);
             if(!wakes.TryGetValue(ship,out var trail))
             {
-                if(speed<.3f)continue;
+                if(!sinking && speed<.3f)continue;
                 if(wakeMaterial==null){wakeMaterial=new Material(Resources.Load<Shader>("Naval/Wake"));SetWaveParameters(wakeMaterial);}
                 var go=new GameObject($"{ship.GetMemberName()} — wake",typeof(MeshFilter),typeof(MeshRenderer));go.transform.SetParent(GetShipView(ship).Root,false);
                 var mesh=new Mesh{name="Ship wake ribbon"};mesh.MarkDynamic();go.GetComponent<MeshFilter>().sharedMesh=mesh;
                 var renderer=go.GetComponent<MeshRenderer>();renderer.sharedMaterial=wakeMaterial;renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=false;
                 wakes[ship]=trail=new WakeTrail{Object=go,Mesh=mesh};
-                var p=DisplayPosition(ship);var f=Quaternion.Euler(0,DisplayHeading(ship),0)*Vector3.forward*Mathf.Sign((float)ship.speedKnots);
-                // A steady-motion visual wake at scenario entry, replaced by sampled motion as play advances.
-                trail.LastSampleTime=surfaceClock;
-                if(!Session.IsContact(ship))for(int i=0;i<18;i++)trail.Samples.Add(new(p-f*speed*.514444f*i*5,f,surfaceClock-i*5,strength));
+                if(!sinking && !Session.IsContact(ship))
+                {
+                    var p=DisplayPosition(ship);var f=Quaternion.Euler(0,DisplayHeading(ship),0)*Vector3.forward*Mathf.Sign((float)ship.speedKnots);
+                    // A steady-motion visual wake at scenario entry, replaced by sampled motion as play advances.
+                    trail.LastSampleTime=surfaceClock;
+                    for(int i=0;i<18;i++)trail.Samples.Add(new(p-f*speed*.514444f*i*5,f,surfaceClock-i*5,strength));
+                }
+            }
+            if(sinking)
+            {
+                trail.Object.layer=view.ModelLayer;
+                trail.Object.SetActive(true);
+                BuildSinkingWash(trail,view,ship);
+                continue;
             }
             var since=Session.IsContact(ship)?Session.GameState.ContactSince(Session.PlayerRootGroupId,ship):default;
             if(trail.ContactSince!=since){trail.ContactSince=since;trail.Samples.Clear();}
@@ -154,6 +168,47 @@ public sealed partial class NavalWorld
             trail.Object.layer=mainVisible?0:PreviewLayer;
             trail.Object.SetActive(true);BuildWakeMesh(trail,ship);
         }
+    }
+    // Project the tilted deck edges onto the wave surface. Aerated water spreads
+    // across the footprint as the deck floods, then disperses behind the masts.
+    void BuildSinkingWash(WakeTrail trail,ShipView view,ShipLog ship)
+    {
+        var (length,beam)=NavalShipMesh.Dimensions(ship.shipClass);
+        var layout=view.Geometry.Layout;
+        float progress=view.SinkProgress,scale=ShipScale(ship);
+        float strength=Mathf.InverseLerp(.32f,.72f,progress)*Mathf.InverseLerp(1,.89f,progress);
+        float spread=Mathf.Lerp(.22f,.7f,Mathf.InverseLerp(.61f,.94f,progress));
+        var matrix=view.Model.localToWorldMatrix;
+        Vector3 right=Vector3.Cross(Vector3.up,view.Model.forward).normalized;
+        trail.Vertices.Clear();trail.UV.Clear();trail.Colors.Clear();trail.Indices.Clear();
+        int rows=Mathf.Clamp(Mathf.CeilToInt(length/4),12,64);
+        const int columns=6;
+        for(int row=0;row<=rows;row++)
+        {
+            float t=row/(float)rows, station=t-.5f;
+            float edge=(float)layout.HullPortPosition(true,1,station,layout.Freeboard).X*beam;
+            float width=Mathf.Max(2,beam*spread);
+            for(int side=-1;side<=1;side+=2)
+            {
+                Vector3 center=matrix.MultiplyPoint3x4(new Vector3(side*edge,(float)layout.Freeboard,length*station));
+                float wet=Mathf.InverseLerp((float)layout.Freeboard,0,center.y/scale);
+                float alpha=strength*(.16f+.7f*wet)*Mathf.Clamp01(Mathf.Min(t,1-t)*10);
+                Vector3 span=right*width*scale;
+                for(int col=0;col<=columns;col++)
+                {
+                    float u=col/(float)columns;
+                    int b=trail.Vertices.Count,a=b-2*(columns+1);
+                    var point=center+span*(2*u-1);
+                    trail.Vertices.Add(new Vector3(point.x,0,point.z));
+                    trail.UV.Add(new Vector2(u,.8f));
+                    trail.Colors.Add(new Color(1,1,1,alpha));
+                    if(row==0||col==columns)continue;
+                    trail.Indices.Add(a);trail.Indices.Add(b);trail.Indices.Add(a+1);
+                    trail.Indices.Add(a+1);trail.Indices.Add(b);trail.Indices.Add(b+1);
+                }
+            }
+        }
+        UploadWake(trail);
     }
     bool InWakeView(Vector3 position)
     {
@@ -203,6 +258,10 @@ public sealed partial class NavalWorld
             }
             along+=step;lastCenter=center;lastSpan=side*width;lastFade=fade;
         }
+        UploadWake(trail);
+    }
+    static void UploadWake(WakeTrail trail)
+    {
         trail.Mesh.Clear();trail.Mesh.SetVertices(trail.Vertices);trail.Mesh.SetUVs(0,trail.UV);trail.Mesh.SetColors(trail.Colors);trail.Mesh.SetTriangles(trail.Indices,0);trail.Mesh.RecalculateBounds();
         var bounds=trail.Mesh.bounds;bounds.Expand(Vector3.up*10);trail.Mesh.bounds=bounds;
     }

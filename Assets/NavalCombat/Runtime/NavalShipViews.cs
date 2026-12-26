@@ -18,7 +18,8 @@ public sealed partial class NavalWorld
         public int SmokeSeaState;
         public float BowSpeed=-1;
         public MaterialPropertyBlock DeckShadows;
-        public bool Destroyed;
+        public bool Ruined;
+        public float SinkProgress;
         public Transform[] Mounts;
         public Transform[] Lamps;
         public bool LightsWereOn;
@@ -64,7 +65,7 @@ public sealed partial class NavalWorld
             pivot.localScale=new Vector3(lamp.Scale.X,lamp.Scale.Z,lamp.Scale.Y);
             pivot.localRotation=Quaternion.Euler(0,lamp.Heading,0);
         }
-        view.Destroyed=false;
+        view.Ruined=false;
         view.BowWave=null;
         view.FunnelSmoke=null;
         if(!landBattery)
@@ -131,32 +132,49 @@ public sealed partial class NavalWorld
             if(!Session.CanDisplay(ship))continue;
             visibleShips.Add(ship);var view=GetShipView(ship);view.Root.gameObject.SetActive(true);
             var position=DisplayPosition(ship);
-            bool marker=RenderChartMarker(ship,position);
+            var sinking=SinkingMotion.At(ship,displayTime,Session.GameState.scenarioState.dateTime);
+            view.SinkProgress=sinking.Progress;
+            bool marker=RenderChartMarker(ship,position,sinking.Submerged);
             if(view.Marker!=null)view.Marker.gameObject.SetActive(marker);
             bool closeUp=NearPreview(position);
-            if(marker&&!closeUp){if(view.Model!=null)view.Model.gameObject.SetActive(false);continue;}
+            if(sinking.Submerged || (marker&&!closeUp))
+            {
+                if(view.Model!=null)view.Model.gameObject.SetActive(false);
+                continue;
+            }
             var pose=ShipLayoutMesh.UpdatePose(ship,paintYear);pose.ApplyShots(ship,Gunfire,DisplayHeading(ship));
             if(!ReferenceEquals(view.Geometry,pose.Model))BuildShipView(view,pose.Model,ship.IsLandBattery());
             int layer=marker?PreviewLayer:0;
             if(view.ModelLayer!=layer){foreach(var part in view.ModelParts)part.gameObject.layer=layer;view.ModelLayer=layer;}
             view.Model.gameObject.SetActive(true);
-            view.Model.SetPositionAndRotation(position,Quaternion.Euler(0,DisplayHeading(ship),0));
-            view.Model.localScale=Vector3.one*ShipScale(ship);
-            bool destroyed=ship.mapState==MapState.Destroyed;
-            UpdateSearchlights(view,ship,destroyed);
+            float scale=ShipScale(ship);
+            var orientation=Quaternion.Euler(0,DisplayHeading(ship),0);
+            if(sinking.Active)
+            {
+                var (tilt,drop)=sinking.Pose(view.Hull.sharedMesh.bounds,(float)view.Geometry.Layout.Freeboard);
+                orientation*=tilt;
+                position.y-=drop*scale;
+            }
+            view.Model.SetPositionAndRotation(position,orientation);
+            view.Model.localScale=Vector3.one*scale;
+            // Land emplacements keep their existing destroyed geometry. Ships
+            // take their fittings, weapons and shadows down with the hull.
+            bool ruined=ship.mapState==MapState.Destroyed && ship.IsLandBattery();
+            UpdateSearchlights(view,ship,ruined);
             float speed=(float)ship.speedKnots;
             if(motionFraction<1 && previousShips.TryGetValue(ship,out var before))
                 speed=Mathf.Lerp(before.speed,speed,motionFraction);
-            UpdateBowWave(view,ship,destroyed,speed);
-            UpdateFunnelSmoke(view,ship,destroyed,speed);
-            if(view.Destroyed!=destroyed)
+            bool disabled=!ship.IsOnMap() || ship.operationalState==ShipOperationalState.FloodingObstruction;
+            UpdateBowWave(view,ship,disabled,speed);
+            UpdateFunnelSmoke(view,ship,disabled,speed);
+            if(view.Ruined!=ruined)
             {
-                view.Hull.GetComponent<MeshRenderer>().SetPropertyBlock(destroyed?null:view.DeckShadows);
-                view.Destroyed=destroyed;
+                view.Hull.GetComponent<MeshRenderer>().SetPropertyBlock(ruined?null:view.DeckShadows);
+                view.Hull.sharedMesh=GetMesh(ruined?pose.Model.DestroyedGeometry:pose.Model.StaticGeometry);
+                view.Ruined=ruined;
             }
-            view.Hull.sharedMesh=GetMesh(destroyed?pose.Model.DestroyedGeometry:pose.Model.StaticGeometry);
-            view.Weapons.gameObject.SetActive(!destroyed&&(distance<=35000||closeUp));
-            if(destroyed||(distance>35000&&!closeUp))continue;
+            view.Weapons.gameObject.SetActive(!ruined&&(distance<=35000||closeUp));
+            if(ruined||(distance>35000&&!closeUp))continue;
             for(int i=0;i<view.Mounts.Length;i++)
             {
                 view.Mounts[i].localRotation=Quaternion.Euler(0,(float)pose.Angles[i],0);

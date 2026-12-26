@@ -148,6 +148,76 @@ public static class NavalUiValidation
         game.World.Fit();
         var result="PASS\n"+string.Join("\n",results)+"\nMaximum label error: "+maxError;System.IO.File.WriteAllText(".artifacts/naval-native-ui-validation.txt",result);return result;
     }
+    static void CheckManeuverOrders(NavalGame game, VisualElement root, Action<bool,string> check)
+    {
+        var session=game.Session;
+        var ships=session.GameState.shipLogsOnMap.Where(session.IsPlayerShip).OrderBy(s=>s.GetMaxSpeedKnots()).ToList();
+        var fast=ships.Last();
+        var slow=ships.First();
+        var originalOrders=new[]{fast,slow}.Select(s=>(s.objectId,s.desiredSpeedKnots,s.desiredHeadingDeg)).ToArray();
+        var speed=root.Q<FloatField>("speed");
+        var heading=root.Q<FloatField>("heading");
+        var slider=root.Q<Slider>("speedSlider");
+        var viewport=root.Q<VisualElement>("viewport");
+        var position=game.World.Project(slow.position.LatDeg,slow.position.LonDeg)+Vector3.up*3;
+        var screen=game.World.ViewCamera.WorldToScreenPoint(position);
+        var point=RuntimePanelUtils.ScreenToPanel(root.panel,new Vector2(screen.x,Screen.height-screen.y));
+        void SelectSlow()
+        {
+            // Select during pointer dispatch so any slider clamp or blur is queued.
+            var mouse=new Event{type=EventType.MouseDown,button=0,mousePosition=point,clickCount=1};
+            using var down=PointerDownEvent.GetPooled(mouse);down.target=viewport;viewport.SendEvent(down);
+            mouse.type=EventType.MouseUp;
+            using var up=PointerUpEvent.GetPooled(mouse);up.target=viewport;viewport.SendEvent(up);
+        }
+        void Edit(FloatField field,string text,bool submit=false)
+        {
+            var input=field.Query<TextElement>().ToList().Last();
+            input.Focus();field.SelectAll();
+            foreach(char c in text)
+            {
+                using var key=KeyDownEvent.GetPooled(c,KeyCode.None,EventModifiers.None);
+                key.target=input;input.SendEvent(key);
+            }
+            if(!submit)return;
+            using var enter=KeyDownEvent.GetPooled('\n',KeyCode.Return,EventModifiers.None);
+            enter.target=input;input.SendEvent(enter);
+        }
+        session.SetDesiredSpeed(slow.objectId,7);
+        foreach(var limit in new[]{fast.GetMaxSpeedKnots(),fast.GetMinSpeedKnots()})
+        {
+            session.SetDesiredSpeed(fast.objectId,limit);
+            game.Select(slow);game.Select(fast);
+            SelectSlow();
+            check(session.SelectedObjectId==slow.objectId && fast.desiredSpeedKnots==limit &&
+                slow.desiredSpeedKnots==7 && speed.value==7 && slider.value==7,
+                $"Switching from {limit:0.##} kn to a narrower speed range preserves both orders");
+        }
+        session.SetDesiredSpeed(fast.objectId,7);
+        game.Select(fast);Edit(speed,"12");SelectSlow();
+        check(fast.desiredSpeedKnots==12 && slow.desiredSpeedKnots==7 && speed.value==7,
+            "A pending speed edit belongs to the original ship even when the orders matched");
+        game.Select(fast);speed.Focus();SelectSlow();
+        speed.value=11;
+        check(fast.desiredSpeedKnots==12 && slow.desiredSpeedKnots==11,
+            "Leaving an unchanged field releases the old ship before the next input");
+        session.SetDesiredHeading(fast.objectId,42);
+        session.SetDesiredHeading(slow.objectId,169);
+        game.Select(fast);Edit(heading,"222");SelectSlow();
+        check(fast.desiredHeadingDeg==222 && slow.desiredHeadingDeg==169 && heading.value==169,
+            "A pending course edit is committed before displaying the next ship's course");
+        Edit(speed,"999",submit:true);
+        check(slow.desiredSpeedKnots==slow.GetMaxSpeedKnots() && speed.value==(float)slow.desiredSpeedKnots,
+            "Submitting a speed above the limit displays the accepted order");
+        game.Select(null);
+        speed.value=5;
+        check(slow.desiredSpeedKnots==slow.GetMaxSpeedKnots(),"An inactive field cannot issue another order");
+        foreach(var (id,knots,degrees) in originalOrders)
+        {
+            session.SetDesiredSpeed(id,knots);
+            session.SetDesiredHeading(id,degrees);
+        }
+    }
     public static async Task<string> Run()
     {
         if(!UnityEditor.EditorApplication.isPlaying)throw new InvalidOperationException("Enter Play mode in the naval scene first.");
@@ -193,6 +263,7 @@ public static class NavalUiValidation
         game.Select(friend);
         Check(status[0]==currentRow && log.Children().FirstOrDefault()==logRow,
             "Reselecting a unit preserves its rows and selection does not rebuild the log");
+        CheckManeuverOrders(game,root,Check);
         game.Select(own);
         foreach(bool right in new[]{false,true})
         foreach(bool bottom in new[]{false,true})

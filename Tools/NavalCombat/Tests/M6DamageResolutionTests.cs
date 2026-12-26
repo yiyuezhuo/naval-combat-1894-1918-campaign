@@ -21,6 +21,42 @@ public sealed class M6DamageResolutionTests
 
         Assert.Equal(MapState.Destroyed, ship.mapState);
         Assert.DoesNotContain(sinking, ship.subStates);
+        Assert.Equal(SinkingKind.Capsize, ship.loss.kind);
+        Assert.Equal(120d, ship.loss.secondsAlreadySinking);
+        Assert.Equal(NavalGameState.Instance.scenarioState.dateTime, ship.loss.time);
+    }
+
+    [Fact]
+    public void StructuralLossDuringMagazineObstructionPreservesOriginalCauseAndClockAcrossSave()
+    {
+        var ship = LoadShip();
+        DamageEffectChart.AddNewDamageEffect(new DamageEffectContext
+        {
+            subject = ship, hitPenDetType = HitPenDetType.PassThrough
+        }, "100");
+        var pending = Assert.Single(ship.subStates.OfType<SinkingState>());
+        pending.Step(ship, 75);
+        Assert.Null(ship.loss);
+        Assert.Equal(MapState.Deployed, ship.mapState);
+
+        ship.damagePoint = 11 * ship.shipClass.damagePoint;
+        ship.StepDamageResolution(1);
+        Assert.Equal(MapState.Destroyed, ship.mapState);
+        var restored = YYZ.XmlUtils.FromXML<ShipLog>(YYZ.XmlUtils.ToXML(ship));
+        Assert.Equal(SinkingKind.Explosion, restored.loss.kind);
+        Assert.Equal(75d, restored.loss.secondsAlreadySinking);
+        Assert.Equal(ship.loss.time, restored.loss.time);
+    }
+
+    [Fact]
+    public void DirectLossDoesNotInventAnEarlierSinkingProcess()
+    {
+        var ship = LoadShip();
+        DamageEffectChart.AddNewDamageEffect(new DamageEffectContext { subject = ship }, "800");
+        Assert.Equal(MapState.Destroyed, ship.mapState);
+        Assert.Equal(SinkingKind.Structural, ship.loss.kind);
+        Assert.Equal(0d, ship.loss.secondsAlreadySinking);
+        Assert.Equal(NavalGameState.Instance.scenarioState.dateTime, ship.loss.time);
     }
 
     [Fact]

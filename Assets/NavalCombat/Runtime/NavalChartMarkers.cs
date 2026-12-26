@@ -50,9 +50,12 @@ public sealed partial class NavalWorld
         var forward=new Vector2(forwardPoint.x-center.x,forwardPoint.y-center.y).normalized;
         return Mathf.Abs(Vector2.Dot(delta,forward))<=15 && Mathf.Abs(Vector2.Dot(delta,new(-forward.y,forward.x)))<=7;
     }
-    bool RenderChartMarker(ShipLog ship,Vector3 position)
+    bool RenderChartMarker(ShipLog ship,Vector3 position,bool submerged)
     {
-        var representation=ResolveRepresentation(ship);if(representation==ChartRepresentation.Model)return false;
+        var representation=ResolveRepresentation(ship);
+        if(submerged && ViewMode=="Chart" && representation==ChartRepresentation.Model)
+            chartRepresentations[ship]=representation=ChartRepresentation.Symbol;
+        if(representation==ChartRepresentation.Model)return false;
         bool dot=representation==ChartRepresentation.Dot,friendly=IsBlueSide(ship);
         bool sunk=ship.mapState==MapState.Destroyed;
         if(!markerMeshes.TryGetValue((dot,friendly,sunk),out var mesh))markerMeshes[(dot,friendly,sunk)]=mesh=MakeMarkerMesh(dot,friendly,sunk);

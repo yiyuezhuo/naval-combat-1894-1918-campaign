@@ -425,6 +425,7 @@ public sealed partial class NavalGame : MonoBehaviour
         if((member is ShipLog ship && !Session.CanDisplay(ship)) || (member is ShipGroup && !Session.CanInspect(member)))
             member=null;
         bool changed=selection!=member;
+        FinishOrderEdit();
         selection=member;Session.SelectedObjectId=member?.objectId;
         World.SelectedRangeShip=member as ShipLog;
         var mapShip=member as ShipLog ?? (member as ShipGroup)?.Walk<ShipLog>().FirstOrDefault();
@@ -482,6 +483,7 @@ public sealed partial class NavalGame : MonoBehaviour
                 void SyncOrder(string name, double value)
                 {
                     var field = Q<FloatField>(name);
+                    if (field == pendingOrder.field) return;
                     if (!rebuild && root.focusController?.focusedElement is VisualElement focus &&
                         (field == focus || field.Contains(focus))) return;
                     if (rebuild || field.value != (float)value) field.SetValueWithoutNotify((float)value);
@@ -494,7 +496,6 @@ public sealed partial class NavalGame : MonoBehaviour
         {
             var ships=((ShipGroup)selection).Walk<ShipLog>().ToList();
             Q<Label>("shipStats").text=L("ValueShips",ships.Count)+"\n"+string.Join("\n",ships.Select(s=>$"{s.GetMemberName()} · {s.speedKnots:0.0} kn · {s.mapState}"));
-            if(rebuild && ships.Count>0){Q<FloatField>("heading").SetValueWithoutNotify((float)ships[0].desiredHeadingDeg);Q<FloatField>("speed").SetValueWithoutNotify((float)ships[0].desiredSpeedKnots);}
         }
         refreshing=false;
     }

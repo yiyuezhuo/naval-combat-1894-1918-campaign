@@ -23,13 +23,14 @@ public sealed partial class NavalWorld
     static bool LightsOn(ShipLog ship)
     {
         var lights=ship.searchLightHits;
-        return ship.IsOnMap() && lights!=null && (lights.portEnabled||lights.starboardEnabled)
+        return ship.IsOnMap() && ship.operationalState!=ShipOperationalState.FloodingObstruction
+            && lights!=null && (lights.portEnabled||lights.starboardEnabled)
             && NavalUtils.IsUsingSearchlight(ship);
     }
 
     // Called only for displayed ships. The tactical sector always remains
     // centred on the model bearing, irrespective of fitting placement.
-    void UpdateSearchlights(ShipView view,ShipLog ship,bool destroyed)
+    void UpdateSearchlights(ShipView view,ShipLog ship,bool ruined)
     {
         bool active=LightsOn(ship);
         var state=ship.searchLightHits;
@@ -39,7 +40,7 @@ public sealed partial class NavalWorld
         for(int i=0;i<view.Lamps.Length;i++)
         {
             var pivot=view.Lamps[i];
-            if(destroyed!=view.Destroyed)pivot.gameObject.SetActive(!destroyed);
+            if(ruined!=view.Ruined)pivot.gameObject.SetActive(!ruined);
             if(!active && !view.LightsWereOn)continue;
             if(i!=left && i!=right)
                 pivot.localRotation=Quaternion.Euler(0,view.Geometry.Searchlights[i].Heading,0);
