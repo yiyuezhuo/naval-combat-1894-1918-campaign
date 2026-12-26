@@ -3667,19 +3667,31 @@
       <seaStateBeaufort>0</seaStateBeaufort>
       <hasEndDateTime>true</hasEndDateTime>
       <endDateTime>1914-12-09T01:30:00Z</endDateTime>
+      <backgroundPictureReference>
+        <path>Pictures/Backgrounds/Falklands1914.png</path>
+        <isBuiltin>true</isBuiltin>
+      </backgroundPictureReference>
       <globalDescription>
         <english>The pursuit at the Battle of the Falkland Islands. Sturdee’s two battlecruisers steadily gained on the German East Asia Squadron as it retreated eastward. Realizing he could not outrun the British, Spee turned his armored cruisers Scharnhorst and Gneisenau to face them and ordered his three light cruisers to scatter. Of the five German cruisers, only Dresden escaped.
 
-https://en.wikipedia.org/wiki/Battle_of_the_Falkland_Islands</english>
+https://en.wikipedia.org/wiki/Battle_of_the_Falkland_Islands
+
+BG: [A History of Sea Power · Fig. 70](https://www.gutenberg.org/files/24797/24797-h/24797-h.htm#page_364)</english>
         <japanese>フォークランド沖海戦の追撃戦。スターディー率いる巡洋戦艦2隻は、東へ退くドイツ東洋艦隊との距離を次第に詰めていった。追撃を振り切れないと悟ったシュペーは、軽巡洋艦3隻に分散して逃れるよう命じ、自らは装甲巡洋艦シャルンホルストとグナイゼナウを率いて反転し、英艦隊を迎え撃った。ドイツ巡洋艦5隻のうち、逃げ切ったのはドレスデンのみであった。
 
-https://en.wikipedia.org/wiki/Battle_of_the_Falkland_Islands</japanese>
+https://en.wikipedia.org/wiki/Battle_of_the_Falkland_Islands
+
+BG: [A History of Sea Power · Fig. 70](https://www.gutenberg.org/files/24797/24797-h/24797-h.htm#page_364)</japanese>
         <chineseSimplified>福克兰群岛海战的追击阶段。斯特迪率两艘战列巡洋舰逐渐追上向东撤退的德国东亚分舰队。施佩见无法摆脱追击，遂率沙恩霍斯特号与格奈森瑙号转向迎敌，命令三艘轻巡洋舰分散突围。最终五艘德国巡洋舰中仅德累斯顿号逃脱。
 
-https://en.wikipedia.org/wiki/Battle_of_the_Falkland_Islands</chineseSimplified>
+https://en.wikipedia.org/wiki/Battle_of_the_Falkland_Islands
+
+BG: [A History of Sea Power · Fig. 70](https://www.gutenberg.org/files/24797/24797-h/24797-h.htm#page_364)</chineseSimplified>
         <chineseTraditional>福克蘭群島海戰的追擊階段。斯特迪率兩艘戰列巡洋艦逐漸追上向東撤退的德國東亞分艦隊。施佩見無法擺脫追擊，遂率沙恩霍斯特號與格奈森瑙號轉向迎敵，命令三艘輕巡洋艦分散突圍。最終五艘德國巡洋艦中僅德勒斯登號逃脫。
 
-https://en.wikipedia.org/wiki/Battle_of_the_Falkland_Islands</chineseTraditional>
+https://en.wikipedia.org/wiki/Battle_of_the_Falkland_Islands
+
+BG: [A History of Sea Power · Fig. 70](https://www.gutenberg.org/files/24797/24797-h/24797-h.htm#page_364)</chineseTraditional>
       </globalDescription>
       <remark>
         <english>The British pursuit is underway. Invincible and Inflexible lead the main force at 24 knots, with Glasgow scouting ahead and the armored cruisers following. The Germans are heading east, with Leipzig at the rear.

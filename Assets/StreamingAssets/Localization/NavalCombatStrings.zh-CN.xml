@@ -7992,6 +7992,9 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.VerticalPenetration" xml:space="preserve">
     <value>垂直装甲穿深</value>
   </data>
+  <data name="Ui.Shell.ViewScenarioImage" xml:space="preserve">
+    <value>查看原图</value>
+  </data>
   <data name="Ui.Shell.ViewFinalSituation" xml:space="preserve">
     <value>查看最终态势</value>
   </data>

@@ -14,8 +14,14 @@
       <ui:VisualElement class="columns">
         <ui:ListView name="scenarios" class="scenario-list" />
         <ui:VisualElement class="preview">
-          <ui:Label name="scenarioTitle" class="title" />
-          <ui:ScrollView class="grow"><ui:VisualElement name="scenarioPreview" /></ui:ScrollView>
+          <ui:VisualElement class="scenario-heading">
+            <ui:Label name="scenarioTitle" class="title" />
+            <ui:Button name="viewScenarioImage" text="View image" tooltip="Ui.Shell.ViewScenarioImage" class="hidden" />
+          </ui:VisualElement>
+          <ui:VisualElement name="scenarioPanel" class="grow">
+            <ui:Image name="scenarioBackground" scale-mode="ScaleAndCrop" picking-mode="Ignore" />
+            <ui:ScrollView name="scenarioScroll" class="grow"><ui:VisualElement name="scenarioPreview" /></ui:ScrollView>
+          </ui:VisualElement>
           <ui:Button name="load" text="SELECT SCENARIO" tooltip="Ui.Shell.SelectScenario" class="primary" />
         </ui:VisualElement>
       </ui:VisualElement>

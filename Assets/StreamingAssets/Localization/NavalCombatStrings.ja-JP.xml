@@ -7991,6 +7991,9 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.VerticalPenetration" xml:space="preserve">
     <value>垂直装甲貫徹力</value>
   </data>
+  <data name="Ui.Shell.ViewScenarioImage" xml:space="preserve">
+    <value>画像を表示</value>
+  </data>
   <data name="Ui.Shell.ViewFinalSituation" xml:space="preserve">
     <value>最終状況を見る</value>
   </data>

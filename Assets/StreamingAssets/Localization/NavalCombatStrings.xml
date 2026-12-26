@@ -8070,6 +8070,9 @@ I | [14" Whitehead](https://en.wikipedia.org/wiki/Whitehead_torpedo) | {4} / TB 
   <data name="Ui.Shell.VerticalPenetration" xml:space="preserve">
     <value>Vertical penetration</value>
   </data>
+  <data name="Ui.Shell.ViewScenarioImage" xml:space="preserve">
+    <value>View image</value>
+  </data>
   <data name="Ui.Shell.ViewFinalSituation" xml:space="preserve">
     <value>VIEW FINAL SITUATION</value>
   </data>

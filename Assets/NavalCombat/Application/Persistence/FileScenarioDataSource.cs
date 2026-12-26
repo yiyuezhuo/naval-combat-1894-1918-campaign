@@ -236,7 +236,8 @@ public class FileScenarioDataSource : IScenarioDataSource, IScenarioCatalogSourc
             groupElements.Count,
             sides,
             canStart,
-            unavailableReason);
+            unavailableReason,
+            ChildValue(Child(scenarioState, "backgroundPictureReference"), "path"));
     }
 
     static DateTimeOffset ParseDateTimeOffset(string value, string fieldName)

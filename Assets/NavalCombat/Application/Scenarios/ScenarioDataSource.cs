@@ -56,7 +56,8 @@ public sealed record ScenarioPreview(
     int ShipGroupCount,
     IReadOnlyList<ScenarioSidePreview> Sides,
     bool CanStart,
-    string UnavailableReason);
+    string UnavailableReason,
+    string BackgroundPicturePath = null);
 
 public interface IScenarioDataSource
 {

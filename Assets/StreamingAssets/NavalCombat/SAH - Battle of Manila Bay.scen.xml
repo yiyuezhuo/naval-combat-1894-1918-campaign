@@ -2537,19 +2537,31 @@
       <hasMoonlight>false</hasMoonlight>
       <hasEndDateTime>true</hasEndDateTime>
       <endDateTime>1898-05-01T04:30:00Z</endDateTime>
+      <backgroundPictureReference>
+        <path>Pictures/Backgrounds/ManilaBay1898.png</path>
+        <isBuiltin>true</isBuiltin>
+      </backgroundPictureReference>
       <globalDescription>
         <english>Shortly after the outbreak of the Spanish–American War, Dewey led the U.S. Asiatic Squadron into Manila Bay under cover of darkness. At dawn his ships steamed back and forth in line ahead off Cavite, firing on the Spanish fleet. Dewey destroyed Montojo’s Pacific Squadron at little cost to his own force.
 
-https://en.wikipedia.org/wiki/Battle_of_Manila_Bay</english>
+https://en.wikipedia.org/wiki/Battle_of_Manila_Bay
+
+BG: [The American-Spanish War (1899) · Manila Bay](https://archive.org/details/abz6582.0001.001.umich.edu/page/n148/mode/1up)</english>
         <japanese>米西戦争の開戦後、デューイは米アジア艦隊を率い、夜陰に乗じてマニラ湾に進入した。翌朝、米艦隊は単縦陣を組んでカビテ沖を往復しながらスペイン艦隊を砲撃し、わずかな損害でモントホ率いるスペイン太平洋艦隊を全滅させた。
 
-https://en.wikipedia.org/wiki/Battle_of_Manila_Bay</japanese>
+https://en.wikipedia.org/wiki/Battle_of_Manila_Bay
+
+BG: [The American-Spanish War (1899) · Manila Bay](https://archive.org/details/abz6582.0001.001.umich.edu/page/n148/mode/1up)</japanese>
         <chineseSimplified>美西战争爆发后，杜威率美国亚洲分舰队趁夜驶入马尼拉湾。次日清晨，美舰以单纵队在甲米地外往返炮击西班牙舰队，最终以极小的代价全歼了蒙托霍率领的西班牙太平洋分舰队。
 
-https://en.wikipedia.org/wiki/Battle_of_Manila_Bay</chineseSimplified>
+https://en.wikipedia.org/wiki/Battle_of_Manila_Bay
+
+BG: [The American-Spanish War (1899) · Manila Bay](https://archive.org/details/abz6582.0001.001.umich.edu/page/n148/mode/1up)</chineseSimplified>
         <chineseTraditional>美西戰爭爆發後，杜威率美國亞洲分艦隊趁夜駛入馬尼拉灣。次日清晨，美艦以單縱隊在甲米地外往返砲擊西班牙艦隊，最終以極小的代價全殲了蒙托霍率領的西班牙太平洋分艦隊。
 
-https://en.wikipedia.org/wiki/Battle_of_Manila_Bay</chineseTraditional>
+https://en.wikipedia.org/wiki/Battle_of_Manila_Bay
+
+BG: [The American-Spanish War (1899) · Manila Bay](https://archive.org/details/abz6582.0001.001.umich.edu/page/n148/mode/1up)</chineseTraditional>
       </globalDescription>
       <remark>
         <english>At 05:41 Dewey approaches Cavite in line ahead. The Spanish ships start at rest. Five can get underway immediately. Castilla, Velasco and Don Antonio de Ulloa are immobile. Velasco retains her SK5 armament. Standard fleet-loss scoring applies.</english>

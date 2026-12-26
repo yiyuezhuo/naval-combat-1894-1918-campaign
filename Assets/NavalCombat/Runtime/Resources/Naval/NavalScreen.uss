@@ -20,6 +20,15 @@
 .scenario-list { width: 44%; margin-top: 14px; margin-right: 28px; }
 .scenario-row { min-height: 0; margin: 0; padding: 2px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -unity-text-align: middle-left; }
 .preview { flex-grow: 1; flex-basis: 0; margin-top: 14px; }
+.scenario-heading { flex-direction: row; align-items: center; margin-bottom: 10px; flex-shrink: 0; }
+#scenarioTitle { flex-grow: 1; flex-basis: 0; margin: 0; white-space: normal; }
+#viewScenarioImage { flex-shrink: 0; margin-left: 12px; }
+#scenarioPanel { overflow: hidden; border-radius: var(--ui-radius-panel); margin-bottom: 10px; }
+/* Keep ink on white paper readable behind the text in linear color space. */
+#scenarioBackground { position: absolute; left: 0; right: 0; top: 0; bottom: 0; opacity: 0.036; }
+#scenarioPanel.has-background #scenarioPreview { padding: 12px 16px; }
+#scenarioPanel.has-background .markdown-text { text-shadow: 0 1px 3px rgba(0,0,0,0.95); }
+#scenarioImageFull { flex-grow: 1; flex-basis: 0; min-height: 0; min-width: 0; }
 .status { min-height: 18px; font-size: 11px; padding: 1px 12px; white-space: normal; flex-shrink: 0; background-color: var(--ui-bg); }
 
 /* Header and optional fleet sidebar. */

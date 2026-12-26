@@ -1,0 +1,77 @@
+{
+  "usage": "Unmodified scenario backgrounds from Late-Qing Naval Combat Demo. Where the original publication is unknown, the source links to the archived game asset.",
+  "images": [
+    {
+      "file": "The_Operations_of_the_Allies_at_Taku.jpg",
+      "credit": "A. H. Savage Landor · The Operations of the Allies at Taku",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Operations_of_the_Allies_at_Taku.jpg"
+    },
+    {
+      "file": "500px-HitachiMaru1898.JPG",
+      "credit": "Hitachi Maru (1898)",
+      "source": "https://commons.wikimedia.org/wiki/File:HitachiMaru1898.JPG"
+    },
+    {
+      "file": "Battle of Port Arthur.png",
+      "credit": "Late-Qing Naval Combat Demo · Port Arthur",
+      "source": "https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo/blob/9a78f13e0119873c569c7fbbfe68c87c0a150dde/Assets/StreamingAssets/Pictures/Backgrounds/Battle%20of%20Port%20Arthur.png"
+    },
+    {
+      "file": "Battle of Yellow Sea.jpg",
+      "credit": "Late-Qing Naval Combat Demo · Yellow Sea",
+      "source": "https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo/blob/9a78f13e0119873c569c7fbbfe68c87c0a150dde/Assets/StreamingAssets/Pictures/Backgrounds/Battle%20of%20Yellow%20Sea.jpg"
+    },
+    {
+      "file": "Battle_off_Ulsan.jpg",
+      "credit": "Late-Qing Naval Combat Demo · Ulsan",
+      "source": "https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo/blob/9a78f13e0119873c569c7fbbfe68c87c0a150dde/Assets/StreamingAssets/Pictures/Backgrounds/Battle_off_Ulsan.jpg"
+    },
+    {
+      "file": "Battle-of-Chemulpo-Bay.jpg",
+      "credit": "Late-Qing Naval Combat Demo · Chemulpo",
+      "source": "https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo/blob/9a78f13e0119873c569c7fbbfe68c87c0a150dde/Assets/StreamingAssets/Pictures/Backgrounds/Battle-of-Chemulpo-Bay.jpg"
+    },
+    {
+      "file": "Tsushima_27_May_1905.jpg",
+      "credit": "Леонид Харитонов · Tsushima, 27 May 1905",
+      "source": "https://commons.wikimedia.org/wiki/File:Tsushima_27_May_1905.jpg"
+    },
+    {
+      "file": "A_Righteous_War_to_Chastise_the_Russians_The_Destroyer_Force's_Night_Attack.jpg",
+      "credit": "Shinohara Kiyooki · MFA Boston, 2000.453",
+      "source": "https://visualizingcultures.mit.edu/throwing_off_asia_01/2000_453_l.html"
+    },
+    {
+      "file": "Battle_of_Phungdo.jpg",
+      "credit": "Late-Qing Naval Combat Demo · Pungdo",
+      "source": "https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo/blob/9a78f13e0119873c569c7fbbfe68c87c0a150dde/Assets/StreamingAssets/Pictures/Backgrounds/Battle_of_Phungdo.jpg"
+    },
+    {
+      "file": "MainMenu.jpg",
+      "credit": "The Century Illustrated Monthly Magazine · The Battle of the Yalu",
+      "source": "https://commons.wikimedia.org/wiki/File:Map_of_Battle_of_the_Yalu_River_(1894).jpg"
+    },
+    {
+      "file": "LunshunkuBattle.jpg",
+      "credit": "Ogata Gekkō · Lunshunku",
+      "source": "https://commons.wikimedia.org/wiki/File:LunshunkuBattle.jpg"
+    },
+    {
+      "file": "Escaping Torpedo Boats.jpg",
+      "credit": "Late-Qing Naval Combat Demo · Escaping Torpedo Boats",
+      "source": "https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo/blob/9a78f13e0119873c569c7fbbfe68c87c0a150dde/Assets/StreamingAssets/Pictures/Backgrounds/Escaping%20Torpedo%20Boats.jpg"
+    },
+    {
+      "file": "Our Torpedo Sinks the Enemy Warship 'Dingyuan' at the Battle of Weihaiwei.jpg",
+      "credit": "Kobayashi Kiyochika · Weihaiwei",
+      "source": "https://artsandculture.google.com/asset/our-torpedo-sinks-the-enemy-warship-dingyuan-at-the-battle-of-weihaiwei-0108/FQElff_vQlC_cA"
+    },
+    {
+      "file": "Weihaiwei_1895_ENG.png",
+      "credit": "Felis domestica · Weihaiwei (1895)",
+      "source": "https://commons.wikimedia.org/wiki/File:Weihaiwei_1895_ENG.png",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ]
+}

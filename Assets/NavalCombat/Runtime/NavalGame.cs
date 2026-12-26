@@ -5,6 +5,7 @@ using NavalCombat.Avalonia.Resources;
 using NavalCombatCore;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Networking;
 using UnityEngine.UIElements;
 using FontAsset = UnityEngine.TextCore.Text.FontAsset;
 
@@ -80,6 +81,7 @@ public sealed partial class NavalGame : MonoBehaviour
     ScenarioCatalogEntry chosen;
     IShipGroupMember selectedPost, selection;
     int previewRevision;
+    Texture2D scenarioBackground;
     CancellationTokenSource previewCancellation;
     bool busy, modal, refreshing;
     float nextRefresh;
@@ -176,7 +178,7 @@ public sealed partial class NavalGame : MonoBehaviour
             Localize();
             RefreshSelection(true);
             if(CurrentScreen=="briefing")BuildPosts();
-            if (chosen != null) Preview(chosen);
+            if (chosen != null && CurrentScreen=="archive") Preview(chosen);
         });
         var list=Q<ListView>("scenarios");list.fixedItemHeight=28;
         list.makeItem=()=> {var label=new Label();label.AddToClassList("scenario-row");return label;};
@@ -185,6 +187,7 @@ public sealed partial class NavalGame : MonoBehaviour
         list.itemsChosen += _=>LoadChosen();
         Q<TextField>("search").RegisterValueChangedCallback(_=>Filter());
         Click("load",LoadChosen);Click("back",ReturnToArchive);
+        Click("viewScenarioImage",ViewScenarioImage);
         Click("archiveSettings",OpenSettingsDialog);
         bool fromMenu = MenuNavigation.Entry == MenuNavigation.Scenarios;
         Q<Label>("archiveTitle").parent.EnableInClassList("hidden", fromMenu);
@@ -263,18 +266,79 @@ public sealed partial class NavalGame : MonoBehaviour
         filtered=catalog.Where(s=>MatchesFilters(s) && (s.GetDisplayName(NavalText.Instance.Culture).IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0 || s.DisplayName.IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0)).ToList();
         Q<ListView>("scenarios").itemsSource=filtered;Q<ListView>("scenarios").Rebuild();
         if(filtered.Count>0){Q<ListView>("scenarios").SetSelectionWithoutNotify(new[]{0});Preview(filtered[0]);}
-        else {chosen=null;previewCancellation?.Cancel();previewRevision++;Q<Button>("load").SetEnabled(false);}
+        else
+        {
+            chosen=null;previewCancellation?.Cancel();previewRevision++;
+            Q<Label>("scenarioTitle").text="";
+            ClearScenarioPreview();
+        }
+    }
+    void ClearScenarioPreview()
+    {
+        Q<Button>("load").SetEnabled(false);
+        Q<MarkdownRenderer>("scenarioMarkdown").value="";
+        Q<ScrollView>("scenarioScroll").scrollOffset=Vector2.zero;
+        Q<Button>("viewScenarioImage").AddToClassList("hidden");
+        Q<VisualElement>("scenarioPanel").RemoveFromClassList("has-background");
+        Q<Image>("scenarioBackground").image=null;
+        if(scenarioBackground!=null)Destroy(scenarioBackground);
+        scenarioBackground=null;
+    }
+    void ViewScenarioImage()
+    {
+        if(scenarioBackground==null)return;
+        var picture=new Image { name="scenarioImageFull",image=scenarioBackground,scaleMode=ScaleMode.ScaleToFit };
+        PushDialog(Q<Label>("scenarioTitle").text,picture,dispose:()=>picture.image=null,size:"large");
+    }
+    async Task LoadScenarioBackground(string path,CancellationToken token)
+    {
+        if(string.IsNullOrWhiteSpace(path))return;
+        try
+        {
+            var relative=ContentFiles.Relative(path);
+            if(!relative.StartsWith("Pictures/Backgrounds/",StringComparison.OrdinalIgnoreCase))return;
+            var file=ContentFiles.Current.Resolve(relative);
+            if(!File.Exists(file))return;
+            using var request=UnityWebRequestTexture.GetTexture(new Uri(Path.GetFullPath(file)).AbsoluteUri,true);
+            var operation=request.SendWebRequest();
+            while(!operation.isDone)
+            {
+                if(token.IsCancellationRequested){request.Abort();return;}
+                await Task.Yield();
+            }
+            if(token.IsCancellationRequested || this==null)return;
+            if(request.result!=UnityWebRequest.Result.Success)throw new IOException(request.error);
+            scenarioBackground=DownloadHandlerTexture.GetContent(request);
+            if(scenarioBackground==null)return;
+            scenarioBackground.name=Path.GetFileName(file);
+            scenarioBackground.wrapMode=TextureWrapMode.Clamp;
+            Q<Image>("scenarioBackground").image=scenarioBackground;
+            Q<VisualElement>("scenarioPanel").AddToClassList("has-background");
+            Q<Button>("viewScenarioImage").RemoveFromClassList("hidden");
+        }
+        catch(Exception e)
+        {
+            if(!token.IsCancellationRequested)Debug.LogWarning($"Cannot load scenario background {path}: {e.Message}");
+        }
     }
     async void Preview(ScenarioCatalogEntry entry)
     {
         previewCancellation?.Cancel();previewCancellation?.Dispose();previewCancellation=CancellationTokenSource.CreateLinkedTokenSource(lifetime.Token);
         var previewToken=previewCancellation.Token;
-        chosen=entry;int revision=++previewRevision;Q<Label>("scenarioTitle").text=CatalogLabel(entry);Q<Button>("load").SetEnabled(false);
+        chosen=entry;int revision=++previewRevision;Q<Label>("scenarioTitle").text=CatalogLabel(entry);
+        ClearScenarioPreview();
         try
         {
             var p=await source.LoadPreviewAsync(entry.Id,previewToken);if(this==null || revision!=previewRevision)return;
-            Q<MarkdownRenderer>("scenarioMarkdown").value=$"{p.StartTime:yyyy-MM-dd HH:mm zzz}\n{NavalText.Instance.Get("VisibilityDescription."+p.Visibility)} · {NavalText.Instance.Get("Sea State (Beaufort): {0}",p.SeaStateBeaufort)}\n{L("ValueShips",p.ShipCount)}\n\n"+string.Join("\n",p.Sides.Select(s=>$"{s.Name} · {s.ShipCount}"))+"\n\n"+p.Description+(p.CanStart?"":"\n"+p.UnavailableReason);
+            const string lineBreak="  \n"; // Markdown hard break
+            Q<MarkdownRenderer>("scenarioMarkdown").value=
+                $"{p.StartTime:yyyy-MM-dd HH:mm zzz}{lineBreak}"+
+                $"{NavalText.Instance.Get("VisibilityDescription."+p.Visibility)} · {NavalText.Instance.Get("Sea State (Beaufort): {0}",p.SeaStateBeaufort)}{lineBreak}"+
+                L("ValueShips",p.ShipCount)+"\n\n"+
+                string.Join(lineBreak,p.Sides.Select(s=>$"{s.Name} · {s.ShipCount}"))+"\n\n"+
+                p.Description+(p.CanStart?"":"\n\n"+p.UnavailableReason);
             Q<Button>("load").SetEnabled(p.CanStart&&!busy);
+            await LoadScenarioBackground(p.BackgroundPicturePath,previewToken);
         }
         catch(Exception e){if(this!=null && revision==previewRevision && e is not OperationCanceledException)Error(e);}
     }
@@ -441,6 +505,7 @@ public sealed partial class NavalGame : MonoBehaviour
         audioPlayer.SetPresentationState(name=="battle",modal,World);
         CancelMapGestures();
         CurrentScreen=name;foreach(var screen in new[]{"archive","briefing","battle"})Q<VisualElement>(screen).EnableInClassList("hidden",screen!=name);
+        if(name!="archive")ClearScenarioPreview();
         if(name!="battle"){World.EndDeckWalk();ClearOfficerCards();}
         World.ViewCamera.enabled=true;World.ViewCamera.cullingMask=name=="battle"?~(1<<NavalWorld.PreviewLayer):0;
         root.EnableInClassList("archive-screen",name=="archive");
@@ -617,6 +682,7 @@ public sealed partial class NavalGame : MonoBehaviour
         errors?.Dispose();
         previewCancellation?.Cancel();
         previewCancellation?.Dispose();
+        if(scenarioBackground!=null)Destroy(scenarioBackground);
         World?.HideShipPreview();
         DisposeLeaderPreview();
         if (vesselPlan != null)

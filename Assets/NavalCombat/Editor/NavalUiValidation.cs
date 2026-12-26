@@ -19,11 +19,34 @@ public static class NavalUiValidation
     {
         var game=UnityEngine.Object.FindAnyObjectByType<NavalGame>();
         while(!game.Ready)await Task.Delay(50);
-        await game.OpenScenarioAsync("RJH - Battle of Ulsan.scen.xml");game.StartParticipation(BattleParticipationMode.FleetCommand);game.Session.SetSimulationSpeed(SimulationSpeed.Paused);
         var root=game.GetComponent<UIDocument>().rootVisualElement;var results=new List<string>();
         void Check(bool ok,string message){if(!ok)throw new Exception(message);results.Add(message);}
         void Invoke(string name,params object[] args)=>typeof(NavalGame).GetMethod(name,BindingFlags.Instance|BindingFlags.NonPublic).Invoke(game,args);
         void Click(Button button){button.Focus();using var evt=NavigationSubmitEvent.GetPooled();button.SendEvent(evt);}
+        Invoke("ClearDialogs",false);
+        if(game.CurrentScreen=="archive")
+        {
+            var catalog=NavalScenarioCatalog.Load();
+            var image=root.Q<Image>("scenarioBackground");
+            var view=root.Q<Button>("viewScenarioImage");
+            void Preview(string file)=>Invoke("Preview",catalog.Single(e=>e.FileName==file+".scen.xml"));
+            Preview("RJH - Battle of Ulsan");
+            Preview("FBH - The Battle of Lemnos");
+            for(int i=0;i<200 && (image.image==null || view.resolvedStyle.display==DisplayStyle.None);i++)await Task.Delay(25);
+            Check(image.image?.name=="Lemnos1913.jpg" && view.resolvedStyle.display==DisplayStyle.Flex,"Only the last requested scenario background is displayed");
+            Check(root.Q<MarkdownRenderer>("scenarioMarkdown").Query<Label>().ToList().Any(l=>l.text.Contains("BG:") && l.text.Contains("<link=")),
+                "Scenario background attribution is a clickable link");
+            Click(view);await Task.Delay(50);
+            var full=root.Q<Image>("scenarioImageFull");
+            Check(!root.Q("modal").ClassListContains("hidden") && full?.image==image.image && full.scaleMode==ScaleMode.ScaleToFit,
+                "The full chart is available without cropping");
+            Invoke("CloseDialog");
+            Check(full.image==null,"The closed chart releases its texture");
+            Preview("SJS - Manual Single Ship Duel");
+            for(int i=0;i<200 && root.Q<MarkdownRenderer>("scenarioMarkdown").value=="";i++)await Task.Delay(25);
+            Check(image.image==null && view.ClassListContains("hidden"),"Scenarios without pictures clear the previous background");
+        }
+        await game.OpenScenarioAsync("RJH - Battle of Ulsan.scen.xml");game.StartParticipation(BattleParticipationMode.FleetCommand);game.Session.SetSimulationSpeed(SimulationSpeed.Paused);
         Invoke("ClearDialogs",false);
         Click(root.Q<Button>("fleetDynamic"));await Task.Delay(80);
         var dynamicTree=root.Q<TreeView>("dynamicUnits");
