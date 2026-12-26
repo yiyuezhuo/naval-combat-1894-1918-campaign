@@ -1904,7 +1904,7 @@
     <value>命中機率：{0}</value>
   </data>
   <data name="Core.Hit probability of {0}:" xml:space="preserve">
-    <value>{0} 的命中率：</value>
+    <value>對{0}的命中率</value>
   </data>
   <data name="Core.HitLocationMerchantVessel.CargoArea1" xml:space="preserve">
     <value>貨區1</value>
@@ -3289,6 +3289,24 @@
   <data name="Core.TT - Tutorial 7 - Custom Scenario.scen.xml" xml:space="preserve">
     <value>TT - 教學 7 - 自訂劇本 ★</value>
   </data>
+  <data name="Core.TargetAspect.Broad" xml:space="preserve">
+    <value>舷側</value>
+  </data>
+  <data name="Core.TargetAspect.Narrow" xml:space="preserve">
+    <value>首尾</value>
+  </data>
+  <data name="Core.Afire" xml:space="preserve">
+    <value>起火</value>
+  </data>
+  <data name="Core.Afire + Illuminated" xml:space="preserve">
+    <value>起火且被照亮</value>
+  </data>
+  <data name="Core.Illuminated" xml:space="preserve">
+    <value>被照亮</value>
+  </data>
+  <data name="Core.Using Searchlight" xml:space="preserve">
+    <value>正在使用探照燈</value>
+  </data>
   <data name="Core.Target" xml:space="preserve">
     <value>目標</value>
   </data>
@@ -3725,7 +3743,7 @@
     <value>{0} 度 =&gt; {1}</value>
   </data>
   <data name="Core.{0} deg =&gt; {1} Angle" xml:space="preserve">
-    <value>{0} 度 =&gt; {1} 舷角</value>
+    <value>相對方位 {0}° · 目標朝向 {1}</value>
   </data>
   <data name="Core.{0} failed to disengage" xml:space="preserve">
     <value>{0} 脫離失敗</value>
@@ -3752,7 +3770,7 @@
     <value>{0} 碼</value>
   </data>
   <data name="Core.{0} yards =&gt; {1} Range Band" xml:space="preserve">
-    <value>{0} 碼 =&gt; {1} 射程段</value>
+    <value>{0} 碼 · {1}射程段</value>
   </data>
   <data name="Core.{0} {1}" xml:space="preserve">
     <value>{0} {1}</value>
@@ -6631,6 +6649,15 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo</value>
   </data>
   <data name="Ui.Shell.ActualIn" xml:space="preserve">
     <value>實際厚度（英寸）</value>
+  </data>
+  <data name="Ui.Shell.AttackDetails" xml:space="preserve">
+    <value>攻擊明細</value>
+  </data>
+  <data name="Ui.Shell.AttackDetailsEmpty" xml:space="preserve">
+    <value>目前沒有艦船瞄準該目標。</value>
+  </data>
+  <data name="Ui.Shell.AttackDetailsPending" xml:space="preserve">
+    <value>已下達攻擊命令，尚未分配武器。</value>
   </data>
   <data name="Ui.Shell.AfterActionReport" xml:space="preserve">
     <value>戰後報告</value>

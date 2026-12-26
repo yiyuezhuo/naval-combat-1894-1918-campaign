@@ -1903,7 +1903,7 @@
     <value>Hit Probability: {0}</value>
   </data>
   <data name="Core.Hit probability of {0}:" xml:space="preserve">
-    <value>Hit probability of {0}:</value>
+    <value>Chance of hitting {0}</value>
   </data>
   <data name="Core.HitLocationMerchantVessel.CargoArea1" xml:space="preserve">
     <value>Cargo Area 1</value>
@@ -3288,6 +3288,24 @@
   <data name="Core.TT - Tutorial 7 - Custom Scenario.scen.xml" xml:space="preserve">
     <value>TT - Tutorial 7 - Custom Scenario ★</value>
   </data>
+  <data name="Core.TargetAspect.Broad" xml:space="preserve">
+    <value>Broad</value>
+  </data>
+  <data name="Core.TargetAspect.Narrow" xml:space="preserve">
+    <value>Narrow</value>
+  </data>
+  <data name="Core.Afire" xml:space="preserve">
+    <value>Afire</value>
+  </data>
+  <data name="Core.Afire + Illuminated" xml:space="preserve">
+    <value>Afire and illuminated</value>
+  </data>
+  <data name="Core.Illuminated" xml:space="preserve">
+    <value>Illuminated</value>
+  </data>
+  <data name="Core.Using Searchlight" xml:space="preserve">
+    <value>Using searchlight</value>
+  </data>
   <data name="Core.Target" xml:space="preserve">
     <value>Target</value>
   </data>
@@ -3724,7 +3742,7 @@
     <value>{0} deg =&gt; {1}</value>
   </data>
   <data name="Core.{0} deg =&gt; {1} Angle" xml:space="preserve">
-    <value>{0} deg =&gt; {1} Angle</value>
+    <value>Relative bearing {0}° · Target aspect {1}</value>
   </data>
   <data name="Core.{0} failed to disengage" xml:space="preserve">
     <value>{0} failed to disengage</value>
@@ -3751,7 +3769,7 @@
     <value>{0} yards</value>
   </data>
   <data name="Core.{0} yards =&gt; {1} Range Band" xml:space="preserve">
-    <value>{0} yards =&gt; {1} Range Band</value>
+    <value>{0} yards · Range band {1}</value>
   </data>
   <data name="Core.{0} {1}" xml:space="preserve">
     <value>{0} {1}</value>
@@ -6632,6 +6650,15 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   </data>
   <data name="Ui.Shell.ActualIn" xml:space="preserve">
     <value>ACTUAL IN</value>
+  </data>
+  <data name="Ui.Shell.AttackDetails" xml:space="preserve">
+    <value>Attack Details</value>
+  </data>
+  <data name="Ui.Shell.AttackDetailsEmpty" xml:space="preserve">
+    <value>No ships are currently targeting this vessel.</value>
+  </data>
+  <data name="Ui.Shell.AttackDetailsPending" xml:space="preserve">
+    <value>Attack ordered. No weapons assigned yet.</value>
   </data>
   <data name="Ui.Shell.AfterActionReport" xml:space="preserve">
     <value>AFTER ACTION REPORT</value>

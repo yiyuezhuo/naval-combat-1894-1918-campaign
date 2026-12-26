@@ -321,8 +321,9 @@ namespace NavalCombatCore
                 return lines;
             }
 
+            var localizer = ServiceLocator.Get<ILocalizeService>();
             lines.Add(Localize("{0} yards", FormatNumber(breakdown.distanceYards)));
-            lines.Add(Localize("{0} deg => {1}", FormatNumber(breakdown.bearingDeg), breakdown.side));
+            lines.Add(Localize("{0} deg => {1}", FormatNumber(breakdown.bearingDeg), localizer.GetEnum(breakdown.side)));
             lines.Add(Localize("Barrels: allocated {0}, available {1}", breakdown.allocatedBarrels, breakdown.availableBarrels));
             if (ShouldShowCondition(breakdown.isMasked))
             {
@@ -333,7 +334,7 @@ namespace NavalCombatCore
 
             lines.Add("");
             lines.Add(Localize("Base Fire Control Value ({0} Range / FC Damage Level {1}) => {2}", breakdown.usingEffectiveRange ? Localize("Effective") : Localize("Max"), breakdown.fireControlRecordIndex, FormatNumber(breakdown.baseFireControlScore)));
-            AddModifierLine(lines, ShouldShowOffset(breakdown.visibilityOffset), "Visibility ({0}): {1}", NavalGameState.Instance.scenarioState.visibility, FormatSigned(breakdown.visibilityOffset));
+            AddModifierLine(lines, ShouldShowOffset(breakdown.visibilityOffset), "Visibility ({0}): {1}", localizer.GetEnum(NavalGameState.Instance.scenarioState.visibility), FormatSigned(breakdown.visibilityOffset));
             AddModifierLine(lines, ShouldShowOffset(breakdown.dawnDuskOffset), "Dawn/Dusk (Sun Bearing Sector): {0}", FormatSigned(breakdown.dawnDuskOffset));
             AddModifierLine(lines, ShouldShowOffset(breakdown.nightMoonlightOffset), "Night/Moonlight: {0}", FormatSigned(breakdown.nightMoonlightOffset));
             AddModifierLine(lines, ShouldShowOffset(breakdown.illuminationOffset), "Illumination/Afire: {0}", FormatSigned(breakdown.illuminationOffset));

@@ -615,13 +615,16 @@ namespace NavalCombatCore
                 }
             }
 
+            var localizer = ServiceLocator.Get<ILocalizeService>();
+            var rangeBand = breakdown?.rangeBand is { } band ? localizer.GetEnum(band) : Localize("N/A");
+            var targetAspect = breakdown?.targetAspect is { } aspect ? localizer.GetEnum(aspect) : Localize("N/A");
             if (breakdown != null && breakdown.hasMeasurement)
             {
                 var targetSpeedLabel = breakdown.targetSpeedKnots.HasValue
                     ? Localize("{0} knots", FormatNumber(breakdown.targetSpeedKnots.Value))
                     : Localize("N/A");
-                lines.Add(Localize("{0} yards => {1} Range Band", FormatNumber(breakdown.distanceYards), breakdown.rangeBand?.ToString() ?? Localize("N/A")));
-                lines.Add(Localize("{0} deg => {1} Angle", FormatNumber(breakdown.bearingDeg), breakdown.targetAspect?.ToString() ?? Localize("N/A")));
+                lines.Add(Localize("{0} yards => {1} Range Band", FormatNumber(breakdown.distanceYards), rangeBand));
+                lines.Add(Localize("{0} deg => {1} Angle", FormatNumber(breakdown.bearingDeg), targetAspect));
                 lines.Add(Localize("Target Speed: {0}", targetSpeedLabel));
             }
 
@@ -637,18 +640,18 @@ namespace NavalCombatCore
             var baseFireControlTargetSpeedLabel = breakdown.targetSpeedKnots.HasValue
                 ? Localize("{0} knots", FormatNumber(breakdown.targetSpeedKnots.Value))
                 : Localize("N/A");
-            lines.Add(Localize("Base Fire Control Value ({0}/{1}/{2}) => {3}", breakdown.rangeBand, breakdown.targetAspect, baseFireControlTargetSpeedLabel, FormatNumber(breakdown.baseFireControlValue)));
+            lines.Add(Localize("Base Fire Control Value ({0}/{1}/{2}) => {3}", rangeBand, targetAspect, baseFireControlTargetSpeedLabel, FormatNumber(breakdown.baseFireControlValue)));
             AddModifierLine(lines, ShouldShowOffset(breakdown.closeRangeOverrideDelta), "Close Range Override: {0}", FormatSigned(breakdown.closeRangeOverrideDelta));
             AddModifierLine(lines, ShouldShowOffset(breakdown.mountSubstateOffset), "Mount/Substate FC Offset: {0}", FormatSigned(breakdown.mountSubstateOffset));
             AddModifierLine(lines, ShouldShowCoef(breakdown.mountSubstateCoef), "Mount/Substate FC Coef: x{0}", FormatNumber(breakdown.mountSubstateCoef));
-            AddModifierLine(lines, ShouldShowOffset(breakdown.visibilityOffset), "Visibility ({0}): {1}", NavalGameState.Instance.scenarioState.visibility, FormatSigned(breakdown.visibilityOffset));
+            AddModifierLine(lines, ShouldShowOffset(breakdown.visibilityOffset), "Visibility ({0}): {1}", localizer.GetEnum(NavalGameState.Instance.scenarioState.visibility), FormatSigned(breakdown.visibilityOffset));
             AddModifierLine(lines, ShouldShowOffset(breakdown.dawnDuskOffset), "Dawn/Dusk (Sun Bearing Sector): {0}", FormatSigned(breakdown.dawnDuskOffset));
             AddModifierLine(lines, ShouldShowOffset(breakdown.nightMoonlightOffset), "Night/Moonlight: {0}", FormatSigned(breakdown.nightMoonlightOffset));
             if (ShouldShowOffset(breakdown.illuminationOffset))
             {
                 lines.Add(string.IsNullOrWhiteSpace(breakdown.illuminationReason)
                     ? Localize("Illumination/Afire: {0}", FormatSigned(breakdown.illuminationOffset))
-                    : Localize("Illumination/Afire ({0}): {1}", breakdown.illuminationReason, FormatSigned(breakdown.illuminationOffset)));
+                    : Localize("Illumination/Afire ({0}): {1}", Localize(breakdown.illuminationReason), FormatSigned(breakdown.illuminationOffset)));
             }
             AddModifierLine(lines, ShouldShowOffset(breakdown.evasiveActionOffset), "Evasive Action: {0}", FormatSigned(breakdown.evasiveActionOffset));
             if (breakdown.trackingLocalControl)

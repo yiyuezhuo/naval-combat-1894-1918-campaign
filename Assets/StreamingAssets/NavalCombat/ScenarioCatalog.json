@@ -220,12 +220,24 @@
       "file": "WWH - Battle of Coronel.scen.xml",
       "historical": true,
       "startUtc": "1914-11-02T00:00:00Z",
+      "recommendation": "neutral",
+      "names": {
+        "english": "WWH - Battle of Coronel (High Seas Fleet Ver.)",
+        "japanese": "WWH - コロネル沖海戦 (High Seas Fleet Ver.)",
+        "chineseSimplified": "WWH - 科罗内尔海战（High Seas Fleet Ver.）",
+        "chineseTraditional": "WWH - 科羅內爾海戰（High Seas Fleet Ver.）"
+      }
+    },
+    {
+      "file": "WWH - Battle of Coronel - Revised Deployment.scen.xml",
+      "historical": true,
+      "startUtc": "1914-11-02T00:00:00Z",
       "recommendation": "recommended",
       "names": {
-        "english": "WWH - Battle of Coronel",
-        "japanese": "WWH - コロネル沖海戦",
-        "chineseSimplified": "WWH - 科罗内尔海战",
-        "chineseTraditional": "WWH - 科羅內爾海戰"
+        "english": "WWH - Battle of Coronel (Revised Deployment)",
+        "japanese": "WWH - コロネル沖海戦（初期配置修正版）",
+        "chineseSimplified": "WWH - 科罗内尔海战（阵位修正版）",
+        "chineseTraditional": "WWH - 科羅內爾海戰（陣位修正版）"
       }
     },
     {

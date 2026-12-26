@@ -229,6 +229,10 @@
 .dialog-compact .unity-scroll-view { max-height: 430px; }
 .dialog-medium { width: 760px; height: 76%; }
 .dialog-large { width: 88%; height: 88%; }
+#attackDetails .unity-foldout__toggle { min-height: 28px; align-items: center; flex-wrap: wrap; }
+#attackDetails .unity-toggle__text { white-space: normal; }
+#attackDetails .attack-score { margin-left: auto; padding-left: 10px; color: var(--ui-link); -unity-font-style: bold; white-space: normal; }
+#attackDetails .prose { margin: 8px 0; }
 .tactical-context { position: absolute; left: 0; top: 0; min-width: 230px; max-width: 420px; padding: 5px; background-color: var(--command-dialog); border-width: 1px; border-color: var(--ui-border-strong); border-radius: var(--ui-radius-panel); overflow: visible; }
 .context-submenu { min-width: 180px; }
 .context-item { margin: 0; background-color: transparent; border-color: transparent; min-height: 32px; -unity-text-align: middle-left; }

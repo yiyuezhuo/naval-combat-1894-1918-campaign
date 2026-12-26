@@ -84,8 +84,8 @@ public sealed partial class NavalWorld
         var sun=scenario.GetSunPosition(location);
         var direction=SunDirection(sun);
         float altitude=(float)sun.altitudeDeg;
-        float day=Mathf.SmoothStep(0,1,Mathf.InverseLerp(-8,8,altitude));
-        float direct=Mathf.SmoothStep(0,1,Mathf.InverseLerp(-.83f,5,altitude));
+        float day=Mathf.SmoothStep(0,1,Mathf.InverseLerp((float)SunState.NightfallAltitudeDeg,8,altitude));
+        float direct=Mathf.SmoothStep(0,1,Mathf.InverseLerp((float)SunState.SunriseSunsetAltitudeDeg,5,altitude));
         var sunlight=Color.Lerp(new Color(1,.27f,.065f),new Color(1,.96f,.86f),Mathf.InverseLerp(0,25,altitude))*direct;
         var ambient=Color.Lerp(new Color(.006f,.009f,.018f),new Color(.24f,.29f,.36f),day);
         var moon=scenario.GetMoonState(location);

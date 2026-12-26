@@ -240,11 +240,12 @@ public sealed partial class NavalGame
             });
             return panel;
         }
-        void Item(string label,Action action,bool enabled=true,VisualElement parent=null)
+        Button Item(string label,Action action,bool enabled=true,VisualElement parent=null)
         {
             var button=ActionButton(parent??menu,label,()=>{CloseContext();Tactical(action);},enabled);
             button.AddToClassList("context-item");
             if(parent==null)OnHover(button,null);
+            return button;
         }
         bool can=Session.Phase==BattlePhase.Running&&Session.IsPlayerShip(actor)&&actor.mapState==MapState.Deployed&&actor.operationalState==ShipOperationalState.Operational;
         bool contact=Session.IsContact(hit);
@@ -276,6 +277,8 @@ public sealed partial class NavalGame
             Item(U("Core.TheaterPosture.Attack"),()=>Session.SetAttackConstraint(actor.objectId,hit.objectId));
             if(!string.IsNullOrWhiteSpace(actor.shipLevelFiringTargetObjectId))Item(L("CancelAttack"),()=>Session.CancelAttackConstraint(actor.objectId));
         }
+        if(Session.IsObserverMode || (Session.PlayerRootGroupId!=null && !Session.IsPlayerSideMember(hit)))
+            Item(L("AttackDetails"),()=>OpenAttackDetails(hit)).name="contextAttackDetails";
         bool selected=hit==actor&&!contact;
         bool inspect=Session.CanInspect(hit);
         if(selected||inspect)

@@ -6,12 +6,13 @@ namespace NavalCombat.Tests;
 public sealed class MoonlightTests
 {
     static readonly LatLon BattleLocation = new(35, 130);
-    static DateTime At(int hour) => new(1894, 9, 17, hour, 0, 0, DateTimeKind.Utc);
+    // On this date nautical twilight ends before the Moon rises at the test location.
+    static DateTime AtHalfPast(int hour) => new(1894, 9, 18, hour, 30, 0, DateTimeKind.Utc);
 
     [Fact]
     public void MoonRisesDuringAnAlreadyDarkBattle()
     {
-        var state = new ScenarioState { Moonlight = MoonlightMode.Automatic, dateTime = At(10) };
+        var state = new ScenarioState { Moonlight = MoonlightMode.Automatic, dateTime = AtHalfPast(10) };
         Assert.Equal(DayNightLevel.Night, state.GetSunPosition(BattleLocation).GetDayNightLevel());
         var before = state.GetMoonState(BattleLocation);
         Assert.InRange(before.LitFraction, .9, 1);
@@ -19,14 +20,14 @@ public sealed class MoonlightTests
         Assert.Equal(0, before.Strength);
         Assert.False(state.HasMoonlightAt(BattleLocation));
 
-        state.dateTime = At(12);
+        state.dateTime = AtHalfPast(12);
         var after = state.GetMoonState(BattleLocation);
         Assert.True(after.AltitudeDeg > 15);
         Assert.True(state.HasMoonlightAt(BattleLocation));
         state.visibility = VisibilityDescription.DenseFog;
         Assert.True(state.GetMoonState(BattleLocation).Strength < after.Strength);
         Assert.False(state.HasMoonlightAt(BattleLocation));
-        state.dateTime = At(10);
+        state.dateTime = AtHalfPast(10);
         Assert.Equal(before.LitFraction, state.GetMoonState(BattleLocation).LitFraction);
     }
 
@@ -56,7 +57,7 @@ public sealed class MoonlightTests
         game.scenarioState.visibility = VisibilityDescription.ExceptionallyClear;
         bool Moonlit(int hour)
         {
-            game.scenarioState.dateTime = At(hour);
+            game.scenarioState.dateTime = AtHalfPast(hour);
             using var context = GunneryFireContext.Begin();
             return context.GetOrCalculateTargetIlluminationSupplementary(target).targetHasMoonlight;
         }

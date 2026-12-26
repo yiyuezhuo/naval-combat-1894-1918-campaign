@@ -92,6 +92,44 @@ public static class NavalUiValidation
         Invoke("OpenPause");await Task.Delay(50);var dialog=root.Q<VisualElement>(className:"dialog");
         Check(dialog.layout.height<root.layout.height*.6f&&dialog.layout.width<root.layout.width*.6f,"Pause dialog fits its contents instead of filling the screen");Invoke("CloseDialog");
         var own=game.Session.GameState.shipLogsOnMap.First(s=>game.Session.IsPlayerShip(s));game.Select(own);
+        var deployed=game.Session.GameState.shipLogsOnMap;
+        var enemies=deployed.Where(s=>!game.Session.IsPlayerSideMember(s)).Take(2).ToArray();
+        var other=deployed.First(s=>s!=own && game.Session.IsPlayerShip(s) && s.rapidFiringStatus.Count>0);
+        var point=new Vector2(200,200);
+        game.ShowTacticalMenu(own,point);
+        Check(root.Q<Button>("contextAttackDetails")==null,"Friendly ships have no incoming attack menu in fleet command");
+        game.ShowTacticalMenu(enemies[0],point);
+        Click(root.Q<Button>("contextAttackDetails"));
+        Check(root.Q("modalBody").Q<Label>().text==NavalText.Instance.Text("Ui.Shell.AttackDetailsEmpty"),
+            "An untargeted enemy has an empty attack report");
+        Invoke("CloseDialog");
+        var gun=own.batteryStatus.First().mountStatus.First();
+        var rapid=other.rapidFiringStatus.First();
+        var assignment=new RapidFiringTargettingStatus{targetObjectId=enemies[0].objectId,allocated=2};
+        var unrelated=new RapidFiringTargettingStatus{targetObjectId=enemies[1].objectId,allocated=1};
+        var previousTarget=gun.firingTargetObjectId;
+        try
+        {
+            gun.firingTargetObjectId=enemies[0].objectId;
+            rapid.targettingRecords.Add(assignment);
+            rapid.targettingRecords.Add(unrelated);
+            game.ShowTacticalMenu(enemies[0],point);
+            Click(root.Q<Button>("contextAttackDetails"));
+            var attacks=root.Q<ScrollView>("attackDetails");
+            var groups=attacks.Query<Foldout>().ToList();
+            Check(groups.Count==2 && groups.Any(f=>f.text.StartsWith("B1 ")) && groups.Any(f=>f.text.StartsWith("RF1 ")) &&
+                groups.All(f=>f.Q<Label>(className:"attack-score")!=null && f.Q<Label>(className:"prose").text.Contains(enemies[0].GetMemberName())),
+                "Attack details group guns from multiple ships and exclude assignments against other targets");
+            Check(game.Session.SelectedObjectId==own.objectId && gun.GetFiringTarget()==enemies[0],
+                "Inspecting enemy attack details preserves selection and fire orders");
+            Invoke("CloseDialog");
+        }
+        finally
+        {
+            gun.firingTargetObjectId=previousTarget;
+            rapid.targettingRecords.Remove(assignment);
+            rapid.targettingRecords.Remove(unrelated);
+        }
         game.OpenDossier(new(DossierKind.ShipClass,own.shipClass.objectId,""));await Task.Delay(50);
         Check(root.Q<VisualElement>("modalBody").Q<TabView>()!=null,"Dossier uses a native TabView");
         Check(root.Q<VisualElement>("modalBody").Query<MultiColumnListView>().ToList().Any(t=>t.columns.Count==3),"Armor uses a native multi-column table");
