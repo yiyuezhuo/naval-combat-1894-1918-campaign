@@ -11,6 +11,7 @@ public sealed record TorpedoTargetSnapshot(string Id, string Name, bool Assigned
     double X, double Y, double Heading, IReadOnlyList<TorpedoMountOption> Options)
 {
     public TorpedoMountOption Best => Options.Where(o => o.Evaluation.CanFire).NavalMaxBy(o => o.Evaluation.Score)
+        ?? Options.Where(o => o.Evaluation.CanFireManually).NavalMaxBy(o => o.Evaluation.Score)
         ?? Options.NavalMaxBy(o => o.Evaluation.Score);
 }
 
@@ -23,14 +24,15 @@ public sealed record TorpedoAnalysisSnapshot(string ShooterName, DateTime Time, 
         var targets = new List<TorpedoTargetSnapshot>();
         using var gunnery = GunneryFireContext.Begin();
         using var context = TorpedoAttackContext.Begin();
-        foreach (var target in session.GameState.shipLogsOnMap.Where(t => session.GetSideId(t) != session.GetSideId(shooter) && session.CanDisplay(t)))
+        foreach (var target in session.GameState.shipLogsOnMap.Where(t => t.operationalState == ShipOperationalState.Operational
+                     && session.GetSideId(t) != session.GetSideId(shooter) && session.CanDisplay(t)))
         {
             var options = new List<TorpedoMountOption>();
             for (var i = 0; i < shooter.torpedoSectorStatus.mountStatus.Count; i++)
             {
                 var mount = shooter.torpedoSectorStatus.mountStatus[i];
                 var arcs = mount.MountRecord.EffectiveArcs.Select(a => (a.startDeg, a.CoverageDeg)).ToArray();
-                foreach (var evaluation in TorpedoFireEvaluation.Evaluate(shooter, target, mount, context))
+                foreach (var evaluation in TorpedoFireEvaluation.EvaluateManual(shooter, target, mount, context))
                     options.Add(new(mount.objectId, i + 1, mount.currentLoad, arcs, evaluation));
             }
             targets.Add(new(target.objectId, NavalDisplayNames.Ship(target),

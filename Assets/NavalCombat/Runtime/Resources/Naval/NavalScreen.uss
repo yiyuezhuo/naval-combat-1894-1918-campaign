@@ -249,11 +249,32 @@
 Button.context-expanded { background-color: var(--command-selected); color: var(--command-selected-text); border-color: var(--command-selected-border); }
 .context-expanded .context-arrow { border-color: var(--command-selected-text); }
 .analysis-targets { width: 45%; margin-right: 14px; }
+.analysis-targets Button { flex-shrink: 0; white-space: normal; }
+.analysis-targets Button.analysis-selected { border-color: var(--ui-accent); background-color: var(--ui-accent-soft); }
 .analysis-details { flex-grow: 1; flex-basis: 0; min-width: 0; }
-.torpedo-diagram { flex-grow: 1; min-height: 240px; background-color: #f5f5f2; overflow: hidden; }
+.analysis-details .toolbar { padding: 4px 2px 8px; }
+.torpedo-view-hint { flex-grow: 1; flex-basis: 0; min-width: 0; margin: 0 10px; white-space: normal; font-size: 13px; color: var(--ui-secondary); }
+.analysis-status { white-space: normal; margin: 1px 5px; flex-shrink: 0; }
+.analysis-ready { color: var(--ui-accent-hover); }
+.analysis-warning { color: var(--ui-warning); }
+.analysis-blocked { color: var(--ui-danger); }
+#torpedoFire { margin-left: auto; }
+#torpedoAdvice { font-size: 13px; }
+#torpedoNotice { margin-bottom: 0; }
+.torpedo-diagram { flex-grow: 1; min-height: 200px; overflow: hidden; }
+.torpedo-plot { flex-grow: 1; overflow: hidden; }
+.torpedo-caption { position: absolute; translate: -50% -50%; margin: 0; padding: 0 3px; white-space: nowrap; font-size: 13px; background-color: var(--ui-elevated); }
+.torpedo-caption.north { top: 10px; left: 10px; translate: 0 0; color: var(--ui-secondary); }
+.torpedo-caption.shooter { color: var(--ui-accent-hover); }
+.torpedo-caption.target { color: var(--ui-warning); }
+.torpedo-caption.intercept, .torpedo-caption.travel { color: var(--ui-link); }
+.torpedo-caption.bearing { color: var(--ui-secondary); }
+.torpedo-legend { flex-direction: row; flex-wrap: wrap; justify-content: center; flex-shrink: 0; border-top-width: 1px; border-top-color: var(--ui-border); padding: 5px; }
+.torpedo-key { flex-direction: row; align-items: center; margin: 2px 10px; font-size: 13px; color: var(--ui-secondary); }
+.torpedo-sample { width: 30px; height: 10px; margin-right: 5px; }
 .dossier-plan { height: 250px; flex-shrink: 0; }
 .weapon-diagram { flex-direction: row; flex-wrap: wrap; flex-shrink: 0; margin-bottom: 8px; }
-.weapon-sectors, .weapon-penetration { margin: 4px; background-color: var(--ui-elevated); border-color: var(--ui-border); border-width: 1px; border-radius: var(--ui-radius); color: var(--ui-text); }
+.weapon-sectors, .weapon-penetration, .torpedo-diagram { margin: 4px; background-color: var(--ui-elevated); border-color: var(--ui-border); border-width: 1px; border-radius: var(--ui-radius); color: var(--ui-text); }
 .weapon-sectors { flex-grow: 1; flex-basis: 340px; min-width: 310px; height: 330px; }
 .weapon-penetration { flex-grow: 2; flex-basis: 490px; min-width: 390px; height: 330px; }
 .weapon-plot-caption { position: absolute; margin: 0; padding: 0; white-space: nowrap; }

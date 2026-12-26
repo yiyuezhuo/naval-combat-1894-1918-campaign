@@ -272,14 +272,18 @@ public sealed partial class NavalGame
             var advanced=Group("contextAdvanced",L("AdvancedOrders"));
             Item(L("AdvancedFollow"),()=>OpenFormation(actor,"FollowParameters",hit),parent:advanced).name="contextAdvancedFollow";
             Item(L("AdvancedRelative"),()=>OpenFormation(actor,"RelativeParameters",hit),parent:advanced).name="contextAdvancedRelative";
-            if(actor.controlMode==ControlMode.FollowTarget)Item(L("EditFollowParameter"),()=>OpenFormation(actor,"FollowParameters"));
-            if(actor.controlMode==ControlMode.RelativeToTarget)Item(L("EditRelativeParameter"),()=>OpenFormation(actor,"RelativeParameters"));
+            if(actor.controlMode==ControlMode.FollowTarget)Item(L("EditFollowParameter"),()=>OpenFormation(actor,"FollowParameters"),parent:advanced);
+            if(actor.controlMode==ControlMode.RelativeToTarget)Item(L("EditRelativeParameter"),()=>OpenFormation(actor,"RelativeParameters"),parent:advanced);
         }
         else if(can && Session.GetSideId(actor)!=Session.GetSideId(hit))
         {
             Item(U("Core.TheaterPosture.Attack"),()=>Session.SetAttackConstraint(actor.objectId,hit.objectId));
             if(!string.IsNullOrWhiteSpace(actor.shipLevelFiringTargetObjectId))Item(L("CancelAttack"),()=>Session.CancelAttackConstraint(actor.objectId));
         }
+        if(can && Session.GetSideId(actor)!=Session.GetSideId(hit))
+            Item(U("Ui.TorpedoAnalysis.Attack"),()=>OpenTorpedoAnalysis(actor,hit),
+                HasTorpedoMounts(actor) && hit.mapState==MapState.Deployed && hit.operationalState==ShipOperationalState.Operational)
+                .name="contextTorpedoAttack";
         if(Session.IsObserverMode || (Session.PlayerRootGroupId!=null && !Session.IsPlayerSideMember(hit)))
             Item(L("AttackDetails"),()=>OpenAttackDetails(hit)).name="contextAttackDetails";
         bool selected=hit==actor&&!contact;
@@ -301,7 +305,7 @@ public sealed partial class NavalGame
         if(selected)
         {
             var misc=Group("contextMisc",U("Ui.Misc"));
-            Item(U("Ui.TorpedoAnalysis.Title"),()=>OpenTorpedoAnalysis(hit),hit.shipClass.torpedoSector.torpedoSettings.Count>0&&hit.torpedoSectorStatus.mountStatus.Count>0,misc);
+            Item(U("Ui.TorpedoAnalysis.Title"),()=>OpenTorpedoAnalysis(hit),HasTorpedoMounts(hit),misc);
         }
         foreach(var group in groups)menu.Add(group.panel);
         root.Add(menu);
@@ -440,46 +444,155 @@ public sealed partial class NavalGame
         help.tooltip=title;
         help.AddToClassList("dossier-help-button");
     }
-    static string TorpedoReadiness(TorpedoFireBlock blocks)
-    {
-        if(blocks==TorpedoFireBlock.None)return U("Ui.TorpedoAnalysis.Ready");
-        return string.Join(" · ",Enum.GetValues(typeof(TorpedoFireBlock)).Cast<TorpedoFireBlock>()
-            .Where(b=>b!=0 && blocks.HasFlag(b)).Select(b=>U("Ui.TorpedoAnalysis."+b)));
-    }
-    public void OpenTorpedoAnalysis(ShipLog ship)
+    static bool HasTorpedoMounts(ShipLog ship) =>
+        ship.shipClass.torpedoSector.torpedoSettings.Count>0 && ship.torpedoSectorStatus.mountStatus.Count>0;
+
+    static IEnumerable<string> TorpedoBlockReasons(TorpedoFireBlock blocks) =>
+        Enum.GetValues(typeof(TorpedoFireBlock)).Cast<TorpedoFireBlock>()
+            .Where(b=>b!=0 && blocks.HasFlag(b)).Select(b=>U("Ui.TorpedoAnalysis."+b));
+
+    static string TorpedoReadiness(TorpedoFireBlock blocks) =>
+        blocks==TorpedoFireBlock.None?U("Ui.TorpedoAnalysis.Ready"):string.Join(" · ",TorpedoBlockReasons(blocks));
+    public void OpenTorpedoAnalysis(ShipLog ship,ShipLog initialTarget=null)
     {
         if(!Session.CanInspect(ship))return;
-        var snapshot=TorpedoAnalysisSnapshot.Create(Session,ship);
         string T(string key,params object[] args)=>U("Ui.TorpedoAnalysis."+key,args);
-        var body=new VisualElement();body.AddToClassList("grow");body.Add(Text(T("Summary",snapshot.Time.ToString("yyyy-MM-dd HH:mm:ss 'UTC'"),snapshot.Remaining,snapshot.SalvoShots,snapshot.WaitSeconds)));
+        bool CanOrder()=>Session.Phase==BattlePhase.Running && Session.IsPlayerShip(ship)
+            && ship.mapState==MapState.Deployed && ship.operationalState==ShipOperationalState.Operational;
+        var body=new VisualElement();body.AddToClassList("grow");
+        var summary=Text("");summary.name="torpedoSummary";body.Add(summary);
         var columns=new VisualElement();columns.AddToClassList("columns");body.Add(columns);
         var list=new ScrollView();list.AddToClassList("analysis-targets");columns.Add(list);
         var right=new VisualElement();right.AddToClassList("analysis-details");columns.Add(right);
-        var options=new DropdownField();right.Add(options);var details=Text("");right.Add(details);
+        var options=new PopupField<TorpedoMountOption>{name="torpedoSetting"};
+        var caption=options.Q<TextElement>(className:"unity-base-popup-field__text");
+        string SettingLabel(TorpedoMountOption o)=>o==null?"":T("Option",o.MountNumber,o.Loaded,o.Evaluation.SpeedKnots,o.Evaluation.RangeYards);
+        string SettingRow(TorpedoMountOption o)
+        {
+            // The popup scrolls horizontally by default. Break long rows between reasons.
+            var row=SettingLabel(o);
+            var separator="  —  ";
+            void Append(string text)
+            {
+                var combined=row+separator+text;
+                var size=caption.MeasureTextSize(combined,0,VisualElement.MeasureMode.Undefined,0,VisualElement.MeasureMode.Undefined);
+                row=size.x>caption.contentRect.width?row+"\n"+text:combined;
+                separator=" · ";
+            }
+            if(!CanOrder())Append(T("ReadOnly"));
+            else if(o.Evaluation.CanFireManually)
+            {
+                var ready=T("Ready");
+                if(options.panel.visualTree.customStyle.TryGetValue(new CustomStyleProperty<Color>("--ui-accent-hover"),out var color))
+                    ready=$"<color=#{ColorUtility.ToHtmlStringRGB(color)}>{ready}</color>";
+                Append(ready);
+            }
+            foreach(var reason in TorpedoBlockReasons(o.Evaluation.ManualBlocks))Append(reason);
+            return row;
+        }
+        options.formatSelectedValueCallback=SettingLabel;
+        options.formatListItemCallback=SettingRow;
+        right.Add(options);
+        var manual=Text("","analysis-status");manual.name="torpedoManual";right.Add(manual);
+        var advice=Text("","analysis-status");advice.name="torpedoAdvice";right.Add(advice);
+        var details=Text("","analysis-status");right.Add(details);
         var diagram=new NavalTorpedoDiagram();right.Add(diagram);
         var toolbar=new VisualElement();toolbar.AddToClassList("toolbar");right.Add(toolbar);
         ActionButton(toolbar,"−",()=>diagram.Zoom(.8f));ActionButton(toolbar,"+",()=>diagram.Zoom(1.25f));ActionButton(toolbar,T("Fit"),diagram.ResetView);
+        toolbar.Add(Text(T("Notice"),"torpedo-view-hint"));
+        var notice=Text("");notice.name="torpedoNotice";notice.AddToClassList("hidden");body.Add(notice);
+        TorpedoAnalysisSnapshot snapshot=null;
         TorpedoTargetSnapshot selected=null;
+        TorpedoMountOption option=null;
+        Button active=null;
+        var fire=new Button{name="torpedoFire",text=T("Fire")};
+        fire.clicked+=()=>Execute(Fire);toolbar.Add(fire);
+        string TargetRow(TorpedoTargetSnapshot target,TorpedoFireEvaluation evaluation)
+        {
+            var title=target.Name+(target.Assigned?" · "+T("Assigned"):"")+"\n";
+            if(evaluation==null)return title+T("NoWeapon");
+            if(evaluation.Blocks.HasFlag(TorpedoFireBlock.NoVisualContact))return title+T("NoVisualContact");
+            return title+T("Row",evaluation.CurrentDistanceYards,evaluation.SpeedKnots,evaluation.RangeYards,
+                evaluation.Score,evaluation.Threshold)+"\n"+TorpedoReadiness(CanOrder()?evaluation.ManualBlocks:evaluation.Blocks);
+        }
         void ChooseOption()
         {
-            if(selected==null||options.index<0||options.index>=selected.Options.Count)return;
-            var option=selected.Options[options.index];var e=option.Evaluation;
-            details.text=T("Factors",e.TimeFactor,e.RangeFactor,e.Score,e.Threshold)+"\n"+TorpedoReadiness(e.Blocks)+(e.HasSolution?"\n"+T("Geometry",e.CurrentDistanceYards,e.InterceptionYards,e.ArrivalSeconds):"");
-            diagram.SetSelection(snapshot.Heading,selected,option);
+            if(selected==null||options.value==null)return;
+            option=options.value;
+            var e=option.Evaluation;
+            active.text=TargetRow(selected,e);
+            bool canOrder=CanOrder();
+            fire.SetEnabled(canOrder && e.CanFireManually);
+            fire.EnableInClassList("primary",fire.enabledSelf);
+            manual.text=canOrder?T("Manual",TorpedoReadiness(e.ManualBlocks)):T("ReadOnly");
+            manual.EnableInClassList("analysis-ready",canOrder && e.CanFireManually);
+            manual.EnableInClassList("analysis-blocked",canOrder && !e.CanFireManually);
+            var reasons=e.Blocks & ~e.ManualBlocks;
+            advice.text=T(e.CanFire?"AiFire":"AiHold")+(reasons==0?"":" · "+TorpedoReadiness(reasons));
+            advice.EnableInClassList("analysis-warning",reasons!=0);
+            details.text=e.HasSolution?T("Factors",e.TimeFactor,e.RangeFactor,e.Score,e.Threshold)+"\n"+
+                T("Geometry",e.CurrentDistanceYards,e.InterceptionYards,e.ArrivalSeconds):"";
+            details.style.display=e.HasSolution?DisplayStyle.Flex:DisplayStyle.None;
+            if(e.Blocks.HasFlag(TorpedoFireBlock.NoVisualContact))diagram.style.visibility=Visibility.Hidden;
+            else diagram.SetSelection(snapshot.Heading,selected,option);
         }
-        void Choose(TorpedoTargetSnapshot target)
+        void Choose(TorpedoTargetSnapshot target,Button button,TorpedoMountOption previous=null)
         {
-            selected=target;options.choices=target.Options.Select(o=>T("Option",o.MountNumber,o.Loaded,o.Evaluation.SpeedKnots,o.Evaluation.RangeYards)).ToList();
-            if(target.Options.Count>0)options.SetValueWithoutNotify(options.choices[Math.Max(0,target.Options.ToList().IndexOf(target.Best))]);ChooseOption();
+            if(active!=null)
+            {
+                active.RemoveFromClassList("analysis-selected");
+                active.text=TargetRow(selected,selected.Best?.Evaluation);
+            }
+            right.style.display=DisplayStyle.Flex;
+            active=button;active.AddToClassList("analysis-selected");
+            selected=target;
+            var choice=previous==null?null:target.Options.FirstOrDefault(o=>o.MountId==previous.MountId
+                && o.Evaluation.SpeedKnots==previous.Evaluation.SpeedKnots && o.Evaluation.RangeYards==previous.Evaluation.RangeYards);
+            options.choices=target.Options.ToList();
+            options.SetValueWithoutNotify(choice??target.Best);
+            ChooseOption();
+        }
+        void Refresh(string targetId,TorpedoMountOption previous=null)
+        {
+            snapshot=TorpedoAnalysisSnapshot.Create(Session,ship);
+            summary.text=T("Summary",snapshot.Time.ToString("yyyy-MM-dd HH:mm:ss 'UTC'"),snapshot.Remaining,snapshot.SalvoShots,snapshot.WaitSeconds);
+            selected=null;option=null;active=null;fire.SetEnabled(false);list.Clear();
+            var current=targetId==null?snapshot.Targets.FirstOrDefault():snapshot.Targets.FirstOrDefault(t=>t.Id==targetId);
+            right.style.display=DisplayStyle.None;
+            foreach(var target in snapshot.Targets)
+            {
+                var e=target.Best?.Evaluation;
+                var button=new Button{text=TargetRow(target,e),userData=target.Id};
+                button.SetEnabled(e!=null);
+                button.clicked+=()=>Execute(()=>Choose(target,button));
+                list.Add(button);
+                if(target==current && e!=null)Choose(target,button,previous);
+            }
+            if(snapshot.Targets.Count==0)list.Add(Text(T("NoTargets")));
+            if(active!=null)list.schedule.Execute(()=>{if(active!=null)list.ScrollTo(active);});
+        }
+        void Fire()
+        {
+            if(selected==null || option==null || !option.Evaluation.CanFireManually)return;
+            var target=selected;var chosen=option;
+            try
+            {
+                Session.LaunchTorpedoAtTarget(ship.objectId,target.Id,chosen.MountId,chosen.Evaluation.SpeedKnots,chosen.Evaluation.RangeYards);
+                notice.text=T("Launched",target.Name,chosen.MountNumber,chosen.Evaluation.SpeedKnots);
+                notice.RemoveFromClassList("analysis-blocked");notice.AddToClassList("analysis-ready");
+            }
+            catch(Exception e) when(e is ArgumentException or InvalidOperationException)
+            {
+                notice.text=T("Unavailable");
+                notice.RemoveFromClassList("analysis-ready");notice.AddToClassList("analysis-blocked");
+            }
+            notice.RemoveFromClassList("hidden");
+            Refresh(target.Id,chosen);
+            RefreshSelection(true);
         }
         options.RegisterValueChangedCallback(_=>ChooseOption());
-        foreach(var target in snapshot.Targets)
-        {
-            var e=target.Best?.Evaluation;
-            ActionButton(list,target.Name+(target.Assigned?" · "+T("Assigned"):"")+"\n"+(e==null?T("NoWeapon"):T("Row",e.CurrentDistanceYards,e.SpeedKnots,e.RangeYards,e.Score,e.Threshold)+"\n"+TorpedoReadiness(e.Blocks)),()=>Choose(target));
-        }
-        if(snapshot.Targets.Count>0)Choose(snapshot.Targets[0]);else list.Add(Text(T("NoTargets")));
-        body.Add(Text(T("Notice")));PushDialog(T("Title")+" — "+snapshot.ShooterName,body,size:"large");
+        Refresh(initialTarget?.objectId);
+        PushDialog(T("Title")+" — "+snapshot.ShooterName,body,size:"large");
     }
     void OpenSettingsDialog() => ShowSettings(null);
 

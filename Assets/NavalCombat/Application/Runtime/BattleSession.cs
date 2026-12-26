@@ -473,6 +473,16 @@ public sealed class BattleSession
         NotifyChanged();
     }
 
+    public void LaunchTorpedoAtTarget(string shipId, string targetShipId, string mountId, double speedKnots, double rangeYards)
+    {
+        if (Phase != BattlePhase.Running)
+            throw new InvalidOperationException("No battle is running.");
+        var ship = RequireDeployedPlayerShip(shipId);
+        var target = RequireAttackTarget(ship, targetShipId);
+        TorpedoFireEvaluation.LaunchManual(ship, target, mountId, speedKnots, rangeYards);
+        NotifyChanged();
+    }
+
     public void SetFollowTarget(string shipId, string targetShipId, double? distanceYards = null)
     {
         var ship = RequireCommandableShip(shipId);
@@ -581,9 +591,8 @@ public sealed class BattleSession
         NotifyChanged();
     }
 
-    public void SetAttackConstraint(string shipId, string targetShipId)
+    ShipLog RequireAttackTarget(ShipLog ship, string targetShipId)
     {
-        var ship = RequireDeployedPlayerShip(shipId);
         var target = EntityManager.Instance.Get<ShipLog>(targetShipId)
             ?? throw new ArgumentException("The target ship does not exist.", nameof(targetShipId));
         if (target.mapState != MapState.Deployed || target.operationalState != ShipOperationalState.Operational)
@@ -591,6 +600,13 @@ public sealed class BattleSession
         if (GetSideId(target) == GetSideId(ship))
             throw new InvalidOperationException("A friendly ship cannot be selected as an attack target.");
         if (!GameState.CanSee(ship, target)) throw new InvalidOperationException("No visual contact from the firing ship.");
+        return target;
+    }
+
+    public void SetAttackConstraint(string shipId, string targetShipId)
+    {
+        var ship = RequireDeployedPlayerShip(shipId);
+        var target = RequireAttackTarget(ship, targetShipId);
         ship.shipLevelFiringTargetObjectId = target.objectId;
         NotifyChanged();
     }

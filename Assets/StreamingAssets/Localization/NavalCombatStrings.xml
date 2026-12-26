@@ -8463,13 +8463,21 @@ I | [14" Whitehead](https://en.wikipedia.org/wiki/Whitehead_torpedo) | {4} / TB 
   </data>
   <data name="Ui.TorpedoAnalysis.Factors" xml:space="preserve">
     <value>Time factor {0:0.000} × range factor {1:0.000} = score {2:0.000}
-Threshold {3:0.00} (not a hit probability)</value>
+Threshold {3:0.00}</value>
   </data>
   <data name="Ui.TorpedoAnalysis.Geometry" xml:space="preserve">
     <value>Current distance {0:0} yd · Torpedo travel {1:0} yd · Arrival {2:0} s</value>
   </data>
+  <data name="Ui.TorpedoAnalysis.Attack" xml:space="preserve"><value>Torpedo Attack…</value></data>
+  <data name="Ui.TorpedoAnalysis.Fire" xml:space="preserve"><value>Fire Torpedo</value></data>
+  <data name="Ui.TorpedoAnalysis.Manual" xml:space="preserve"><value>Manual fire · {0}</value></data>
+  <data name="Ui.TorpedoAnalysis.ReadOnly" xml:space="preserve"><value>Read only · No command of this ship</value></data>
+  <data name="Ui.TorpedoAnalysis.AiFire" xml:space="preserve"><value>AI recommends firing</value></data>
+  <data name="Ui.TorpedoAnalysis.AiHold" xml:space="preserve"><value>AI recommends holding fire</value></data>
+  <data name="Ui.TorpedoAnalysis.Launched" xml:space="preserve"><value>Fired one torpedo at {0} · Mount {1} · {2:0.#} kn</value></data>
+  <data name="Ui.TorpedoAnalysis.Unavailable" xml:space="preserve"><value>Unable to fire. Review the updated target and mount status.</value></data>
   <data name="Ui.TorpedoAnalysis.Notice" xml:space="preserve">
-    <value>Read-only snapshot. Target keeps its current course and speed. Budgets are per ship; friendly in-flight torpedoes are not included. Drag or scroll the diagram to pan or zoom.</value>
+    <value>Drag to pan or scroll to zoom.</value>
   </data>
   <data name="Ui.TorpedoAnalysis.Fit" xml:space="preserve">
     <value>Fit</value>
@@ -8484,7 +8492,7 @@ Threshold {3:0.00} (not a hit probability)</value>
     <value>No loaded torpedo</value>
   </data>
   <data name="Ui.TorpedoAnalysis.Doctrine" xml:space="preserve">
-    <value>Doctrine distance limit</value>
+    <value>Beyond doctrine range limit</value>
   </data>
   <data name="Ui.TorpedoAnalysis.Unsafe" xml:space="preserve">
     <value>Unsafe firing lane</value>
@@ -8516,14 +8524,20 @@ Threshold {3:0.00} (not a hit probability)</value>
   <data name="Ui.TorpedoAnalysis.Shooter" xml:space="preserve">
     <value>Shooter</value>
   </data>
+  <data name="Ui.TorpedoAnalysis.PlotDistance" xml:space="preserve">
+    <value>{0:0} yd</value>
+  </data>
+  <data name="Ui.TorpedoAnalysis.PlotTravel" xml:space="preserve">
+    <value>{0:0} yd / {1:0} s</value>
+  </data>
   <data name="Ui.TorpedoAnalysis.SightLine" xml:space="preserve">
-    <value>Dashed gray: current target bearing</value>
+    <value>Target bearing</value>
   </data>
   <data name="Ui.TorpedoAnalysis.TorpedoLine" xml:space="preserve">
-    <value>Solid blue: torpedo path to intercept</value>
+    <value>Torpedo path</value>
   </data>
   <data name="Ui.TorpedoAnalysis.TargetLine" xml:space="preserve">
-    <value>Dotted orange: predicted target path</value>
+    <value>Predicted target path</value>
   </data>
   <data name="Ui.Shell.Time" xml:space="preserve">
     <value>Time</value>

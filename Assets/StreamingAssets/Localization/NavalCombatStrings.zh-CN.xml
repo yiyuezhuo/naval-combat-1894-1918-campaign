@@ -8385,13 +8385,21 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   </data>
   <data name="Ui.TorpedoAnalysis.Factors" xml:space="preserve">
     <value>时间因子 {0:0.000} × 航程因子 {1:0.000} = 分数 {2:0.000}
-门槛 {3:0.00}（不是命中概率）</value>
+门槛 {3:0.00}</value>
   </data>
   <data name="Ui.TorpedoAnalysis.Geometry" xml:space="preserve">
     <value>当前距离 {0:0} 码 · 鱼雷航程 {1:0} 码 · 到达 {2:0} 秒</value>
   </data>
+  <data name="Ui.TorpedoAnalysis.Attack" xml:space="preserve"><value>鱼雷攻击…</value></data>
+  <data name="Ui.TorpedoAnalysis.Fire" xml:space="preserve"><value>发射鱼雷</value></data>
+  <data name="Ui.TorpedoAnalysis.Manual" xml:space="preserve"><value>手动发射 · {0}</value></data>
+  <data name="Ui.TorpedoAnalysis.ReadOnly" xml:space="preserve"><value>只读 · 当前无法指挥该舰</value></data>
+  <data name="Ui.TorpedoAnalysis.AiFire" xml:space="preserve"><value>AI 建议发射</value></data>
+  <data name="Ui.TorpedoAnalysis.AiHold" xml:space="preserve"><value>AI 建议暂缓发射</value></data>
+  <data name="Ui.TorpedoAnalysis.Launched" xml:space="preserve"><value>已向{0}发射一枚鱼雷 · 发射架 {1} · {2:0.#} 节</value></data>
+  <data name="Ui.TorpedoAnalysis.Unavailable" xml:space="preserve"><value>未能发射。请检查更新后的目标和发射架状态。</value></data>
   <data name="Ui.TorpedoAnalysis.Notice" xml:space="preserve">
-    <value>只读快照；假定目标保持当前航向与航速。配额按单舰计算，尚未考虑友舰在途鱼雷。拖动或滚轮可平移、缩放图形。</value>
+    <value>拖动平移，滚轮缩放。</value>
   </data>
   <data name="Ui.TorpedoAnalysis.Fit" xml:space="preserve">
     <value>适应窗口</value>
@@ -8406,7 +8414,7 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
     <value>没有已装填鱼雷</value>
   </data>
   <data name="Ui.TorpedoAnalysis.Doctrine" xml:space="preserve">
-    <value>超出 doctrine 距离限制</value>
+    <value>超出战术条令规定的发射距离</value>
   </data>
   <data name="Ui.TorpedoAnalysis.Unsafe" xml:space="preserve">
     <value>发射航道不安全</value>
@@ -8438,14 +8446,20 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.TorpedoAnalysis.Shooter" xml:space="preserve">
     <value>发射舰</value>
   </data>
+  <data name="Ui.TorpedoAnalysis.PlotDistance" xml:space="preserve">
+    <value>{0:0} 码</value>
+  </data>
+  <data name="Ui.TorpedoAnalysis.PlotTravel" xml:space="preserve">
+    <value>{0:0} 码 / {1:0} 秒</value>
+  </data>
   <data name="Ui.TorpedoAnalysis.SightLine" xml:space="preserve">
-    <value>灰色虚线：目标当前位置连线</value>
+    <value>目标当前方位</value>
   </data>
   <data name="Ui.TorpedoAnalysis.TorpedoLine" xml:space="preserve">
-    <value>蓝色实线：鱼雷至拦截点路径</value>
+    <value>鱼雷航迹</value>
   </data>
   <data name="Ui.TorpedoAnalysis.TargetLine" xml:space="preserve">
-    <value>橙色点线：目标预计航迹</value>
+    <value>目标预计航迹</value>
   </data>
   <data name="Ui.Shell.Time" xml:space="preserve">
     <value>时间</value>

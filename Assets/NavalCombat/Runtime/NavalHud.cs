@@ -192,9 +192,9 @@ public sealed partial class NavalGame
         Q<Button>("centerSelected").tooltip=Message("Center on selected ship","選択艦に視点を移動","定位到选中的舰艇","定位到選取的艦艇");
         Q<Button>("delegateAi").tooltip = DelegateAiLabel()+" · "+Message("Automate maneuver, fire and searchlights at 480×", "操艦・射撃・探照灯を自動化し480倍速へ",
             "将机动、射击、探照灯交给 AI，并切换到 480 倍速", "將機動、射擊、探照燈交給 AI，並切換到 480 倍速");
-        fleetDynamic.tooltip=L("DynamicControl")+" · "+Message("Current ship command links","現在の艦艇指揮関係","当前舰艇指挥关系","目前艦艇指揮關係");
+        fleetDynamic.tooltip=L("DynamicControl");
         fleetOob.tooltip=U("Ui.Order of Battle");
-        Q<Button>("report").tooltip=L("ActionReport")+" · "+Message("Losses on both sides and battle outcome","両軍の損失と勝敗","双方损失与胜负","雙方損失與勝負");
+        Q<Button>("report").tooltip=L("ActionReport");
         damageSection.text=L("DamageCondition");armamentSection.text=L("Armament");
         Q<Button>("settingsButton").tooltip=L("Settings");
         Q<Button>("tracksButton").tooltip=TracksTitle();
@@ -312,7 +312,10 @@ public sealed partial class NavalGame
             Hint("left",Message("Select","選択","选择","選擇"),
                 Message("Left-click to select","左クリックで選択","左键点击选择单位","左鍵點擊選擇單位"));
         Hint("right",Message("Ship → Menu","艦 → メニュー","舰只 → 菜单","艦隻 → 選單"),
-            Message("Right-click a ship to open its menu","艦を右クリックしてメニューを開く","右键点击舰只打开菜单","右鍵點擊艦隻開啟選單"));
+            Message("Right-click the selected unit, another friendly unit, or an enemy unit to open its menu",
+                "選択中のユニット、他の味方ユニット、敵ユニットを右クリックすると、それぞれのメニューが開きます",
+                "点击当前选择的单位，其他友军单位以及敌军单位打开对应的菜单",
+                "點擊目前選取的單位、其他友軍單位或敵軍單位，開啟對應的選單"));
         if(bridge)Hint("middle",look,U(rightDrag?"Ui.Deck.LookHint":"Ui.Bridge.LookHint"));
         else
         {

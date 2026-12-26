@@ -8384,13 +8384,21 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   </data>
   <data name="Ui.TorpedoAnalysis.Factors" xml:space="preserve">
     <value>時間係数 {0:0.000} × 射程係数 {1:0.000} = スコア {2:0.000}
-閾値 {3:0.00}（命中率ではありません）</value>
+閾値 {3:0.00}</value>
   </data>
   <data name="Ui.TorpedoAnalysis.Geometry" xml:space="preserve">
     <value>現在距離 {0:0} yd · 魚雷航走 {1:0} yd · 到達 {2:0} 秒</value>
   </data>
+  <data name="Ui.TorpedoAnalysis.Attack" xml:space="preserve"><value>魚雷攻撃…</value></data>
+  <data name="Ui.TorpedoAnalysis.Fire" xml:space="preserve"><value>魚雷発射</value></data>
+  <data name="Ui.TorpedoAnalysis.Manual" xml:space="preserve"><value>手動発射 · {0}</value></data>
+  <data name="Ui.TorpedoAnalysis.ReadOnly" xml:space="preserve"><value>閲覧のみ · この艦は指揮できません</value></data>
+  <data name="Ui.TorpedoAnalysis.AiFire" xml:space="preserve"><value>AI は発射を推奨</value></data>
+  <data name="Ui.TorpedoAnalysis.AiHold" xml:space="preserve"><value>AI は発射の見送りを推奨</value></data>
+  <data name="Ui.TorpedoAnalysis.Launched" xml:space="preserve"><value>{0}に魚雷を1本発射 · 発射管 {1} · {2:0.#} ノット</value></data>
+  <data name="Ui.TorpedoAnalysis.Unavailable" xml:space="preserve"><value>発射できませんでした。更新された目標と発射管の状態を確認してください。</value></data>
   <data name="Ui.TorpedoAnalysis.Notice" xml:space="preserve">
-    <value>読取専用。目標は針路・速力を維持すると仮定。制限は艦単位で、友軍の航走中魚雷は未考慮。図はドラッグ・スクロールで移動・拡大できます。</value>
+    <value>ドラッグで移動、ホイールで拡大縮小。</value>
   </data>
   <data name="Ui.TorpedoAnalysis.Fit" xml:space="preserve">
     <value>全体表示</value>
@@ -8405,7 +8413,7 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
     <value>未装填</value>
   </data>
   <data name="Ui.TorpedoAnalysis.Doctrine" xml:space="preserve">
-    <value>ドクトリン距離制限</value>
+    <value>ドクトリンの発射距離制限を超過</value>
   </data>
   <data name="Ui.TorpedoAnalysis.Unsafe" xml:space="preserve">
     <value>射線が安全でない</value>
@@ -8437,14 +8445,20 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.TorpedoAnalysis.Shooter" xml:space="preserve">
     <value>発射艦</value>
   </data>
+  <data name="Ui.TorpedoAnalysis.PlotDistance" xml:space="preserve">
+    <value>{0:0} yd</value>
+  </data>
+  <data name="Ui.TorpedoAnalysis.PlotTravel" xml:space="preserve">
+    <value>{0:0} yd / {1:0} 秒</value>
+  </data>
   <data name="Ui.TorpedoAnalysis.SightLine" xml:space="preserve">
-    <value>灰破線: 現在の目標方位</value>
+    <value>現在の目標方位</value>
   </data>
   <data name="Ui.TorpedoAnalysis.TorpedoLine" xml:space="preserve">
-    <value>青実線: 魚雷の迎撃経路</value>
+    <value>魚雷の航跡</value>
   </data>
   <data name="Ui.TorpedoAnalysis.TargetLine" xml:space="preserve">
-    <value>橙点線: 目標の予測経路</value>
+    <value>目標の予測航跡</value>
   </data>
   <data name="Ui.Shell.Time" xml:space="preserve">
     <value>時刻</value>

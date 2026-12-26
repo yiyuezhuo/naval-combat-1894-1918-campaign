@@ -7,13 +7,12 @@ namespace NavalCombat.Unity
 {
 public abstract class NavalDiagram : VisualElement
 {
-    protected static readonly Color Ink=new(.12f,.16f,.2f),Blue=new(.1f,.3f,.65f),Orange=new(.8f,.35f,.08f);
+    protected Color Theme(string name)=>panel.visualTree.customStyle.TryGetValue(new CustomStyleProperty<Color>(name),out var color)?color:resolvedStyle.color;
     protected static Vector2 Direction(double angle)=>new((float)Math.Sin(angle*Math.PI/180),-(float)Math.Cos(angle*Math.PI/180));
     protected static void Line(Painter2D p,Vector2 a,Vector2 b,Color color,float width=1)
     {p.strokeColor=color;p.lineWidth=width;p.BeginPath();p.MoveTo(a);p.LineTo(b);p.Stroke();}
     protected static void Arrow(Painter2D p,Vector2 a,Vector2 b,Color color)
     {Line(p,a,b,color,2);var d=(b-a).normalized;var n=new Vector2(-d.y,d.x);Line(p,b,b-d*9+n*4,color,2);Line(p,b,b-d*9-n*4,color,2);}
-    protected void Caption(MeshGenerationContext c,string text,Vector2 pos,Color? color=null)=>c.DrawText(text,pos,12,color??Ink,resolvedStyle.unityFontDefinition.fontAsset);
     protected static void Dot(Painter2D p,Vector2 at,Color color,float radius=4)
     {p.fillColor=color;p.BeginPath();p.Arc(at,radius,0,360);p.Fill();}
     protected static void Wedge(Painter2D p,Vector2 at,float radius,double start,double coverage,Color color)
@@ -21,43 +20,126 @@ public abstract class NavalDiagram : VisualElement
 }
 public sealed class NavalTorpedoDiagram : NavalDiagram
 {
+    enum Track { Bearing, Torpedo, Target }
+    readonly VisualElement plot=new();
+    readonly Label shooter,enemy,intercept,distance,travel;
+    Vector2 a,b,hit;
     TorpedoTargetSnapshot target;TorpedoMountOption option;double heading;float zoom=1;Vector2 pan;bool dragging;
     public NavalTorpedoDiagram()
     {
-        AddToClassList("torpedo-diagram");generateVisualContent+=Draw;
+        AddToClassList("torpedo-diagram");style.visibility=Visibility.Hidden;
+        plot.AddToClassList("torpedo-plot");Add(plot);
+        plot.generateVisualContent+=Draw;
+        plot.RegisterCallback<GeometryChangedEvent>(_=>UpdatePlot());
+        Label Caption(string text,string style)
+        {
+            var label=new Label(text){pickingMode=PickingMode.Ignore};
+            label.AddToClassList("torpedo-caption");label.AddToClassList(style);plot.Add(label);
+            return label;
+        }
+        Caption("N ↑","north");
+        shooter=Caption(T("Shooter"),"shooter");
+        enemy=Caption("","target");
+        intercept=Caption(T("Intercept"),"intercept");
+        distance=Caption("","bearing");
+        travel=Caption("","travel");
+
+        var legend=new VisualElement();legend.AddToClassList("torpedo-legend");Add(legend);
+        void Key(Track track,string text)
+        {
+            var item=new VisualElement();item.AddToClassList("torpedo-key");legend.Add(item);
+            var sample=new VisualElement();sample.AddToClassList("torpedo-sample");item.Add(sample);
+            sample.generateVisualContent+=c=>DrawTrack(c.painter2D,track,new(0,5),new(sample.contentRect.width,5));
+            item.Add(new Label(text));
+        }
+        Key(Track.Bearing,T("SightLine"));
+        Key(Track.Torpedo,T("TorpedoLine"));
+        Key(Track.Target,T("TargetLine"));
         RegisterCallback<WheelEvent>(e=>{Zoom(e.delta.y<0?1.15f:1/1.15f);e.StopPropagation();});
         RegisterCallback<PointerDownEvent>(e=>{if(e.button==0){dragging=true;this.CapturePointer(e.pointerId);e.StopPropagation();}});
-        RegisterCallback<PointerMoveEvent>(e=>{if(dragging){pan+=new Vector2(e.deltaPosition.x,e.deltaPosition.y);MarkDirtyRepaint();}});
+        RegisterCallback<PointerMoveEvent>(e=>{if(dragging){pan+=new Vector2(e.deltaPosition.x,e.deltaPosition.y);UpdatePlot();}});
         RegisterCallback<PointerUpEvent>(e=>{dragging=false;this.ReleasePointer(e.pointerId);});
         RegisterCallback<PointerCaptureOutEvent>(_=>dragging=false);
     }
-    public void SetSelection(double heading,TorpedoTargetSnapshot target,TorpedoMountOption option){this.heading=heading;this.target=target;this.option=option;ResetView();}
-    public void Zoom(float value){zoom=Mathf.Clamp(zoom*value,.25f,8);MarkDirtyRepaint();}
-    public void ResetView(){zoom=1;pan=Vector2.zero;MarkDirtyRepaint();}
+    static string T(string key,params object[] args)=>NavalCombatStrings.Text("Ui.TorpedoAnalysis."+key,args);
+    public void SetSelection(double heading,TorpedoTargetSnapshot target,TorpedoMountOption option)
+    {
+        this.heading=heading;this.target=target;this.option=option;style.visibility=Visibility.Visible;
+        var e=option.Evaluation;
+        enemy.text=target.Name;
+        distance.text=T("PlotDistance",e.CurrentDistanceYards);
+        travel.text=e.HasSolution?T("PlotTravel",e.InterceptionYards,e.ArrivalSeconds):"";
+        travel.style.display=intercept.style.display=e.HasSolution?DisplayStyle.Flex:DisplayStyle.None;
+        ResetView();
+    }
+    public void Zoom(float value){zoom=Mathf.Clamp(zoom*value,.25f,8);UpdatePlot();}
+    public void ResetView(){zoom=1;pan=Vector2.zero;UpdatePlot();}
+    void UpdatePlot()
+    {
+        var rect=plot.contentRect;
+        if(option==null||!(rect.width>0 && rect.height>0))return;
+        var e=option.Evaluation;
+        var current=new Vector2((float)target.X,-(float)target.Y);
+        var aim=Direction(e.Azimuth)*(float)e.InterceptionYards;
+        var min=Vector2.Min(Vector2.zero,current);var max=Vector2.Max(Vector2.zero,current);
+        if(e.HasSolution){min=Vector2.Min(min,aim);max=Vector2.Max(max,aim);}
+        var center=(min+max)/2;
+        float scale=Mathf.Min(Mathf.Max(1,rect.width-160)/Mathf.Max(200,max.x-min.x),
+            Mathf.Max(1,rect.height-104)/Mathf.Max(200,max.y-min.y))*zoom;
+        Vector2 Project(Vector2 v)=>rect.center+(v-center)*scale+pan;
+        a=Project(Vector2.zero);b=Project(current);hit=e.HasSolution?Project(aim):b;
+        static void Place(Label label,Vector2 at)
+        {
+            label.style.left=at.x;label.style.top=at.y;
+        }
+        Place(shooter,a+new Vector2(0,Direction(heading).y<0?22:-22));
+        float side=e.HasSolution && hit.y<b.y ? 1 : -1;
+        Place(enemy,b+new Vector2(0,side*24));
+        Place(intercept,hit-new Vector2(0,side*24));
+        // Keep both measurements outside the firing triangle, including on near-vertical tracks.
+        void TrackLabel(Label label,Vector2 end,float outward)
+        {
+            var normal=Vector2.Perpendicular(end-a).normalized*outward;
+            var size=label.MeasureTextSize(label.text,0,MeasureMode.Undefined,0,MeasureMode.Undefined);
+            float offset=(Mathf.Abs(normal.x)*size.x+Mathf.Abs(normal.y)*size.y)/2+9;
+            Place(label,(a+end)/2+normal*offset);
+        }
+        float turn=Vector2.Dot(Vector2.Perpendicular(b-a),hit-a)<0 ? -1 : 1;
+        TrackLabel(distance,b,-turn);
+        if(e.HasSolution)TrackLabel(travel,hit,turn);
+        plot.MarkDirtyRepaint();
+    }
+    void DrawTrack(Painter2D p,Track track,Vector2 start,Vector2 end)
+    {
+        if(track==Track.Torpedo){Line(p,start,end,Theme("--ui-link"),2);return;}
+        bool bearing=track==Track.Bearing;
+        p.SetDashPattern(bearing?8:2,bearing?5:4);
+        Line(p,start,end,Theme(bearing?"--ui-muted":"--ui-warning"),bearing?1.5f:2);
+        p.SetDashPattern(ReadOnlySpan<float>.Empty);
+    }
     void Draw(MeshGenerationContext c)
     {
-        if(target==null||option==null||contentRect.width<1)return;
-        var p=c.painter2D;var e=option.Evaluation;
-        var current=new Vector2((float)target.X,-(float)target.Y);var intercept=Direction(e.Azimuth)*(float)e.InterceptionYards;
-        var min=Vector2.Min(Vector2.zero,current);var max=Vector2.Max(Vector2.zero,current);
-        if(e.HasSolution){min=Vector2.Min(min,intercept);max=Vector2.Max(max,intercept);}
-        var center=(min+max)/2;float scale=Mathf.Max(.001f,Mathf.Min(Mathf.Max(1,contentRect.width-160)/Mathf.Max(200,max.x-min.x),Mathf.Max(1,contentRect.height-150)/Mathf.Max(200,max.y-min.y)))*zoom;
-        Vector2 Project(Vector2 v)=>contentRect.center+(v-center)*scale+pan;
-        var a=Project(Vector2.zero);var b=Project(current);var hit=Project(intercept);
-        foreach(var arc in option.Arcs)Wedge(p,a,60,heading+arc.Start,arc.Coverage,new Color(.2f,.4f,.8f,.15f));
-        Line(p,a,b,Color.gray);Caption(c,$"{e.CurrentDistanceYards:0} yd",(a+b)/2);
-        if(e.HasSolution)
+        if(option==null||plot.contentRect.width<1||plot.contentRect.height<1)return;
+        var p=c.painter2D;
+        var blue=Theme("--ui-link");var orange=Theme("--ui-warning");var green=Theme("--ui-accent-hover");
+        var sector=blue;sector.a=.15f;
+        foreach(var arc in option.Arcs)Wedge(p,a,60,heading+arc.Start,arc.Coverage,sector);
+        DrawTrack(p,Track.Bearing,a,b);
+        if(option.Evaluation.HasSolution)
         {
-            Arrow(p,a,hit,Blue);Arrow(p,b,hit,Orange);Line(p,hit-Vector2.one*5,hit+Vector2.one*5,Blue);Line(p,hit+new Vector2(-5,5),hit+new Vector2(5,-5),Blue);
-            Caption(c,$"{e.InterceptionYards:0} yd / {e.ArrivalSeconds:0} s",(a+hit)/2+new Vector2(8,12),Blue);
-            Caption(c,NavalCombatStrings.Text("Ui.TorpedoAnalysis.Intercept"),hit+Vector2.one*8);
+            DrawTrack(p,Track.Target,b,hit);
+            DrawTrack(p,Track.Torpedo,a,hit);
+            if((hit-a).magnitude>48)
+            {
+                var tip=Vector2.Lerp(a,hit,.72f);
+                Arrow(p,tip-(hit-a).normalized*10,tip,blue);
+            }
+            Line(p,hit-Vector2.one*5,hit+Vector2.one*5,blue,2);
+            Line(p,hit+new Vector2(-5,5),hit+new Vector2(5,-5),blue,2);
         }
-        Dot(p,a,Ink);Dot(p,b,Color.red);Arrow(p,a,a+Direction(heading)*25,Ink);Arrow(p,b,b+Direction(target.Heading)*25,Color.red);
-        Caption(c,NavalCombatStrings.Text("Ui.TorpedoAnalysis.Shooter"),a+new Vector2(8,-18));Caption(c,target.Name,b+new Vector2(8,-18));
-        Caption(c,"N ↑",new Vector2(10,10));
-        Caption(c,NavalCombatStrings.Text("Ui.TorpedoAnalysis.SightLine"),new Vector2(10,contentRect.height-55),Color.gray);
-        Caption(c,NavalCombatStrings.Text("Ui.TorpedoAnalysis.TorpedoLine"),new Vector2(10,contentRect.height-38),Blue);
-        Caption(c,NavalCombatStrings.Text("Ui.TorpedoAnalysis.TargetLine"),new Vector2(10,contentRect.height-21),Orange);
+        Dot(p,a,green,5);Dot(p,b,orange,5);
+        Arrow(p,a,a+Direction(heading)*25,green);
+        Arrow(p,b,b+Direction(target.Heading)*25,orange);
     }
 }
 public sealed class NavalHistoryChart : VisualElement
@@ -171,7 +253,6 @@ public sealed class NavalWeaponDiagram : VisualElement
         readonly List<(string Text,Vector2 Position,float Size,Color Color,bool Backdrop)> captions=new();
         readonly List<Label> captionLabels=new();
         bool captionsPending;
-        Color Theme(string name)=>panel.visualTree.customStyle.TryGetValue(new CustomStyleProperty<Color>(name),out var color)?color:resolvedStyle.color;
         public WeaponPlot(WeaponDiagramSnapshot value,bool penetration)
         {
             snapshot=value;this.penetration=penetration;
