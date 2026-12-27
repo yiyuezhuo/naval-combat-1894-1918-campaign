@@ -1,5 +1,7 @@
 #ifndef NAVAL_WAVES_INCLUDED
 #define NAVAL_WAVES_INCLUDED
+#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
 float _WaveTime, _SeaState, _WaveHeight;
 static const float2 NavalSwellDirection=float2(.86,.51);
 float NavalWaveNumber(){return 6.283185/(24+7*_SeaState);}

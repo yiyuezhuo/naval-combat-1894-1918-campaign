@@ -196,6 +196,7 @@
 .formation-node { flex-grow:1; }.world-campaign .ship-node { min-height:22px; margin-top:1px; margin-bottom:1px; }
 .fleet-unit.command-selected, .army-unit.command-selected { -unity-font-style:normal; }
 .command-dialog { width:520px;max-width:94%;height:76%; max-height:610px; padding:14px;border-width:1px;border-color:var(--ui-border);border-radius:var(--ui-radius-panel); }
+.command-dialog > .control-row { flex-shrink:0; }
 .dialog-title {font-size:20px;-unity-font-style:bold;flex-grow:1;white-space:normal;}
 .command-dialog TextField {margin:8px 0;}.command-dialog Toggle {margin-right:12px;}
 .command-dialog.event-dialog { height:auto; max-height:86%; }
@@ -213,7 +214,6 @@
 .campaign-result .section-title { font-size:17px; }
 .campaign-result .register-line { flex-shrink:0; padding:6px 8px 6px 0; margin:0; }
 .command-dialog.war-dialog { width:730px; height:auto; max-height:80%; }
-.peace-dialog > .control-row { flex-shrink:0; }
 .peace-port-row Toggle { flex-grow:1; min-width:0; }
 .peace-port-row .unity-toggle__label { flex-grow:1; min-width:0; white-space:normal; }
 .peace-port-row .unity-toggle__input { flex-grow:0; min-width:20px; }
@@ -326,7 +326,7 @@
 .vessel-stat-value { flex-shrink:0; min-width:65px; -unity-text-align:middle-right; -unity-font-style:bold; }
 .officer-entry { flex-direction:row; border-bottom-width:1px; border-bottom-color:var(--ui-border); }
 .command-dialog.officer-dossier { width:820px; }
-.dossier-columns { flex-grow:1; min-height:0; align-items:stretch; }
+.dossier-columns { flex-grow:1; flex-basis:0; min-height:0; align-items:stretch; }
 .dossier-columns #officerDetail { flex-basis:0; min-width:0; }
 .dossier-stage { width:44%; margin-right:12px; }
 .dossier-stage .leader-portrait { flex-grow:1; min-height:0; }

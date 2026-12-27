@@ -33,6 +33,8 @@ For these two female races, first test the same body garment against both. Most 
 
 When a figure seems too wide, compare the bare silhouette and the clothed silhouette from front and side. Isolate shoulder and rib-cage width, waist indentation, pelvis and thigh volume, then measure the garment's ease. A narrower waist alone can accentuate oversized hips. Check the belt, body, skirt and ornaments under the same DNA. A change to a shared head or body should leave unrelated presets recognizable.
 
+After a URP upgrade, open a war council with a bare-handed Anime Female officer and compare the hands and neck with the face. On Unity 6000.7.1f1 with URP 17.7, the face rendered normally while the body turned magenta. The body shader reported an unknown `VertexPositionInputs` type. Including `Core.hlsl` before `Lighting.hlsl` in [ShionaSkinLighting.hlsl](../../Assets/ImportedWardrobe/ShionaHead/ShionaSkinLighting.hlsl) fixed all nine tested body shader variants in the D3D12 Editor.
+
 ## Randomization and persistence
 
 - Inspect [AnimeFemaleRandomizer](../../Assets/AnimeFemale/AnimeFemaleRandomizer.asset) for the current ranges. Check [random.json](../../Assets/StreamingAssets/Appearances/random.json) and active overrides for exclusions and probabilities. Test a manual choice, a body draw, a clothing-only draw and a preset reload separately. Keep manual and saved choices intact when changing only random eligibility.

@@ -1,5 +1,6 @@
 #ifndef SHIONA_SKIN_LIGHTING_INCLUDED
 #define SHIONA_SKIN_LIGHTING_INCLUDED
+#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl"
 

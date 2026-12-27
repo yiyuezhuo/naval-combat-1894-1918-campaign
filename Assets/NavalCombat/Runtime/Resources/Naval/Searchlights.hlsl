@@ -1,5 +1,7 @@
 #ifndef NAVAL_SEARCHLIGHTS_INCLUDED
 #define NAVAL_SEARCHLIGHTS_INCLUDED
+#include "Sunlight.hlsl"
+
 // Linear warm-white arc light. The bright centre spans about four degrees,
 // the soft skirt about thirteen. Range and lamp radius are in world metres.
 static const float3 LampTint=float3(1,.926,.76);

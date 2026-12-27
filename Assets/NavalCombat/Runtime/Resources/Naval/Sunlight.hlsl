@@ -1,5 +1,7 @@
 #ifndef NAVAL_SUNLIGHT_INCLUDED
 #define NAVAL_SUNLIGHT_INCLUDED
+#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
 float3 _NavalSunDirection;
 float4 _NavalSunColor;
 float3 _NavalMoonDirection;
