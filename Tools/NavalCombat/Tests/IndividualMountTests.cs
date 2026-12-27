@@ -34,6 +34,61 @@ public sealed class IndividualMountTests
     }
 
     [Fact]
+    public void EvstafiLowerBatteryHasSixBoundCasematesPerBroadside()
+    {
+        var ship = ScenarioFixture.LoadSession().GameState.shipClasses.Single(s => s.name.english == "Evstafi (1914)");
+        var battery = Assert.Single(ship.batteryRecords, b => b.name.english == "152mm/45 M1892");
+        var guns = battery.mountLocationRecords;
+        Assert.Equal(12, guns.Count);
+        Assert.Equal(2160, battery.ammunitionCapacity);
+        Assert.Equal(180, battery.GetRoundsPerGun());
+        Assert.Equal(6, guns.Count(g => g.IsInArc(90)));
+        Assert.Equal(6, guns.Count(g => g.IsInArc(270)));
+        Assert.All(guns, gun =>
+        {
+            Assert.Equal(1, gun.barrels);
+            Assert.Equal(GunMounting.Casemate, gun.gunMounting);
+            var model = Assert.Single(ship.graphicParameters.mounts,
+                m => m.batteryId == battery.objectId && m.mountRecordId == gun.objectId);
+            Assert.Equal(ShipGunAppearance.Casemate, model.appearance);
+            Assert.True(gun.IsInArc(model.restAngle));
+        });
+    }
+
+    [Fact]
+    public void FrenchSecondaryMountsRespectBatteryLayoutAndBowClearance()
+    {
+        var ships = ScenarioFixture.LoadSession().GameState.shipClasses;
+        var bouvet = ships.Single(s => s.name.english == "Bouvet (1907)");
+        var turrets = bouvet.batteryRecords.Single(b => b.name.english.StartsWith("138.6mm")).mountLocationRecords;
+        Assert.Equal(8, turrets.Count);
+        Assert.All(turrets, gun => Assert.Equal(GunMounting.TurretOrGunMount, gun.gunMounting));
+        Assert.DoesNotContain(turrets, gun => gun.IsInArc(0));
+        foreach (var side in new[] { 1, -1 })
+        {
+            int Bearing(int degrees) => (360 + side * degrees) % 360;
+            Assert.Equal(1, turrets.Count(g => g.IsInArc(Bearing(12))));
+            Assert.Equal(2, turrets.Count(g => g.IsInArc(Bearing(17))));
+            Assert.Equal(4, turrets.Count(g => g.IsInArc(Bearing(90))));
+        }
+
+        var charlemagne = ships.Single(s => s.name.english == "Charlemagne (1899)");
+        var mounts = charlemagne.graphicParameters.mounts.ToDictionary(m => m.mountRecordId);
+        var medium = charlemagne.batteryRecords.Single(b => b.name.english.StartsWith("138.6mm")).mountLocationRecords;
+        Assert.Equal(8, medium.Count(g => g.gunMounting == GunMounting.Casemate));
+        Assert.Equal(2, medium.Count(g => g.gunMounting == GunMounting.TurretOrGunMount));
+        var light = charlemagne.batteryRecords.Single(b => b.name.english.StartsWith("100mm")).mountLocationRecords;
+        Assert.Equal(8, light.Count);
+        Assert.All(medium.Concat(light), gun =>
+        {
+            var expected = mounts[gun.objectId].appearance == ShipGunAppearance.Casemate
+                ? GunMounting.Casemate : GunMounting.TurretOrGunMount;
+            Assert.Equal(expected, gun.gunMounting);
+            Assert.True(gun.IsInArc(mounts[gun.objectId].restAngle));
+        });
+    }
+
+    [Fact]
     public void OnlyLegacyArcsAreInferredFromEqualityWithTheTemplate()
     {
         var gun = ReadMount<GunMountRecord>(

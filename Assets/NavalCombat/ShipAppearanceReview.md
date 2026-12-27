@@ -2,11 +2,11 @@
 
 This list holds unresolved decisions. The [guide](ShipAppearance.md) explains the recurring checks. Use the [scenario audit](Editor/ShipAppearanceAudit.cs) to refresh counts from disk. When an item is resolved, update the class source and notes, then remove the item or link the correcting commit. Keep the decisions about weapons and visual review separate.
 
-## New York, 1914
+## Pre-dreadnoughts
 
-The model follows the 20 broadside mounts in the catalogue. SEEKRIEG 5 USA-BB-Battleships p. 111 lists 20 five-inch guns with 230 rounds each and shows ten per side. The [US Navy ship history](https://www.history.navy.mil/research/histories/ship-histories/danfs/n/new-york-v.html) lists 21. The [Naval Historical Center class description](https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/usnshtp/bb/bb34cl.htm) places the extra gun in a stern casemate.
-
-The stern gun has no mount record and is omitted from the appearance. A separate armament review should check its firing arc and ammunition allowance before changing the 4,600-round magazine. Nevada (1916) already has its own stern mount.
+- **Evstafi (1914)** — [Kuznetsov](https://military.wikireading.ru/17827) gives 2,160 rounds, six rounds per minute and a range of 61 cables for the [twelve 152 mm guns](https://en.wikipedia.org/wiki/Evstafi-class_battleship#Armament) absent from SK5 p. 177. The lower casemates now use the existing 152 mm/45 M1892 light-shell table and the ship's 203 mm fire control. Check these estimates if a ship-specific fire-control or ammunition record becomes available.
+- **Pelayo (1897)** — Use the nine-gun refit for the completed configuration. [Todoavante](https://www.todoavante.es/index.php?title=Pelayo_(1888)) reports that the artillery change was unfinished on 7 April 1898. The [Spanish account of the 1904 squadron](https://www.xn--elespaoldigital-3qb.com/1904-la-escuadra-de-instruccion-en-la-coruna/) places the reduction from seven tubes to three in 1904, consistent with SK5 pp. 3 and 5. The [English summary](https://en.wikipedia.org/wiki/Spanish_battleship_Pelayo) gives six 356 mm tubes after reconstruction. Keep the seven SK5 tubes and 15 torpedoes pending a dated installation drawing or inventory. The 38 cm model also needs confirmation.
+- **Bouvet (1907) and Charlemagne (1899)** — The guns now follow [Bouvet's eight single turrets](https://www.ospreypublishing.com/uk/discover/osprey-publishing/machine-of-the-month/the-battleship-bouvet/) and [Charlemagne's split battery](https://www.navypedia.org/ships/france/fr_bb_charlemagne.htm). Check the estimated forward limits for Bouvet against a contemporary training diagram. On Charlemagne, [accounts differ on the 100 mm shields](https://fr.wikipedia.org/wiki/Classe_Charlemagne). Verify the open-backed shield appearance against a dated close view.
 
 ## Yalu with foreign purchases, 17 September 1894
 
