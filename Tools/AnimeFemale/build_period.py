@@ -386,7 +386,7 @@ def lace_boots(name="PeriodLaceBoots", texture=atlas, decorate=None, laced=True)
             limb='Left' if sign>0 else 'Right'
             g.weights[n]={limb+'Foot':1-toe-leg,limb+'ToeBase':toe,limb+'Leg':leg}
     boot = g.save(name,texture)
-    if name in ('ElainaBoots', 'EnglandSchoolBoots', 'LilySeraphBoots'):
+    if name in ('EnglandSchoolBoots', 'LilySeraphBoots'):
         fit_boot_shafts(boot, body)
 
 

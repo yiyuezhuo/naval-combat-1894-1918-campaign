@@ -1,13 +1,10 @@
-"""Reconstruct the three Anime Female hairstyles from the race head and the original Bride 4 hair."""
+"""Reconstruct Licy Hair from the Anime Female race head."""
 from pathlib import Path
 import math
 import struct
 import zlib
 
 import bpy
-import bmesh
-from mathutils import Vector
-from mathutils.bvhtree import BVHTree
 import numpy as np
 
 ROOT = Path.cwd()
@@ -118,22 +115,21 @@ class Hair:
         return obj
 
 
-def back(hair,holy):
+def back(hair):
     # Overlapping crown-to-tip locks form a curtain with a scalloped, open hem.
     for i,a in enumerate(np.linspace(1.14,TAU-1.14,19)):
-        s,c=np.sin(a),np.cos(a); end=1.33+.055*np.cos(i*1.8) if holy else 1.40+.050*np.sin(i*2.1)
+        s,c=np.sin(a),np.cos(a); end=1.40+.050*np.sin(i*2.1)
         pts=[]
         for polar,width in [(.08,.004),(.48,.023),(1.02,.034),(1.53,.035)]:
             q=crown(a+.10*(1-polar),polar);q[1]+=.002
             pts.append([*q,width])
-        # Keep the lengths behind the shoulders. Both styles part into distinct free tips.
+        # Keep the lengths behind the shoulders. Part the ends into distinct free tips.
         for t,w in [(.22,.038),(.46,.044),(.70,.042),(.86,.032),(1,.0006)]:
-            wave=np.sin(t*(TAU if holy else np.pi)+i*.47)
-            flare=.145+(.145 if holy else .088)*np.sin(t*2.25)**2
-            xx=s*flare+(.062 if holy else .029)*wave*t
+            wave=np.sin(t*np.pi+i*.47)
+            flare=.145+.088*np.sin(t*2.25)**2
+            xx=s*flare+.029*wave*t
             yy=.045-.151*c+.145*smooth(t/.55)+.035*wave*t
             zz=1.891+(end-1.891)*t
-            if holy and t>.84: xx-=s*.071*(t-.84)/.16;zz+=.065*(t-.84)/.16
             pts.append([xx,yy,zz,w])
         hair.lock(pts,normal=(s,-c,0),thickness=.33)
 
@@ -157,51 +153,24 @@ def bows(hair):
         band([(.116,-.028,1.934,.008),(.124,-.031,1.932,.012),(.130,-.025,1.924,.007)],.70)
 
 
-def style(holy):
-    hair=Hair();hair.shell();back(hair,holy)
-    if holy:
-        # A broad S-shaped fringe crosses the bridge, flanked by cheek-length inward curls.
-        bang(hair,.22,1.76,[-.49,-.24,.02,.18,.19,.05,-.13],[.006,.020,.030,.036,.031,.018,.0004])
-        bang(hair,.26,1.60,[.08,.18,.35,.51,.66,.79],[.004,.019,.025,.027,.019,.0004])
-        bang(hair,.20,1.65,[-.51,-.63,-.68,-.72,-.74,-.68],[.006,.020,.027,.030,.016,.0005])
-    else:
-        # Licy's part opens over one brow; the narrow central locks divide the fringe.
-        for target,end,width in [(-.90,1.86,.029),(-.60,1.70,.029),(-.31,1.61,.029),(.07,1.55,.019),(.48,1.60,.034),(.85,1.82,.029)]:
-            angles=np.linspace(-.12,target,6)+.13*np.sin(np.linspace(0,np.pi,6))*np.sign(target+.1)
-            bang(hair,.20,end,angles,[.003,width*.63,width,width*.92,width*.61,.0004])
-        hair.lock([(-.014,.015,2.031,.002),(-.037,-.015,2.046,.0035),(-.082,-.024,2.044,.0025),(-.114,-.027,2.021,.0003)])
-        bows(hair)
+def licy_hair():
+    hair=Hair();hair.shell();back(hair)
+    # Licy's part opens over one brow; the narrow central locks divide the fringe.
+    for target,end,width in [(-.90,1.86,.029),(-.60,1.70,.029),(-.31,1.61,.029),(.07,1.55,.019),(.48,1.60,.034),(.85,1.82,.029)]:
+        angles=np.linspace(-.12,target,6)+.13*np.sin(np.linspace(0,np.pi,6))*np.sign(target+.1)
+        bang(hair,.20,end,angles,[.003,width*.63,width,width*.92,width*.61,.0004])
+    hair.lock([(-.014,.015,2.031,.002),(-.037,-.015,2.046,.0035),(-.082,-.024,2.044,.0025),(-.114,-.027,2.021,.0003)])
+    bows(hair)
     for s in (-1,1):
         def lock(rows,depth=.22):
             hair.lock([(s*x,y,z,w) for x,y,z,w in rows],normal=(.38*s,-1,0),thickness=depth)
-        if holy:
-            # Two loose waves sweep clear of the main curtain and turn up at the ends.
-            lock([(.125,.048,1.903,.018),(.143,.081,1.798,.023),(.157,.122,1.696,.030),
-                  (.213,.143,1.623,.032),(.285,.151,1.570,.030),(.302,.157,1.508,.025),
-                  (.274,.161,1.465,.022),(.245,.166,1.424,.016),(.249,.166,1.395,.009),
-                  (.266,.162,1.399,.0004)],.28)
-            lock([(.137,.074,1.835,.012),(.155,.119,1.719,.015),(.204,.159,1.668,.019),
-                  (.283,.175,1.625,.017),(.316,.174,1.578,.014),(.307,.173,1.534,.008),
-                  (.289,.171,1.525,.0004)],.24)
-            for j in range(2):
-                lock([(.031+.018*j,.017,2.030,.007),(.077+.017*j,-.045,1.998,.024),(.106+.014*j,-.067,1.936,.032),(.112+.012*j,-.079,1.864,.031),(.108+.009*j,-.087,1.811-.008*j,.026),(.088,-.097,1.779-.012*j,.016),(.067-.009*j,-.101,1.783-.012*j,.0004)])
-            lock([(.119,-.006,1.895,.018),(.119,-.031,1.799,.021),(.090,-.067,1.728,.020),(.113,-.112,1.680,.018),(.128,-.141,1.638,.017),(.101,-.154,1.604,.012),(.108,-.157,1.587,.0004)])
-            # A wound coil faces diagonally forward on each temple.
-            origin=np.array([s*.139,.012,1.944]); side=np.array([s*.82,.57,0]); outward=np.array([s*.57,-.82,0])
-            pts=[]
-            for v in np.linspace(0,1,47):
-                phase=v*TAU*2.5;rad=.003+.048*v
-                q=origin+side*(rad*np.cos(phase))+np.array([0,0,rad*.89*np.sin(phase)])+outward*(.020*(1-v))
-                pts.append([*q,.011+.004*np.sin(v*np.pi)])
-            hair.lock(pts,normal=outward,thickness=.78)
-        else:
-            lock([(.124,.025,1.918,.010),(.145,.053,1.814,.013),(.168,.077,1.727,.012),
-                  (.219,.095,1.650,.010),(.262,.110,1.576,.010),(.269,.122,1.521,.007),
-                  (.257,.128,1.490,.0004)])
-            lock([(.019,.012,2.032,.006),(.071,-.057,1.992,.028),(.098,-.077,1.918,.028),(.103,-.082,1.840,.022),(.099,-.098,1.747,.021),(.096,-.117,1.692,.022),(.109,-.134,1.671,.012),(.127,-.136,1.684,.0005)])
-            lock([(.117,.016,1.935,.022),(.132,.015,1.846,.026),(.148,.040,1.744,.027),(.191,.078,1.656,.024),(.229,.086,1.605,.014),(.253,.090,1.616,.005),(.258,.088,1.639,.0005)])
-    name="HolygirlHair" if holy else "LicyHair"
-    path=strand_atlas(name,*([(89,69,73),(217,192,182),(255,237,224)] if holy else [(50,22,29),(127,78,65),(230,185,155)]))
+        lock([(.124,.025,1.918,.010),(.145,.053,1.814,.013),(.168,.077,1.727,.012),
+              (.219,.095,1.650,.010),(.262,.110,1.576,.010),(.269,.122,1.521,.007),
+              (.257,.128,1.490,.0004)])
+        lock([(.019,.012,2.032,.006),(.071,-.057,1.992,.028),(.098,-.077,1.918,.028),(.103,-.082,1.840,.022),(.099,-.098,1.747,.021),(.096,-.117,1.692,.022),(.109,-.134,1.671,.012),(.127,-.136,1.684,.0005)])
+        lock([(.117,.016,1.935,.022),(.132,.015,1.846,.026),(.148,.040,1.744,.027),(.191,.078,1.656,.024),(.229,.086,1.605,.014),(.253,.090,1.616,.005),(.258,.088,1.639,.0005)])
+    name="LicyHair"
+    path=strand_atlas(name,(50,22,29),(127,78,65),(230,185,155))
     return hair.finish(name,path)
 
 
@@ -227,50 +196,11 @@ def bind(obj):
 
 def build_hairstyles():
     # Keep the bald race head as a hidden, editable fitting reference.
-    for name in ("ShionaLongHair","ForeheadBob"):bpy.data.objects.remove(bpy.data.objects[name],do_unlink=True)
-    with bpy.data.libraries.load(str(ROOT/"ArtSource/Wardrobe/Bride4/Bride4_UMA3.blend")) as (src,dst):
-        dst.objects=["Bride4_Hair"]
-    bride=dst.objects[0];bpy.context.collection.objects.link(bride);bride.name="Bride4AnimeHair"
-    bride.data.uv_layers.active.name="Atlas"
-    # Ray fit each crown vertex to the actual bald head. Keep original UVs on all bridal locks.
-    head=bpy.data.objects["AnimeBaseHead"].data
-    skull=BVHTree.FromPolygons([v.co for v in head.vertices],[p.vertices[:] for p in head.polygons])
-    centre=Vector((0,.040,1.881))
-    def scalp_surface(point):
-        direction=(Vector(point)-centre).normalized()
-        hit=skull.ray_cast(centre,direction)[0]
-        return hit,direction
-
-    for v in bride.data.vertices:
-        x,y,z=v.co
-        w=smooth((z-1.64)/.16)
-        v.co=(x*(1+.22*w),y+.055*w+.035*(1-w),z+.004*w)
-        if z>1.785:
-            hit,direction=scalp_surface(v.co)
-            if hit is not None:
-                depth=(hit-v.co).dot(direction)+.006
-                if depth>0:v.co+=depth*direction*smooth((z-1.785)/.054)
-    # Fill gaps between the bridal source's separate hair cards with a close scalp lining.
-    # Its UVs sample a light taupe lock in the original Bride 4 atlas.
-    bm=bmesh.new();bm.from_mesh(bride.data)
-    atlas=bm.loops.layers.uv.get("Atlas")
-    rows=[]
-    for i in range(25):
-        row=[]
-        for j in range(96):
-            a=j*TAU/96
-            end=2.28-1.05*max(np.cos(a),0)**2
-            hit,direction=scalp_surface(crown(a,.014+(end-.014)*i/24))
-            row.append(bm.verts.new(hit+.0025*direction))
-        rows.append(row)
-    for i in range(24):
-        for j in range(96):
-            k=(j+1)%96
-            face=bm.faces.new((rows[i][j],rows[i+1][j],rows[i+1][k],rows[i][k]))
-            face.smooth=True
-            for loop in face.loops:loop[atlas].uv=(.64673,.94946)
-    bm.to_mesh(bride.data);bm.free();bride.data.update()
-    for obj in [bride,style(False),style(True)]:bind(obj)
+    for name in ("ShionaLongHair", "ForeheadBob"):
+        existing = bpy.data.objects.get(name)
+        if existing is not None:
+            bpy.data.objects.remove(existing, do_unlink=True)
+    bind(licy_hair())
     bpy.context.preferences.filepaths.save_version=0
     for obj in bpy.context.scene.objects:
         obj.hide_set(obj.type=="MESH" and obj.name!="LicyHair" and obj.name!="AnimeBaseHead")

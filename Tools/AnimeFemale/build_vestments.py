@@ -259,7 +259,7 @@ def dress(rose):
     return g.save('RoseChapel' if rose else 'CrimsonChapel')
 
 def ponytail():
-    h=hair_tools.Hair();h.shell();hair_tools.back(h,False)
+    h=hair_tools.Hair();h.shell();hair_tools.back(h)
     for a,end,w in [(-.91,1.79,.029),(-.59,1.66,.028),(-.28,1.58,.027),(.06,1.55,.022),(.45,1.65,.028),(.76,1.76,.029)]:
         hair_tools.bang(h,.18,end,np.linspace(-.17,a,6),[.005,.017,w,w*.9,w*.55,.00035])
     for s in [-1,1]:

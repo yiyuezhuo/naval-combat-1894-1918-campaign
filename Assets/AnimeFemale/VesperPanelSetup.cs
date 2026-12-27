@@ -34,7 +34,7 @@ public sealed class VesperPanelSetup : ScriptableObject
         slotName is "AustrianGeneralSkirt" or "AustrianGeneralDress" ||
         slotName is "USGeneralSkirt" or "USGeneralCoat" ||
         slotName is "QingAdmiralSkirt" or "QingAdmiralDress" or "QingAdmiralMamian" or "QingAdmiralQipao" ||
-        slotName == "PriestDress" || slotName == "Bride4_Dress_OriginalClothing" ||
+        slotName == "PriestDress" ||
         slotName == "Shiona_Skirt_2_OriginalClothing" || slotName == "SakuraHakama" || slotName == "CameoWalkingDress" ||
         slotName == "LilySeraphGown" || slotName is "ChangKaishenOutfit" or "HeroOutfit" or "GMOutfit" or
         "ROCStudentOutfit" or "ROCFloralOutfit" or "ElainaOutfit" or

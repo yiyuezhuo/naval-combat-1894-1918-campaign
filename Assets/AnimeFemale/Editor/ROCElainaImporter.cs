@@ -20,7 +20,7 @@ public static partial class AnimeFemaleImporter
         ImportIllustratedTraveler("ROCFloral", "ROC Female", "Blue Floral Qipao",
             "Low Chignon", "Ivory Strap Pumps", ShionaHeadControls.EyeStyle.Cameo, new Color32(110,84,91,255));
         ImportIllustratedTraveler("Elaina", "Elaina", "Travel Coat and Satchel",
-            "Ash Silver Waves", "Folded Cuff Boots", ShionaHeadControls.EyeStyle.Hero, new Color32(136,121,191,255));
+            null, null, ShionaHeadControls.EyeStyle.Hero, new Color32(136,121,191,255));
         UMAAssetIndexer.Instance.ForceSave();
         AssetDatabase.SaveAssets();
     }
@@ -64,17 +64,13 @@ public static partial class AnimeFemaleImporter
             foreach (int id in new[] {1002,1004,1005})
                 outfit.MeshHideAssets.Add(AssetDatabase.LoadAssetAtPath<MeshHideAsset>(Folder+"ChapelCoverage"+id+".asset"));
 
-        var hair = Hair(key+"Hair", label+" "+hairLabel, Texture(Folder+key+"Fringe.png"));
-        var shoes = Cloth(witch ? "Boots" : "Shoes",shoeLabel,"Feet");
-        var pieces = new List<UMATextRecipe> {outfit,hair,shoes};
-        if (witch)
+        var pieces = new List<UMATextRecipe> { outfit };
+        if (hairLabel != null)
+            pieces.Add(Hair(key+"Hair", label+" "+hairLabel, Texture(Folder+key+"Fringe.png")));
+        if (shoeLabel != null)
         {
-            pieces.Add(Cloth("Hat","Witch Hat","Helmet"));
-            var boots = AssetDatabase.LoadAssetAtPath<UMAWardrobeRecipe>(Folder+"PeriodLaceBoots_Wardrobe.asset");
-            shoes.MeshHideAssets = new List<MeshHideAsset>(boots.MeshHideAssets);
-        }
-        else
-        {
+            var shoes = Cloth("Shoes",shoeLabel,"Feet");
+            pieces.Add(shoes);
             bool InsideShoe(Vector3 p) => p.z < .035f || (p.y < -.067f && p.z < .067f);
             var skin = index.GetAsset<SlotDataAsset>(Body+"1004");
             // A shared shoe can also carry coverage for separately registered stockings.
@@ -90,8 +86,8 @@ public static partial class AnimeFemaleImporter
                 if (!shoes.MeshHideAssets.Contains(sockMask)) shoes.MeshHideAssets.Add(sockMask);
             }
             pieces.Add(floral ? BlackUnderlayer() : WhiteUnderlayer());
+            EditorUtility.SetDirty(shoes);
         }
-        EditorUtility.SetDirty(shoes);
         EditorUtility.SetDirty(outfit);
         var preset = Asset<UMAPreset>(label);
         preset.WardrobeRecipes = pieces.ToArray();

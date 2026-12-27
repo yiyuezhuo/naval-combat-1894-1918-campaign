@@ -356,14 +356,6 @@ MonoBehaviour:
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 087a3d517c64da24289dd90a733bf631
-    m_Address: UMA/OverlayDataAsset-HolygirlHair_overlay
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - HolygirlHair_Wardrobe
-    - UMA_Base
-    - UMA_Default
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 08839b6ee0da2d9458e835bf57388542
     m_Address: UMA/SlotDataAsset-AustroHungarianNavyPeakedCapFemale
     m_ReadOnly: 0
@@ -1095,14 +1087,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - EarlyTsarInfantryHeadgearFemale_Recipe
-    - UMA_Base
-    - UMA_Default
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 19146c1cb72818041bb2565fe321eb5a
-    m_Address: UMA/OverlayDataAsset-ElainaHair_overlay
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - ElainaHair_Wardrobe
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
@@ -2566,14 +2550,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - RoseRibbonShoes_Wardrobe
-    - UMA_Base
-    - UMA_Default
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 39606174dfd51ae40a333f1725608ad7
-    m_Address: UMA/OverlayDataAsset-Hair_OriginalOverlay
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Bride4_Hair_OriginalWardrobe
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
@@ -4932,14 +4908,6 @@ MonoBehaviour:
     - UMA_Default
     - underwear_bra_green_Recipe
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7037b1ed723115645a1f584d6b07dce7
-    m_Address: UMA/SlotDataAsset-HolygirlHair
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - HolygirlHair_Wardrobe
-    - UMA_Base
-    - UMA_Default
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7076ff44f7c4a2c458f2865915460db0
     m_Address: UMA/SlotDataAsset-tights_gray_slot
     m_ReadOnly: 0
@@ -5504,14 +5472,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - SmokeThighHighs_Wardrobe
-    - UMA_Base
-    - UMA_Default
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7dcd8993ab9841244a3913e414c71796
-    m_Address: UMA/OverlayDataAsset-BridalStockings_overlay
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - BridalStockings_Wardrobe
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
@@ -8121,14 +8081,6 @@ MonoBehaviour:
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: b6c54f736ce6edf42bbddc494338e138
-    m_Address: UMA/SlotDataAsset-ElainaHair
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - ElainaHair_Wardrobe
-    - UMA_Base
-    - UMA_Default
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b6ca8f66d33f27b4d91fc15de32731de
     m_Address: UMA/OverlayDataAsset-MulberryStrapShoes_overlay
     m_ReadOnly: 0
@@ -8344,14 +8296,6 @@ MonoBehaviour:
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: bafe7b3145d1d9241a19df75ac709e9f
-    m_Address: UMA/SlotDataAsset-Bride4_Hair_OriginalClothing
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Bride4_Hair_OriginalWardrobe
-    - UMA_Base
-    - UMA_Default
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bb093df6b9d382343b45345376f70208
     m_Address: UMA/OverlayDataAsset-BraidedQueueAnime_overlay
     m_ReadOnly: 0
@@ -8419,14 +8363,6 @@ MonoBehaviour:
     - ConradCommandTrousersMale_Recipe
     - ConradCommandTunicFemale_Recipe
     - ConradCommandTunicMale_Recipe
-    - UMA_Base
-    - UMA_Default
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: bd804fbf3cea9aa4a8f83f4233e7404b
-    m_Address: UMA/SlotDataAsset-BridalStockings
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - BridalStockings_Wardrobe
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0

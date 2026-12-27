@@ -62,7 +62,7 @@ Use the rows related to the change. Review at normal speed as well as at matched
 | Black Girl (predecessor) | Front and side at rest, walk and run | Width, forward bulge and thigh penetration between panels |
 | White Wolf Dog (predecessor), High Priest White (predecessor), Licy (predecessor) | Wide stance, both walking phases and rear view | Slit edges move without widening the front cloth, no rear leg breakthrough |
 | Valkyrie (predecessor) | Side and back, idle and arm movement | Cape sits near the upper back, hair clears it, lower feathers can move |
-| Elaina, England Female Student, Lily Seraph and Crimson Chapel | **Mixamo → Female Standing Pose Pigeon Toed**, side and rear | Cuffs follow calves. Also test heel lift and foot roll with the [boot fitting checks](../../Assets/CharacterAnimations/README.md#diagnosing-foot-problems). |
+| England Female Student, Lily Seraph and Crimson Chapel | **Mixamo → Female Standing Pose Pigeon Toed**, side and rear | Cuffs follow calves. Also test heel lift and foot roll with the [boot fitting checks](../../Assets/CharacterAnimations/README.md#diagnosing-foot-problems). |
 | Brown Laced Cuff Boots with Ivory Thigh High Stockings | Bare, with socks, change shoes, then remove shoes | No white toes through the sole, visible sock above the rim, no missing ankle or persistent mask |
 | Anime Female with hair and headgear removed | Front, three-quarter and side close-ups | Chin transition, ear rim, neck length, skin seam and blink |
 | [Meiji Marshal A, B and C](../AnimeFemale/MeijiMarshal.md) | Idle, walk, sit, remove helmet and swap A's bottom | Tail lining, right sleeve facing, cuff and hand clearance, both skirt layers and the small cap's contact |

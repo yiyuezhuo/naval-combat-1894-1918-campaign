@@ -20327,7 +20327,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b69d6269886059140bb37e1a34effbd0, type: 2}
   - {fileID: 11400000, guid: 729f0566362ff0446831676c6eb01b67, type: 2}
   - {fileID: 11400000, guid: a1e16a198836f754aa8ad6b5e9ef8202, type: 2}
-  - {fileID: 11400000, guid: 579160ce80741e342890835aa7a0df70, type: 2}
   LegsItems:
   - {fileID: 11400000, guid: 6cd9a3d40755ca34d8a273ad9fa98d51, type: 2}
   - {fileID: 11400000, guid: 4c2cbc40e28967d42af9d2a6beaa1857, type: 2}
@@ -20375,7 +20374,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 00058ae6fe2df8847bdb5252acd01a37, type: 2}
   - {fileID: 11400000, guid: f020a45a8fd51c24e8975ebc746f92dc, type: 2}
   - {fileID: 11400000, guid: ecd591e7de7ffdf4592f959d75f8530d, type: 2}
-  - {fileID: 11400000, guid: 0b20c1c567c628c4392b0e3de598a928, type: 2}
   BodyItems:
   - {fileID: 11400000, guid: 67133629d0c41014cbbf4ec53a436687, type: 2}
   - {fileID: 11400000, guid: d6383a0e8cef35c49aee12da15171d04, type: 2}

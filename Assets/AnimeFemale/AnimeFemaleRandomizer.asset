@@ -65,15 +65,6 @@ MonoBehaviour:
       AddColorTable: 0
       PossibleColors:
       - 
-    - WardrobeSlot: {fileID: 11400000, guid: 579160ce80741e342890835aa7a0df70, type: 2}
-      Chance: 1
-      Colors: []
-      _slotName: Hair
-      GuiFoldout: 1
-      Delete: 0
-      AddColorTable: 0
-      PossibleColors:
-      - 
     - WardrobeSlot: {fileID: 11400000, guid: 18850ccd8d5ed3848add7ebec3732a27, type: 2}
       Chance: 1
       Colors: []
@@ -84,15 +75,6 @@ MonoBehaviour:
       PossibleColors:
       - 
     - WardrobeSlot: {fileID: 11400000, guid: 642a3136978050b4f996e00c34ac8a87, type: 2}
-      Chance: 1
-      Colors: []
-      _slotName: Hair
-      GuiFoldout: 1
-      Delete: 0
-      AddColorTable: 0
-      PossibleColors:
-      - 
-    - WardrobeSlot: {fileID: 11400000, guid: ce3cb503182e77a4d91cb5bcd459dcfb, type: 2}
       Chance: 1
       Colors: []
       _slotName: Hair

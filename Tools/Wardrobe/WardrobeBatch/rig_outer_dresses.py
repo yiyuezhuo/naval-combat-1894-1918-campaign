@@ -14,7 +14,6 @@ GARMENTS = {
     'White_Wolf_Dog_Dress': ('WhiteWolfDogDress', 63, False),
     'High_Priest_White': ('HighPriestWhite', 73, False),
     'Priest_Dress': ('PriestDress', 43, True),
-    'Bride4_Dress': ('Bride4_Dress_OriginalClothing', 55, True),
     'ShionaSkirt2_Dress': ('Shiona_Skirt_2_OriginalClothing', 40, True),
 }
 
@@ -79,7 +78,7 @@ def rig(obj, slot, edge, closed):
     parts = sorted(source_components(q, faces), key=len, reverse=True)
     main = parts[0]
     layers = [main]
-    if obj.name in ('High_Priest_White', 'Bride4_Dress'):
+    if obj.name == 'High_Priest_White':
         # Side drapes lie behind the front opening. The central tabard is separate.
         layers += [p for p in parts[1:] if len(p)>50 and min(q[p,2])<.7
                    and (min(q[p,0])>.09 or max(q[p,0])<-.09)]

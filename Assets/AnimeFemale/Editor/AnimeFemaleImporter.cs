@@ -305,34 +305,11 @@ public static partial class AnimeFemaleImporter
         EditorUtility.SetDirty(group);
     }
 
-    public static void ImportBrideHair()
-    {
-        const string folder = "Assets/ImportedWardrobe/Bride4/";
-        var slot = AssetDatabase.LoadAssetAtPath<SlotDataAsset>(folder + "Hair_slot.asset");
-        var mesh = JsonUtility.FromJson<UMAMeshData>(File.ReadAllText(".artifacts/AnimeFemale/Bride4AnimeHair.json"));
-        mesh.PrepareBuildData();
-        slot.meshData = mesh;
-        EditorUtility.SetDirty(slot);
-        var material = AssetDatabase.LoadAssetAtPath<Material>(folder + "Hair.mat");
-        material.shader = Shader.Find("UMA/Anime Hair");
-        material.SetTexture("_BaseMap", Texture(folder+"BaseColor.png"));
-        EditorUtility.SetDirty(material);
-        var recipe = AssetDatabase.LoadAssetAtPath<UMAWardrobeRecipe>(folder + "Hair_Wardrobe.asset");
-        recipe.compatibleRaces = new List<string> { RaceName };
-        recipe.wardrobeRecipeThumbs = new List<WardrobeRecipeThumb> { new WardrobeRecipeThumb(RaceName,
-            AssetDatabase.LoadAssetAtPath<Sprite>(folder + "HairPreview.png")) };
-        EditorUtility.SetDirty(recipe);
-        Index(slot);
-        Index(recipe);
-    }
-
     [MenuItem("UMA/Import Anime Female Hairstyles")]
     public static void ImportHairstyles()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Import in Edit Mode.");
-        ImportBrideHair();
         Hair("LicyHair", "Licy Hair", Texture(Folder + "LicyHairColor.png"));
-        Hair("HolygirlHair", "Holygirl Hair", Texture(Folder + "HolygirlHairColor.png"));
         UMAAssetIndexer.Instance.ForceSave();
         AssetDatabase.SaveAssets();
     }

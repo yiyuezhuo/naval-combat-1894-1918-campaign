@@ -16,7 +16,6 @@ def fit_boot_shafts(boot, body, *, scanned=False):
     axes = (Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1)))
 
     # Shaft centres measured on the scan and on the horizontal lace-boot last.
-    # The folded top of Elaina's cuff extends beyond the last at the same centre.
     levels = [.08, .12, .15, .18, .22, .27, .33]
     if scanned:
         last_x = [.215, .211, .209, .205, .202, .201, .201]

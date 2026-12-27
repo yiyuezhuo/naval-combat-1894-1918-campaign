@@ -298,8 +298,6 @@ MonoBehaviour:
     - BlackHeeledMaryJanes_Wardrobe
     - WhiteLowHeels_Wardrobe
     - WhiteBandedStockings_Wardrobe
-    - Bride4_Hair_OriginalWardrobe
-    - BridalStockings_Wardrobe
     - JapaneseNavyUniformFemale_Recipe
     - JapaneseNavyUniformMale_Recipe
     - JapaneseNavyTrousersFemale_Recipe
@@ -334,7 +332,6 @@ MonoBehaviour:
     - RussianNavyShoesMale_Recipe
     - ForeheadBob_Wardrobe
     - LicyHair_Wardrobe
-    - HolygirlHair_Wardrobe
     - CrimsonSidePony_Wardrobe
     - CrimsonGoldBoots_Wardrobe
     - RoseChapelHair_Wardrobe
@@ -367,7 +364,6 @@ MonoBehaviour:
     - ROCFloralHair_Wardrobe
     - IvoryStrapPumps_Wardrobe
     - IvoryChignonBlossom_Wardrobe
-    - ElainaHair_Wardrobe
     - MagicSchoolOutfit_Wardrobe
     - MagicSchoolHair_Wardrobe
     - BlackSchoolLoafers_Wardrobe
