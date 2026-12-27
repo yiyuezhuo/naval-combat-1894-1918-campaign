@@ -8089,7 +8089,7 @@
         <subStates />
         <objectId>64878319-6959-4df6-a461-7b72fab29d82</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -8099,7 +8099,7 @@
         <subStates />
         <objectId>18a098b8-42fa-48e2-8c55-2bf542b3037d</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -8109,7 +8109,7 @@
         <subStates />
         <objectId>f44a02d9-12e7-4cb6-ac67-ae66b5a66ba8</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
@@ -8119,7 +8119,7 @@
         <subStates />
         <objectId>4f3826db-abff-4b00-b57c-89145f910094</objectId>
         <status>Operational</status>
-        <barrels>1</barrels>
+        <barrels>2</barrels>
         <processSeconds>0</processSeconds>
         <ammunitionType>ArmorPiercing</ammunitionType>
         <logs />
