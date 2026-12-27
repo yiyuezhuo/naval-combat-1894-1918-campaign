@@ -54,7 +54,7 @@ Random outfits apply these rules even when **Show incompatible items** is enable
 
 ## Appearance details
 
-In `Appearances/random.json`, `originalLegsChance` and `originalHelmetChance` independently control the chance of choosing a matching bottom for the selected top and matching headwear for the selected hair. Both default to 0.5 and accept values from 0 to 1. Built-in presets supply distinct pairs of recipe IDs. Repeated pairs count once. Missing slots supply no preference.
+For ordinary random outfits, `originalLegsChance` and `originalHelmetChance` in `Appearances/random.json` independently control the chance of choosing a matching bottom for the selected top and matching headwear for the selected hair. Both default to 0.5 and accept values from 0 to 1. Built-in presets supply distinct pairs of recipe IDs. Repeated pairs count once. Missing slots supply no preference.
 
 Each draw uses only eligible items from its own pool. Race, release, historical and compatibility restrictions still apply. When matching items are available, the preferred draw uses their usual relative weights. The normal draw uses all eligible options, including the matches. With one match among two equally weighted items, a 0.5 setting gives the match a 75% total chance. If no match is available, the draw always uses the normal pool.
 
@@ -64,7 +64,17 @@ Anime Female uses the independent ranges in [AnimeFemaleRandomizer](../../Assets
 
 `excludeAnimeEyeStyles` lists exact `eyeStyle` choice names to omit when randomizing an Anime Female face or full appearance. The default skips Celeste, Quill, Poppy, Nocturne and Yuki. An empty array allows every style in the UMA profile, and excluding the entire range uses the default eye style. Manual selection, presets and saved characters keep their chosen eyes and mouth settings.
 
-`historicalExclude` adds recipe names to the existing non-historical list and `historicalInclude` removes names from it. These settings cannot supply omitted or missing assets. Presets and officer definitions likewise require the corresponding race and wardrobe recipes in the game or an installed wardrobe pack. New meshes still require a Unity-built wardrobe pack.
+### Historical appearances
+
+The Creator's **Randomize appearance (Historically)** button and newly generated officers with **Include Non-historically** off use the following fields in [random.json](../../Assets/StreamingAssets/Appearances/random.json). Each array supplied by a pack replaces that entire array. Predefined officer appearances still take priority when requested. Existing characters keep their saved appearances until edited.
+
+- `historicalSkin`, `historicalHairColors` and `historicalEyes` list exact palette names. Human skin uses the existing relative weights within this selection. The illustrated model uses painted hair and can borrow natural iris tints from the human palette. `historicalHairTints` coordinates human brows and facial hair with hairstyles that have painted textures.
+- `historicalStyles` lists allowed recipe IDs per model. Use `hair` for regular choices and `presetHair` for specific hairstyles that go with a template. The latter includes the Qing queue. A template with `keepHair` preserves the original hair or its equivalent for the selected model. An empty male hair slot on such a template stays empty, for example when the headgear includes a braid.
+- `historicalOutfits` selects built-in presets by exact name. The Creator can draw from all roles. Campaigns use the matching `Navy` or `Army` officer templates, then country-specific `Formal` and finally generic `Formal`. Keep complete generic formal options for all three models throughout the campaign. `country` uses the library country name. Optional `from` and `until` are inclusive years used for campaign selection. `Sailor`, `Infantry` and `Civilian` remain available in the standalone Creator.
+- The generator keeps clothing, footwear, underlayers, hats and accessories together. Military templates use the corresponding female recipes on both female models. A missing, incompatible or excluded garment disqualifies the whole template. The normal slot-skipping and preferred-pair rolls do not split up these outfits.
+- `historicalExclude` adds recipe names to the existing non-historical list and `historicalInclude` removes names from it. A recipe still needs an eligible template or style entry. Neither setting can restore missing assets or override the preset's own NH label.
+
+### Publishing presets
 
 Unity authors continue editing UMAPreset assets and thumbnail references in the Creator scene. After changing built-in outfits, preset references or recipe slots, run **Tools > Wardrobe Release > Rebuild Original Pairings** outside Play mode. Check in the regenerated [Originals.json](../../Assets/StreamingAssets/Appearances/Originals.json) with the changes. Play mode and the player read these defaults before applying `compatibility.json` and mod overrides.
 

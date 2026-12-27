@@ -123,18 +123,24 @@ namespace IndexedCharacters
             }
         }
 
+        HistoricalAppearance historicalGenerator;
+
         void RandomizeAppearance(bool historical)
         {
-            ISet<string> excluded = null;
             if (historical)
             {
+                if (historicalGenerator == null)
+                {
 #if UNITY_EDITOR
-                // Pick up changes made in Edit metadata during this session.
-                BakeAppearanceTags();
+                    BakeAppearanceTags();
 #endif
-                excluded = CorrectedAppearance.NonHistoricalExclusions(nonHistoricalRecipes);
+                    historicalGenerator = new HistoricalAppearance(randomProfiles,
+                        CorrectedAppearance.NonHistoricalExclusions(nonHistoricalRecipes));
+                }
+                LoadDefinition(historicalGenerator.Draw(avatar.activeRace.name, request?.context ?? default));
+                return;
             }
-            ApplyIndexedOutfit(IndexedOutfitCandidates(excluded), corrected: true);
+            ApplyIndexedOutfit(IndexedOutfitCandidates(), corrected: true);
             RandomizeCorrected(body: true, colors: true);
         }
 

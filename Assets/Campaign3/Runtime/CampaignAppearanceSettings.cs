@@ -41,14 +41,14 @@ namespace Campaign3
         }
         static bool IncludeNonHistorical => PlayerPrefs.GetInt(IncludeKey, 0) == 1;
 
-        internal static Func<int, string> CreateGenerator(UMA.UMARandomizer[] profiles, IEnumerable<string> nonHistorical)
+        internal static Func<int, HistoricalAppearance.Context, string> CreateGenerator(UMA.UMARandomizer[] profiles, IEnumerable<string> nonHistorical)
         {
             var excluded = CorrectedAppearance.NonHistoricalExclusions(nonHistorical);
             var all = CorrectedAppearance.CreateGenerator(profiles);
-            var historical = excluded.Count == 0 ? all : CorrectedAppearance.CreateGenerator(profiles, excluded);
+            var historical = new HistoricalAppearance(profiles, excluded);
             int lastMask = 0;
             string[] choices = Races;
-            return seed =>
+            return (seed, context) =>
             {
                 // Settings can change after the campaign has already generated its initial roster.
                 int mask = RaceMask;
@@ -57,8 +57,8 @@ namespace Campaign3
                     choices = Races.Where((_, i) => (mask & (1 << i)) != 0).ToArray();
                     lastMask = mask;
                 }
-                var generate = IncludeNonHistorical ? all : historical;
-                return generate(choices[seed % choices.Length], seed);
+                string race = choices[seed % choices.Length];
+                return IncludeNonHistorical ? all(race, seed) : historical.Generate(race, seed, context);
             };
         }
 
@@ -110,7 +110,7 @@ namespace Campaign3
                 title.text = L("Random 3D appearances");
                 for (int i = 0; i < races.Length; i++) races[i].text = L(RaceLabels[i]);
                 include.text = L("Include Non-historically");
-                include.tooltip = L("Allow clothing tagged Non-historically for newly generated officers.");
+                include.tooltip = L("Allow non-historical outfits, hairstyles and colors for newly generated officers.");
             }
             box.RegisterCallback<AttachToPanelEvent>(_ =>
             {

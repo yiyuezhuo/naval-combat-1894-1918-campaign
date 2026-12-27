@@ -62,7 +62,7 @@
   <text en="Human Female" zh-CN="人类女性" zh-TW="人類女性" ja-JP="人間女性" />
   <text en="Anime Female" zh-CN="动漫女性" zh-TW="動漫女性" ja-JP="アニメ調の女性" />
   <text en="Include Non-historically" zh-CN="包含非史实服装" zh-TW="包含非史實服裝" ja-JP="史実に沿わない衣装を含める" />
-  <text en="Allow clothing tagged Non-historically for newly generated officers." zh-CN="允许新随机生成的军官穿着标记为「非史实」的服装。" zh-TW="允許隨機產生的新軍官穿著標記為「非史實」的服裝。" ja-JP="新たに生成する士官に、史実に沿わないとマークされた衣装を許可します。" />
+  <text en="Allow non-historical outfits, hairstyles and colors for newly generated officers." zh-CN="允许新随机生成的军官使用非史实服装、发型和颜色。" zh-TW="允許隨機產生的新軍官使用非史實服裝、髮型和顏色。" ja-JP="新たに生成する士官に、史実に沿わない服装・髪型・色を許可します。" />
   <text en="Generate countries" zh-CN="生成国家" zh-TW="生成國家" ja-JP="国家を生成" />
   <text en="Ports" zh-CN="港口" zh-TW="港口" ja-JP="港" />
   <text en="Choose country" zh-CN="选择国家" zh-TW="選擇國家" ja-JP="国を選択" />

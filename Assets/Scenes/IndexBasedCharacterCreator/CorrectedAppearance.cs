@@ -38,6 +38,11 @@ namespace IndexedCharacters
 
         public static Func<string, int, string> CreateGenerator(UMARandomizer[] profiles, ISet<string> excludedRecipes)
         {
+            if (excludedRecipes != null)
+            {
+                var historical = new HistoricalAppearance(profiles, excludedRecipes);
+                return (race, seed) => historical.Generate(race, seed);
+            }
             var candidates = new Dictionary<string, List<UMAWardrobeRecipe>>();
             return (race, seed) =>
             {
@@ -46,7 +51,7 @@ namespace IndexedCharacters
                 if (!candidates.TryGetValue(race, out var pool))
                 {
                     var index = UMAAssetIndexer.Instance;
-                    pool = Candidates(index.GetAllAssets<UMAWardrobeRecipe>(), index.GetRace(race), excludedRecipes);
+                    pool = Candidates(index.GetAllAssets<UMAWardrobeRecipe>(), index.GetRace(race));
                     candidates.Add(race, pool);
                 }
                 var previous = Random.state;
@@ -114,7 +119,7 @@ namespace IndexedCharacters
                 if (slot?.WardrobeSlot != null && worn.Contains(slot.WardrobeSlot)) Draw(slot.Colors);
             if (profile.RaceName != "Anime Female")
             {
-                var skin = DrawCorrectedSkin(profile.SharedColors?.FirstOrDefault(c => c.ColorName == "Skin")?.ColorTable);
+                var skin = DrawCorrectedSkin(profile.SharedColors?.FirstOrDefault(c => c.ColorName == "Skin")?.ColorTable?.colors);
                 if (skin != null) result["Skin"] = skin;
             }
             return result;
@@ -133,12 +138,12 @@ namespace IndexedCharacters
 
         static int SkinWeight(OverlayColorData entry) => AppearanceRules.Current.SkinWeight(entry?.name);
 
-        static OverlayColorData DrawCorrectedSkin(SharedColorTable palette)
+        internal static OverlayColorData DrawCorrectedSkin(OverlayColorData[] colors)
         {
-            int total = palette?.colors?.Sum(SkinWeight) ?? 0;
+            int total = colors?.Sum(SkinWeight) ?? 0;
             if (total == 0) return null;
             int roll = UnityEngine.Random.Range(0, total);
-            foreach (var entry in palette.colors)
+            foreach (var entry in colors)
             {
                 roll -= SkinWeight(entry);
                 if (roll < 0) return entry;

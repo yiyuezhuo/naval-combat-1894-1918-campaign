@@ -28,7 +28,7 @@ namespace Campaign3
         Catalog catalog;
         WorldSeaChart chart;
         CampaignAtlas atlas;
-        Func<int, string> appearance;
+        Func<int, HistoricalAppearance.Context, string> appearance;
         VisualElement root,
             setup,
             clock,

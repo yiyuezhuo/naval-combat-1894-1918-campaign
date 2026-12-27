@@ -35,6 +35,205 @@
   ],
   "historicalExclude": [],
   "historicalInclude": [],
+  "historicalSkin": [
+    "Ebony",
+    "Dark Brown",
+    "Chocolate",
+    "Medium Brown",
+    "Light Brown",
+    "Tan",
+    "Light",
+    "Fair",
+    "Shiona",
+    "Crimson Chapel",
+    "Rose Chapel"
+  ],
+  "historicalHairColors": ["Black", "Brown", "Chestnut", "Auburn", "Red", "Blonde", "Gray", "Platinum"],
+  "historicalHairTints": [
+    { "name": "BraidedQueue_Wardrobe", "color": "Black" },
+    { "name": "HumanKomonShimada_Wardrobe", "color": "Black" },
+    { "name": "HumanFurisodeShimada_Wardrobe", "color": "Black" },
+    { "name": "CloudBun_Wardrobe", "color": "Black" },
+    { "name": "NapeKnot_Wardrobe", "color": "Brown" },
+    { "name": "ChestnutRoll_Wardrobe", "color": "Chestnut" }
+  ],
+  "historicalEyes": ["Black", "Dark Brown", "Brown", "Hazelish", "Green", "Blue", "Gray", "Shiona"],
+  "historicalStyles": [
+    {
+      "race": "Human Male 3.0",
+      "hair": ["bb_Male_Military_Hair_Recipe", "Hair_VeryShort_Recipe", "Hair_LeftPart_Recipe", "bb_male_haircut_Recipe"],
+      "presetHair": ["BraidedQueue_Wardrobe"],
+      "baldChance": 0.09,
+      "faces": [
+        "Adult_M_Wardrobe",
+        "Aged_U_Wardrobe",
+        "Aged_U2_Wardrobe",
+        "Senior_U_Wardrobe",
+        "DetailedFace_Wardrobe",
+        "Freckled_Light_U_Wardrobe"
+      ],
+      "brows": [
+        "Eyebrows_Average_Average",
+        "Eyebrows_Bushy_Average",
+        "Eyebrows_Thin_Average",
+        "Eyebrows_Arched_Average",
+        "Eyebrows_EndArch_Average"
+      ],
+      "beards": [
+        "Mustache_Chevron",
+        "Mustache_Full",
+        "Mustache_Full_Bushy",
+        "Mustache_Small",
+        "Mustache_Shaped",
+        "Mustache_SideStache",
+        "Beard_Trimmed",
+        "Beard_Curtain",
+        "Beard_Goatee",
+        "Beard_Circle"
+      ],
+      "beardChance": 0.6
+    },
+    {
+      "race": "Human Female 3.0",
+      "hair": [
+        "Hair_Bob_Recipe",
+        "Hair_Bun_Recipe",
+        "Hair_PulledBack_Recipe",
+        "NapeKnot_Wardrobe",
+        "ChestnutRoll_Wardrobe"
+      ],
+      "presetHair": ["HumanKomonShimada_Wardrobe", "HumanFurisodeShimada_Wardrobe", "CloudBun_Wardrobe", "NapeKnot_Wardrobe"],
+      "faces": ["Adult_F_Wardrobe", "DetailedFace_Wardrobe", "Freckled_Light_U_Wardrobe", "LightMakeup_F_Wardrobe"],
+      "brows": ["Eyebrows_Average_Average", "Eyebrows_Thin_Average", "Eyebrows_Arched_Average", "Eyebrows_EndArch_Average"],
+      "beards": []
+    },
+    {
+      "race": "Anime Female",
+      "hair": [
+        "MeijiBob_Wardrobe",
+        "AustrianGeneralBob_Wardrobe",
+        "MeijiMarshalBob_Wardrobe",
+        "JapaneseSailorBob_Wardrobe",
+        "NapeKnotAnime_Wardrobe",
+        "ChestnutRollAnime_Wardrobe"
+      ],
+      "presetHair": ["AnimeKomonShimada_Wardrobe", "AnimeFurisodeShimada_Wardrobe", "CloudBunAnime_Wardrobe", "NapeKnotAnime_Wardrobe"],
+      "faces": [],
+      "brows": [],
+      "beards": []
+    }
+  ],
+  "historicalOutfits": [
+    { "role": "Navy", "country": "Britain", "presets": ["John Jellicoe", "David Beatty"] },
+    { "role": "Navy", "country": "Germany", "presets": ["Reinhard Scheer", "Franz von Hipper"] },
+    { "role": "Navy", "country": "Japan", "presets": ["Tōgō Heihachirō", "Kamimura Hikonojō"] },
+    { "role": "Navy", "country": "Russia", "presets": ["Zinovy Rozhestvensky", "Wilgelm Vitgeft"] },
+    { "role": "Navy", "country": "China", "until": 1911, "presets": ["Ding Ruchang", "Liu Buchan"] },
+    { "role": "Navy", "country": "UnitedStates", "presets": ["George Dewey", "Alfred Thayer Mahan"] },
+    { "role": "Navy", "country": "Spain", "presets": ["Pascual Cervera y Topete", "Patricio Montojo y Pasarón"] },
+    { "role": "Navy", "country": "France", "presets": ["Auguste Boué de Lapeyrère", "Émile Paul Guépratte"] },
+    { "role": "Navy", "country": "Italy", "presets": ["Paolo Thaon di Revel"] },
+    { "role": "Navy", "country": "AustriaHungary", "presets": ["Anton Haus"] },
+    { "role": "Army", "country": "Britain", "presets": ["Herbert Kitchener"] },
+    { "role": "Army", "country": "Germany", "from": 1914, "presets": ["Paul von Hindenburg"] },
+    { "role": "Army", "country": "France", "presets": ["Joseph Joffre"] },
+    { "role": "Army", "country": "Russia", "from": 1907, "presets": ["Aleksei Brusilov"] },
+    { "role": "Army", "country": "AustriaHungary", "from": 1908, "presets": ["Franz Conrad von Hötzendorf"] },
+    { "role": "Army", "country": "Italy", "from": 1909, "presets": ["Luigi Cadorna"] },
+    { "role": "Army", "country": "UnitedStates", "from": 1917, "presets": ["John J. Pershing"] },
+    { "role": "Army", "country": "Japan", "until": 1905, "presets": ["Nogi Maresuke"] },
+    { "role": "Army", "country": "China", "from": 1912, "presets": ["Yuan Shikai"] },
+    { "role": "Army", "country": "Spain", "presets": ["Valeriano Weyler"] },
+    { "role": "Army", "country": "Japan", "presets": ["Ōyama Iwao"] },
+    { "role": "Army", "country": "Germany", "until": 1913, "presets": ["Alfred von Waldersee"] },
+    { "role": "Army", "country": "China", "until": 1911, "keepHair": true, "presets": ["Nie Shicheng"] },
+    { "role": "Army", "country": "Britain", "from": 1914, "presets": ["Douglas Haig"] },
+    {
+      "role": "Sailor",
+      "presets": [
+        "Royal Navy Sailor",
+        "Kiel Torpedo Sailor",
+        "USS Michigan Sailor",
+        "Japanese Destroyer Sailor",
+        "French Navy Sailor",
+        "Imperial Russian Sailor",
+        "Austro-Hungarian Sailor",
+        "Regia Marina Sailor",
+        "Spanish Navy Sailor",
+        "Hai Chi Sailor"
+      ]
+    },
+    {
+      "role": "Infantry",
+      "presets": [
+        "British Infantry 1916",
+        "German Infantry 1917",
+        "US Guardsman 1917",
+        "Japanese Infantry 1904",
+        "French Infantry 1917",
+        "Russian Infantry 1915",
+        "Austro-Hungarian Infantry 1914",
+        "Italian Infantry 1917",
+        "Spanish Infantry 1898",
+        "Qing Infantry 1911"
+      ]
+    },
+    { "role": "Infantry", "until": 1911, "keepHair": true, "presets": ["Huai Army Infantry (Undated)"] },
+    {
+      "role": "Infantry",
+      "presets": [
+        "Japanese Infantry Summer c. 1894",
+        "Japanese Infantry 1894",
+        "Prussian Infantry 1890",
+        "French Infantry 1895",
+        "British Home Infantry c. 1895",
+        "British India Infantry c. 1901",
+        "US Regular Infantry c. 1898",
+        "Austro-Hungarian Infantry 1898",
+        "Italian Infantry 1895-1900",
+        "Russian Infantry Summer 1897",
+        "Spanish Cuba Infantry 1895-1898"
+      ]
+    },
+    { "role": "Formal", "presets": ["Lounge Suit 1897", "Frock Coat 1890s", "Victorian Walking Dress 1894-96"] },
+    { "role": "Formal", "from": 1900, "presets": ["White Tie 1905", "Victorian Ball Gown 1898-1900", "Edwardian Blouse and Skirt 1900s"] },
+    { "role": "Formal", "country": "Japan", "presets": ["Meiji Gentleman (19th C.)", "Meiji Formal Hakama (Early 20th C.)"] },
+    { "role": "Formal", "country": "Japan", "keepHair": true, "presets": ["Meiji Komon (19th C.)", "Meiji Furisode (Early 20th C.)"] },
+    {
+      "role": "Formal",
+      "country": "China",
+      "until": 1911,
+      "keepHair": true,
+      "presets": [
+        "Qing Gentleman c.1900",
+        "Qing Han Lady (19th C.)",
+        "Qing Manchu Lady (Late Qing)"
+      ]
+    },
+    { "role": "Formal", "country": "Turkey", "presets": ["Ottoman Gentleman (Late 19th C.)"] },
+    { "role": "Formal", "country": "Turkey", "keepHair": true, "presets": ["Ottoman Bindalli (Late 19th C.)"] },
+    {
+      "role": "Civilian",
+      "presets": [
+        "Dock Worker 1890-1910",
+        "Victorian Maid 1894",
+        "Korean Gentleman 1904",
+        "Filipino Gentleman (19th C.)",
+        "Indian Gentleman c.1900"
+      ]
+    },
+    {
+      "role": "Civilian",
+      "keepHair": true,
+      "presets": [
+        "Qing Labourer c.1896",
+        "Korean Lady 1904",
+        "Filipina Maria Clara 1899",
+        "Indian Sari (19th C.)",
+        "Meiji Hospital Nurse 1895"
+      ]
+    }
+  ],
   "skinWeights": [
     {
       "name": "Ebony",

@@ -88,6 +88,7 @@ namespace IndexedCharacters
                 if (nh.value) edited.Add(CorrectedAppearance.NonHistoricalLabel);
                 edited.AddRange(tags.value.Split(',').Select(t => t.Trim()).Where(t => t.Length > 0).Select(t => CustomTagPrefix + t));
                 AssetDatabase.SetLabels(asset, edited.Distinct(StringComparer.Ordinal).ToArray());
+                historicalGenerator = null;
                 UpdateMetadataBadges(button, asset);
                 CloseDialog();
                 SetStatus("MetadataSaved", asset.name);

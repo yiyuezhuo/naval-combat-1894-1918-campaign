@@ -18,10 +18,15 @@ namespace IndexedCharacters
     {
         [Serializable] sealed class Weight { public string name; public int weight; }
         [Serializable] sealed class Exclusion { public string race, slot, prefix; public string[] names; }
+        [Serializable] sealed class HairTint { public string name, color; }
 
         public float dnaMin, dnaMax, heightMin, heightMax, headSizeMin, headSizeMax, skipSocksChance;
         public float originalLegsChance = 0.5f, originalHelmetChance = 0.5f;
         public string[] skipSlots, historicalExclude, historicalInclude;
+        public string[] historicalSkin, historicalHairColors, historicalEyes;
+        [SerializeField] HairTint[] historicalHairTints;
+        public HistoricalAppearance.Style[] historicalStyles;
+        public HistoricalAppearance.Outfit[] historicalOutfits;
         [SerializeField] float animeMouthClosedChance = 0.95f;
         [SerializeField] string[] excludeAnimeEyeStyles = Array.Empty<string>();
         [SerializeField] string[] excludeRecipes;
@@ -76,6 +81,10 @@ namespace IndexedCharacters
             Filter(data[nameof(excludeRecipes)]);
             Filter(data[nameof(historicalExclude)]);
             Filter(data[nameof(historicalInclude)]);
+            Filter(data[nameof(historicalHairTints)], nameof(HairTint.name));
+            foreach (var style in data[nameof(historicalStyles)])
+                foreach (var field in new[] { "hair", "presetHair", "brows", "faces", "beards" })
+                    if (style[field] != null) Filter(style[field]);
             foreach (var rule in data[nameof(excludeByRace)]) Filter(rule[nameof(Exclusion.names)]);
             Filter(data[nameof(recipeWeights)], nameof(Weight.name));
             return changed ? data.ToString() : json;
@@ -102,7 +111,18 @@ namespace IndexedCharacters
             if (skipSlots == null || historicalExclude == null || historicalInclude == null || excludeAnimeEyeStyles == null ||
                 excludeByRace == null || excludeByRace.Any(e => e == null || e.names == null))
                 throw new InvalidDataException("Invalid appearance exclusions.");
+            if (historicalSkin == null || historicalSkin.Length == 0 || historicalHairColors == null ||
+                historicalHairColors.Length == 0 || historicalEyes == null || historicalEyes.Length == 0 ||
+                historicalHairTints == null || historicalHairTints.Any(t => t == null || string.IsNullOrEmpty(t.name)) ||
+                historicalStyles == null || historicalStyles.Any(s => s == null || !s.Valid) ||
+                historicalStyles.Select(s => s.race).Distinct().Count() != historicalStyles.Length ||
+                IndexCharacterCreator.StandardModels.Except(historicalStyles.Select(s => s.race)).Any() ||
+                historicalOutfits == null || !historicalOutfits.Any(o => o?.role == "Formal" && string.IsNullOrEmpty(o.country)) ||
+                historicalOutfits.Any(o => o == null || !o.Valid))
+                throw new InvalidDataException("Invalid historical appearance settings.");
         }
+
+        internal string HairTintFor(string recipe) => historicalHairTints.FirstOrDefault(t => t.name == recipe)?.color;
 
         internal int SkinWeight(string name) => name != null && skin.TryGetValue(name, out int weight) ? weight : 0;
 

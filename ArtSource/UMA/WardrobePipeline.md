@@ -48,6 +48,14 @@ Unity 6000.7.1f1 Play Mode verification covered four campaign appearances with m
 
 Use **Tools → Wardrobe Release → Preview exclusions** to inspect the active mode. Check retained recipes for excluded dependencies. [Release processing](../../Assets/Scenes/IndexBasedCharacterCreator/Editor/WardrobeReleaseBuild.cs) exports `Appearances/BuiltIn.json` and filters the **output copies** of the appearance files. Keep all UMA examples in the Editor. Check the [migration inventory](../../MIGRATION.md) before adding custom authoring data to the repository. Fresh checkouts default to Commercial & Historical. Follow the project restriction on player builds for testing.
 
+### Historical randomization
+
+Open **Index Based Character Creator** in Edit Mode. Copy [verify_historical.csx](../../Tools/Wardrobe/verify_historical.csx) to an ignored scratch file with a `.cs` extension and run it through Unity CLI script eval. Use the built-in packs. The test matches the complete clothing set against the scene presets, compares the serialized colors and checks the hairstyle lists, repeated seeds, random state, date boundaries and ordinary randomization. The three models each passed seeds 0–999. Human Male produced 70 distinct clothing sets, Human Female and Anime Female each produced 71. Each model produced seven iris colors.
+
+In Play Mode, try **Presets → Randomize appearance (Historically)** on each model. The standalone button and a campaign request for a 1917 German army officer each passed four builds per model. The campaign request produced the appropriate Hindenburg uniform fit each time. For visual checks, use seeds 471–482 in order, four per model in the order above. The four columns are Japan/Navy/1905, Germany/Army/1917, China/Politics/1900 and Portugal/Army/1912. Wait for the idle pose and skirt dynamics to settle. The last column tests the generic formal fallback. Inspect the hairline and brows on the queue and hair ornaments.
+
+In the Editor, exercise recruitment with predefined appearances on and off. Compare China/Army in 1900 and 1916 and switch the non-historical toggle on the same generator. The predefined appearance survived, new random officers changed from Nie to Yuan, and enabling the toggle reproduced ordinary generation. The Commercial & Historical catalog simulation retained 132 of 147 presets. Using the exported definitions and release exclusions matched the authoring generator for seeds 0–99 on each model. No player build is needed for these checks.
+
 ### Packed wardrobe verification
 
 Use the Addressables Groups window in Edit Mode. Enable build reporting and build **Wardrobe release (packed)** for the active desktop target. Run the [bundle check](../../Tools/Content/VerifyWardrobeBundles.cs) from the project root with the Editor still in Edit Mode.

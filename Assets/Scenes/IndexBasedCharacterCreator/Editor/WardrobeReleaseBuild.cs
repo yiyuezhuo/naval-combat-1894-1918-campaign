@@ -75,7 +75,8 @@ namespace IndexedCharacters.Editor
                     var preset = AssetDatabase.LoadAssetAtPath<UMA.CharacterSystem.UMAPreset>(p);
                     return new IndexCharacterCreator.PresetData
                     {
-                        name = preset.name, guid = AssetDatabase.AssetPathToGUID(p), definition = preset.Definition
+                        name = preset.name, guid = AssetDatabase.AssetPathToGUID(p), definition = preset.Definition,
+                        nonHistorical = AssetDatabase.GetLabels(preset).Contains(CorrectedAppearance.NonHistoricalLabel)
                     };
                 }).ToArray();
             return new IndexCharacterCreator.PresetCatalog { entries = data };

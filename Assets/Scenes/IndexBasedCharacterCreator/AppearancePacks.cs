@@ -32,6 +32,7 @@ namespace IndexedCharacters
         public sealed class PresetData
         {
             public string guid, name, appearance;
+            public bool nonHistorical;
             public AvatarDefinition definition;
         }
 
@@ -49,6 +50,22 @@ namespace IndexedCharacters
         {
             var data = JsonUtility.FromJson<PresetCatalog>(File.ReadAllText(path));
             return data.entries.ToDictionary(p => p.guid, StringComparer.Ordinal);
+        }
+
+        // Campaigns can start without ever loading the Creator scene. Read its
+        // authored wardrobe definitions without instantiating portraits or avatars.
+        internal static Dictionary<string, AvatarDefinition> HistoricalPresets()
+        {
+#if UNITY_EDITOR
+            return UnityEditor.AssetDatabase.GetDependencies(ScenePath, false)
+                .Where(path => UnityEditor.AssetDatabase.GetMainAssetTypeAtPath(path) == typeof(UMAPreset))
+                .Select(UnityEditor.AssetDatabase.LoadAssetAtPath<UMAPreset>)
+                .Where(p => p && !UnityEditor.AssetDatabase.GetLabels(p).Contains(CorrectedAppearance.NonHistoricalLabel))
+                .ToDictionary(p => p.name, p => p.Definition, StringComparer.Ordinal);
+#else
+            return ContentFiles.Current.Read(PresetFile, ReadBuiltIns).Values.Where(p => !p.nonHistorical)
+                .ToDictionary(p => p.name, p => p.definition, StringComparer.Ordinal);
+#endif
         }
 
         UMAPreset CreateFilePreset(PresetData data, Texture2D icon)

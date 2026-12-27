@@ -33,6 +33,7 @@ namespace IndexedCharacters
         {
             public string appearance, name;
             public Action<string> finish;
+            public HistoricalAppearance.Context context;
         }
 
         static Request pending;
@@ -40,17 +41,18 @@ namespace IndexedCharacters
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetRequest() => pending = null;
 
-        public static void Open(string name, string appearance, Action<string> finish, LoadSceneMode mode = LoadSceneMode.Single)
+        public static void Open(string name, string appearance, Action<string> finish, LoadSceneMode mode = LoadSceneMode.Single,
+            HistoricalAppearance.Context context = default)
         {
             if (finish == null) throw new ArgumentNullException(nameof(finish));
             if (pending != null) throw new InvalidOperationException("The character creator is already opening.");
-            pending = new Request { name = name, appearance = appearance, finish = finish };
+            pending = new Request { name = name, appearance = appearance, finish = finish, context = context };
             try { SceneManager.LoadScene(SceneName, mode); }
             catch { pending = null; throw; }
         }
 
         readonly Dictionary<string, AvatarDefinition> drafts = new Dictionary<string, AvatarDefinition>();
-        static readonly string[] StandardModels = { "Anime Female", "Human Male 3.0", "Human Female 3.0" };
+        internal static readonly string[] StandardModels = { "Anime Female", "Human Male 3.0", "Human Female 3.0" };
         string lastStandardModel = "Human Female 3.0";
         List<RaceData> races;
         List<UMAWardrobeRecipe> recipes;
