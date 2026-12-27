@@ -10,9 +10,9 @@ public sealed partial class NavalWorld
 {
     sealed class ShotEffect
     {
-        public Vector3 Start,End,Direction,HitLocal;
+        public Vector3 Start,End,Direction,TargetLocal;
         public bool Impact;
-        public ShipLog HitTarget;
+        public ShipLog Target;
     }
     readonly Dictionary<GunneryShellVisual,ShotEffect> shotEffects=new();
     readonly HashSet<GunneryShellVisual> retainedShots=new();
@@ -99,9 +99,8 @@ public sealed partial class NavalWorld
         var shot=shell.Shot;
         var source=Session.GameState.shipLogs.FirstOrDefault(s=>s.objectId==shot.ShooterId);
         var target=Session.GameState.shipLogs.FirstOrDefault(s=>s.objectId==shot.TargetId);
-        var effect=new ShotEffect{Start=Project(shot.ShooterLatitudeDeg,shot.ShooterLongitudeDeg)+Vector3.up*10,
+        var effect=new ShotEffect{Target=target,Start=Project(shot.ShooterLatitudeDeg,shot.ShooterLongitudeDeg)+Vector3.up*10,
             End=Project(shot.TargetLatitudeDeg,shot.TargetLongitudeDeg)+Vector3.up*(shot.Hit?6:0)};
-        if(shot.Hit)effect.HitTarget=target;
 
         if(source!=null)
         {
@@ -119,23 +118,28 @@ public sealed partial class NavalWorld
                 effect.Direction=new Vector3(muzzle.Direction.X,muzzle.Direction.Z,muzzle.Direction.Y);
             }
         }
-        if(effect.HitTarget!=null)
-        {
-            effect.HitLocal=ImpactLocal(shot,target,effect.Start);
-            effect.End=DamagePoint(target,effect.HitLocal);
-        }
+        if(shot.Hit&&target!=null)
+            effect.TargetLocal=ImpactLocal(shot,target,effect.Start);
         else if(!shot.Hit)
         {
-            // The rules report hit/miss, not a miss coordinate. Presentation-only scatter,
-            // outside the target hull; used by BOTH shell endpoint and splash.
-            float heading=target==null?0:DisplayHeading(target);
+            // Sample once in ship coordinates. The target can move a full ship length
+            // between the model's shot resolution and the visual impact at high speed.
             var dimensions=target==null?(Length:80f,Beam:12f):NavalShipMesh.Dimensions(target.shipClass);
             float side=RandomEffect(0,1)<.5f?-1:1;
-            var scatter=new Vector3(side*RandomEffect(dimensions.Beam*.5f+12,dimensions.Beam*.5f+70),0,RandomEffect(-dimensions.Length*.65f,dimensions.Length*.65f));
-            effect.End+=Quaternion.Euler(0,heading,0)*scatter;
+            effect.TargetLocal=new Vector3(side*RandomEffect(dimensions.Beam*.5f+12,dimensions.Beam*.5f+70),0,RandomEffect(-dimensions.Length*.65f,dimensions.Length*.65f));
+            if(target==null)effect.End+=effect.TargetLocal;
         }
+        UpdateShotEndpoint(effect,shot.Hit);
         if(effect.Direction.sqrMagnitude<.1f)effect.Direction=(effect.End-effect.Start).normalized;
         return effect;
+    }
+    void UpdateShotEndpoint(ShotEffect effect,bool hit)
+    {
+        var target=effect.Target;
+        if(target==null||!Session.CanDisplay(target))return;
+        // Water stays level even when the hull is rolling or sinking.
+        effect.End=hit ? DamagePoint(target,effect.TargetLocal)
+            : DisplayPosition(target)+Quaternion.Euler(0,DisplayHeading(target),0)*effect.TargetLocal*ShipScale(target);
     }
     void FireMuzzle(GunneryShellVisual shell,ShotEffect effect)
     {
@@ -190,18 +194,18 @@ public sealed partial class NavalWorld
                 effect=ResolveShotEffect(shell);shotEffects.Add(shell,effect);
                 if(shell.ElapsedWallSeconds<.25&&flashBudget-->0)FireMuzzle(shell,effect);
             }
-            if(!effect.Impact&&effect.HitTarget!=null&&Session.CanDisplay(effect.HitTarget))
-                effect.End=DamagePoint(effect.HitTarget,effect.HitLocal);
+            else if(!effect.Impact)
+                UpdateShotEndpoint(effect,shell.Shot.Hit);
             if(!effect.Impact&&shell.ElapsedWallSeconds<shell.DurationWallSeconds)
                 HoldIgnitions(shell.Shot.Outcome);
             if(!effect.Impact&&shell.ElapsedWallSeconds>=shell.DurationWallSeconds)
             {
                 effect.Impact=true;
                 if(!shell.Shot.Hit){if(splashBudget-->0)Splash(shell,effect);}
-                else if(effect.HitTarget!=null)
+                else if(effect.Target!=null)
                 {
                     if(hitBudget-->0)ShellImpact(shell.Shot,effect);
-                    PresentDamage(effect.HitTarget,shell.Shot.Outcome,effect.HitLocal);
+                    PresentDamage(effect.Target,shell.Shot.Outcome,effect.TargetLocal);
                 }
             }
         }

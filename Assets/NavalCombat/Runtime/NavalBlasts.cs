@@ -83,11 +83,11 @@ public sealed partial class NavalWorld
         bool through=shot.Penetration==HitPenDetType.PassThrough;
         bool he=shot.Ammunition==AmmunitionType.HighExplosive&&shot.Armor!=ArmorLocation.Ineffective;
         bool explosive=!rapid&&(he||shot.Penetration==HitPenDetType.PenetrateWithDetonate);
-        float scale=ShipScale(hit.HitTarget)*(rapid?.32f:Mathf.Clamp(Mathf.Sqrt((float)shot.ShellDiameterInch/9),.44f,1.55f));
+        float scale=ShipScale(hit.Target)*(rapid?.32f:Mathf.Clamp(Mathf.Sqrt((float)shot.ShellDiameterInch/9),.44f,1.55f));
         var outward=(hit.Start-hit.End).normalized;
         float size=he?14:explosive?10:through?4:2;
         var flash=hit.End+outward*(scale*size*.09f);
-        Fireball(hit.HitTarget,flash,scale*size,explosive?.46f:.12f,explosive?12:3);
+        Fireball(hit.Target,flash,scale*size,explosive?.46f:.12f,explosive?12:3);
         Fragments(hit.End,outward,scale,rapid?6:explosive?36:19,rapid?.36f:explosive?1.25f:.64f);
         float life=rapid?.8f:explosive?4:through?2:1.5f;
         var wind=SmokeWind;
@@ -99,9 +99,9 @@ public sealed partial class NavalWorld
         }
         if(through&&!explosive&&shot.Armor is ArmorLocation.MainBelt or ArmorLocation.BeltEnd)
         {
-            var exit=hit.HitLocal;
+            var exit=hit.TargetLocal;
             exit.x=-exit.x;
-            Fragments(DamagePoint(hit.HitTarget,exit),-outward,scale*.7f,10,.55f);
+            Fragments(DamagePoint(hit.Target,exit),-outward,scale*.7f,10,.55f);
         }
     }
 
