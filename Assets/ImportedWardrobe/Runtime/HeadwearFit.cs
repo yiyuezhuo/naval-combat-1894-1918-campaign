@@ -26,6 +26,13 @@ public sealed class HeadwearFit : ScriptableObject
     public Vector3 pivot = new(0f, .039f, 1.878f);
     public AnimeFit[] animeFits = System.Array.Empty<AnimeFit>();
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void Install()
+    {
+        UMAData.SlotProcessingBegun -= FitUnderHat;
+        UMAData.SlotProcessingBegun += FitUnderHat;
+    }
+
     public void Apply(UMAData avatar, SlotData cap) => Fit(avatar, cap, false);
     public void ApplyOfficerCap(UMAData avatar, SlotData cap) => Fit(avatar, cap, true);
 
@@ -88,14 +95,153 @@ public sealed class HeadwearFit : ScriptableObject
             float x = p.x - centre.x, y = p.y - centre.y;
             float r2 = x * x / (radius.x * radius.x) + y * y / (radius.y * radius.y);
             float limit = fit.brim.z + x * fit.brim.x + y * fit.brim.y + radius.z * Mathf.Max(0, 1 - r2);
-            // Ease into the ceiling over the last 16 mm, keeping consecutive strands in order.
-            float above = p.z - (limit - .016f);
-            if (above <= 0) continue;
+            float height = LimitHeight(p.z, limit);
+            if (height == p.z) continue;
             adjusted ??= (Vector3[])vertices.Clone();
-            adjusted[i].z = limit - .016f / (1 + above / .016f);
+            adjusted[i].z = height;
         }
         if (adjusted == null) return;
 
+        OverrideHair(avatar, hair, adjusted);
+    }
+
+    // Ease into the ceiling over the last 16 mm, keeping consecutive strands in order.
+    static float LimitHeight(float z, float limit)
+    {
+        const float ease = .016f;
+        float above = z - (limit - ease);
+        return above <= 0 ? z : limit - ease / (1 + above / ease);
+    }
+
+    // Many men's hats have no fit callback. At this point the final cap geometry
+    // is available for every wearer, including slots resized by ApplyOfficerCap.
+    static void FitUnderHat(UMAData data)
+    {
+        if (!Application.isPlaying || data is not DynamicCharacterAvatar wearer ||
+            !wearer.WardrobeRecipes.TryGetValue("Helmet", out var hat) || !hat ||
+            !wearer.WardrobeRecipes.TryGetValue("Hair", out var hair) || !hair) return;
+
+        var race = data.umaRecipe.raceData?.raceName;
+        if (race is not ("Human Male 3.0" or "Human Female 3.0" or "Anime Female")) return;
+        var slots = data.umaRecipe.slotDataList;
+        bool From(SlotData slot, string id) => slot != null && !slot.Suppressed && slot.asset &&
+            slot.OverlayCount > 0 && slot.GetOverlay(0)?.mergedFromRecipe == id;
+
+        foreach (var cap in slots)
+        {
+            if (!From(cap, hat.name) || cap.asset.meshData == null) continue;
+            if (!data.VertexOverrides.TryGetValue(cap.slotName, out var fitted))
+                fitted = cap.asset.meshData.vertices;
+            if (!Crown.TryMeasure(cap.asset.meshData, fitted, race == "Anime Female", out var crown)) continue;
+
+            // Use the actual contributing slots, including ties on multipart UMA hair.
+            // Preserve explicit fits (including the authored AnimeFit limits above).
+            foreach (var slot in slots)
+            {
+                if (!From(slot, hair.name) || data.VertexOverrides.ContainsKey(slot.slotName)) continue;
+                var source = slot.asset.meshData?.vertices;
+                if (source == null) continue;
+                Vector3[] adjusted = null;
+                for (int i = 0; i < source.Length; i++)
+                {
+                    var point = crown.Tuck(source[i]);
+                    if (point == source[i]) continue;
+                    adjusted ??= (Vector3[])source.Clone();
+                    adjusted[i] = point;
+                }
+                if (adjusted != null) OverrideHair(data, slot.asset, adjusted);
+            }
+            return;
+        }
+    }
+
+    // UMA 3 bind space in metres. Z is up and positive Y points towards the nape.
+    struct Crown
+    {
+        float centreY, radiusX, frontRadius, backRadius, brim, top;
+
+        public static bool TryMeasure(UMAMeshData mesh, Vector3[] points, bool anime, out Crown fit)
+        {
+            fit = default;
+            if (points == null || points.Length == 0 || mesh.submeshes == null) return false;
+            float y = anime ? .039f : .025f;
+            // Require a roof over both temples, forehead and back. A central probe
+            // alone would mistake a plume or a tilted half-hat for a closed hat.
+            float temple = anime ? .092f : .075f;
+            float left = 0, right = 0, front = 0, back = 0;
+            foreach (var part in mesh.submeshes)
+            {
+                var tris = part.GetTriangles(0);
+                for (int i = 0; i + 2 < tris.Length; i += 3)
+                {
+                    var a = points[tris[i]];
+                    var b = points[tris[i + 1]] - a;
+                    var c = points[tris[i + 2]] - a;
+                    float det = b.x * c.y - b.y * c.x;
+                    if (Mathf.Abs(det) < 1e-10f) continue;
+                    float inv = 1 / det;
+                    void Probe(float x, float depth, ref float height)
+                    {
+                        float u = ((x - a.x) * c.y - (depth - a.y) * c.x) * inv;
+                        float v = (b.x * (depth - a.y) - b.y * (x - a.x)) * inv;
+                        if (u >= -.0001f && v >= -.0001f && u + v <= 1.0001f)
+                            height = Mathf.Max(height, a.z + b.z * u + c.z * v);
+                    }
+                    Probe(-temple, y, ref left);
+                    Probe(temple, y, ref right);
+                    Probe(0, y - .065f, ref front);
+                    Probe(0, y + .065f, ref back);
+                }
+            }
+            float roof = Mathf.Min(Mathf.Min(left, right), Mathf.Min(front, back));
+            if (roof < 1.94f) return false;
+
+            // Sample the sides of the band, excluding peaks and trailing ribbons.
+            float edge = float.PositiveInfinity, forehead = float.PositiveInfinity;
+            foreach (var p in points)
+            {
+                forehead = Mathf.Min(forehead, p.y);
+                if (Mathf.Abs(p.y - y) < .035f && Mathf.Abs(p.x) > .075f)
+                    edge = Mathf.Min(edge, p.z);
+            }
+            if (float.IsInfinity(edge)) return false;
+            // Keep the tuck inside the standard fitted hat band for this head.
+            // Shallow caps without a visor need extra clearance at the forehead.
+            fit.centreY = y;
+            fit.radiusX = anime ? .133f : .098f;
+            fit.backRadius = anime ? .154f : .115f;
+            fit.frontRadius = Mathf.Min(fit.backRadius, y - forehead - .018f);
+            fit.brim = anime ? Mathf.Clamp(edge + .002f, 1.898f, 1.973f)
+                             : Mathf.Clamp(edge - .006f, 1.85f, 1.936f);
+            fit.top = Mathf.Min(roof - .020f, anime ? 2.07f : 2.015f);
+            return true;
+        }
+
+        public Vector3 Tuck(Vector3 p)
+        {
+            // Ease bulky hair inside the hat over the last 40 mm below its band.
+            // Leave the fringe, sideburns and lower lengths in their original pose.
+            float height = p.z - brim;
+            if (height <= -.04f) return p;
+            float x = p.x / radiusX, y = (p.y - centreY) / (p.y < centreY ? frontRadius : backRadius);
+            float r = Mathf.Sqrt(x * x + y * y);
+            if (r > .91f)
+            {
+                float inner = 1 - .09f / (1 + (r - .91f) / .09f);
+                float scale = Mathf.SmoothStep(1, inner / r, (height + .04f) / .035f);
+                p.x *= scale;
+                p.y = centreY + (p.y - centreY) * scale;
+                r *= scale;
+            }
+            float limit = top - .035f * Mathf.Min(1, r * r);
+            p.z = LimitHeight(p.z, limit);
+            return p;
+        }
+    }
+
+    static void OverrideHair(UMAData avatar, SlotDataAsset hair, Vector3[] adjusted)
+    {
+        string slot = hair.slotName;
         avatar.AddVertexOverride(hair, adjusted);
         // UMA retains overrides between wardrobe changes. Restore our own on the
         // next build, even when the hat is no longer present to receive a callback.

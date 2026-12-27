@@ -63,3 +63,9 @@ For a material supplied unambiguously by the local UMA index, pack its name on t
 The [Creator](../../Assets/Scenes/IndexBasedCharacterCreator/IndexCharacterCreator.cs) resolves recipe aliases before skipping missing items in a preview. A removed mod can return, so opening or cancelling an edit must leave the saved IDs intact. Applying or saving stores the visible outfit. Pack authors still need complete presets.
 
 AA and BB appearance strings store recipe IDs without slot metadata. Only infer missing hair from a recognizable hair ID, and preserve an existing hairstyle or a deliberate bald choice. A replacement must fit the model and pass the retained headwear and suppression rules. If none qualifies, keep the headwear and leave the hair slot empty. See [recovery checks](WardrobePipeline.md#saved-appearance-recovery).
+
+## D-015 — Fit hair after the hat has its final shape
+
+Men's caps can have no slot fitting callback. Other hats change size for the wearer. [HeadwearFit](../../Assets/ImportedWardrobe/Runtime/HeadwearFit.cs) uses the UMAData `SlotProcessingBegun` event after all slot callbacks and before mesh combination. It reads the fitted hat and adjusts only active hair slots on this avatar. Hand-authored vertex overrides take precedence. Removing the item clears only the overrides owned by this fit on the next build.
+
+Require coverage above both temples, the forehead and the back of the head. A centre check alone caught the Meiji Marshal's tilted cap and distorted the exposed ponytail. This rule applies to random and manually selected outfits in both game modes. See [hair under closed hats](FitAndMotion.md#hair-under-closed-hats).

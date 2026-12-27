@@ -51,6 +51,14 @@ Use these figures to choose a comparator. Repeat the measurement on both meshes 
 - For a performance comparison, toggle `FootwearCoverage.Enabled` and rebuild the same outfit. Separate cold `Wardrobe.MapHosiery` work from `Wardrobe.FootwearCoverage` and total avatar generation. Restore the flag. See [the combination and timing test](../../Tools/AnimeFemale/verify_footwear_coverage.csx).
 - [HeadwearFit](../../Assets/ImportedWardrobe/Runtime/HeadwearFit.cs) applies vertex overrides at runtime. Check its cap entry, hair-specific fit, crown adjustment and the importer's fit hook before making a second recipe. Test no hair, intended hair, a close crop and a high-volume style. Inspect the side and rear brim for daylight and strand penetration. Check removal and re-equipping.
 
+### Hair under closed hats
+
+In the Creator in Play Mode, equip `Hair_MessyPomp_Recipe` and `JapaneseInfantryHeadgearMale_Recipe` on Human Male 3.0. Use Cyan hair for contrast. Inspect the crown from above and the gold band in profile and from behind. Check the hair below the band, remove the cap, re-equip and swap to short hair. For a repeatable check, copy [verify_headwear.csx](../../Tools/Wardrobe/verify_headwear.csx) to an ignored scratch file with a `.cs` extension and run with Unity CLI script eval. It checks the kepi's clearance in bind space, the lower hair, repeated builds and two cases where hair must stay unchanged. It restores the preview definition.
+
+In the Editor, Library 1 playback used `Idle_Loop` at headSize 0.5, `Idle_Talking_Loop` at 0.4 and `Jog_Fwd_Loop` at 0.6. After each rebuild, sample four frames five rendered frames apart. Use `SkinnedMeshRenderer.BakeMesh` and each slot's vertex offset with its base triangles. Count distinct hair triangles crossed by the kepi mesh, testing the edges of each mesh against the other's triangles. With the automatic fit disabled, 2,215 hair triangles crossed the hat in each sample. With it enabled the count was zero in all 12 samples. The exposed hair returned on removal and the fitted vertices matched exactly after re-equipping.
+
+The four-view review covered 20 combinations on Human Male 3.0, Human Female 3.0 and Anime Female. Check the outer silhouette separately from interior contact. The Russian naval cap has an inner lining and the Chinese Navy Cap II tassel can still intersect Poofy hair. Tilted caps and open ornaments retain their own fit. Check new shapes with the intended hairstyle.
+
 ## Regression cases
 
 Use the rows related to the change. Review at normal speed as well as at matched frames. Use **Library 1** for `A_TPose`, `Idle_Loop`, `Walk_Formal_Loop` and `Sitting_Idle_Loop` where available. Record the exact clip asset for any additional lying or reaching pose. Compare both sides of the stride.

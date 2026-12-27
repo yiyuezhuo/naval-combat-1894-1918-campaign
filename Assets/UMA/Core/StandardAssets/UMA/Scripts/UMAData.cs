@@ -3961,6 +3961,9 @@ namespace UMA
                     slot.asset.RecipePrepared?.Invoke(this);
         }
 
+        /// <summary>Resolve fits between slots after individual overrides and before mesh combination.</summary>
+        public static event Action<UMAData> SlotProcessingBegun;
+
         /// <summary>Calls character begun events on slots.</summary>
         public void FireCharacterBegunEvents()
 		{
@@ -3979,6 +3982,7 @@ namespace UMA
                     slotData.asset.SlotBeginProcessing.Invoke(this,slotData);
                 }
 			}
+            SlotProcessingBegun?.Invoke(this);
 		}
 
 		/// <summary>
