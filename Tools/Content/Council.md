@@ -39,7 +39,22 @@ To change the table itself, replace the entire `Furniture` group with a model. K
 - **Materials** have a unique `id`. Optional fields are `texture` (PNG/JPG), `color` (RGB multipliers), `gloss` (smoothness), `metal`, `cutoff` (alpha test), `clamp="true"` to stop repeating, and two-component `tiling` and `offset`. Textures and meshes are loaded when opening the council and released on close. Use small meshes and 1K textures where possible.
 - **Lighting** uses directional `light` elements at the root. Set `rotation`, `color`, `intensity` and optional `shadows` strength from 0 to 1. A `cookie` texture projects a pattern controlled by `position` and two-component `cookieSize`. Use `inverseAlpha="true"` for transparent panes. A higher `cookieMip` softens the pattern.
 - **Camera** uses an orthographic `camera` with `target`, `rotation`, positive `distance` and `size` (half the visible height). A camera inside a layout replaces the root camera for that count. The view is 1280 × 560.
-- **Seating** needs one `layout` for each `count` from 1 through 5, each containing one `chair` and exactly that many `seat` elements. Give each officer a `position` and `rotation` in room coordinates. Seat order follows the agenda. The optional `speaker` group follows each seat's `marker` and `markerRotation` in room coordinates. It can contain the same objects as the set. Officer identities, uniforms, animations and decisions still come from the campaign.
+- **Seating** needs one `layout` for each `count` from 1 through 5, each containing one `chair` and exactly that many `seat` elements. Give each officer a `position` and `rotation` in room coordinates. Seat order follows the agenda. The optional `speaker` group follows each seat's `marker` and `markerRotation` in room coordinates. It can contain the same objects as the set. Officer identities, uniforms and decisions come from the campaign.
+
+## Direct the meeting
+
+Place these optional elements inside `council`. A layout can replace either element for its delegate count.
+
+```xml
+<speakerCamera size=".62" pitch="5" headOffset="-.14" opening="1.4" transition=".65" />
+<motions chair="Idle" idles="Idle|Idle_Loop|Idle_FoldArms_Loop|Idle|Idle_Loop" speech="Idle_Talking_Loop" />
+```
+
+The opening uses the regular camera. After `opening` seconds the camera eases into a medium shot over `transition` seconds. Later turns move directly from the current view. Set either time to zero to skip that step. Omit `speakerCamera` to keep a fixed view.
+
+The medium shot uses the opening camera's distance. Set `size` to half the visible height in metres and `pitch` to the downward angle in degrees. The target height is sampled from the speaker's head once per turn, plus `headOffset` in metres. Each `seat` can set `shotYaw` in room degrees and `shotShift` in metres along the camera's right axis. By default the camera faces the officer straight on. A positive shift places the speaker left of centre. Check the chair's silhouette and tall hats at both ends of the table.
+
+Use exact clip names from **Library 1**, **Library 2** or **Mixamo** in the character creator. Choose standing loops that share the same retargeting poses. The chair uses its own idle. Delegates cycle through the pipe-separated `idles` list from a roster-dependent starting point, each with a different speed and phase. Repeat an entry to make it more common. The speaker turns toward the chair and plays `speech` once after the camera settles. A decision fades the gesture out early. Selecting the next speaker never requires waiting for the animation.
 
 ## Overrides and troubleshooting
 
@@ -51,5 +66,5 @@ For older OBJ packs, re-export the models as GLB, update each `file` path and re
 
 The project preloads [CouncilGLB.shadervariants](../../Assets/Campaign3/Runtime/CouncilGLB.shadervariants) for its URP lighting and common glTFast materials. If adding new shader features to the game, capture and include their variants before release. A material that works in the Editor can otherwise lose features in a player build.
 
-[Editor verification](README.md#editor-verification) exercises the bundled layouts and resource cleanup. To check a custom room in Play Mode, install it in the Mods folder, convene a council, advance to the next speaker and adjourn. The default room identifies speakers in the dialogue. If the pack adds a speaker marker, check that it follows the active seat.
+[Editor verification](README.md#editor-verification) exercises the bundled layouts, opening and speaker framing, and resource cleanup. To check a custom room in Play Mode, install it in the Mods folder and convene a council. Let the first gesture finish, record a decision, then advance rapidly through two more speakers. Check that the current speaker matches the portrait, the previous gesture fades, and any speaker marker follows the active seat. Adjourn and confirm the room closes.
 

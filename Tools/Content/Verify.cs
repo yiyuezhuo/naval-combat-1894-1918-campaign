@@ -63,10 +63,29 @@ public static class VerifyContent
                     Check(images.All(t => !t.isReadable), $"Readable texture in layout {count}.");
                     var marker = sign == null ? null : stage.GetComponentsInChildren<Transform>()
                         .Single(t => t.name == ((string)sign.Attribute("name") ?? "Speaker"));
-                    var seats = xml.Elements("layout").Single(l => (int)l.Attribute("count") == count).Elements("seat").ToArray();
+                    var layout = xml.Elements("layout").Single(l => (int)l.Attribute("count") == count);
+                    var seats = layout.Elements("seat").ToArray();
+                    var camera = stage.GetComponentInChildren<Camera>();
+                    camera.aspect = 1280f / 560;
+                    var wide = camera.orthographicSize;
+                    var poses = (List<Pose>)type.GetField("Seats").GetValue(room);
+                    var chair = (Pose)type.GetProperty("Chair").GetValue(room);
+                    Vector3 Head(Pose p) => camera.WorldToViewportPoint(stage.transform.TransformPoint(p.position + Vector3.up * 1.7f));
+                    Check(poses.All(p => Head(p).x is > .05f and < .95f && Head(p).y is > 0 and < 1),
+                        $"Officer outside the opening shot in layout {count}.");
                     for (int i = 0; i < count; i++)
                     {
                         type.GetMethod("Highlight").Invoke(room, new object[] { i });
+                        type.GetMethod("FrameSpeaker").Invoke(room, new object[] { i, 1.7f });
+                        type.GetMethod("MoveCamera").Invoke(room, new object[] { 1f });
+                        if ((layout.Element("speakerCamera") ?? xml.Element("speakerCamera")) != null)
+                        {
+                            var head = Head(poses[i]);
+                            Check(camera.orthographicSize < wide && head.x is > .3f and < .7f && head.y is > .45f and < .8f
+                                && Mathf.Abs(head.x - Head(chair).x) > .17f,
+                                $"Speaker obscured or off center at seat {i} in layout {count}.");
+                        }
+                        else Check(camera.orthographicSize == wide, "Fixed council camera changed size.");
                         if (marker && seats[i].Attribute("marker") is XAttribute xyz)
                         {
                             var v = xyz.Value.Split((char[])null, StringSplitOptions.RemoveEmptyEntries)

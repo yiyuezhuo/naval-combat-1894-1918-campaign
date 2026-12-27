@@ -64,7 +64,7 @@ namespace Campaign3
                     return;
                 }
                 stage.image = chamber.Picture;
-                chamber.Highlight(council.Turn);
+                chamber.Highlight(council.Turn, council.Phase == CouncilPhase.Speaking);
                 Text(seating, F($"Presiding · {head.Name}"), "muted");
             }
 
@@ -106,7 +106,7 @@ namespace Campaign3
                     Portrait(portrait, officer);
                     portrait.userData = officer;
                 }
-                chamber?.Highlight(i);
+                chamber?.Highlight(i, council.Phase == CouncilPhase.Speaking);
                 for (int index = 0; index < seats.Count; index++)
                     seats[index].EnableInClassList("council-speaker", index == i);
                 speaker.text = $"{i + 1}/{delegates.Count} · {officer.Name} · {Posting(officer)}";

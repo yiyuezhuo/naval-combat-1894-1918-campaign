@@ -75,6 +75,17 @@ namespace CharacterAnimations
             if (library == null || !Array.TrueForAll(clips, clip => settings.FindLibrary(clip) == library)) return;
             new CharacterRetargeting(character, settings).Select(library);
         }
+
+        // A Playables mixer has a single Avatar. Both inputs must use the same
+        // retargeting poses, even when the clips belong to different libraries.
+        public void ConfigureBlend(DynamicCharacterAvatar character, AnimationClip idle, AnimationClip gesture)
+        {
+            var library = FindLibrary(idle);
+            var other = gesture ? FindLibrary(gesture) : library;
+            if (library?.Pose(true) != other?.Pose(true) || library?.Pose(false) != other?.Pose(false))
+                throw new ArgumentException($"Incompatible character poses for {idle.name} and {gesture.name}.");
+            new CharacterRetargeting(character, this).Select(library);
+        }
     }
 
     // UMA applies the selected pose before DNA and builds the Animator Avatar itself.

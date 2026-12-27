@@ -6,6 +6,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using CharacterAnimations;
 using NavalCombat.Unity;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -24,10 +25,19 @@ namespace Campaign3
         public readonly List<Pose> Seats = new();
         public readonly List<Light> Lights = new();
         public Camera View { get; private set; }
+        public AnimationClip[] Idles { get; private set; }
+        public AnimationClip Presiding { get; private set; }
+        public AnimationClip Speaking { get; private set; }
+        public float Opening { get; private set; }
+        public float Transition { get; private set; }
 
         readonly ContentFiles files;
         readonly Transform root;
         readonly List<Pose> markers = new();
+        readonly List<(float yaw, float shift)> shots = new();
+        float distance, shotSize, pitch, headOffset;
+        Pose from, to;
+        float fromSize;
         readonly Dictionary<string, Material> materials = new();
         readonly CouncilModels models = new();
         readonly Dictionary<(string file, bool clamp, bool inverseAlpha, int mip), Texture2D> textures = new();
@@ -104,14 +114,36 @@ namespace Campaign3
             Chair = Placement(layout.Element("chair"));
             foreach (var seat in layout.Elements("seat"))
             {
-                Seats.Add(Placement(seat));
+                var pose = Placement(seat);
+                Seats.Add(pose);
+                shots.Add((Scalar(seat, "shotYaw", pose.rotation.eulerAngles.y - 180), Scalar(seat, "shotShift", 0)));
                 markers.Add(new Pose(Vector(seat, "marker"), Quaternion.Euler(Vector(seat, "markerRotation"))));
             }
 
+            var motions = layout.Element("motions") ?? xml.Element("motions");
+            var settings = CharacterClipSettings.Load();
+            var clips = settings.LibraryOne.Clips.Concat(settings.LibraryTwo.Clips).Concat(settings.Mixamo.Clips);
+            AnimationClip Clip(string name) => clips.FirstOrDefault(c => c && c.name == name.Trim())
+                ?? throw new InvalidDataException($"Unknown council animation '{name}'.");
+            Idles = ((string)motions?.Attribute("idles") ?? "Idle|Idle_Loop").Split('|').Select(Clip).ToArray();
+            Presiding = Clip((string)motions?.Attribute("chair") ?? "Idle");
+            Speaking = Clip((string)motions?.Attribute("speech") ?? "Idle_Talking_Loop");
+
             var camera = layout.Element("camera") ?? xml.Element("camera") ?? throw new InvalidDataException("Missing camera.");
             float size = Scalar(camera, "size", 1);
-            float distance = Scalar(camera, "distance", 6);
+            distance = Scalar(camera, "distance", 6);
             if (size <= 0 || distance <= 0) throw new InvalidDataException("Use positive camera size and distance.");
+            var shot = layout.Element("speakerCamera") ?? xml.Element("speakerCamera");
+            if (shot != null)
+            {
+                shotSize = Scalar(shot, "size", .62f);
+                pitch = Scalar(shot, "pitch", 5);
+                headOffset = Scalar(shot, "headOffset", -.14f);
+                Opening = Scalar(shot, "opening", 1.4f);
+                Transition = Scalar(shot, "transition", .6f);
+                if (shotSize <= 0 || Opening < 0 || Transition < 0)
+                    throw new InvalidDataException("Use a positive speaker camera size and non-negative times.");
+            }
             View = Child(root, "Council camera").AddComponent<Camera>();
             View.transform.localRotation = Quaternion.Euler(Vector(camera, "rotation"));
             View.transform.localPosition = Vector(camera, "target") - View.transform.localRotation * Vector3.forward * distance;
@@ -196,6 +228,29 @@ namespace Campaign3
         public void Highlight(int seat)
         {
             if (speaker != null) speaker.SetLocalPositionAndRotation(markers[seat].position, markers[seat].rotation);
+        }
+
+        public void FrameSpeaker(int seat, float headHeight)
+        {
+            if (shotSize == 0) return; // Existing packs can keep a single fixed camera.
+            var camera = View.transform;
+            from = new Pose(camera.localPosition + camera.localRotation * Vector3.forward * distance, camera.localRotation);
+            fromSize = View.orthographicSize;
+            // Sample once so that the camera doesn't bob with the idle animation.
+            var (yaw, shift) = shots[seat];
+            var rotation = Quaternion.Euler(pitch, yaw, 0);
+            var target = Seats[seat].position + Vector3.up * (headHeight + headOffset);
+            to = new Pose(target + rotation * Vector3.right * shift, rotation);
+        }
+
+        public void MoveCamera(float progress)
+        {
+            if (shotSize == 0) return;
+            float t = Mathf.SmoothStep(0, 1, progress);
+            var rotation = Quaternion.Slerp(from.rotation, to.rotation, t);
+            var target = Vector3.Lerp(from.position, to.position, t);
+            View.transform.SetLocalPositionAndRotation(target - rotation * Vector3.forward * distance, rotation);
+            View.orthographicSize = Mathf.Lerp(fromSize, shotSize, t);
         }
 
         void Illuminate(XElement node)

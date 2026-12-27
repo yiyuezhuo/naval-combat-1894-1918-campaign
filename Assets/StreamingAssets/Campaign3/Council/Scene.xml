@@ -2,6 +2,8 @@
 <!-- See Tools/Content/Council.md. Distances in metres, rotations in degrees, Y up. -->
 <council>
   <camera target="0 1.48 .81" rotation="18 -10 0" distance="6" size="1.06" />
+  <speakerCamera size=".62" pitch="5" headOffset="-.14" opening="1.4" transition=".65" />
+  <motions chair="Idle" idles="Idle|Idle_Loop|Idle_FoldArms_Loop|Idle|Idle_Loop" speech="Idle_Talking_Loop" />
   <light name="Council window light" position="-.70 1.78 0" rotation="35 49 0"
          color="1 .86 .68" intensity="1.58" shadows=".78" cookie="Window.png" inverseAlpha="true" cookieMip="3" cookieSize="14.9 7.22" />
   <light name="Council bounce" rotation="3 -30 0" color=".80 .874 1" intensity=".83" />
@@ -10,7 +12,7 @@
   <material id="trim" texture="Walnut.jpg" color=".44 .34 .28" gloss=".29" />
   <material id="brass" color=".9 .68 .32" gloss=".37" metal=".6" />
   <material id="paper" color=".77 .66 .48" />
-  <material id="plaster" texture="Plaster.jpg" color=".72 .886 .91" tiling=".46 .22" offset=".18 .48" />
+  <material id="plaster" texture="Plaster.jpg" color=".72 .886 .91" tiling="1.9 .91" offset=".18 .48" />
   <material id="panel" texture="Walnut.jpg" color=".45 .37 .34" tiling="6 1" />
   <material id="cloth" texture="Wool.jpg" color=".34 .56 .48" tiling="5.3 1.33" gloss=".04" />
   <material id="leather" texture="Leather.jpg" color="1 .59 .61" gloss=".29" />
@@ -79,33 +81,33 @@
   <!-- The chair and each speaker use room coordinates. Seat order follows the agenda. -->
   <layout count="1">
     <chair position="-.826 0 -1.28" rotation="0 16 0" />
-    <seat position="0 0 1.07" rotation="0 180 0" />
+    <seat position=".12 0 1.16" rotation="0 196 0" shotYaw="2" />
   </layout>
   <layout count="2">
     <chair position="-1.055 0 -1.28" rotation="0 16 0" />
-    <seat position="-.75 0 1.07" rotation="0 180 0" />
-    <seat position=".75 0 1.07" rotation="0 180 0" />
+    <seat position="-.68 0 1.16" rotation="0 175 0" shotYaw="-9" shotShift=".22" />
+    <seat position=".77 0 1.38" rotation="0 204 0" shotYaw="22" shotShift="-.22" />
   </layout>
   <layout count="3">
     <chair position="-.34 0 -1.28" rotation="0 16 0" />
-    <seat position="-1.26 0 1.07" rotation="0 180 0" />
-    <seat position="0 0 1.07" rotation="0 180 0" />
-    <seat position="1.26 0 1.07" rotation="0 180 0" />
+    <seat position="-1.31 0 1.43" rotation="0 162 0" shotYaw="-5" shotShift=".29" />
+    <seat position=".06 0 1.14" rotation="0 185 0" shotYaw="-7" />
+    <seat position="1.24 0 1.30" rotation="0 205 0" shotYaw="18" shotShift="-.25" />
   </layout>
   <layout count="4">
     <chair position="-.77 0 -1.28" rotation="0 16 0" />
-    <seat position="-1.635 0 1.07" rotation="0 180 0" />
-    <seat position="-.545 0 1.07" rotation="0 180 0" />
-    <seat position=".545 0 1.07" rotation="0 180 0" />
-    <seat position="1.635 0 1.07" rotation="0 180 0" />
+    <seat position="-1.69 0 1.45" rotation="0 160 0" shotYaw="-5" shotShift=".28" />
+    <seat position="-.47 0 1.15" rotation="0 178 0" shotYaw="-8" />
+    <seat position=".52 0 1.31" rotation="0 195 0" shotYaw="-1" />
+    <seat position="1.66 0 1.22" rotation="0 209 0" shotYaw="13" shotShift="-.22" />
   </layout>
   <layout count="5">
     <camera target="0 1.48 .81" rotation="18 -10 0" distance="6" size="1.1" />
     <chair position="-1.12 0 -1.28" rotation="0 16 0" />
-    <seat position="-1.92 0 1.07" rotation="0 180 0" />
-    <seat position="-.96 0 1.07" rotation="0 180 0" />
-    <seat position="0 0 1.07" rotation="0 180 0" />
-    <seat position=".96 0 1.07" rotation="0 180 0" />
-    <seat position="1.92 0 1.07" rotation="0 180 0" />
+    <seat position="-1.98 0 1.46" rotation="0 159 0" shotYaw="-4" shotShift=".35" />
+    <seat position="-.87 0 1.24" rotation="0 177 0" shotYaw="-8" shotShift=".08" />
+    <seat position=".05 0 1.13" rotation="0 192 0" shotYaw="-4" shotShift="-.04" />
+    <seat position="1.09 0 1.38" rotation="0 201 0" shotYaw="10" />
+    <seat position="1.96 0 1.19" rotation="0 211 0" shotYaw="19" shotShift="-.17" />
   </layout>
 </council>
