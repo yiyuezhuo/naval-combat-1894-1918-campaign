@@ -9827,6 +9827,22 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo</value>
   <data name="Ui.Shipyard.Fitting.PedestalGun" xml:space="preserve">
     <value>臺座砲（外觀）</value>
   </data>
+  <data name="Ui.Shipyard.Template" xml:space="preserve"><value>佈局範本</value></data>
+  <data name="Ui.Shipyard.Template.Automatic" xml:space="preserve"><value>自動選擇</value></data>
+  <data name="Ui.Shipyard.Template.Resolved" xml:space="preserve"><value>自動 · {0}</value></data>
+  <data name="Ui.Shipyard.Template.Conventional" xml:space="preserve"><value>通用佈局</value></data>
+  <data name="Ui.Shipyard.Template.CentralBattery" xml:space="preserve"><value>中央砲房式裝甲艦</value></data>
+  <data name="Ui.Shipyard.Template.Echelon" xml:space="preserve"><value>舯部錯列雙砲塔</value></data>
+  <data name="Ui.Shipyard.Template.ForwardEchelon" xml:space="preserve"><value>前置錯列雙砲塔</value></data>
+  <data name="Ui.Shipyard.Template.Diamond" xml:space="preserve"><value>菱形主砲</value></data>
+  <data name="Ui.Shipyard.Template.SingleEnd" xml:space="preserve"><value>單端重砲艦</value></data>
+  <data name="Ui.Shipyard.Template.ProtectedCruiser" xml:space="preserve"><value>早期防護巡洋艦</value></data>
+  <data name="Ui.Shipyard.Template.ArmoredCruiser" xml:space="preserve"><value>大型裝甲巡洋艦</value></data>
+  <data name="Ui.Shipyard.Template.PreDreadnought" xml:space="preserve"><value>標準前無畏艦</value></data>
+  <data name="Ui.Shipyard.Template.MultipleCentreline" xml:space="preserve"><value>多座中線砲塔</value></data>
+  <data name="Ui.Shipyard.Template.Superfiring" xml:space="preserve"><value>背負式主砲</value></data>
+  <data name="Ui.Shipyard.Template.Turtleback" xml:space="preserve"><value>龜背艏魚雷艦艇</value></data>
+  <data name="Ui.Shipyard.Template.LongForecastle" xml:space="preserve"><value>長艏樓驅逐艦</value></data>
   <data name="Ui.Shipyard.Review.Procedural" xml:space="preserve"><value>完全程序化</value></data>
   <data name="Ui.Shipyard.Review.Unreviewed" xml:space="preserve"><value>有手工外觀 · 待審核</value></data>
   <data name="Ui.Shipyard.Review.Reviewed" xml:space="preserve"><value>已審核</value></data>

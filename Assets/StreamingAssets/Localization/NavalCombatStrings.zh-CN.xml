@@ -9828,6 +9828,22 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shipyard.Fitting.PedestalGun" xml:space="preserve">
     <value>台座炮（外观）</value>
   </data>
+  <data name="Ui.Shipyard.Template" xml:space="preserve"><value>布局模板</value></data>
+  <data name="Ui.Shipyard.Template.Automatic" xml:space="preserve"><value>自动选择</value></data>
+  <data name="Ui.Shipyard.Template.Resolved" xml:space="preserve"><value>自动 · {0}</value></data>
+  <data name="Ui.Shipyard.Template.Conventional" xml:space="preserve"><value>通用布局</value></data>
+  <data name="Ui.Shipyard.Template.CentralBattery" xml:space="preserve"><value>中央炮房式装甲舰</value></data>
+  <data name="Ui.Shipyard.Template.Echelon" xml:space="preserve"><value>舯部错列双炮塔</value></data>
+  <data name="Ui.Shipyard.Template.ForwardEchelon" xml:space="preserve"><value>前置错列双炮塔</value></data>
+  <data name="Ui.Shipyard.Template.Diamond" xml:space="preserve"><value>菱形主炮</value></data>
+  <data name="Ui.Shipyard.Template.SingleEnd" xml:space="preserve"><value>单端重炮舰</value></data>
+  <data name="Ui.Shipyard.Template.ProtectedCruiser" xml:space="preserve"><value>早期防护巡洋舰</value></data>
+  <data name="Ui.Shipyard.Template.ArmoredCruiser" xml:space="preserve"><value>大型装甲巡洋舰</value></data>
+  <data name="Ui.Shipyard.Template.PreDreadnought" xml:space="preserve"><value>标准前无畏舰</value></data>
+  <data name="Ui.Shipyard.Template.MultipleCentreline" xml:space="preserve"><value>多座中线炮塔</value></data>
+  <data name="Ui.Shipyard.Template.Superfiring" xml:space="preserve"><value>背负式主炮</value></data>
+  <data name="Ui.Shipyard.Template.Turtleback" xml:space="preserve"><value>龟背艏鱼雷舰艇</value></data>
+  <data name="Ui.Shipyard.Template.LongForecastle" xml:space="preserve"><value>长艏楼驱逐舰</value></data>
   <data name="Ui.Shipyard.Review.Procedural" xml:space="preserve"><value>完全程序化</value></data>
   <data name="Ui.Shipyard.Review.Unreviewed" xml:space="preserve"><value>有手工外观 · 待审核</value></data>
   <data name="Ui.Shipyard.Review.Reviewed" xml:space="preserve"><value>已审核</value></data>

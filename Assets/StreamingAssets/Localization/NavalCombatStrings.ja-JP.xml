@@ -9827,6 +9827,22 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shipyard.Fitting.PedestalGun" xml:space="preserve">
     <value>台座砲（外観）</value>
   </data>
+  <data name="Ui.Shipyard.Template" xml:space="preserve"><value>配置テンプレート</value></data>
+  <data name="Ui.Shipyard.Template.Automatic" xml:space="preserve"><value>自動選択</value></data>
+  <data name="Ui.Shipyard.Template.Resolved" xml:space="preserve"><value>自動 · {0}</value></data>
+  <data name="Ui.Shipyard.Template.Conventional" xml:space="preserve"><value>汎用配置</value></data>
+  <data name="Ui.Shipyard.Template.CentralBattery" xml:space="preserve"><value>中央砲郭艦</value></data>
+  <data name="Ui.Shipyard.Template.Echelon" xml:space="preserve"><value>中央部梯形配置</value></data>
+  <data name="Ui.Shipyard.Template.ForwardEchelon" xml:space="preserve"><value>前部梯形配置</value></data>
+  <data name="Ui.Shipyard.Template.Diamond" xml:space="preserve"><value>菱形配置</value></data>
+  <data name="Ui.Shipyard.Template.SingleEnd" xml:space="preserve"><value>片端重砲艦</value></data>
+  <data name="Ui.Shipyard.Template.ProtectedCruiser" xml:space="preserve"><value>初期防護巡洋艦</value></data>
+  <data name="Ui.Shipyard.Template.ArmoredCruiser" xml:space="preserve"><value>大型装甲巡洋艦</value></data>
+  <data name="Ui.Shipyard.Template.PreDreadnought" xml:space="preserve"><value>標準型前弩級艦</value></data>
+  <data name="Ui.Shipyard.Template.MultipleCentreline" xml:space="preserve"><value>中心線上の中央砲塔</value></data>
+  <data name="Ui.Shipyard.Template.Superfiring" xml:space="preserve"><value>背負式主砲</value></data>
+  <data name="Ui.Shipyard.Template.Turtleback" xml:space="preserve"><value>亀甲型艦首</value></data>
+  <data name="Ui.Shipyard.Template.LongForecastle" xml:space="preserve"><value>長船首楼型駆逐艦</value></data>
   <data name="Ui.Shipyard.Review.Procedural" xml:space="preserve"><value>自動生成</value></data>
   <data name="Ui.Shipyard.Review.Unreviewed" xml:space="preserve"><value>手動設定・未確認</value></data>
   <data name="Ui.Shipyard.Review.Reviewed" xml:space="preserve"><value>確認済み</value></data>

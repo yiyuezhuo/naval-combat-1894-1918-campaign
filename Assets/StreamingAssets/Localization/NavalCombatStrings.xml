@@ -9906,6 +9906,22 @@ Threshold {3:0.00}</value>
   <data name="Ui.Shipyard.Fitting.PedestalGun" xml:space="preserve">
     <value>Pedestal gun (visual)</value>
   </data>
+  <data name="Ui.Shipyard.Template" xml:space="preserve"><value>Layout template</value></data>
+  <data name="Ui.Shipyard.Template.Automatic" xml:space="preserve"><value>Automatic</value></data>
+  <data name="Ui.Shipyard.Template.Resolved" xml:space="preserve"><value>Auto · {0}</value></data>
+  <data name="Ui.Shipyard.Template.Conventional" xml:space="preserve"><value>General purpose</value></data>
+  <data name="Ui.Shipyard.Template.CentralBattery" xml:space="preserve"><value>Central battery</value></data>
+  <data name="Ui.Shipyard.Template.Echelon" xml:space="preserve"><value>Midships echelon</value></data>
+  <data name="Ui.Shipyard.Template.ForwardEchelon" xml:space="preserve"><value>Forward echelon</value></data>
+  <data name="Ui.Shipyard.Template.Diamond" xml:space="preserve"><value>Lozenge battery</value></data>
+  <data name="Ui.Shipyard.Template.SingleEnd" xml:space="preserve"><value>Single-end heavy gun</value></data>
+  <data name="Ui.Shipyard.Template.ProtectedCruiser" xml:space="preserve"><value>Early protected cruiser</value></data>
+  <data name="Ui.Shipyard.Template.ArmoredCruiser" xml:space="preserve"><value>Large armored cruiser</value></data>
+  <data name="Ui.Shipyard.Template.PreDreadnought" xml:space="preserve"><value>Pre-dreadnought</value></data>
+  <data name="Ui.Shipyard.Template.MultipleCentreline" xml:space="preserve"><value>Midships centreline turrets</value></data>
+  <data name="Ui.Shipyard.Template.Superfiring" xml:space="preserve"><value>Superfiring turrets</value></data>
+  <data name="Ui.Shipyard.Template.Turtleback" xml:space="preserve"><value>Turtleback bow</value></data>
+  <data name="Ui.Shipyard.Template.LongForecastle" xml:space="preserve"><value>Long forecastle</value></data>
   <data name="Ui.Shipyard.Review.Procedural" xml:space="preserve"><value>Fully procedural</value></data>
   <data name="Ui.Shipyard.Review.Unreviewed" xml:space="preserve"><value>Manual · awaiting review</value></data>
   <data name="Ui.Shipyard.Review.Reviewed" xml:space="preserve"><value>Reviewed</value></data>

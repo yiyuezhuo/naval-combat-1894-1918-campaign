@@ -15,6 +15,9 @@
         </ui:VisualElement>
         <ui:VisualElement class="yard-row yard-toolbar"><ui:Button name="resetView" /><ui:Button name="topView" /></ui:VisualElement>
         <ui:Label name="viewHint" class="yard-caption" />
+        <ui:ScrollView name="layoutWarnings" class="yard-warnings yard-hidden" mode="Vertical">
+          <ui:Label name="layoutWarningText" />
+        </ui:ScrollView>
       </ui:VisualElement>
       <ui:VisualElement name="editorColumn" class="yard-editor ui-panel">
         <ui:VisualElement class="yard-row yard-toolbar"><ui:Label name="classTitle" class="yard-title yard-grow" /><ui:DropdownField name="yardLanguage" class="yard-language" /></ui:VisualElement>

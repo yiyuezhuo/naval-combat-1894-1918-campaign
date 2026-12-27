@@ -14,6 +14,8 @@
 .yard-toolbar { flex-wrap: wrap; }
 .yard-title { font-size: var(--ui-heading); -unity-font-style: bold; margin-bottom: 6px; }
 .yard-caption { color: var(--ui-secondary); white-space: normal; margin-top: 5px; margin-bottom: 5px; }
+.yard-warnings { max-height: 82px; }
+.yard-warnings Label { white-space: normal; color: #ffbf74; }
 .yard-status { white-space: normal; margin-top: 7px; min-height: 22px; }
 .yard-tabs { flex-grow: 1; min-height: 0; }
 .yard-scroll { flex-grow: 1; padding-top: 10px; }

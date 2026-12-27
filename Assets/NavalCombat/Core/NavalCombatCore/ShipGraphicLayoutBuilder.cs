@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 /// <summary>Deterministic physical layout; no canvas, glyph scale or per-ship target state.</summary>
-public static class ShipGraphicLayoutBuilder
+public static partial class ShipGraphicLayoutBuilder
 {
     // Lower ring of the waterline mesh, in metres (Z) and fractions of the upper ring (XY).
     public const double HullBottomZ = -.3, HullBottomBeamScale = .9, HullBottomLengthScale = .99;
@@ -13,6 +13,7 @@ public static class ShipGraphicLayoutBuilder
         ShipGraphicStructure BoundSource(ShipGraphicPart part) => part.OutlineControlIndices==null?null:part.SourceStructure;
         return new ShipGraphicParameters
         {
+            layoutTemplate=input.graphicParameters?.layoutTemplate??ShipLayoutTemplate.Automatic,
             source=input.graphicParameters?.source??"",notes=input.graphicParameters?.notes??"",
             freeboard=layout.Freeboard,bowFullness=input.graphicParameters?.bowFullness??1,sternFullness=input.graphicParameters?.sternFullness??.65,
             hullDeckMaterial=layout.HullDeckMaterial,
@@ -61,8 +62,13 @@ public static class ShipGraphicLayoutBuilder
     {
         // A deck step follows the centre. A roof must carry the central 70% of
         // both dimensions, even if there is a recess between the end stations.
-        if(surface.Kind==ShipGraphicPartKind.Deck)return surface.Overlaps(mount.X,mount.Y);
-        if(surface.Kind!=ShipGraphicPartKind.Deckhouse)return false;
+        if(surface.Kind==ShipGraphicPartKind.Deck)
+        {
+            if(!surface.Overlaps(mount.X,mount.Y))return false;
+            // A bridge wing above the centre of a barbette is not a turret deck.
+            if(mount.Appearance!=ShipGunAppearance.Turret || surface.Width>=.8)return true;
+        }
+        else if(surface.Kind!=ShipGraphicPartKind.Deckhouse)return false;
         var offset=mount.X-surface.X;
         var edge=Math.Abs(offset)+mount.Width*.35;
         var x=surface.X+(offset<0?-edge:edge);
@@ -76,6 +82,18 @@ public static class ShipGraphicLayoutBuilder
                 if(lo<y && y<hi && station.x*surface.Width<edge)return false;
             }
         return true;
+    }
+
+    static double SupportedHeight(ShipClassGraphicLayout layout,int firstGun,ShipGraphicPart gun)
+    {
+        double z=layout.Freeboard;
+        for(int i=0;i<firstGun;i++)
+        {
+            var structure=layout.Parts[i];
+            if(structure.Z+structure.Height>z && SupportsMount(structure,gun))
+                z=structure.Z+structure.Height;
+        }
+        return gun.Appearance==ShipGunAppearance.Turret ? z+.65 : z;
     }
 
     // Trim only the parallel sides of the generated central house. Keep the
@@ -125,7 +143,7 @@ public static class ShipGraphicLayoutBuilder
 
     // Use the same editable footprints and deck attachments as a hand-built model.
     // Width and station are hull fractions; a storey and its railings are in metres.
-    static List<ShipGraphicStructure> DefaultStructures(ShipClassPlaceholderRenderInput input,double length,double beam,
+    static List<ShipGraphicStructure> DefaultStructures(ShipClassPlaceholderRenderInput input,TemplatePlan plan,double length,double beam,
         List<(ShipGraphicPart Part,bool ManualHeight)> guns)
     {
         var parts=new List<ShipGraphicStructure>();
@@ -145,14 +163,16 @@ public static class ShipGraphicLayoutBuilder
             mast.style=style;
             mast.crossbarWidth=.4;
         }
-        void Funnel(int i,double y,double width,double height,ShipGraphicStructure casing)
+        ShipGraphicStructure Funnel(int i,double y,double width,double height,ShipGraphicStructure casing)
         {
             var funnel=Add("funnel-"+i,"Funnel "+i,ShipGraphicPartKind.Funnel,y,width,width*beam/length,height,casing);
             funnel.style=ShipStructureStyle.RoundFunnel;
+            return funnel;
         }
         var type=input.type;
-        bool torpedoCraft=type is PlaceholderShipType.Destroyer or PlaceholderShipType.TorpedoBoat;
-        bool merchant=type is PlaceholderShipType.Transport or PlaceholderShipType.Repair or PlaceholderShipType.ArmedMerchantCruiser;
+        bool torpedoCraft=plan.Kind is ShipLayoutTemplate.Turtleback or ShipLayoutTemplate.LongForecastle;
+        bool merchant=plan.Kind==ShipLayoutTemplate.Conventional &&
+            type is PlaceholderShipType.Transport or PlaceholderShipType.Repair or PlaceholderShipType.ArmedMerchantCruiser;
         bool capital=type is PlaceholderShipType.Battleship or PlaceholderShipType.Battlecruiser;
         bool early=input.extraShipType switch
         {
@@ -166,12 +186,14 @@ public static class ShipGraphicLayoutBuilder
         var houseKind=ShipGraphicPartKind.Deckhouse;
         if(torpedoCraft)
         {
-            var bow=Add("forecastle","Forecastle",deckKind,.34,1,.32,Math.Clamp(beam*.12,.42,1.5));
+            bool turtle=plan.Kind==ShipLayoutTemplate.Turtleback;
+            double span=turtle?.26:.34;
+            var bow=Add("forecastle","Forecastle",deckKind,.5-span/2,1,span,Math.Clamp(beam*(turtle?.11:.175),.42,1.65));
             bow.halfOutline=new[]{new OutlineStation(.44,-.5){followHull=true},new(0,.5)};
             bow.topMaterial=ShipTopMaterial.PaintedMetal;
-            if(early || tinyBoat)bow.style=ShipStructureStyle.Turtleback;
+            if(turtle)bow.style=ShipStructureStyle.Turtleback;
             else bow.roofRail=true;
-            var shelter=Add("wheelhouse","Steering shelter",houseKind,-.12,tinyBoat?.29:.38,.05,storey,bow);
+            var shelter=Add("wheelhouse","Steering shelter",houseKind,.04-span/2,tinyBoat?.29:.38,.05,storey,bow);
             shelter.windowBand=!tinyBoat;
             if(!tinyBoat)
             {
@@ -180,10 +202,11 @@ public static class ShipGraphicLayoutBuilder
                 platform.topMaterial=ShipTopMaterial.NonSlip;
             }
             var casing=Add("casing","Machinery casing",houseKind,.015,.40,.26,Math.Clamp(beam*.08,.25,.7));
-            int count=tinyBoat?1:input.speedKnots>=28?3:2;
+            bool fourStacks=!turtle && input.referenceYear>=1917 && input.speedKnots>=34 && input.displacementTons>=1000;
+            int count=tinyBoat?1:fourStacks?4:input.speedKnots>=28?3:2;
             for(int i=0;i<count;i++)
-                Funnel(i+1,(.5*(count-1)-i)*.077,.16,Math.Clamp(beam*.64,2,6),casing);
-            Mast("foremast",.157,Math.Clamp(beam*1.6,4,15),ShipStructureStyle.PoleMast);
+                Funnel(i+1,(.5*(count-1)-i)*(count>3?.059:.077),.16,Math.Clamp(beam*.64,2,6),casing);
+            Mast("foremast",turtle?.198:.151,Math.Clamp(beam*1.6,4,15),ShipStructureStyle.PoleMast);
             if(!tinyBoat && length>55)Mast("mainmast",-.30,beam*1.25,ShipStructureStyle.PoleMast);
             return parts;
         }
@@ -192,77 +215,188 @@ public static class ShipGraphicLayoutBuilder
         bool sideBattery=mounts.Count(m=>m.casemate &&
             m.mountLocation is PlaceholderMountLocation.PortMidship or PlaceholderMountLocation.StarboardMidship)>=4;
         bool wingTurrets=input.batteryRecords.Any(b=>b.shellSizeInch>=6 &&
-            b.mountLocationRecords.Any(m=>!m.casemate && m.barrels>=2 &&
+            b.mountLocationRecords.Any(m=>!m.casemate && (m.barrels>=2 || plan.Kind==ShipLayoutTemplate.PreDreadnought && b.shellSizeInch>=7) &&
                 m.mountLocation is PlaceholderMountLocation.StarboardMidship or PlaceholderMountLocation.PortMidship));
-        bool centralTurret=input.batteryRecords.Any(b=>b.shellSizeInch>=8 &&
+        bool centralTurret=plan.Kind==ShipLayoutTemplate.Conventional && input.batteryRecords.Any(b=>b.shellSizeInch>=8 &&
             b.mountLocationRecords.Any(m=>m.mountLocation==PlaceholderMountLocation.Midship));
-        bool flushBattery=sideBattery && !wingTurrets && !centralTurret &&
+        bool flushBattery=plan.Kind is ShipLayoutTemplate.Conventional or ShipLayoutTemplate.ArmoredCruiser or ShipLayoutTemplate.PreDreadnought &&
+            sideBattery && !wingTurrets && !centralTurret &&
             (type==PlaceholderShipType.ArmoredCruiser || capital && early);
+        // All stations below are absolute hull fractions. Convert to parent offsets
+        // only when attaching the actual editable structures.
         double width=flushBattery?1:wingTurrets?.40:merchant?.60:.54;
         double baseHeight=merchant?storey:capital || type==PlaceholderShipType.ArmoredCruiser?storey*1.1:storey*.82;
-        var forward=Add("deckhouse",flushBattery?"Central battery":"Deckhouse",houseKind,
-            centralTurret?.15:0,width,centralTurret?.15:merchant?.31:.45,baseHeight);
+        double houseY=centralTurret?.15:0, houseSpan=centralTurret?.15:merchant?.31:.45;
+        double bridgeY=merchant?.11:.17, foremastY=merchant?.30:.126, mainmastY=merchant?-.31:-.20;
+        double funnelWidth=merchant?.15:.18, funnelOffset=0;
+        double afterY=-.15, afterSpan=.15;
+        bool split=centralTurret, afterBridge=capital && !centralTurret, foremast=true;
+        bool middleCasing=false;
+        bool flyingBridge=plan.Kind==ShipLayoutTemplate.ForwardEchelon;
+        double bridgeSpan=.076;
+        double bowDeck=merchant?.17:0, sternDeck=bowDeck;
+        var stations=merchant || (early && input.displacementTons<4500) || type==PlaceholderShipType.PatrolGunboat
+            ? new[]{-.018} : (type is PlaceholderShipType.Battlecruiser or PlaceholderShipType.ArmoredCruiser || input.speedKnots>=23)
+            ? new[]{.085,0,-.085} : new[]{.065,-.065};
+        if(centralTurret)stations=new[]{.104,-.105};
+        switch(plan.Kind)
+        {
+            case ShipLayoutTemplate.CentralBattery:
+                flushBattery=true;
+                width=1;houseSpan=.405;bridgeY=.145;foremastY=.20;mainmastY=-.21;
+                bool box=mounts.Any(m=>m.mountLocation==PlaceholderMountLocation.Forward && m.barrels>1);
+                stations=box?new[]{.05,-.025}:new[]{.025};
+                funnelOffset=box?.13:0;funnelWidth=box?.17:.24;
+                afterBridge=false;
+                break;
+            case ShipLayoutTemplate.Echelon:
+                // Both funnels stand outside the recess for the staggered barbettes.
+                houseSpan=.49;width=.46;bridgeY=.205;foremastY=.182;mainmastY=-.217;
+                stations=plan.EndTurrets && input.speedKnots>=23?new[]{.146,.09,-.142}:new[]{.153,-.153};
+                funnelWidth=.15;afterBridge=false;bridgeSpan=.048;
+                break;
+            case ShipLayoutTemplate.ForwardEchelon:
+                houseY=-.119;houseSpan=.402;width=.59;baseHeight=storey*.68;
+                bridgeY=.185;foremastY=.303;mainmastY=-.236;afterBridge=false;
+                stations=new[]{.051,.004};funnelWidth=.158;
+                bowDeck=.158;sternDeck=.18;
+                break;
+            case ShipLayoutTemplate.Diamond:
+                bool twin=mounts.Any(m=>m.barrels>1 && m.mountLocation==PlaceholderMountLocation.Forward);
+                houseSpan=.418;width=.46;bridgeY=.178;foremastY=.225;mainmastY=-.19;
+                stations=twin?new[]{.077}:new[]{.12,.055};funnelWidth=twin?.235:.155;
+                baseHeight=storey*.73;
+                bowDeck=.29;sternDeck=.29;
+                afterBridge=false;
+                break;
+            case ShipLayoutTemplate.SingleEnd:
+                bool large=input.displacementTons>=6000;
+                houseY=plan.HeavyAft?.042:-.042;houseSpan=.414;
+                width=large?.76:.57;flushBattery=false;
+                bridgeY=plan.HeavyAft?.193:.123;foremastY=.153;mainmastY=-.14;
+                stations=large?new[]{.061,-.028}:new[]{.04};
+                funnelWidth=large?.165:.225;foremast=large;
+                if(plan.HeavyAft)bowDeck=.245;else sternDeck=.25;
+                break;
+            case ShipLayoutTemplate.ProtectedCruiser:
+                houseSpan=.386;width=.48;bridgeY=.156;foremastY=.211;mainmastY=-.215;
+                bowDeck=.26;sternDeck=.26;
+                bool slow=input.speedKnots<19 && input.displacementTons<5000;
+                stations=slow?new[]{.045}:input.displacementTons>=5500 && input.speedKnots>=22
+                    ? new[]{.103,.032,-.039,-.11}:new[]{.087,-.024};
+                funnelWidth=slow?.235:.17;
+                break;
+            case ShipLayoutTemplate.ArmoredCruiser:
+                stations=input.speedKnots>=22 && input.displacementTons>=10000
+                    ?new[]{.107,.041,-.025,-.091}:new[]{.087,.006,-.075};
+                funnelWidth=.165;foremastY=.145;mainmastY=-.166;
+                break;
+            case ShipLayoutTemplate.PreDreadnought:
+                if(input.referenceYear is >0 and <1898 && flushBattery)
+                {
+                    stations=new[]{.035};funnelOffset=.13;
+                }
+                else if(wingTurrets && input.displacementTons>=17000)
+                {
+                    stations=new[]{.11,.064,.018,-.056,-.102};funnelWidth=.145;
+                }
+                else stations=new[]{.083,-.01};
+                foremastY=.143;mainmastY=-.127;
+                break;
+            case ShipLayoutTemplate.MultipleCentreline:
+                // On a four-station main battery leave two distinct wells for
+                // the middle guns, with a short casing between them.
+                split=true;afterBridge=false;flushBattery=false;width=.46;
+                middleCasing=plan.Midships>=2;
+                bool pairedEnds=mounts.Count(m=>m.mountLocation==PlaceholderMountLocation.Forward)>1;
+                houseY=pairedEnds?.129:.163;houseSpan=pairedEnds?.088:.119;
+                afterY=middleCasing?(pairedEnds?-.159:-.204):-.124;
+                afterSpan=middleCasing?(pairedEnds?.036:.084):.133;
+                bridgeSpan=.043;bridgeY=houseY+.017;foremastY=houseY+.002;mainmastY=afterY;
+                stations=new[]{houseY-.026,middleCasing?-.03:-.094};
+                break;
+            case ShipLayoutTemplate.Superfiring:
+                houseSpan=.317;width=.53;bridgeY=.12;foremastY=.087;mainmastY=-.13;
+                stations=new[]{.052,-.021};funnelWidth=.195;
+                break;
+        }
+
+        foreach(int end in new[]{-1,1})
+        {
+            double span=end>0?bowDeck:sternDeck;
+            if(span<=0)continue;
+            var raised=Add(end>0?"forecastle":"poop",end>0?"Forecastle":"Poop deck",deckKind,end*(.5-span/2),1,span,storey*.72);
+            raised.halfOutline=new[]{new OutlineStation(end>0?.4:0,-.5){followHull=true},new(end>0?0:.4,.5)};
+            raised.roofRail=true;
+        }
+        var forward=Add("deckhouse",flushBattery?"Central battery":"Deckhouse",houseKind,houseY,width,houseSpan,baseHeight);
         if(flushBattery)
             forward.halfOutline=new[]{new OutlineStation(.34,-.5),new(.5,-.36){followHull=true},new(.5,.36),new(.32,.5)};
         forward.topMaterial=ShipTopMaterial.WoodDeck;
-        var after=centralTurret?Add("after-house","After deckhouse",houseKind,-.15,width,.15,baseHeight):forward;
+        var after=split?Add("after-house","After deckhouse",houseKind,afterY,width,afterSpan,baseHeight):forward;
         after.topMaterial=ShipTopMaterial.WoodDeck;
-        var (roofWidth,shoulderY)=centralTurret?(width,0d):FitCentralHouse(forward,guns,length,beam);
-        double funnelWidth=merchant?.15:.18;
-        // Leave space for the centreline funnel and both edges of the berth.
-        double available=(roofWidth-funnelWidth)*beam/2;
+        var casingDeck=middleCasing?Add("casing","Machinery casing",houseKind,-.03,.385,.066,baseHeight*.72):after;
+        var (roofWidth,shoulderY)=split?(width,0d):FitCentralHouse(forward,guns,length,beam);
+        // Reserve a clear strip for both the centreline and paired funnels.
+        double trunk=funnelWidth+2*funnelOffset;
+        double available=(roofWidth-trunk)*beam/2;
         double boatWidth=Math.Min(Math.Min(2.4,roofWidth*beam*.16),available-.2);
         if(!merchant && length>=55 && boatWidth>=.8)
         {
-            var berth=centralTurret?after:forward;
-            double boatX=Math.Max(roofWidth*beam*.32,(funnelWidth*beam+boatWidth)/2+.1);
+            var berth=middleCasing?casingDeck:split?after:forward;
+            double boatX=Math.Max(roofWidth*beam*.32,(trunk*beam+boatWidth)/2+.1);
             double boatLength=Math.Min(boatWidth*4.4,berth.length*length*.65);
             berth.fittings=new[]{-1,1}.Select(side=>new ShipDeckFitting {
                 kind=ShipFittingKind.OpenBoat,x=side*boatX,width=boatWidth,
                 length=boatLength,height=boatWidth*.48
             }).ToArray();
         }
-        double bridgeY=merchant?.11:.17;
-        var foundation=merchant?forward:Add("bridge-base","Bridge house",houseKind,bridgeY-forward.y,.38,.067,storey,forward);
-        var wings=Add("bridge-wings","Navigating bridge",deckKind,merchant?bridgeY-forward.y:0,merchant?.66:.59,.076,.18,foundation);
+        ShipGraphicStructure wings;
+        if(flyingBridge)
+        {
+            // The light flying bridge crosses the two forward barbettes. Carry
+            // it from the end of the house to a stanchion by the foremast.
+            double rise=Math.Max(baseHeight+.4,guns.Where(g=>g.Part.X!=0)
+                .Select(g=>g.Part.Height+1).DefaultIfEmpty(3).Max());
+            var support=Add("bridge-base","Bridge support",houseKind,.076-forward.y,.105,.012,rise-baseHeight,forward);
+            Add("fore-support","Forward support",houseKind,.294,.083,.012,rise);
+            var walk=Add("walkway","Flying bridge",deckKind,bridgeY-.076,.158,.23,.16,support);
+            walk.roofRail=true;
+            wings=Add("bridge-wings","Navigating bridge",deckKind,0,.30,.044,.12,walk);
+        }
+        else
+        {
+            var foundation=merchant?forward:Add("bridge-base","Bridge house",houseKind,bridgeY-forward.y,.38,bridgeSpan-.009,storey,forward);
+            wings=Add("bridge-wings","Navigating bridge",deckKind,merchant?bridgeY-forward.y:0,merchant?.66:.59,bridgeSpan,.18,foundation);
+        }
         wings.roofRail=true;
-        var wheelhouse=Add("wheelhouse","Wheelhouse",houseKind,.012,.29,.046,storey*.88,wings);
+        var wheelhouse=Add("wheelhouse","Wheelhouse",houseKind,flyingBridge?0:Math.Min(.012,bridgeSpan*.16),
+            flyingBridge?.145:.29,flyingBridge?.03:Math.Min(.046,bridgeSpan*.62),storey*(flyingBridge?.44:.88),wings);
         wheelhouse.windowBand=true;
         wheelhouse.roofRail=capital && !early;
-        if(merchant)
+        if(merchant)forward.windowBand=true;
+        if(afterBridge)
         {
-            forward.windowBand=true;
-            foreach(int end in new[]{-1,1})
-            {
-                var raised=Add(end>0?"forecastle":"poop",end>0?"Forecastle":"Poop deck",deckKind,end*.415,1,.17,storey*.65);
-                raised.halfOutline=new[]{new OutlineStation(end>0?.4:0,-.5){followHull=true},new(end>0?0:.4,.5)};
-                raised.roofRail=true;
-            }
-        }
-        if(capital && !centralTurret)
-        {
-            var aft=Add("after-bridge","After bridge",houseKind,-.17,.36,.066,storey*.85,after);
+            var aft=Add("after-bridge","After bridge",houseKind,-.17-after.y,.36,.066,storey*.85,after);
             aft.windowBand=true;
             aft.roofRail=true;
         }
-        var stations=merchant || (early && input.displacementTons<4500) || type==PlaceholderShipType.PatrolGunboat
-            ? new[]{-.018} : (type is PlaceholderShipType.Battlecruiser or PlaceholderShipType.ArmoredCruiser || input.speedKnots>=23)
-            ? new[]{.085,0,-.085} : new[]{.065,-.065};
-        if(centralTurret)stations=new[]{.104,-.105};
-        for(int i=0;i<stations.Length;i++)
+        int stack=0;
+        foreach(double station in stations)
         {
-            var y=stations[i];
-            var baseDeck=y<0?after:forward;
-            // On a very narrow waist, keep the whole foot on the wider end.
+            var baseDeck=station<0?casingDeck:forward;
+            // On a narrow waist, keep the whole foot on the wider end.
+            double y=station-baseDeck.y;
             if(roofWidth<funnelWidth && y!=0)
                 y=Math.Sign(y)*Math.Max(Math.Abs(y),shoulderY+funnelWidth*beam/(2*length));
-            Funnel(i+1,y-baseDeck.y,y==0?Math.Min(roofWidth,funnelWidth):funnelWidth,Math.Clamp(beam*.58,3,15),baseDeck);
+            double size=y==0?Math.Min(roofWidth,funnelWidth):funnelWidth;
+            Funnel(++stack,y,size,Math.Clamp(beam*.58,3,15),baseDeck).x=funnelOffset;
+            if(funnelOffset>0)Funnel(++stack,y,size,Math.Clamp(beam*.58,3,15),baseDeck).x=-funnelOffset;
         }
         var mastStyle=capital && !early && input.referenceYear>=1906 ? ShipStructureStyle.TripodMast :
             merchant || type==PlaceholderShipType.PatrolGunboat ? ShipStructureStyle.PoleMast : ShipStructureStyle.Standard;
-        // Merchant cargo masts stand on the open decks. Warship foremast stands abaft the bridge.
-        Mast("foremast",merchant?.30:.126,Math.Clamp(beam*1.55,7,37),mastStyle);
-        Mast("mainmast",merchant?-.31:-.20,Math.Clamp(beam*1.32,6,32),merchant?ShipStructureStyle.PoleMast:ShipStructureStyle.Standard);
+        if(foremast)Mast("foremast",foremastY,Math.Clamp(beam*1.55,7,37),mastStyle);
+        Mast("mainmast",mainmastY,Math.Clamp(beam*1.32,6,32),merchant?ShipStructureStyle.PoleMast:ShipStructureStyle.Standard);
         return parts;
     }
 
@@ -378,14 +512,18 @@ public static class ShipGraphicLayoutBuilder
             foreach(var y in stations) result.Hull.Add((-Breadth(y),y));
             foreach(var y in stations.Skip(1).SkipLast(1).Reverse()) result.Hull.Add((Breadth(y),y));
         }
-        var entries = new List<(PlaceholderMountRenderRecord Record,int Battery,int RecordIndex,double Caliber,string BatteryId)>();
+        var entries = new List<GunEntry>();
         for(var b=0;b<input.batteryRecords.Count;b++)
             for(var r=0;r<input.batteryRecords[b].mountLocationRecords.Count;r++)
-                entries.Add((input.batteryRecords[b].mountLocationRecords[r],b,r,input.batteryRecords[b].shellSizeInch,input.batteryRecords[b].objectId ?? ""));
+                entries.Add(new(input.batteryRecords[b].mountLocationRecords[r],b,r,input.batteryRecords[b].shellSizeInch,input.batteryRecords[b].objectId ?? ""));
+        var plan=new TemplatePlan(input,entries);
+        result.Template=plan.Kind;
         // Horizontal placement is independent of the superstructure. Fit generated roofs
         // around the actual footprints before deciding which surface supports each part.
         var guns = new List<(ShipGraphicPart Part,bool ManualHeight)>(entries.Count);
         var used = new HashSet<ShipGraphicMountOverride>();
+        // Weapon indices stay in record order. Only these entries may be moved.
+        var automatic = new List<int>();
         var elevated = new List<(int Upper,int Lower)>();
         var partIndex = new Dictionary<(int,int),int>();
         var shoreStations = new Dictionary<(int,int),(double X,double Y)>();
@@ -405,7 +543,7 @@ public static class ShipGraphicLayoutBuilder
         {
             var placements=landBattery ? group.ToDictionary(e=>(e.Battery,e.RecordIndex), e=>shoreStations[(e.Battery,e.RecordIndex)].Y) : PlaceGuns(group.Select(e=>
                 new GunPlacement(e.Battery,e.RecordIndex,e.Record,e.Caliber,
-                    p?.mounts.FirstOrDefault(o=>!o.automaticPosition && !string.IsNullOrEmpty(e.Record.objectId) && o.batteryId==e.BatteryId && o.mountRecordId==e.Record.objectId))),length,beam,result.Warnings);
+                    p?.mounts.FirstOrDefault(o=>!o.automaticPosition && !string.IsNullOrEmpty(e.Record.objectId) && o.batteryId==e.BatteryId && o.mountRecordId==e.Record.objectId))),length,beam);
             // Resolve links by stable IDs, independent of XML record order.
             var ordered = new List<((int,int) Upper,(int,int) Lower)>();
             var status = new Dictionary<(int,int),bool>();
@@ -434,6 +572,11 @@ public static class ShipGraphicLayoutBuilder
             bool ManualXY((int b,int r) key) => p?.mounts.Any(o=>!o.automaticPosition &&
                 o.batteryId==input.batteryRecords[key.b].objectId &&
                 o.mountRecordId==input.batteryRecords[key.b].mountLocationRecords[key.r].objectId)==true;
+            foreach(var e in group)
+            {
+                var key=(e.Battery,e.RecordIndex);
+                if(plan.Berths.TryGetValue(key,out var berth) && !ManualXY(key))placements[key]=berth.Y;
+            }
             for (int pass=0;pass<ordered.Count;pass++)
                 foreach(var (upper,lower) in ordered)
                 {
@@ -447,15 +590,33 @@ public static class ShipGraphicLayoutBuilder
                 var y=placements[(e.Battery,e.RecordIndex)];
                 var caliber=Positive(e.Caliber,.1)*.0254;
                 if (landBattery) x=shoreStations[(e.Battery,e.RecordIndex)].X;
+                plan.Berths.TryGetValue((e.Battery,e.RecordIndex),out var berth);
+                var o=p?.mounts.FirstOrDefault(o=>!string.IsNullOrEmpty(e.Record.objectId) && o.batteryId==e.BatteryId && o.mountRecordId==e.Record.objectId);
+                // Legacy overrides sometimes omit dimensions. Retain their original
+                // size estimate even when the template prefers a different housing.
                 var style=landBattery ? ShipGunAppearance.Open : DefaultAppearance(e.Caliber,e.Record);
+                if(o==null && berth?.Style is ShipGunAppearance hint)style=hint;
                 var size=GunSize(e.Caliber,e.Record.barrels,beam,style);
                 var width=size.Width;
-                var o=p?.mounts.FirstOrDefault(o=>!string.IsNullOrEmpty(e.Record.objectId) && o.batteryId==e.BatteryId && o.mountRecordId==e.Record.objectId);
                 if(o!=null) used.Add(o);
-                var rest=o==null ? DefaultAngle(e.Record) : Finite(o.restAngle);
+                if(o==null && plan.Kind==ShipLayoutTemplate.ForwardEchelon && style==ShipGunAppearance.Turret)
+                    width=Math.Min(width,beam*(x==0?.18:.4));
+                if(o==null && style==ShipGunAppearance.Turret && x!=0 &&
+                    PairedWing(input.batteryRecords[e.Battery],e.Record,p))
+                {
+                    // At the inboard end of the station range, allow one diameter
+                    // from the house to the outer edge and half the deck per mount.
+                    double inner=Math.Abs(Position(e.Record.mountLocation,0,1).Y)-.095;
+                    double edge=Math.Sign(y)*(inner+width*1.08/length);
+                    var available=result.HullPortPosition(true,1,edge,deck).X*beam;
+                    // Keep the estimate within 25% of the normal size. Report a
+                    // genuinely impossible fit instead of shrinking it indefinitely.
+                    width=Math.Clamp((available-.1)/1.08,Math.Max(.65,width*.75),width);
+                }
+                var rest=o!=null?Finite(o.restAngle):berth?.Angle is double angleHint?Constrain(e.Record,angleHint):DefaultAngle(e.Record);
                 var angle=rest*Math.PI/180;
                 var actualWidth=o==null?width:Positive(o.width,width/beam)*beam;
-                var actualLength=o==null?size.Length:Positive(o.length,size.Length/length)*length;
+                var actualLength=o==null?size.Length*(width/size.Width):Positive(o.length,size.Length/length)*length;
                 var appearance=o?.appearance??style;
                 var baseDiameter=Positive(o?.barbetteDiameter??0,appearance==ShipGunAppearance.Turret?actualWidth*1.08:0);
                 var height=Positive(o?.height??0,GunSize(e.Caliber,e.Record.barrels,beam,appearance).Height);
@@ -495,10 +656,13 @@ public static class ShipGraphicLayoutBuilder
                 bool manualHeight=o!=null && !o.AutomaticHeight && double.IsFinite(o.z);
                 if(manualHeight) z=o.z;
                 partIndex[(e.Battery,e.RecordIndex)]=guns.Count;
+                if(!manualXY && !landBattery)automatic.Add(guns.Count);
                 guns.Add((new(ShipGraphicPartKind.Gun,x,y,actualWidth/beam,actualLength/length,Math.Sin(angle),Math.Cos(angle),Math.Max(1,e.Record.barrels))
                 { Z=z,Height=height,BarbetteDiameter=baseDiameter,GunPivotOffset=pivot,BarrelLength=barrelTotal,Caliber=caliber,BarrelStart=start-pivotDepth,BarrelFace=face-pivotDepth,ExposedBarrelLength=exposed,
                     BatteryId=e.BatteryId,MountRecordId=e.Record.objectId??"",BatteryIndex=e.Battery,RecordIndex=e.RecordIndex,
-                    AuthoredRestAngle=o!=null,RestAngle=rest,Appearance=o?.appearance??style,HousingShape=o?.housingShape??ShipGunHousingShape.Beveled,FixedHousing=o?.fixedHousing??false },manualHeight));
+                    AuthoredRestAngle=o!=null,RestAngle=rest,Appearance=appearance,
+                    HousingShape=o?.housingShape??(plan.Kind is ShipLayoutTemplate.Echelon or ShipLayoutTemplate.ForwardEchelon or ShipLayoutTemplate.Diamond
+                        ? ShipGunHousingShape.Circular : ShipGunHousingShape.Beveled),FixedHousing=o?.fixedHousing??false },manualHeight));
             }
             foreach(var (upper,lower) in ordered)
                 elevated.Add((partIndex[upper],partIndex[lower]));
@@ -506,7 +670,7 @@ public static class ShipGraphicLayoutBuilder
 
         var authored=p?.structures??new();
         var structures=landBattery || p?.replaceStructures==true ? authored :
-            DefaultStructures(input,length,beam,guns).Concat(authored).ToList();
+            DefaultStructures(input,plan,length,beam,guns).Concat(authored).ToList();
         var resolved=new Dictionary<ShipGraphicStructure,ShipGraphicPart>();
         var visiting=new HashSet<ShipGraphicStructure>();
         ShipGraphicPart Resolve(ShipGraphicStructure s)
@@ -587,15 +751,7 @@ public static class ShipGraphicLayoutBuilder
                 result.Parts.Add(gun);
                 continue;
             }
-            double z=deck;
-            for(int i=0;i<firstGun;i++)
-            {
-                var structure=result.Parts[i];
-                if(structure.Z+structure.Height>z && SupportsMount(structure,gun))
-                    z=structure.Z+structure.Height;
-            }
-            if(gun.Appearance==ShipGunAppearance.Turret) z+=.65;
-            result.Parts.Add(gun with { Z=z });
+            result.Parts.Add(gun with { Z=SupportedHeight(result,firstGun,gun) });
         }
         foreach(var (upperIndex,lowerIndex) in elevated)
         {
@@ -615,9 +771,9 @@ public static class ShipGraphicLayoutBuilder
                 var (x,y)=Position(rec.mountLocation,index,count);
                 var g=rec.torpedoGraphic??new TorpedoGraphicParameters();
                 var installation=g.installation;
-                // Small early boats commonly carried their fixed bow tubes in the stem.
+                // Early torpedo boats carried fixed bow tubes in the stem, below the forecastle.
                 if(installation==TorpedoInstallation.Automatic && !g.customPosition &&
-                    input.type==PlaceholderShipType.TorpedoBoat && length<55 && input.referenceYear is >0 and <1906 &&
+                    input.type==PlaceholderShipType.TorpedoBoat && input.referenceYear is >0 and <1906 &&
                     !rec.Trainable && rec.mountLocation==PlaceholderMountLocation.Forward)
                     installation=TorpedoInstallation.AboveWaterInHull;
                 var submerged=IsSubmerged(input.type,rec);
@@ -651,16 +807,7 @@ public static class ShipGraphicLayoutBuilder
                 var z=deck;
                 if(submerged) { if(x!=0) x=Math.Sign(x)*Breadth(y); else y=Math.Sign(y)*.48; z=-.6; }
                 if(g.customPosition) { x=Finite(g.x);y=Finite(g.y);z=Finite(g.z,deck); }
-                else if(!submerged)
-                {
-                    // Reserve the full longitudinal tube footprint; never bury a launcher in a deckhouse.
-                    var half=tubeLength/length/2+.012;
-                    bool Clear(double cy)=>!result.Parts.Any(s=>s.Kind is ShipGraphicPartKind.Deckhouse or ShipGraphicPartKind.Bridge or ShipGraphicPartKind.Funnel or ShipGraphicPartKind.Deck
-                        && s.Overlaps(x,cy,diameter/beam,half))
-                        && !result.Parts.Any(s=>s.Kind==ShipGraphicPartKind.DeckTorpedo && Math.Abs(cy-s.Y)<s.Length/2+half);
-                    var candidates=Enumerable.Range(0,81).Select(i=>-.44+i*.011).Where(cy=>Math.Abs(cy)+half<.49).OrderBy(cy=>Math.Abs(cy-y));
-                    if(!Clear(y)) { var available=candidates.Where(Clear).ToArray();if(available.Length>0)y=available[0];else result.Warnings.Add("No clear torpedo deck position: "+rec.objectId); }
-                }
+                else if(!submerged && !landBattery)automatic.Add(result.Parts.Count-firstGun);
                 result.Parts.Add(new(submerged?ShipGraphicPartKind.SubmergedTorpedo:ShipGraphicPartKind.DeckTorpedo,x,y,
                     (diameter+spacing*(Math.Max(1,rec.barrels)-1))/beam,tubeLength/length,Math.Sin(a),Math.Cos(a),Math.Max(1,rec.barrels))
                 { Z=z,Height=Positive(g.tubeAxisHeight,diameter/2+.4),BarrelLength=tubeLength,Caliber=diameter,
@@ -668,6 +815,8 @@ public static class ShipGraphicLayoutBuilder
                     RecordIndex=r,MountRecordId=rec.objectId??"",RestAngle=rest });
             }
         }
+        if(automatic.Count>0)
+            new MountClearance(input,result,length,beam,firstGun).Arrange(automatic,guns,elevated,plan);
         var bridge=result.Parts.FirstOrDefault(s=>CanBeBridge(s.Kind)&&s.StructureId==p?.mainBridgeId)
             ??result.Parts.FirstOrDefault(s=>s.StructureId=="auto-wheelhouse")
             ??result.Parts.FirstOrDefault(s=>s.Kind==ShipGraphicPartKind.Bridge);
@@ -717,7 +866,8 @@ public static class ShipGraphicLayoutBuilder
             _ => part.BarrelStart
         };
 
-    static Dictionary<(int,int),double> PlaceGuns(IEnumerable<GunPlacement> source,double length,double beam,List<string> warnings)
+    // Preferred slots only. The final fit checks all groups together at their resolved heights.
+    static Dictionary<(int,int),double> PlaceGuns(IEnumerable<GunPlacement> source,double length,double beam)
     {
         var guns=source.ToArray();var positions=new Dictionary<(int,int),double>();
         if(guns.Length==0)return positions;
@@ -740,7 +890,6 @@ public static class ShipGraphicLayoutBuilder
             var y=Finite(g.Override.y);positions[(g.Battery,g.RecordIndex)]=y;
             occupied.Add((y,Half(g)));
         }
-        var crowded=false;
         foreach(var family in guns.Where(g=>g.Override==null)
             .GroupBy(g=>(Caliber:Positive(g.Caliber,.1),g.Record.barrels,g.Record.casemate))
             .OrderByDescending(g=>g.Key.Caliber).ThenByDescending(g=>g.Key.barrels).ThenBy(g=>g.Key.casemate))
@@ -757,12 +906,10 @@ public static class ShipGraphicLayoutBuilder
                 // Bounded deterministic search: pack near the preferred station, expanding only as needed.
                 var candidates=Enumerable.Range(0,401).Select(n=>center-available+available*2*n/400).Append(preferred);
                 var y=candidates.OrderBy(v=>Math.Round(Overlap(v),8)).ThenBy(v=>Math.Abs(v-preferred)).ThenByDescending(v=>v).First();
-                if(Overlap(y)>1e-8)crowded=true;
                 var g=members[i];positions[(g.Battery,g.RecordIndex)]=y;
                 occupied.Add((y,Half(g)));
             }
         }
-        if(crowded)warnings.Add("Crowded automatic mount layout: "+location);
         return positions;
     }
 

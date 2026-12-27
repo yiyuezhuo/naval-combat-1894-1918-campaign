@@ -43,6 +43,22 @@ Use this guide when adding an appearance, reviewing an existing model or changin
 - For procedural improvements, compare a reviewed ship against a copy with its visual overrides cleared, including torpedo overrides. Then test another ship of similar era, role and size. Keep the source class untouched. Prefer a shared rule for a repeated structural relationship. A unique refit belongs in the ship data.
 - For colour issues, check the surface role, lighting, shadows and [paint mode](Runtime/NavalPaintPreferences.cs) separately. Enhanced uses an approximate national transition year. Compare matching year and owner in the editor and battle. Keep deck finish independent of hull paint.
 
+## Automatic layout templates
+
+In the shipyard, open **Appearance → Layout template**. Automatic shows the resolved family. Choose a family to pin the layout, or General purpose for the generic house and gun spacing. A pinned choice counts as an appearance edit. Returning to Automatic removes just that choice. Existing XML without `graphicParameters.layoutTemplate` uses Automatic.
+
+The [selector and preferred stations](Core/NavalCombatCore/ShipGraphicLayoutBuilder.Templates.cs) use the largest mounted calibre across batteries, firing sectors, links, type and year. [DefaultStructures](Core/NavalCombatCore/ShipGraphicLayoutBuilder.cs) builds editable decks, bridges, masts and funnels around those stations. A centreline gun amidships takes priority over a linked end pair, so a ship like Fusō retains both the middle wells and the elevated end guns. The two echelon variants approximate different longitudinal positions and hands. Cross-deck fire alone cannot identify the leading side. Funnel count, bridge location and deck breaks are estimates.
+
+Choose the template before customizing the structures. Customizing copies the current structures and keeps the preference for automatic mounts. Resetting structures makes the selector available again. Explicit mount positions, heights and torpedo settings retain their existing precedence. A template leaves battery records, firing arcs and magazine data untouched.
+
+For regression checks, run `ShipLayoutTemplateTests` against the Unity-compiled assemblies and inspect the same classes with all appearance overrides cleared. Check that a raised end deck supports launchers, a bridge wing does not carry a heavy barbette, and the full-width battery supports its upper row of ports. Compare the generated model before and after making the structures editable.
+
+## Automatic weapon clearance
+
+The [clearance pass](Core/NavalCombatCore/ShipGraphicLayoutBuilder.Clearance.cs) runs after structures and weapons have been resolved. Manual positions reserve space first. A ship with custom superstructures may still have automatic guns or launchers. The shipyard lists unresolved positions and rest angles below the preview. Gun numbers are one-based battery and mount indices. Launcher numbers follow the torpedo records. Warnings leave the records available for editing.
+
+Check the weapon at rest in plan and in 3D. Side casemates intentionally intersect the shell. For automatic wing pairs the inferred housing can shrink by up to 25% to fit the tapered deck. Explicit dimensions take precedence. The checks use footprints and barrel paths at rest. They do not simulate motion through the entire firing arc or collisions with individual fittings.
+
 ## Masts and rigging
 
 In the shipyard, select a mast under Appearance. Each list is optional and independent. Select an entry to highlight it in the preview. Dimensions in [ShipMast.cs](Core/NavalCombatCore/ShipMast.cs) are metres, including diameters and the full span of a yard.

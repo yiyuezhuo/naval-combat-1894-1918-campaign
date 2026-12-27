@@ -336,7 +336,28 @@ public sealed partial class ShipyardController
         var layout=Editing.StructureLayout();var selected=layout.Parts.FirstOrDefault(v=>v.StructureId==structureId);
         if(selected==null)structureId=null;
         var caption=new Label(S(Editing.CustomStructures?"Structure.CustomHint":"Structure.AutoHint"));caption.AddToClassList("yard-caption");p.Add(caption);
-        if(!Editing.CustomStructures)Button(p,S("Structure.Customize"),CustomizeAppearance,"customizeStructures");
+        if(!Editing.CustomStructures)
+        {
+            if(Ship.type!=ShipType.LandBattery)
+            {
+                var choices=Enum.GetValues(typeof(ShipLayoutTemplate)).Cast<ShipLayoutTemplate>().ToList();
+                var selectedTemplate=Ship.graphicParameters?.layoutTemplate??ShipLayoutTemplate.Automatic;
+                string LabelFor(ShipLayoutTemplate value)=>S("Template."+value);
+                string Display(ShipLayoutTemplate value)=>value==ShipLayoutTemplate.Automatic
+                    ? S("Template.Resolved",LabelFor(layout.Template)):LabelFor(value);
+                var template=new PopupField<ShipLayoutTemplate>(S("Template"),choices,selectedTemplate,Display,LabelFor)
+                    {name="layoutTemplate"};
+                template.AddToClassList("yard-field");
+                template.RegisterValueChangedCallback(e=>{
+                    Editing.SetLayoutTemplate(e.newValue);
+                    structureId=null;
+                    preview.StopPlacement();
+                    Build();
+                });
+                p.Add(template);
+            }
+            Button(p,S("Structure.Customize"),CustomizeAppearance,"customizeStructures");
+        }
         if(selected==null)
         {
             if(Editing.CustomStructures)

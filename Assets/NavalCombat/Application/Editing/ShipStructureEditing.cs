@@ -63,13 +63,26 @@ public sealed partial class ShipClassEditing
         Ship.graphicParameters.mainBridgeId=ids.GetValueOrDefault(layout.MainBridgeId,"");
         Changed();
     }
+    public void SetLayoutTemplate(ShipLayoutTemplate template)
+    {
+        if(CustomStructures || Ship.type==ShipType.LandBattery || !Enum.IsDefined(typeof(ShipLayoutTemplate),template) ||
+            template==(Ship.graphicParameters?.layoutTemplate??ShipLayoutTemplate.Automatic))return;
+        var g=Ship.graphicParameters??=Ship.AutomaticHull();
+        g.layoutTemplate=template;
+        RemoveEmptyAppearance(g);
+        Changed();
+    }
+    void RemoveEmptyAppearance(ShipGraphicParameters g)
+    {
+        if(!Ship.HasGraphicOverrides() && string.IsNullOrEmpty(g.source) && string.IsNullOrEmpty(g.notes))
+            Ship.graphicParameters=null;
+    }
     public void ResetStructures()
     {
         if(Ship.graphicParameters==null)return;
         var g=Ship.graphicParameters;
         g.structures.Clear();g.mainBridgeId="";g.replaceStructures=false;
-        if(!Ship.HasGraphicOverrides() && string.IsNullOrEmpty(g.source) && string.IsNullOrEmpty(g.notes))
-            Ship.graphicParameters=null;
+        RemoveEmptyAppearance(g);
         Changed();
     }
     public ShipGraphicStructure AddStructure(ShipGraphicPartKind kind)

@@ -136,6 +136,11 @@ public sealed partial class ShipyardController : MonoBehaviour
         Build();
     }
     public void Hint(string text)=>Q<Label>("viewHint").text=text;
+    internal void ShowLayoutWarnings(List<string> warnings)
+    {
+        Q<ScrollView>("layoutWarnings").EnableInClassList("yard-hidden",warnings.Count==0);
+        Q<Label>("layoutWarningText").text=string.Join("\n",warnings);
+    }
     public void Changed()
     {
         if(refreshing)return;

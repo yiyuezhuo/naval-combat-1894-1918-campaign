@@ -19,7 +19,8 @@ namespace NavalCombatCore
         {
             var g = graphicParameters;
             if (g == null) return false;
-            if (g.replaceStructures || g.structures.Count > 0 || g.mounts.Count > 0 || g.customObserver ||
+            if (g.layoutTemplate != ShipLayoutTemplate.Automatic || g.replaceStructures ||
+                g.structures.Count > 0 || g.mounts.Count > 0 || g.customObserver ||
                 !string.IsNullOrEmpty(g.mainBridgeId) || g.hullHalfOutline != null || g.insetDeckHalfOutline != null ||
                 g.bowFullness != 1 || g.sternFullness != .65 || g.stemProjection != 0 || g.sternProjection != 0 ||
                 g.waterlineToDeckBeam != ShipGraphicLayoutBuilder.HullBottomBeamScale) return true;

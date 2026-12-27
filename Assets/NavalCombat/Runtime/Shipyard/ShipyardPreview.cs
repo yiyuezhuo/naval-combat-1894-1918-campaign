@@ -103,6 +103,7 @@ public sealed class ShipyardPreview : MonoBehaviour
         var early=NavalPaintPreferences.UseEarly(ship,owner.InspectionYear,owner.InspectionCountry);
         var generated=new ShipLayoutMesh.Model(ship,ShipPaintScheme.NeutralGrey,early,owner.HideFittings);
         layout=generated.Layout;
+        owner.ShowLayoutWarnings(layout.Warnings);
         cameraView.clearFlags=ship.type==ShipType.LandBattery?CameraClearFlags.SolidColor:CameraClearFlags.Skybox;
         (length,beam)=NavalShipMesh.Dimensions(ship);
         tallRigMargin=yardExtent=0;

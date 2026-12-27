@@ -92,6 +92,8 @@ public static class ShipBoatDeck
 /// vertical coordinates and barrel lengths are metres above the waterline.</summary>
 public sealed class ShipGraphicParameters
 {
+    [System.ComponentModel.DefaultValue(ShipLayoutTemplate.Automatic)]
+    public ShipLayoutTemplate layoutTemplate;
     public string source = "";
     public string notes = "";
     public double freeboard = 4;
@@ -271,6 +273,7 @@ public sealed record ShipGraphicPart(ShipGraphicPartKind Kind, double X, double 
 
 public sealed class ShipClassGraphicLayout
 {
+    public ShipLayoutTemplate Template { get; internal set; }
     public string MainBridgeId { get; internal set; } = "";
     public ShipTopMaterial HullDeckMaterial { get; internal set; }
     public bool AddHullRails { get; internal set; }
