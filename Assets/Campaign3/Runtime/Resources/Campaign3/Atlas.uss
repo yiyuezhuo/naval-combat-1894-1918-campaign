@@ -304,7 +304,7 @@
 .ability-column { width:36px; height:24px; flex-shrink:0; align-items:center; justify-content:center; }
 .ability-column .officer-glyph { width:22px; height:22px; }
 .officer-directory { width:620px; }
-.ship-register-entry { padding:4px 0; border-bottom-width:1px; border-bottom-color:var(--ui-border); }
+.ship-register-entry { padding:4px 0 4px 10px; border-bottom-width:1px; border-bottom-color:var(--ui-border); }
 .ship-register-entry Label { margin:0; white-space:normal; }
 .order-design { flex-grow:1; flex-basis:0; min-width:0; align-items:flex-start; }
 .ship-order-row { align-items:stretch; }

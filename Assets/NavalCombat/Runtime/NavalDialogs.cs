@@ -555,7 +555,7 @@ public sealed partial class NavalGame
         void Refresh(string targetId,TorpedoMountOption previous=null)
         {
             snapshot=TorpedoAnalysisSnapshot.Create(Session,ship);
-            summary.text=T("Summary",snapshot.Time.ToString("yyyy-MM-dd HH:mm:ss 'UTC'"),snapshot.Remaining,snapshot.SalvoShots,snapshot.WaitSeconds);
+            summary.text=T("AmmunitionSummary",snapshot.Remaining,snapshot.SalvoShots,snapshot.WaitSeconds);
             selected=null;option=null;active=null;fire.SetEnabled(false);list.Clear();
             var current=targetId==null?snapshot.Targets.FirstOrDefault():snapshot.Targets.FirstOrDefault(t=>t.Id==targetId);
             right.style.display=DisplayStyle.None;

@@ -7545,9 +7545,6 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.ReferenceYear" xml:space="preserve">
     <value>基準年</value>
   </data>
-  <data name="Ui.Shell.RefreshSnapshot" xml:space="preserve">
-    <value>スナップショット更新</value>
-  </data>
   <data name="Ui.Shell.Relative" xml:space="preserve">
     <value>相対位置</value>
   </data>
@@ -7691,9 +7688,6 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.ShipSpecificActionRecord" xml:space="preserve">
     <value>個艦戦闘記録</value>
   </data>
-  <data name="Ui.Shell.ShipStateBattleSnapshot" xml:space="preserve">
-    <value>艦の状態 · 戦闘スナップショット</value>
-  </data>
   <data name="Ui.Shell.ShipboardFireValueSeverityValue" xml:space="preserve">
     <value>艦内火災 ×{0} · 深刻度 {1:0}</value>
   </data>
@@ -7726,9 +7720,6 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   </data>
   <data name="Ui.Shell.SmokeGenerator" xml:space="preserve">
     <value>煙幕発生装置</value>
-  </data>
-  <data name="Ui.Shell.SnapshotTakenAtValue" xml:space="preserve">
-    <value>記録時刻：{0}</value>
   </data>
   <data name="Ui.Shell.SpacingYards" xml:space="preserve">
     <value>間隔（ヤード）</value>
@@ -8361,8 +8352,8 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.TorpedoAnalysis.NoWeapon" xml:space="preserve">
     <value>魚雷発射管または速力設定がありません。</value>
   </data>
-  <data name="Ui.TorpedoAnalysis.Summary" xml:space="preserve">
-    <value>時点: {0} · 残数: {1} · 斉射: {2}/2 · 再評価まで: {3:0} 秒</value>
+  <data name="Ui.TorpedoAnalysis.AmmunitionSummary" xml:space="preserve">
+    <value>残数: {0} · 斉射: {1}/2 · 再評価まで: {2:0} 秒</value>
   </data>
   <data name="Ui.TorpedoAnalysis.Targets" xml:space="preserve">
     <value>目標 · スコア順</value>

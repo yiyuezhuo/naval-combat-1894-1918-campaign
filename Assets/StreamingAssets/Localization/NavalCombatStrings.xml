@@ -7613,9 +7613,6 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.ReferenceYear" xml:space="preserve">
     <value>Reference year</value>
   </data>
-  <data name="Ui.Shell.RefreshSnapshot" xml:space="preserve">
-    <value>REFRESH SNAPSHOT</value>
-  </data>
   <data name="Ui.Shell.Relative" xml:space="preserve">
     <value>Relative</value>
   </data>
@@ -7759,9 +7756,6 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.ShipSpecificActionRecord" xml:space="preserve">
     <value>Ship-specific action record</value>
   </data>
-  <data name="Ui.Shell.ShipStateBattleSnapshot" xml:space="preserve">
-    <value>SHIP STATE · BATTLE SNAPSHOT</value>
-  </data>
   <data name="Ui.Shell.ShipboardFireValueSeverityValue" xml:space="preserve">
     <value>SHIPBOARD FIRE ×{0} · SEVERITY {1:0}</value>
   </data>
@@ -7794,9 +7788,6 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   </data>
   <data name="Ui.Shell.SmokeGenerator" xml:space="preserve">
     <value>Smoke generator</value>
-  </data>
-  <data name="Ui.Shell.SnapshotTakenAtValue" xml:space="preserve">
-    <value>Snapshot taken at {0}</value>
   </data>
   <data name="Ui.Shell.SpacingYards" xml:space="preserve">
     <value>Spacing (yards)</value>
@@ -8440,8 +8431,8 @@ I | [14" Whitehead](https://en.wikipedia.org/wiki/Whitehead_torpedo) | {4} / TB 
   <data name="Ui.TorpedoAnalysis.NoWeapon" xml:space="preserve">
     <value>No torpedo mounts or speed settings.</value>
   </data>
-  <data name="Ui.TorpedoAnalysis.Summary" xml:space="preserve">
-    <value>Snapshot: {0} · Remaining: {1} · Salvo: {2}/2 · Reset in: {3:0} s</value>
+  <data name="Ui.TorpedoAnalysis.AmmunitionSummary" xml:space="preserve">
+    <value>Remaining: {0} · Salvo: {1}/2 · Reset in: {2:0} s</value>
   </data>
   <data name="Ui.TorpedoAnalysis.Targets" xml:space="preserve">
     <value>Targets · highest score first</value>
