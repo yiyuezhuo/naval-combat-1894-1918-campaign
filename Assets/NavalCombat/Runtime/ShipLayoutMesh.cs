@@ -11,7 +11,18 @@ namespace NavalCombat.Avalonia.Controls;
 /// <summary>Physical mesh generation independent of 2D glyph sizing.</summary>
 internal static class ShipLayoutMesh
 {
-    static readonly ConditionalWeakTable<ShipClass, Dictionary<(ShipPaintScheme Scheme,bool Early),Model>> models = new();
+    // A transferred design may be displayed for two navies in the same frame.
+    internal readonly record struct Livery(ShipPaintScheme Scheme, Country? EarlyNavy)
+    {
+        internal static Livery Resolve(ShipClass ship,ShipPaintScheme scheme,int year,Country owner)
+        {
+            var navy=owner==Country.General?ship.country:owner;
+            if(NavalPaintPreferences.UseEarly(ship,year,navy))
+                return new(ShipPaintScheme.Auto,navy);
+            return new(scheme==ShipPaintScheme.Auto?ShipPaintRules.Standard(navy,ship.type):scheme,null);
+        }
+    }
+    static readonly ConditionalWeakTable<ShipClass, Dictionary<Livery,Model>> models = new();
     // Linear vertex colours shared by the shipyard, Campaign inspection and battlefield.
     readonly struct Paint(Vector3 hull, Vector3 upper, Vector3 funnel, float cap, Vector3 spar, Vector3? trim=null)
     {
@@ -23,19 +34,25 @@ internal static class ShipLayoutMesh
             Vector3 warGrey=new(.21f,.25f,.27f), neutralGrey=new(.28f,.295f,.31f);
             Vector3 japanBlack=new(.051f,.056f,.06f), russianBlack=new(.045f,.052f,.06f);
             Vector3 buff=new(.58f,.37f,.14f);
+            Vector3 aegeanGrey=new(.178f,.195f,.207f), khaki=new(.405f,.355f,.235f);
+            Vector3 charcoal=new(.035f,.041f,.046f), warmBlack=new(.055f,.042f,.033f);
             return scheme switch
             {
                 ShipPaintScheme.JapaneseWarGrey=>new(new(.175f,.209f,.228f),new(.225f,.262f,.28f),warGrey,.055f,warGrey),
                 ShipPaintScheme.JapaneseHome1902=>new(new(.052f,.061f,.067f),new(.57f,.585f,.58f),japanBlack,.055f,japanBlack),
                 ShipPaintScheme.RussianBlackYellow=>new(russianBlack,new(.072f,.081f,.087f),new(.85f,.52f,.064f),.25f,russianBlack),
                 ShipPaintScheme.BritishHomeBuff=>new(new(.055f,.062f,.067f),new(.68f,.66f,.605f),buff,.09f,buff),
+                ShipPaintScheme.GreekGrey=>new(aegeanGrey,aegeanGrey,aegeanGrey,.035f,aegeanGrey),
+                ShipPaintScheme.GreekTorpedoBlack=>new(charcoal,charcoal,charcoal,.05f,charcoal),
+                ShipPaintScheme.OttomanKhaki=>new(khaki,khaki,khaki,.04f,khaki),
+                ShipPaintScheme.OttomanTorpedoBlack=>new(warmBlack,warmBlack,warmBlack,.05f,warmBlack),
                 _=>new(new(.21f,.222f,.23f),new(.315f,.33f,.34f),neutralGrey,.06f,neutralGrey)
             };
         }
 
         // Display-only interpretations of period liveries, including for later ships
         // that never wore them. Never write these back to a scenario or campaign.
-        public static Paint Peacetime(ShipClass ship)
+        public static Paint Peacetime(ShipClass ship,Country navy)
         {
             Vector3 black=new(.027f,.036f,.048f), ivory=new(.82f,.79f,.69f);
             Vector3 white=new(.74f,.78f,.80f), buff=new(.89f,.55f,.15f);
@@ -43,9 +60,23 @@ internal static class ShipLayoutMesh
             if(ship.type is ShipType.Transport or ShipType.Repair or ShipType.ArmedMerchantCruiser)
                 return new(black,ivory,new(.55f,.10f,.047f),.24f,ochre,ivory);
             if(ship.type is ShipType.Destroyer or ShipType.TorpedoBoat)
-                return new(black,new(.13f,.16f,.18f),ship.country==Country.Russia?yellow:buff,.19f,ochre);
-            return ship.country switch
             {
+                if(navy is Country.Greece or Country.Turkey)
+                    return For(ShipPaintRules.Standard(navy,ship.type));
+                return new(black,new(.13f,.16f,.18f),navy==Country.Russia?yellow:buff,.19f,ochre);
+            }
+            // New cruisers and rebuilt ironclads already appear in a plain light
+            // finish before Ottoman standardisation. Identify them by the fit year.
+            if(navy==Country.Turkey && ship.referenceYear is >=1903 and <1909 &&
+               ship.type is ShipType.Battleship or ShipType.ArmoredCruiser or ShipType.LightCruiser)
+            {
+                Vector3 lightGrey=new(.395f,.41f,.405f);
+                return new(lightGrey,lightGrey,lightGrey,.045f,lightGrey);
+            }
+            return navy switch
+            {
+                Country.Greece => new(new(.036f,.045f,.057f),white,new(.73f,.485f,.205f),.09f,ochre),
+                Country.Turkey => new(new(.033f,.031f,.028f),ivory,new(.66f,.365f,.082f),.13f,ochre,ivory),
                 Country.China => new(black,new(.62f,.66f,.67f),yellow,.09f,ochre,ivory),
                 Country.Japan => new(white,ivory,buff,.17f,ochre,black),
                 Country.Russia => new(black,white,yellow,.24f,yellow,white),
@@ -105,15 +136,13 @@ internal static class ShipLayoutMesh
         && double.IsFinite(ship.lengthFoot) && ship.lengthFoot > 0 && double.IsFinite(ship.beamFoot) && ship.beamFoot > 0;
     internal static void Invalidate(ShipClass ship) => models.Remove(ship);
     internal static ShipClassGraphicLayout Layout(ShipClass ship) => ShipGraphicLayoutBuilder.Build(ShipClassPlaceholderRenderAdapter.CreateRenderInput(ship));
-    internal static Model Cached(ShipClass ship,ShipPaintScheme scheme=ShipPaintScheme.NeutralGrey,int year=0,Country owner=Country.General)
+    internal static Model Cached(ShipClass ship,ShipPaintScheme scheme=ShipPaintScheme.Auto,int year=0,Country owner=Country.General)
     {
-        bool early=NavalPaintPreferences.UseEarly(ship,year,owner);
-        if(early || scheme==ShipPaintScheme.Auto)scheme=ShipPaintScheme.NeutralGrey;
         var variants=models.GetOrCreateValue(ship);
-        var key=(scheme,early);
+        var key=Livery.Resolve(ship,scheme,year,owner);
         if(!variants.TryGetValue(key,out var model) ||
            model.Revision!=ship.RuntimeLayoutRevision || model.Ram!=ship.ram)
-            variants[key]=model=new Model(ship,scheme,early);
+            variants[key]=model=new Model(ship,key);
         return model;
     }
     internal static Vector3 Eye(ShipClass ship)
@@ -217,13 +246,14 @@ internal static class ShipLayoutMesh
         }
 
         readonly Paint paint;
-        internal Model(ShipClass ship,bool hideFittings=false)
-            : this(ship,ShipPaintScheme.NeutralGrey,NavalPaintPreferences.UseEarly(ship),hideFittings) {}
+        internal Model(ShipClass ship,ShipPaintScheme scheme=ShipPaintScheme.Auto,int year=0,
+            Country owner=Country.General,bool hideFittings=false)
+            : this(ship,Livery.Resolve(ship,scheme,year,owner),hideFittings) {}
 
-        internal Model(ShipClass ship,ShipPaintScheme scheme,bool early,bool hideFittings=false)
+        internal Model(ShipClass ship,Livery livery,bool hideFittings=false)
         {
-            paint=early?Paint.Peacetime(ship):Paint.For(scheme);
-            var rigging=early?new Vector3(.12f,.14f,.16f):paint.Hull;
+            paint=livery.EarlyNavy is Country navy?Paint.Peacetime(ship,navy):Paint.For(livery.Scheme);
+            var rigging=livery.EarlyNavy.HasValue?new Vector3(.12f,.14f,.16f):paint.Hull;
             Revision=ship.RuntimeLayoutRevision;
             Ram=ship.ram;
             input=ShipClassPlaceholderRenderAdapter.CreateRenderInput(ship);

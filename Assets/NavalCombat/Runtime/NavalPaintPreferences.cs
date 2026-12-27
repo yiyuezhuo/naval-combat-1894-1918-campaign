@@ -30,7 +30,7 @@ public static class NavalPaintPreferences
 
     // First year using the regular scheme even in peacetime. A fleet-wide approximation:
     // refits were staggered and overseas stations sometimes kept their own colours.
-    static int StandardGreyYear(Country navy) => navy switch
+    static int StandardPaintYear(Country navy) => navy switch
     {
         Country.Germany => 1896, // Home fleet. Overseas ships kept white and buff until 1910.
         Country.Britain => 1903,
@@ -41,8 +41,10 @@ public static class NavalPaintPreferences
         Country.Russia => 1906,
         Country.France => 1908,
         Country.UnitedStates => 1909,
+        Country.Turkey => 1909, // Start of Ottoman khaki standardisation.
         Country.Portugal => 1910,
         Country.Chile => 1911,
+        Country.Greece => 1911, // Estimated from Averof's entry into service. See ShipAppearance.md.
         Country.AustriaHungary => 1914,
         _ => 1910 // Approximation for navies without a known transition date.
     };
@@ -52,7 +54,7 @@ public static class NavalPaintPreferences
         if (design.type == ShipType.LandBattery) return false;
         if (Mode != NavalPaintMode.Enhanced) return Mode == NavalPaintMode.Early;
         if (year <= 0) year = design.referenceYear;
-        return year > 0 && year < StandardGreyYear(owner == Country.General ? design.country : owner);
+        return year > 0 && year < StandardPaintYear(owner == Country.General ? design.country : owner);
     }
 
     public static DropdownField CreateField(bool applyImmediately = true)

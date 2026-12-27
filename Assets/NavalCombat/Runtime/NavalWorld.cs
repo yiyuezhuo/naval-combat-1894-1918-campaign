@@ -219,11 +219,10 @@ public sealed partial class NavalWorld : MonoBehaviour
         meshes.Add(raw,mesh);
         return mesh;
     }
-    public static Mesh BuildShipModel(ShipClass design,ShipPaintScheme scheme=ShipPaintScheme.NeutralGrey,
+    public static Mesh BuildShipModel(ShipClass design,ShipPaintScheme scheme=ShipPaintScheme.Auto,
         int year=0,CoreUtils.Country owner=CoreUtils.Country.General)
     {
-        var early=NavalPaintPreferences.UseEarly(design,year,owner);
-        return BuildShipMesh(new ShipLayoutMesh.Model(design,scheme,early).Raw(),9);
+        return BuildShipMesh(new ShipLayoutMesh.Model(design,scheme,year,owner).Raw(),9);
     }
 
     internal static Mesh BuildShipMesh(float[] raw,int actualStride=MeijiPolitics.Rendering.SketchMesh.Stride)

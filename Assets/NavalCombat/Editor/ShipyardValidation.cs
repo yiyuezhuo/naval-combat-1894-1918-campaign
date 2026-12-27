@@ -177,6 +177,11 @@ public static class ShipyardValidation
                 british.referenceYear=1906;
                 Check(!NavalPaintPreferences.UseEarly(british)&&NavalPaintPreferences.UseEarly(british,1906,CoreUtils.Country.UnitedStates)
                     &&!NavalPaintPreferences.UseEarly(british,1909,CoreUtils.Country.UnitedStates),"A 1906 British design uses the operating navy's transition year");
+                var greek=new ShipClass{country=CoreUtils.Country.Greece,referenceYear=1911,type=ShipType.ArmoredCruiser};
+                Check(NavalPaintPreferences.UseEarly(greek,1910)&&!NavalPaintPreferences.UseEarly(greek)
+                    &&NavalPaintPreferences.UseEarly(greek,1908,CoreUtils.Country.Turkey)
+                    &&!NavalPaintPreferences.UseEarly(greek,1909,CoreUtils.Country.Turkey),
+                    "Enhanced switches to Greek grey in 1911 and Ottoman khaki in 1909");
             }
             finally { paint.index=originalPaint; }
             await Task.Delay(200);

@@ -8395,7 +8395,7 @@ I | [14" Whitehead](https://en.wikipedia.org/wiki/Whitehead_torpedo) | {4} / TB 
   <data name="Ui.ShipPaint.Realistic" xml:space="preserve"><value>Realistic</value></data>
   <data name="Ui.ShipPaint.Early" xml:space="preserve"><value>Early</value></data>
   <data name="Ui.ShipPaint.Enhanced" xml:space="preserve"><value>Enhanced</value></data>
-  <data name="Ui.ShipPaint.Hint" xml:space="preserve"><value>Realistic uses the original colours. Early uses colourful peacetime liveries in every era. Enhanced switches from Early to Realistic when each navy adopts grey in peacetime.</value></data>
+  <data name="Ui.ShipPaint.Hint" xml:space="preserve"><value>Realistic uses the assigned or national colours. Early uses early peacetime liveries in every era. Enhanced switches to Realistic in the approximate year each navy adopted its standard paint scheme.</value></data>
   <data name="Ui.Scene.Style" xml:space="preserve"><value>3D display style</value></data>
   <data name="Ui.Scene.Color" xml:space="preserve"><value>Color</value></data>
   <data name="Ui.Scene.Wireframe" xml:space="preserve"><value>Black-and-white wireframe</value></data>

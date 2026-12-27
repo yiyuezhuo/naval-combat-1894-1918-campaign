@@ -100,8 +100,8 @@ public sealed class ShipyardPreview : MonoBehaviour
     void Rebuild()
     {
         var ship=owner.Editing.Ship;
-        var early=NavalPaintPreferences.UseEarly(ship,owner.InspectionYear,owner.InspectionCountry);
-        var generated=new ShipLayoutMesh.Model(ship,ShipPaintScheme.NeutralGrey,early,owner.HideFittings);
+        var generated=new ShipLayoutMesh.Model(ship,year:owner.InspectionYear,
+            owner:owner.InspectionCountry,hideFittings:owner.HideFittings);
         layout=generated.Layout;
         owner.ShowLayoutWarnings(layout.Warnings);
         cameraView.clearFlags=ship.type==ShipType.LandBattery?CameraClearFlags.SolidColor:CameraClearFlags.Skybox;

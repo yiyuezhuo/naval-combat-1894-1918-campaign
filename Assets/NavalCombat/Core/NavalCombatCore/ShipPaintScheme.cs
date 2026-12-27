@@ -10,11 +10,36 @@ namespace NavalCombatCore
         JapaneseWarGrey = 2,
         JapaneseHome1902 = 3,
         RussianBlackYellow = 4,
-        BritishHomeBuff = 5
+        BritishHomeBuff = 5,
+        GreekGrey = 6,
+        GreekTorpedoBlack = 7,
+        OttomanKhaki = 8,
+        OttomanTorpedoBlack = 9
     }
 
     public static class ShipPaintRules
     {
+        // Also used by previews without a scenario or a state of war.
+        public static ShipPaintScheme Standard(Country navy, ShipType type)
+        {
+            if (type is ShipType.Destroyer or ShipType.TorpedoBoat)
+                return navy switch
+                {
+                    Country.Greece => ShipPaintScheme.GreekTorpedoBlack,
+                    Country.Turkey => ShipPaintScheme.OttomanTorpedoBlack,
+                    _ => ShipPaintScheme.NeutralGrey
+                };
+            if (type is not (ShipType.Battleship or ShipType.Battlecruiser or ShipType.ArmoredCruiser
+                or ShipType.LightCruiser or ShipType.PatrolGunboat))
+                return ShipPaintScheme.NeutralGrey;
+            return navy switch
+            {
+                Country.Greece => ShipPaintScheme.GreekGrey,
+                Country.Turkey => ShipPaintScheme.OttomanKhaki,
+                _ => ShipPaintScheme.NeutralGrey
+            };
+        }
+
         public static ShipPaintScheme National(Country owner, int year, bool atWar, ShipType type)
         {
             bool major = type is ShipType.Battleship or ShipType.LightCruiser or ShipType.ArmoredCruiser;
@@ -28,7 +53,7 @@ namespace NavalCombatCore
             }
             if (owner == Country.Britain && !atWar && major && year >= 1890 && year < 1903)
                 return ShipPaintScheme.BritishHomeBuff;
-            return ShipPaintScheme.NeutralGrey;
+            return Standard(owner, type);
         }
 
         public static ShipPaintScheme Battle(ShipLog ship, int startYear)
@@ -43,7 +68,8 @@ namespace NavalCombatCore
                      group.paintShipTypes.Contains(design.type)))
                     return group.paintScheme;
             }
-            return National(design.country, startYear, true, design.type);
+            var navy = ship.paintCountry == Country.General ? design.country : ship.paintCountry;
+            return National(navy, startYear, true, design.type);
         }
     }
 }
