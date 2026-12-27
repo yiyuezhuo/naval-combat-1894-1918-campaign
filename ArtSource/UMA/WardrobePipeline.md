@@ -20,6 +20,12 @@ This guide describes the **Index Based Character Creator** project. Begin with i
 4. **Editing and regeneration are separate operations.** Export the existing edited `.blend` for a normal mesh change. Running a builder can replace hand edits. When rebuilding intentionally, preserve a recoverable copy and record required external inputs. Keep the builder in sync with durable procedural fixes. Check QA scripts for writes as well. The Shiona Skirt 2 record (predecessor) warns that its inspection action is saved into the blend. Check that the export step serializes the edited state without fitting it again.
 5. For [the illustrated exporter](../../Tools/AnimeFemale/export.py), preserve `UMA_SlotBinding.json`, the `Atlas`, `FaceSpace` and `Neck` UV layers, vertex group names and any `UMA_OuterPrefix`. Its JSON uses (−Blender X, Blender Y, Blender Z) with reversed winding. Confirm each other exporter's convention independently. Check finite values, triangle index bounds, known bone IDs, normalized weights, seams and any blend shapes before import. JSON in `.artifacts/` is intermediate data.
 
+## Saved appearance recovery
+
+In the Creator, copy an appearance and replace its hair recipe in the `W:` line with `MissingHair_Wardrobe`. Paste the result. Check that the status names the missing recipe and replacement after generation, the inspector is enabled, and copying then reloading the result clears the warning. Repeat with a missing stocking and a valid hairstyle. Check that only the stocking disappears. For a campaign officer, **Cancel** must keep the original appearance, including any unavailable recipe IDs.
+
+Unity 6000.7.1f1 Play Mode verification covered four campaign appearances with missing items. Three Anime Female previews used Side-parted bob, and one Human Female preview kept the original bun. Export and reload retained the available wardrobe, DNA and color values. Additional checks covered an existing hair recipe, an empty hair slot, multiple missing IDs, an aliased hairpin, conflicting headwear requirements, an unknown race, malformed input and an incomplete content pack preset.
+
 ## Integration and release
 
 **Resolve identities first.** A display name, recipe ID, slot ID, overlay ID, source filename and preset name can all differ. Follow [renaming and aliases](../../Assets/ImportedWardrobe/Runtime/WardrobeRecipeNames.cs), then inspect the recipe's packed slots and overlays. A historical key such as `HeroFootwear` can be a clue to the source. Its current slot ID must be read from the project.

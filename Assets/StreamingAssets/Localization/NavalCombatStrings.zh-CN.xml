@@ -9511,6 +9511,8 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Creator.PasteError" xml:space="preserve"><value>请粘贴压缩的 UMA 人物定义。</value></data>
   <data name="Ui.Creator.ModelError" xml:space="preserve"><value>此形象使用的人物模型不可用。</value></data>
   <data name="Ui.Creator.ClothingError" xml:space="preserve"><value>索引中缺少服装：{0}</value></data>
+  <data name="Ui.Creator.SkippedWardrobe" xml:space="preserve"><value>已跳过缺失的物品（{0}）。</value></data>
+  <data name="Ui.Creator.ReplacedHair" xml:space="preserve"><value>已跳过缺失的物品（{0}），发型已替换为 {1}。</value></data>
   <data name="Ui.Creator.PresetError" xml:space="preserve"><value>索引中缺少预设服装：{0}</value></data>
   <data name="Ui.Creator.SaveTitle" xml:space="preserve"><value>保存形象</value></data>
   <data name="Ui.Creator.LoadTitle" xml:space="preserve"><value>载入形象</value></data>

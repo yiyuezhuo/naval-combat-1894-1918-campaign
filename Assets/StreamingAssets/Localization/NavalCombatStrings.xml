@@ -9589,6 +9589,8 @@ Threshold {3:0.00}</value>
   <data name="Ui.Creator.PasteError" xml:space="preserve"><value>Paste a compressed UMA character definition.</value></data>
   <data name="Ui.Creator.ModelError" xml:space="preserve"><value>This appearance uses an unavailable character model.</value></data>
   <data name="Ui.Creator.ClothingError" xml:space="preserve"><value>Clothing missing from the index: {0}</value></data>
+  <data name="Ui.Creator.SkippedWardrobe" xml:space="preserve"><value>Skipped unavailable items ({0}).</value></data>
+  <data name="Ui.Creator.ReplacedHair" xml:space="preserve"><value>Skipped unavailable items ({0}). Using {1} for hair.</value></data>
   <data name="Ui.Creator.PresetError" xml:space="preserve"><value>Preset clothing missing from the index: {0}</value></data>
   <data name="Ui.Creator.SaveTitle" xml:space="preserve"><value>Save appearance</value></data>
   <data name="Ui.Creator.LoadTitle" xml:space="preserve"><value>Load appearance</value></data>

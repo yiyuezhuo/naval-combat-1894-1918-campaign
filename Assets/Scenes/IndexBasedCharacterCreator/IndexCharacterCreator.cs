@@ -201,9 +201,63 @@ namespace IndexedCharacters
                 throw new FormatException(T("PasteError"));
             var definition = AvatarDefinition.FromCompressedString(text);
             if (!HasModel(definition.RaceName)) throw new FormatException(T("ModelError"));
-            foreach (string item in definition.Wardrobe ?? Array.Empty<string>())
-                if (UMAAssetIndexer.Instance.GetRecipe(item, false) == null) throw new FormatException(T("ClothingError", item));
             return definition;
+        }
+
+        // AA/BB appearances store recipe IDs, not slot names. Don't give a bald character
+        // hair just because a different item (including a hair ornament) is missing.
+        static bool LooksLikeHair(string id)
+        {
+            const StringComparison comparison = StringComparison.OrdinalIgnoreCase;
+            if (id.EndsWith("_Wardrobe", comparison)) id = id[..^"_Wardrobe".Length];
+            else if (id.EndsWith("_Recipe", comparison)) id = id[..^"_Recipe".Length];
+            return id.StartsWith("Hair_", comparison) || id.EndsWith("Hair", comparison)
+                && !id.EndsWith("FacialHair", comparison);
+        }
+
+        UMAWardrobeRecipe ReplacementHair(string model, List<UMATextRecipe> kept)
+        {
+            if (kept.Any(r => r.wardrobeSlot == "Hair" || r.suppressWardrobeSlots?.Contains("Hair") == true))
+                return null;
+
+            var raceData = races.First(r => r.raceName == model);
+            var preferred = model switch
+            {
+                "Anime Female" => "ForeheadBob_Wardrobe",
+                "Human Male 3.0" => "bb_Male_Military_Hair_Recipe",
+                "Human Female 3.0" => "Hair_Bob_Recipe",
+                _ => null
+            };
+            var hats = kept.Where(r => r.wardrobeSlot == "Helmet").ToList();
+            return recipes.Where(r => r && !r.disabled && r.wardrobeSlot == "Hair"
+                    && CorrectedAppearance.Compatible(r, raceData)
+                    && hats.All(h => WardrobeCompatibility.Current.Allows(r, h))
+                    && !kept.Any(item => r.suppressWardrobeSlots?.Contains(item.wardrobeSlot) == true))
+                .OrderByDescending(r => r.name == preferred)
+                .ThenBy(r => r.name, StringComparer.Ordinal)
+                .FirstOrDefault();
+        }
+
+        (string skipped, string hair) RecoverWardrobe(ref AvatarDefinition definition)
+        {
+            if (definition.Wardrobe == null) return default;
+            var index = UMAAssetIndexer.Instance;
+            var kept = new List<UMATextRecipe>();
+            var missing = new List<string>();
+            foreach (var id in definition.Wardrobe)
+            {
+                var recipe = index.GetRecipe(id, false);
+                if (recipe) kept.Add(recipe);
+                else missing.Add(id);
+            }
+            if (missing.Count == 0) return default;
+
+            var hair = missing.Any(LooksLikeHair) ? ReplacementHair(definition.RaceName, kept) : null;
+            if (hair) kept.Add(hair);
+            // Only replace the preview's array. Cancel must preserve the original save,
+            // including IDs that may become available again when a mod is reinstalled.
+            definition.Wardrobe = kept.Select(r => r.name).ToArray();
+            return (string.Join(", ", missing.Distinct()), hair ? hair.DisplayValue : null);
         }
 
         void ChangeModel(string model)
@@ -215,6 +269,7 @@ namespace IndexedCharacters
 
         void LoadDefinition(AvatarDefinition definition)
         {
+            var (skipped, hair) = RecoverWardrobe(ref definition);
             var obj = new GameObject("Appearance preview");
             obj.transform.SetParent(transform, false);
             obj.transform.localPosition = StageOrigin;
@@ -229,7 +284,9 @@ namespace IndexedCharacters
                 renderers = next.GetComponentsInChildren<SkinnedMeshRenderer>();
                 FindFeet(next.GetComponent<Animator>());
                 needsRefresh = true;
-                SetStatus(null);
+                if (skipped == null) SetStatus(null);
+                else if (hair == null) SetStatus("SkippedWardrobe", skipped);
+                else SetStatus("ReplacedHair", skipped, hair);
             });
             try { next.LoadAvatarDefinition(definition); }
             catch { obj.SetActive(false); Destroy(obj); throw; }

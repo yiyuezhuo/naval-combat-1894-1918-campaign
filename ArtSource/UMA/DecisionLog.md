@@ -57,3 +57,9 @@ The Meiji Marshal's tails cover the seat of the riding breeches. The shorter [US
 Keep `UMA_SharedItems` on **Pack Separately** for on-demand loading. Count existing and release-only bundle roots when sharing a texture. Five independently addressable face overlays used to embed the same Kyudo face mask. A single GUID-based texture dependency lets them share it without adding UMA labels or requiring a unique texture name.
 
 For a material supplied unambiguously by the local UMA index, pack its name on the overlay. UMA can repopulate the reference and cache the overlay name during preview. Normalize both fields on the staged copy before serialization. Keep direct dependencies for wardrobe materials that load from bundles. See [packed wardrobe verification](WardrobePipeline.md#packed-wardrobe-verification).
+
+## D-014 — Open saved appearances after a wardrobe item disappears
+
+The [Creator](../../Assets/Scenes/IndexBasedCharacterCreator/IndexCharacterCreator.cs) resolves recipe aliases before skipping missing items in a preview. A removed mod can return, so opening or cancelling an edit must leave the saved IDs intact. Applying or saving stores the visible outfit. Pack authors still need complete presets.
+
+AA and BB appearance strings store recipe IDs without slot metadata. Only infer missing hair from a recognizable hair ID, and preserve an existing hairstyle or a deliberate bald choice. A replacement must fit the model and pass the retained headwear and suppression rules. If none qualifies, keep the headwear and leave the hair slot empty. See [recovery checks](WardrobePipeline.md#saved-appearance-recovery).

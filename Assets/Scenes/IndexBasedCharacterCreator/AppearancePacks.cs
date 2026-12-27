@@ -59,6 +59,10 @@ namespace IndexedCharacters
                 throw new InvalidDataException("Unknown model: " + def.RaceName);
             if (def.Wardrobe == null && def.Colors == null && def.Dna == null)
                 throw new InvalidDataException("Empty preset: " + data.name);
+            // Installed presets must be complete. Only recover the player's own appearances.
+            foreach (var key in def.Wardrobe ?? Array.Empty<string>())
+                if (UMAAssetIndexer.Instance.GetRecipe(key, false) == null)
+                    throw new InvalidDataException(T("ClothingError", key));
             var preset = ScriptableObject.CreateInstance<UMAPreset>();
             filePresets.Add(preset);
             preset.name = data.name;
@@ -89,9 +93,6 @@ namespace IndexedCharacters
                 {
                     int i = merged.FindIndex(p => p.name == data.name);
                     var preset = CreateFilePreset(data, i >= 0 ? merged[i].Icon : null);
-                    foreach (var key in preset.Definition.Wardrobe ?? Array.Empty<string>())
-                        if (UMAAssetIndexer.Instance.GetRecipe(key, false) == null)
-                            throw new InvalidDataException("Unknown recipe: " + key);
                     if (i < 0) merged.Add(preset);
                     else merged[i] = preset;
                 }
