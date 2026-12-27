@@ -10068,6 +10068,8 @@ Threshold {3:0.00}</value>
   <data name="Ui.Shell.AdvancedOrders" xml:space="preserve"><value>Advanced</value></data>
   <data name="Ui.Shell.AdvancedFollow" xml:space="preserve"><value>Advanced follow</value></data>
   <data name="Ui.Shell.AdvancedRelative" xml:space="preserve"><value>Advanced relative position</value></data>
+  <data name="Ui.Shell.UseCurrentDistance" xml:space="preserve"><value>Use current distance</value></data>
+  <data name="Ui.Shell.UseCurrentDistanceAndBearing" xml:space="preserve"><value>Use current distance and bearing</value></data>
   <data name="Ui.Shell.PointMenu" xml:space="preserve"><value>Point menu</value></data>
   <data name="Ui.Shell.PointMenuHint" xml:space="preserve"><value>Ctrl + right-click the map for point details or a bearing-only torpedo launch.</value></data>
   <data name="Ui.Shell.PointDetails" xml:space="preserve"><value>Point details</value></data>

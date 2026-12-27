@@ -316,10 +316,25 @@ public sealed partial class NavalGame
     {
         bool formation=kind.EndsWith("Formation"),relative=kind.StartsWith("Relative");
         var body=new ScrollView();body.AddToClassList("grow");
-        if(reference!=null)body.Add(Text($"{NavalDisplayNames.Ship(ship)} → {NavalDisplayNames.Ship(reference)}","section-title"));
-        var distance=new DoubleField(L("DistanceYards")){name="orderDistance",value=formation?(relative?250:500):relative?ship.relativeToTargetDistanceYards:ship.followDistanceYards};body.Add(distance);
+        var distance=new DoubleField(L("DistanceYards")){name="orderDistance",value=formation?(relative?250:500):relative?ship.relativeToTargetDistanceYards:ship.followDistanceYards};
         var bearing=new DoubleField(L("BearingDegrees")){name="orderBearing",value=formation?90:ship.relativeToTargetAzimuth};
         var absolute=new Toggle(L("AbsoluteBearingFromTrueNorth")){name="orderAbsolute",value=!formation&&ship.relativeToAbsolute};
+        var error=Text("","validation-error");error.name="orderValidation";
+        if(reference!=null)
+        {
+            distance.formatString=bearing.formatString="0.##";
+            var pair=new VisualElement();pair.AddToClassList("order-pair");body.Add(pair);
+            pair.Add(Text($"{NavalDisplayNames.Ship(ship)} → {NavalDisplayNames.Ship(reference)}","section-title"));
+            ActionButton(pair,L(relative?"UseCurrentDistanceAndBearing":"UseCurrentDistance"),()=>
+            {
+                // The station is measured from the reference ship to the ship receiving the order.
+                var (yards,azimuth)=MeasureUtils.MeasurePoint(reference.position,ship.position);
+                distance.value=yards;
+                if(relative)bearing.value=absolute.value?azimuth:MeasureUtils.NormalizeAngle(azimuth-reference.headingDeg);
+                error.text="";
+            }).name="orderUseCurrent";
+        }
+        body.Add(distance);
         var symmetric=new Toggle(L("SymmetricFormation")){name="orderSymmetric"};
         var modes=Enum.GetValues(typeof(RelativeFormationMode)).Cast<RelativeFormationMode>().ToList();
         var mode=new DropdownField(L("FormationPattern"),modes.Select(m=>NavalText.Instance.GetEnum(m)).ToList(),0){name="formationPattern"};
@@ -330,13 +345,13 @@ public sealed partial class NavalGame
             mode.RegisterValueChangedCallback(_=>EnablePattern());EnablePattern();body.Add(Text(L("KeepCurrentPositionRecordsEachShipSPresentBearingAndDistanceOtherPatte7b22c0e4")));
         }
         else if(relative)body.Add(Text(L("ClearTheOptionToMeasureTheBearingFromTheReferenceShipSHeading")));
-        var error=Text("","validation-error");error.name="orderValidation";body.Add(error);
+        body.Add(error);
         var title=reference!=null ? L(relative?"AdvancedRelative":"AdvancedFollow")
             : formation ? U(relative?"Ui.Arrange formation in relative bearing":"Ui.Arrange formation in follow chain")
             : L(relative?"EditRelativeParameter":"EditFollowParameter");
         var page=PushDialog(title,body);
         if(reference!=null)page.Actions.Q<Button>().text=L("Cancel");
-        ActionButton(page.Actions,L("Apply"),()=>
+        var apply=ActionButton(page.Actions,L("Apply"),()=>
         {
             try
             {
@@ -351,6 +366,7 @@ public sealed partial class NavalGame
             }
             catch(Exception e) when(e is ArgumentException or InvalidOperationException){error.text=e.Message;}
         });
+        if(reference!=null||formation)apply.Focus();
     }
     void OpenShipState(ShipLog ship)
     {

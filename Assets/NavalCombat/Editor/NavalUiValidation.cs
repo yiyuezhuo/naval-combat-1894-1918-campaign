@@ -368,6 +368,31 @@ public static class NavalUiValidation
         Click(root.Q<VisualElement>("tacticalContextMenu").Q<Button>());
         Check(own.shipLevelFiringTargetObjectId==enemy.objectId,"Enemy-menu attack targets the clicked ship");
         game.Session.DetachShip(friend.objectId);
+        async Task CheckApplyFocus(string kind,ShipLog reference=null)
+        {
+            game.OpenFormation(own,kind,reference);
+            await Task.Delay(60);
+            var apply=root.Q("modalActions").Query<Button>().ToList().Last();
+            Check(root.focusController.focusedElement==apply && apply.text==NavalCombatStrings.Text("Ui.Shell.Apply"),kind+" starts on Apply");
+        }
+        var (yards,azimuth)=MeasureUtils.MeasurePoint(friend.position,own.position);
+        var originalMode=own.controlMode;
+        await CheckApplyFocus("FollowParameters",friend);
+        Click(root.Q<Button>("orderUseCurrent"));
+        Check(root.Q<DoubleField>("orderDistance").value==yards && root.Q<DoubleField>("orderBearing")==null,
+            "Advanced follow fills only the current spacing");
+        Close();
+        await CheckApplyFocus("RelativeParameters",friend);
+        foreach(var absolute in new[]{false,true})
+        {
+            root.Q<Toggle>("orderAbsolute").value=absolute;
+            Click(root.Q<Button>("orderUseCurrent"));
+            var expected=absolute?azimuth:MeasureUtils.NormalizeAngle(azimuth-friend.headingDeg);
+            Check(root.Q<DoubleField>("orderDistance").value==yards && root.Q<DoubleField>("orderBearing").value==expected,
+                absolute?"Advanced relative fills true bearing":"Advanced relative measures from the reference ship's bow");
+        }
+        Close();
+        Check(own.controlMode==originalMode,"Filling the current position does not issue an order");
         game.Session.SetFollowTarget(own.objectId,friend.objectId);
         game.OpenFormation(own,"FollowParameters");
         var distance=root.Q<DoubleField>("orderDistance");distance.value=-1;
@@ -380,7 +405,12 @@ public static class NavalUiValidation
         root.Q<DoubleField>("orderDistance").value=900;root.Q<DoubleField>("orderBearing").value=45;root.Q<Toggle>("orderAbsolute").value=true;
         Click(root.Q<VisualElement>("modalActions").Query<Button>().ToList().Last());
         Check(own.relativeToTargetDistanceYards==900&&own.relativeToTargetAzimuth==45&&own.relativeToAbsolute,"Relative parameters preserve distance, bearing and absolute mode");
-        foreach(var kind in new[]{"FollowFormation","RelativeFormation"}){game.OpenFormation(own,kind);Check(root.Q<DoubleField>("orderDistance")!=null,kind+" opens its own parameter form");Close();}
+        foreach(var kind in new[]{"FollowFormation","RelativeFormation"})
+        {
+            await CheckApplyFocus(kind);
+            Check(root.Q<DoubleField>("orderDistance")!=null && root.Q<Button>("orderUseCurrent")==null,kind+" opens its own parameter form");
+            Close();
+        }
         game.Session.SetSimulationSpeed(SimulationSpeed.Fast);
         game.OpenDossier(new(DossierKind.ShipState,own.objectId,""));
         Check(game.Session.Speed==SimulationSpeed.Paused,"Opening a dossier pauses simulation");

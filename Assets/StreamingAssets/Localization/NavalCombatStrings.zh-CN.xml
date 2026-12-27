@@ -9990,6 +9990,8 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.AdvancedOrders" xml:space="preserve"><value>高级</value></data>
   <data name="Ui.Shell.AdvancedFollow" xml:space="preserve"><value>高级跟随</value></data>
   <data name="Ui.Shell.AdvancedRelative" xml:space="preserve"><value>高级相对</value></data>
+  <data name="Ui.Shell.UseCurrentDistance" xml:space="preserve"><value>填入当前距离</value></data>
+  <data name="Ui.Shell.UseCurrentDistanceAndBearing" xml:space="preserve"><value>填入当前距离和方位</value></data>
   <data name="Ui.Shell.PointMenu" xml:space="preserve"><value>地点菜单</value></data>
   <data name="Ui.Shell.PointMenuHint" xml:space="preserve"><value>按住 Ctrl 右键点击地图，查看地点细节或按方位发射鱼雷。</value></data>
   <data name="Ui.Shell.PointDetails" xml:space="preserve"><value>细节</value></data>

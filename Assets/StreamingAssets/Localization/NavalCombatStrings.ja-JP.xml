@@ -9989,6 +9989,8 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.AdvancedOrders" xml:space="preserve"><value>詳細命令</value></data>
   <data name="Ui.Shell.AdvancedFollow" xml:space="preserve"><value>追従の詳細設定</value></data>
   <data name="Ui.Shell.AdvancedRelative" xml:space="preserve"><value>相対位置の詳細設定</value></data>
+  <data name="Ui.Shell.UseCurrentDistance" xml:space="preserve"><value>現在の距離を入力</value></data>
+  <data name="Ui.Shell.UseCurrentDistanceAndBearing" xml:space="preserve"><value>現在の距離と方位を入力</value></data>
   <data name="Ui.Shell.PointMenu" xml:space="preserve"><value>地点メニュー</value></data>
   <data name="Ui.Shell.PointMenuHint" xml:space="preserve"><value>Ctrl＋右クリックで地点の詳細を表示するか、方位指定で魚雷を発射します。</value></data>
   <data name="Ui.Shell.PointDetails" xml:space="preserve"><value>地点の詳細</value></data>
