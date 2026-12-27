@@ -364,6 +364,39 @@ public static class NavalUiValidation
         }
         game.ShowTacticalMenu(friend,new Vector2(400,200));
         Check(root.Q<VisualElement>("tacticalContextMenu").Query<Button>().ToList().Any(b=>b.text==NavalCombatStrings.Text("Ui.Shell.Relative")),"Friendly-ship menu includes relative station keeping");
+        Check(root.Q<Button>("contextManualTarget")==null,"Manual Target is absent for friendly ships");
+        var gun=own.batteryStatus[0].mountStatus[0];
+        var originalTarget=gun.firingTargetObjectId;
+        var originalAmmo=gun.ammunitionType;
+        var fireMode=own.doctrine.fireAutomaticType;
+        var ammoMode=own.doctrine.ammunitionSwitchAutomaticType;
+        var previous=(fireMode.isInherited,fireMode.value,ammoMode.isInherited,ammoMode.value);
+        try
+        {
+            fireMode.isInherited=ammoMode.isInherited=false;
+            foreach(var fire in new[]{AutomaticType.Manual,AutomaticType.Automatic})
+            foreach(var ammo in new[]{AutomaticType.Manual,AutomaticType.Automatic})
+            {
+                fireMode.value=fire;
+                ammoMode.value=ammo;
+                game.ShowTacticalMenu(enemy,new Vector2(400,200));
+                Click(root.Q<Button>("contextManualTarget"));
+                Check((root.Q("ManualTargetFireWarning")!=null)==(fire==AutomaticType.Automatic) &&
+                    (root.Q("ManualTargetAmmoWarning")!=null)==(ammo==AutomaticType.Automatic),
+                    $"Manual Target warnings reflect fire {fire} and ammunition {ammo}");
+                Click(root.Q<Button>("manualTargetAll"));
+                var row=root.Q("gun-0-0");
+                Check(row.Q<DropdownField>(className:"target-choice").index==1 && root.Q("director-0-0")!=null &&
+                    root.Q("rapid-0-Port")!=null && root.Q("torpedo-0")!=null,"Manual Target lists guns, directors, rapid fire and tubes");
+                row.Q<DropdownField>(className:"target-ammo").index=1;
+                Close();
+                Check(gun.firingTargetObjectId==originalTarget && gun.ammunitionType==originalAmmo,"Closing discards staged target and ammunition changes");
+            }
+        }
+        finally
+        {
+            (fireMode.isInherited,fireMode.value,ammoMode.isInherited,ammoMode.value)=previous;
+        }
         game.ShowTacticalMenu(enemy,new Vector2(400,200));
         Click(root.Q<VisualElement>("tacticalContextMenu").Q<Button>());
         Check(own.shipLevelFiringTargetObjectId==enemy.objectId,"Enemy-menu attack targets the clicked ship");

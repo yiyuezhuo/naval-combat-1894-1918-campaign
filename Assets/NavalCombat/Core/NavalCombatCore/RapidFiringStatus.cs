@@ -110,6 +110,7 @@ namespace NavalCombatCore
             BatteryRecordNotResolved,
             NoTarget,
             DoctrineBlocked,
+            OutOfArc,
         }
 
         public class HitProbabilityBreakdown
@@ -303,6 +304,7 @@ namespace NavalCombatCore
                 BreakdownBlockedReason.BatteryRecordNotResolved => Localize("Rapid firing battery record is not resolved."),
                 BreakdownBlockedReason.NoTarget => Localize("No current firing target."),
                 BreakdownBlockedReason.DoctrineBlocked => Localize("Blocked by maximum firing distance doctrine."),
+                BreakdownBlockedReason.OutOfArc => Localize("Target is outside this mount's firing arc."),
                 _ => Localize("Blocked by an unknown reason.")
             };
         }
@@ -393,6 +395,12 @@ namespace NavalCombatCore
             breakdown.availableBarrels = GetAvailableBarrels(breakdown.side);
             breakdown.targetObjectId = target.objectId;
             breakdown.targetName = target.namedShip?.name?.GetMergedName();
+
+            if (targetRecord.location != breakdown.side && shooter.doctrine.GetFireAutomaticType() == AutomaticType.Manual)
+            {
+                breakdown.blockedReason = BreakdownBlockedReason.OutOfArc;
+                return breakdown;
+            }
 
             var doctrineRespected = shooter.doctrine.GetMaximumFiringDistanceYardsFor100mmLess().IsGreaterThanIfSpecified(stats.distanceYards);
             if (!doctrineRespected)
@@ -527,17 +535,18 @@ namespace NavalCombatCore
                 var tgt = tgtRec.GetTarget();
                 if (tgt != null && NavalGameState.Instance.CanSee(shooter, tgt))
                 {
-                    tgtRec.processingSeconds += deltaSeconds;
-
                     var stTgtSup = fireCtx.GetOrCalcualteShipLogPairSupplementary(shooter, tgt);
                     var stats = stTgtSup.stats;
-
+                    var side = NavalUtils.GetBatterySide(stats.observerToTargetBearingRelativeToBowDeg);
+                    // A manual order stays on the assigned broadside when the target crosses the bow.
+                    if (side != tgtRec.location && shooter.doctrine.GetFireAutomaticType() == AutomaticType.Manual)
+                        continue;
+                    tgtRec.processingSeconds += deltaSeconds;
 
                     var doctrineRespected = shooter.doctrine.GetMaximumFiringDistanceYardsFor100mmLess().IsGreaterThanIfSpecified(stats.distanceYards);
                     if (!doctrineRespected)
                         continue;
 
-                    var side = NavalUtils.GetBatterySide(stats.observerToTargetBearingRelativeToBowDeg);
                     var used = 0;
                     if (unfiredBarrels[side] <= 0)
                     {

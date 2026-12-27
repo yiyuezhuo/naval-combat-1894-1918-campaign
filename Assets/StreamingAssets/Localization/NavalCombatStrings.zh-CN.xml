@@ -10017,4 +10017,15 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.BolLaunched" xml:space="preserve"><value>{0} · 鱼雷管 {1} 已向 {2:000.0}° 方位发射</value></data>
   <data name="Ui.TorpedoAnalysis.NoVisualContact" xml:space="preserve"><value>本舰未目视</value></data>
   <data name="Ui.TorpedoAnalysis.NoSetting" xml:space="preserve"><value>无有效的鱼雷航速和射程设置</value></data>
+  <data name="Ui.Shell.ManualTarget" xml:space="preserve"><value>手动指定目标</value></data>
+  <data name="Ui.Shell.ManualTargetFireWarning" xml:space="preserve"><value>条令已启用自动射击，将重新分配射击目标。</value></data>
+  <data name="Ui.Shell.ManualTargetAmmoWarning" xml:space="preserve"><value>条令已启用自动切换弹药，将根据目标重新选择弹种，覆盖手动设置。</value></data>
+  <data name="Ui.Shell.ManualTargetStation" xml:space="preserve"><value>武器 / 火控</value></data>
+  <data name="Ui.Shell.ManualTargetAmmo" xml:space="preserve"><value>弹药</value></data>
+  <data name="Ui.Shell.ManualTargetGroup" xml:space="preserve"><value>指定本组</value></data>
+  <data name="Ui.Shell.ManualTargetNone" xml:space="preserve"><value>无目标</value></data>
+  <data name="Ui.Shell.ManualTargetKeep" xml:space="preserve"><value>保留原目标 · {0}</value></data>
+  <data name="Ui.Shell.ManualTargetAll" xml:space="preserve"><value>全部指定</value></data>
+  <data name="Ui.Shell.ManualTargetClear" xml:space="preserve"><value>清空所有目标</value></data>
+  <data name="Ui.Shell.ManualTargetEmpty" xml:space="preserve"><value>本舰没有武器或火控装置。</value></data>
 </root>

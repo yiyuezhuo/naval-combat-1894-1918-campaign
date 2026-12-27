@@ -10016,4 +10016,15 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.BolLaunched" xml:space="preserve"><value>{0} ・ 発射管 {1} から方位 {2:000.0}° に発射</value></data>
   <data name="Ui.TorpedoAnalysis.NoVisualContact" xml:space="preserve"><value>自艦から視認できず</value></data>
   <data name="Ui.TorpedoAnalysis.NoSetting" xml:space="preserve"><value>有効な雷速と射程の設定なし</value></data>
+  <data name="Ui.Shell.ManualTarget" xml:space="preserve"><value>手動目標指定</value></data>
+  <data name="Ui.Shell.ManualTargetFireWarning" xml:space="preserve"><value>ドクトリンで自動射撃が有効です。射撃目標が再割り当てされます。</value></data>
+  <data name="Ui.Shell.ManualTargetAmmoWarning" xml:space="preserve"><value>ドクトリンで弾種の自動切替が有効です。目標に応じて手動で選択した弾種が上書きされます。</value></data>
+  <data name="Ui.Shell.ManualTargetStation" xml:space="preserve"><value>兵装 / 射撃指揮</value></data>
+  <data name="Ui.Shell.ManualTargetAmmo" xml:space="preserve"><value>弾薬</value></data>
+  <data name="Ui.Shell.ManualTargetGroup" xml:space="preserve"><value>このグループに指定</value></data>
+  <data name="Ui.Shell.ManualTargetNone" xml:space="preserve"><value>目標なし</value></data>
+  <data name="Ui.Shell.ManualTargetKeep" xml:space="preserve"><value>{0} を維持</value></data>
+  <data name="Ui.Shell.ManualTargetAll" xml:space="preserve"><value>すべてに指定</value></data>
+  <data name="Ui.Shell.ManualTargetClear" xml:space="preserve"><value>全目標を解除</value></data>
+  <data name="Ui.Shell.ManualTargetEmpty" xml:space="preserve"><value>この艦には兵装も射撃指揮装置もありません。</value></data>
 </root>

@@ -281,9 +281,14 @@ public sealed partial class NavalGame
             if(!string.IsNullOrWhiteSpace(actor.shipLevelFiringTargetObjectId))Item(L("CancelAttack"),()=>Session.CancelAttackConstraint(actor.objectId));
         }
         if(can && Session.GetSideId(actor)!=Session.GetSideId(hit))
+        {
+            Item(L("ManualTarget")+"…",()=>OpenManualTarget(actor,hit),
+                hit.mapState==MapState.Deployed && hit.operationalState==ShipOperationalState.Operational && Session.GameState.CanSee(actor,hit))
+                .name="contextManualTarget";
             Item(U("Ui.TorpedoAnalysis.Attack"),()=>OpenTorpedoAnalysis(actor,hit),
                 HasTorpedoMounts(actor) && hit.mapState==MapState.Deployed && hit.operationalState==ShipOperationalState.Operational)
                 .name="contextTorpedoAttack";
+        }
         if(Session.IsObserverMode || (Session.PlayerRootGroupId!=null && !Session.IsPlayerSideMember(hit)))
             Item(L("AttackDetails"),()=>OpenAttackDetails(hit)).name="contextAttackDetails";
         bool selected=hit==actor&&!contact;

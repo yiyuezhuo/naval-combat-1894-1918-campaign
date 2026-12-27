@@ -10095,4 +10095,15 @@ Threshold {3:0.00}</value>
   <data name="Ui.Shell.BolLaunched" xml:space="preserve"><value>{0} · Tube {1} fired on bearing {2:000.0}°</value></data>
   <data name="Ui.TorpedoAnalysis.NoVisualContact" xml:space="preserve"><value>No visual contact from this ship</value></data>
   <data name="Ui.TorpedoAnalysis.NoSetting" xml:space="preserve"><value>No valid speed and range setting</value></data>
+  <data name="Ui.Shell.ManualTarget" xml:space="preserve"><value>Manual Target</value></data>
+  <data name="Ui.Shell.ManualTargetFireWarning" xml:space="preserve"><value>Automatic Fire is enabled in Doctrine. It will reassign firing targets.</value></data>
+  <data name="Ui.Shell.ManualTargetAmmoWarning" xml:space="preserve"><value>Automatic Ammunition Switch is enabled in Doctrine. It will override your ammunition choice based on the target.</value></data>
+  <data name="Ui.Shell.ManualTargetStation" xml:space="preserve"><value>Weapon / fire control</value></data>
+  <data name="Ui.Shell.ManualTargetAmmo" xml:space="preserve"><value>Ammunition</value></data>
+  <data name="Ui.Shell.ManualTargetGroup" xml:space="preserve"><value>Assign group</value></data>
+  <data name="Ui.Shell.ManualTargetNone" xml:space="preserve"><value>Unassigned</value></data>
+  <data name="Ui.Shell.ManualTargetKeep" xml:space="preserve"><value>Keep {0}</value></data>
+  <data name="Ui.Shell.ManualTargetAll" xml:space="preserve"><value>Assign all</value></data>
+  <data name="Ui.Shell.ManualTargetClear" xml:space="preserve"><value>Clear all targets</value></data>
+  <data name="Ui.Shell.ManualTargetEmpty" xml:space="preserve"><value>This ship has no weapons or fire control positions.</value></data>
 </root>

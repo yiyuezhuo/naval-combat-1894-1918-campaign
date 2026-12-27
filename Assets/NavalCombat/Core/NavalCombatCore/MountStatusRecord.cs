@@ -1122,6 +1122,9 @@ namespace NavalCombatCore
                     return;
                 var shooterTargetSup = fireCtx.GetOrCalcualteShipLogPairSupplementary(shooter, tgt);
                 var stats = shooterTargetSup.stats;
+                // A different mount in this battery may be the only one bearing on the target.
+                if (!ctx.mountLocationRecord.IsInArc(stats.observerToTargetBearingRelativeToBowDeg))
+                    return;
 
                 var penRecord = ctx.batteryRecord.penetrationTableRecords.FirstOrDefault(r => stats.distanceYards <= r.distanceYards);
                 if (penRecord == null)

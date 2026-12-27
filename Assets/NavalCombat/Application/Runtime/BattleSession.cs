@@ -56,6 +56,16 @@ public enum DoctrineSetting
     Automatic
 }
 
+// Only changed orders are submitted. True assigns the clicked ship, false clears the target.
+public sealed class ManualTargetOrders
+{
+    public Dictionary<MountStatusRecord, bool> Guns { get; } = new();
+    public Dictionary<FireControlSystemStatusRecord, bool> Directors { get; } = new();
+    public Dictionary<(RapidFiringStatus Battery, RapidFiringBatteryLocation Side), bool> RapidFire { get; } = new();
+    public Dictionary<TorpedoMountStatusRecord, bool> Torpedoes { get; } = new();
+    public Dictionary<MountStatusRecord, AmmunitionType> Ammunition { get; } = new();
+}
+
 public sealed class BattleSession
 {
     public const string DefaultScenarioId = "RJH - Battle of Ulsan.scen.xml";
@@ -608,6 +618,48 @@ public sealed class BattleSession
         var ship = RequireDeployedPlayerShip(shipId);
         var target = RequireAttackTarget(ship, targetShipId);
         ship.shipLevelFiringTargetObjectId = target.objectId;
+        NotifyChanged();
+    }
+
+    public void SetManualTargets(string shipId, string targetShipId, ManualTargetOrders orders)
+    {
+        if (Phase != BattlePhase.Running)
+            throw new InvalidOperationException("No battle is running.");
+        var ship = RequireDeployedPlayerShip(shipId);
+        var target = RequireAttackTarget(ship, targetShipId);
+        var facing = NavalUtils.GetBatterySide(MeasureStats.MeasureApproximation(ship, target).observerToTargetBearingRelativeToBowDeg);
+
+        // Validate the complete edit before changing any tracking or loading progress.
+        foreach (var gun in orders.Guns.Keys.Concat(orders.Ammunition.Keys).Distinct())
+        {
+            var battery = ship.batteryStatus.FirstOrDefault(b => b.mountStatus.Contains(gun));
+            if (battery == null || !gun.IsOperational() || (orders.Guns.ContainsKey(gun) && battery.IsChangeTargetBlocked()))
+                throw new InvalidOperationException("The selected gun mount is unavailable.");
+            if (orders.Ammunition.TryGetValue(gun, out var type) && battery.ammunition.GetValue(type) <= 0)
+                throw new InvalidOperationException("The selected ammunition is unavailable.");
+        }
+        foreach (var director in orders.Directors.Keys)
+            if (!ship.batteryStatus.Any(b => b.fireControlSystemStatusRecords.Contains(director) && !b.IsChangeTargetBlocked())
+                || !director.IsOperational())
+                throw new InvalidOperationException("The selected fire control position is unavailable.");
+        foreach (var ((battery, side), assign) in orders.RapidFire)
+            if (!ship.rapidFiringStatus.Contains(battery) || !battery.GetSideBatteries().Any(b => b.side == side)
+                || (assign && side != facing))
+                throw new InvalidOperationException("The selected rapid-fire guns cannot engage this target.");
+        foreach (var mount in orders.Torpedoes.Keys)
+            if (!ship.torpedoSectorStatus.mountStatus.Contains(mount) || !mount.IsOperational())
+                throw new InvalidOperationException("The selected torpedo mount is unavailable.");
+
+        foreach (var (gun, assign) in orders.Guns) gun.SetFiringTarget(assign ? target : null);
+        foreach (var (director, assign) in orders.Directors) director.SetTrackingTarget(assign ? target : null);
+        foreach (var ((battery, side), assign) in orders.RapidFire)
+        {
+            var guns = new RapidFiringBatteryStatusOneSide { original = battery, side = side };
+            if (assign) guns.SetFiringTargetAutomatic(target);
+            else guns.ResetFiringTarget();
+        }
+        foreach (var (mount, assign) in orders.Torpedoes) mount.SetFiringTarget(assign ? target : null);
+        foreach (var (gun, type) in orders.Ammunition) gun.ammunitionType = type;
         NotifyChanged();
     }
 
