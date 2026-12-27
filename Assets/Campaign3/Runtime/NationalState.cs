@@ -5,7 +5,6 @@ using System.Globalization;
 using System.Linq;
 using System.Xml.Linq;
 using CoreUtils;
-using IndexedCharacters;
 using NavalCombatCore;
 using UnityEngine;
 using YYZ;
@@ -392,7 +391,7 @@ namespace Campaign3
         PortRegionOwners regions;
 
         [NonSerialized]
-        Func<int, HistoricalAppearance.Context, string> appearance;
+        Func<int, string> appearance;
 
         [NonSerialized]
         Dictionary<(int, int), List<Vector2>> routes;
@@ -517,7 +516,7 @@ namespace Campaign3
             WorldSeaChart chart,
             string links,
             byte[] owners,
-            Func<int, HistoricalAppearance.Context, string> generate
+            Func<int, string> generate
         )
         {
             Library = library;
@@ -657,7 +656,7 @@ namespace Campaign3
             string csv,
             string links,
             byte[] owners,
-            Func<int, HistoricalAppearance.Context, string> generate,
+            Func<int, string> generate,
             OfficerPoolFilter officerFilter = null,
             bool historicalGeography = false,
             bool preferHistoricalOfficers = true,
@@ -963,9 +962,7 @@ namespace Campaign3
                 Portrait = leader?.portraitReference?.Clone() ?? new PictureReference(),
                 Traits = leader == null ? new() : new(leader.traits),
                 Appearance = PreferAppearance && !string.IsNullOrWhiteSpace(leader?.umaAppearance)
-                    ? leader.umaAppearance : appearance(NextInt(int.MaxValue), new HistoricalAppearance.Context(Date.Year,
-                        HistoricalGeography ? HistoricalGeographyData.LibraryCountry(Nations[nation].HistoricalKey)
-                            : leader?.historicalCountry ?? Country.General, leader?.backgrounds)),
+                    ? leader.umaAppearance : appearance(NextInt(int.MaxValue)),
             };
             const LeaderSkillLevel unknown = LeaderSkillLevel.Unknown;
             FillRatings(officer.Levels, (int)Skill.NavalTactical, leader?.navalTactical ?? unknown,

@@ -41,7 +41,7 @@ namespace IndexedCharacters
             if (excludedRecipes != null)
             {
                 var historical = new HistoricalAppearance(profiles, excludedRecipes);
-                return (race, seed) => historical.Generate(race, seed);
+                return historical.Generate;
             }
             var candidates = new Dictionary<string, List<UMAWardrobeRecipe>>();
             return (race, seed) =>

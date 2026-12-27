@@ -124,30 +124,48 @@
     }
   ],
   "historicalOutfits": [
-    { "role": "Navy", "country": "Britain", "presets": ["John Jellicoe", "David Beatty"] },
-    { "role": "Navy", "country": "Germany", "presets": ["Reinhard Scheer", "Franz von Hipper"] },
-    { "role": "Navy", "country": "Japan", "presets": ["Tōgō Heihachirō", "Kamimura Hikonojō"] },
-    { "role": "Navy", "country": "Russia", "presets": ["Zinovy Rozhestvensky", "Wilgelm Vitgeft"] },
-    { "role": "Navy", "country": "China", "until": 1911, "presets": ["Ding Ruchang", "Liu Buchan"] },
-    { "role": "Navy", "country": "UnitedStates", "presets": ["George Dewey", "Alfred Thayer Mahan"] },
-    { "role": "Navy", "country": "Spain", "presets": ["Pascual Cervera y Topete", "Patricio Montojo y Pasarón"] },
-    { "role": "Navy", "country": "France", "presets": ["Auguste Boué de Lapeyrère", "Émile Paul Guépratte"] },
-    { "role": "Navy", "country": "Italy", "presets": ["Paolo Thaon di Revel"] },
-    { "role": "Navy", "country": "AustriaHungary", "presets": ["Anton Haus"] },
-    { "role": "Army", "country": "Britain", "presets": ["Herbert Kitchener"] },
-    { "role": "Army", "country": "Germany", "from": 1914, "presets": ["Paul von Hindenburg"] },
-    { "role": "Army", "country": "France", "presets": ["Joseph Joffre"] },
-    { "role": "Army", "country": "Russia", "from": 1907, "presets": ["Aleksei Brusilov"] },
-    { "role": "Army", "country": "AustriaHungary", "from": 1908, "presets": ["Franz Conrad von Hötzendorf"] },
-    { "role": "Army", "country": "Italy", "from": 1909, "presets": ["Luigi Cadorna"] },
-    { "role": "Army", "country": "UnitedStates", "from": 1917, "presets": ["John J. Pershing"] },
-    { "role": "Army", "country": "Japan", "until": 1905, "presets": ["Nogi Maresuke"] },
-    { "role": "Army", "country": "China", "from": 1912, "presets": ["Yuan Shikai"] },
-    { "role": "Army", "country": "Spain", "presets": ["Valeriano Weyler"] },
-    { "role": "Army", "country": "Japan", "presets": ["Ōyama Iwao"] },
-    { "role": "Army", "country": "Germany", "until": 1913, "presets": ["Alfred von Waldersee"] },
-    { "role": "Army", "country": "China", "until": 1911, "keepHair": true, "presets": ["Nie Shicheng"] },
-    { "role": "Army", "country": "Britain", "from": 1914, "presets": ["Douglas Haig"] },
+    {
+      "role": "Navy",
+      "presets": [
+        "John Jellicoe",
+        "David Beatty",
+        "Reinhard Scheer",
+        "Franz von Hipper",
+        "Tōgō Heihachirō",
+        "Kamimura Hikonojō",
+        "Zinovy Rozhestvensky",
+        "Wilgelm Vitgeft",
+        "Ding Ruchang",
+        "Liu Buchan",
+        "George Dewey",
+        "Alfred Thayer Mahan",
+        "Pascual Cervera y Topete",
+        "Patricio Montojo y Pasarón",
+        "Auguste Boué de Lapeyrère",
+        "Émile Paul Guépratte",
+        "Paolo Thaon di Revel",
+        "Anton Haus"
+      ]
+    },
+    {
+      "role": "Army",
+      "presets": [
+        "Herbert Kitchener",
+        "Paul von Hindenburg",
+        "Joseph Joffre",
+        "Aleksei Brusilov",
+        "Franz Conrad von Hötzendorf",
+        "Luigi Cadorna",
+        "John J. Pershing",
+        "Nogi Maresuke",
+        "Yuan Shikai",
+        "Valeriano Weyler",
+        "Ōyama Iwao",
+        "Alfred von Waldersee"
+      ]
+    },
+    { "role": "Army", "keepHair": true, "presets": ["Nie Shicheng"] },
+    { "role": "Army", "presets": ["Douglas Haig"] },
     {
       "role": "Sailor",
       "presets": [
@@ -178,7 +196,7 @@
         "Qing Infantry 1911"
       ]
     },
-    { "role": "Infantry", "until": 1911, "keepHair": true, "presets": ["Huai Army Infantry (Undated)"] },
+    { "role": "Infantry", "keepHair": true, "presets": ["Huai Army Infantry (Undated)"] },
     {
       "role": "Infantry",
       "presets": [
@@ -195,23 +213,32 @@
         "Spanish Cuba Infantry 1895-1898"
       ]
     },
-    { "role": "Formal", "presets": ["Lounge Suit 1897", "Frock Coat 1890s", "Victorian Walking Dress 1894-96"] },
-    { "role": "Formal", "from": 1900, "presets": ["White Tie 1905", "Victorian Ball Gown 1898-1900", "Edwardian Blouse and Skirt 1900s"] },
-    { "role": "Formal", "country": "Japan", "presets": ["Meiji Gentleman (19th C.)", "Meiji Formal Hakama (Early 20th C.)"] },
-    { "role": "Formal", "country": "Japan", "keepHair": true, "presets": ["Meiji Komon (19th C.)", "Meiji Furisode (Early 20th C.)"] },
     {
       "role": "Formal",
-      "country": "China",
-      "until": 1911,
+      "presets": [
+        "Lounge Suit 1897",
+        "Frock Coat 1890s",
+        "Victorian Walking Dress 1894-96",
+        "White Tie 1905",
+        "Victorian Ball Gown 1898-1900",
+        "Edwardian Blouse and Skirt 1900s",
+        "Meiji Gentleman (19th C.)",
+        "Meiji Formal Hakama (Early 20th C.)"
+      ]
+    },
+    {
+      "role": "Formal",
       "keepHair": true,
       "presets": [
+        "Meiji Komon (19th C.)",
+        "Meiji Furisode (Early 20th C.)",
         "Qing Gentleman c.1900",
         "Qing Han Lady (19th C.)",
         "Qing Manchu Lady (Late Qing)"
       ]
     },
-    { "role": "Formal", "country": "Turkey", "presets": ["Ottoman Gentleman (Late 19th C.)"] },
-    { "role": "Formal", "country": "Turkey", "keepHair": true, "presets": ["Ottoman Bindalli (Late 19th C.)"] },
+    { "role": "Formal", "presets": ["Ottoman Gentleman (Late 19th C.)"] },
+    { "role": "Formal", "keepHair": true, "presets": ["Ottoman Bindalli (Late 19th C.)"] },
     {
       "role": "Civilian",
       "presets": [

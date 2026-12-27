@@ -33,7 +33,6 @@ namespace IndexedCharacters
         {
             public string appearance, name;
             public Action<string> finish;
-            public HistoricalAppearance.Context context;
         }
 
         static Request pending;
@@ -41,12 +40,11 @@ namespace IndexedCharacters
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetRequest() => pending = null;
 
-        public static void Open(string name, string appearance, Action<string> finish, LoadSceneMode mode = LoadSceneMode.Single,
-            HistoricalAppearance.Context context = default)
+        public static void Open(string name, string appearance, Action<string> finish, LoadSceneMode mode = LoadSceneMode.Single)
         {
             if (finish == null) throw new ArgumentNullException(nameof(finish));
             if (pending != null) throw new InvalidOperationException("The character creator is already opening.");
-            pending = new Request { name = name, appearance = appearance, finish = finish, context = context };
+            pending = new Request { name = name, appearance = appearance, finish = finish };
             try { SceneManager.LoadScene(SceneName, mode); }
             catch { pending = null; throw; }
         }

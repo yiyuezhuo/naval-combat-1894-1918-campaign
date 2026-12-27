@@ -117,7 +117,7 @@ namespace IndexedCharacters
                 historicalStyles == null || historicalStyles.Any(s => s == null || !s.Valid) ||
                 historicalStyles.Select(s => s.race).Distinct().Count() != historicalStyles.Length ||
                 IndexCharacterCreator.StandardModels.Except(historicalStyles.Select(s => s.race)).Any() ||
-                historicalOutfits == null || !historicalOutfits.Any(o => o?.role == "Formal" && string.IsNullOrEmpty(o.country)) ||
+                historicalOutfits == null || historicalOutfits.Length == 0 ||
                 historicalOutfits.Any(o => o == null || !o.Valid))
                 throw new InvalidDataException("Invalid historical appearance settings.");
         }

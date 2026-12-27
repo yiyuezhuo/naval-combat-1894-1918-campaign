@@ -137,7 +137,7 @@ namespace IndexedCharacters
                     historicalGenerator = new HistoricalAppearance(randomProfiles,
                         CorrectedAppearance.NonHistoricalExclusions(nonHistoricalRecipes));
                 }
-                LoadDefinition(historicalGenerator.Draw(avatar.activeRace.name, request?.context ?? default));
+                LoadDefinition(historicalGenerator.Draw(avatar.activeRace.name));
                 return;
             }
             ApplyIndexedOutfit(IndexedOutfitCandidates(), corrected: true);

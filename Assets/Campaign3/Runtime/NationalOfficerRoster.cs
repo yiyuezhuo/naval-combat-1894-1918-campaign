@@ -244,15 +244,6 @@ namespace Campaign3
             var state = world;
             var location = selected.Id;
             string page = tab;
-            var backgrounds = officer.Duty switch
-            {
-                Duty.Fleet or Duty.Division or Duty.Captain or Duty.Yard or Duty.Design => new[] { LeaderBackground.Navy },
-                Duty.Army or Duty.Marines or Duty.Colonel => new[] { LeaderBackground.Army },
-                Duty.Head => new[] { LeaderBackground.Politics },
-                _ => null
-            };
-            var context = new IndexedCharacters.HistoricalAppearance.Context(state.Date.Year,
-                HistoricalGeographyData.LibraryCountry(state.Nations[officer.Country].HistoricalKey), backgrounds);
             IndexedCharacters.IndexCharacterCreator.Open(officer.Name, officer.Appearance, edited =>
             {
                 if (edited != null)
@@ -264,7 +255,7 @@ namespace Campaign3
                 }
                 appearanceReturn = (state, officer.Id, location, page);
                 UnityEngine.SceneManagement.SceneManager.LoadScene("CampaignPrototype3");
-            }, context: context);
+            });
         }
 
         void ShowOfficers(Officer initial = null, ChartNation country = null)

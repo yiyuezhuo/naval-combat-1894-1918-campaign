@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using CoreUtils;
 using UMA;
 using UMA.CharacterSystem;
 using UnityEngine;
@@ -13,22 +12,6 @@ namespace IndexedCharacters
     // are generated separately so a uniform does not copy its original owner.
     public sealed class HistoricalAppearance
     {
-        // A standalone Creator has no campaign constraints. Recruits use their
-        // background and officers in an existing campaign use their current duty.
-        public readonly struct Context
-        {
-            public readonly int year;
-            public readonly Country country;
-            public readonly IReadOnlyCollection<LeaderBackground> backgrounds;
-
-            public Context(int year, Country country, IReadOnlyCollection<LeaderBackground> backgrounds)
-            {
-                this.year = year;
-                this.country = country;
-                this.backgrounds = backgrounds;
-            }
-        }
-
         [Serializable]
         internal sealed class Style
         {
@@ -43,18 +26,16 @@ namespace IndexedCharacters
         [Serializable]
         internal sealed class Outfit
         {
-            public string country, role;
-            public int from, until;
+            public string role;
             public bool keepHair;
             public string[] presets;
-            public bool Valid => role is "Army" or "Navy" or "Sailor" or "Infantry" or "Formal" or "Civilian" &&
-                (until == 0 || until >= from) && presets != null && presets.Length > 0 &&
-                !presets.Any(string.IsNullOrWhiteSpace);
+            public bool PairedFit => role is "Army" or "Navy" or "Sailor" or "Infantry";
+            public bool Valid => (PairedFit || role is "Formal" or "Civilian") &&
+                presets != null && presets.Length > 0 && !presets.Any(string.IsNullOrWhiteSpace);
         }
 
         sealed class Template
         {
-            public Outfit rule;
             public List<UMAWardrobeRecipe> clothes, hair;
             public bool bald;
         }
@@ -109,9 +90,8 @@ namespace IndexedCharacters
             {
                 if (!presets.TryGetValue(name, out var source) || source.Wardrobe == null) continue;
                 bool male = race == "Human Male 3.0";
-                bool uniform = rule.role is "Army" or "Navy" or "Sailor" or "Infantry";
                 // Service uniforms have paired fits. Civilian templates use the original cut.
-                if (!uniform && male != (source.RaceName == "Human Male 3.0")) continue;
+                if (!rule.PairedFit && male != (source.RaceName == "Human Male 3.0")) continue;
                 var clothes = new List<UMAWardrobeRecipe>();
                 string originalHair = null;
                 bool valid = true;
@@ -120,7 +100,7 @@ namespace IndexedCharacters
                     if (!all.TryGetValue(id, out var original)) { valid = false; break; }
                     if (original.wardrobeSlot == "Hair") { originalHair = id; continue; }
                     if (original.wardrobeSlot is "Beard" or "Eyebrows" or "Face") continue;
-                    var fit = !male && uniform ? id.Replace("Male_", "Female_") : id;
+                    var fit = !male && rule.PairedFit ? id.Replace("Male_", "Female_") : id;
                     var item = Find(fit);
                     if (!item || item.wardrobeSlot != original.wardrobeSlot ||
                         clothes.Any(c => c.wardrobeSlot == item.wardrobeSlot || Conflicts(c, item)))
@@ -150,7 +130,7 @@ namespace IndexedCharacters
                 hair.RemoveAll(h => (hat && !compatibility.Allows(h, hat)) || clothes.Any(c => Conflicts(h, c)));
                 bool bald = male && (!keep || originalHair == null) && (!hat || compatibility.Allows(null, hat));
                 if (hair.Count == 0 && !bald) continue;
-                pool.templates.Add(new Template { rule = rule, clothes = clothes, hair = hair, bald = bald });
+                pool.templates.Add(new Template { clothes = clothes, hair = hair, bald = bald });
             }
             return pool;
         }
@@ -158,34 +138,11 @@ namespace IndexedCharacters
         static bool Conflicts(UMAWardrobeRecipe a, UMAWardrobeRecipe b) =>
             a.suppressWardrobeSlots?.Contains(b.wardrobeSlot) == true || b.suppressWardrobeSlots?.Contains(a.wardrobeSlot) == true;
 
-        static Template Choose(Pool pool, Context context)
-        {
-            var options = pool.templates;
-            int year = context.year;
-            if (year > 0)
-            {
-                var backgrounds = context.backgrounds;
-                bool navy = backgrounds == null || backgrounds.Count == 0 || backgrounds.Contains(LeaderBackground.Navy);
-                bool army = backgrounds == null || backgrounds.Count == 0 || backgrounds.Contains(LeaderBackground.Army);
-                string key = context.country.ToString();
-                var period = options.Where(t => t.rule.from <= year && (t.rule.until == 0 || t.rule.until >= year)).ToList();
-                options = period.Where(t => t.rule.country == key &&
-                    (navy && t.rule.role == "Navy" || army && t.rule.role == "Army")).ToList();
-                if (options.Count == 0)
-                {
-                    options = period.Where(t => t.rule.role == "Formal" && t.rule.country == key).ToList();
-                    if (options.Count == 0)
-                        options = period.Where(t => t.rule.role == "Formal" && string.IsNullOrEmpty(t.rule.country)).ToList();
-                }
-            }
-            if (options.Count == 0) throw new InvalidOperationException("No complete historical outfit for " + pool.style.race);
-            return options[Random.Range(0, options.Count)];
-        }
-
-        internal AvatarDefinition Draw(string race, Context context)
+        internal AvatarDefinition Draw(string race)
         {
             if (!pools.TryGetValue(race, out var pool)) pools.Add(race, pool = BuildPool(race));
-            var template = Choose(pool, context);
+            if (pool.templates.Count == 0) throw new InvalidOperationException("No complete historical outfit for " + race);
+            var template = pool.templates[Random.Range(0, pool.templates.Count)];
             var outfit = new List<UMAWardrobeRecipe>(template.clothes);
             void Add(List<UMAWardrobeRecipe> options)
             {
@@ -243,13 +200,13 @@ namespace IndexedCharacters
             return result.ToArray();
         }
 
-        public string Generate(string race, int seed, Context context = default)
+        public string Generate(string race, int seed)
         {
             var previous = Random.state;
             try
             {
                 Random.InitState(seed);
-                return Draw(race, context).ToCompressedString();
+                return Draw(race).ToCompressedString();
             }
             finally { Random.state = previous; }
         }

@@ -41,14 +41,14 @@ namespace Campaign3
         }
         static bool IncludeNonHistorical => PlayerPrefs.GetInt(IncludeKey, 0) == 1;
 
-        internal static Func<int, HistoricalAppearance.Context, string> CreateGenerator(UMA.UMARandomizer[] profiles, IEnumerable<string> nonHistorical)
+        internal static Func<int, string> CreateGenerator(UMA.UMARandomizer[] profiles, IEnumerable<string> nonHistorical)
         {
             var excluded = CorrectedAppearance.NonHistoricalExclusions(nonHistorical);
             var all = CorrectedAppearance.CreateGenerator(profiles);
-            var historical = new HistoricalAppearance(profiles, excluded);
+            var historical = CorrectedAppearance.CreateGenerator(profiles, excluded);
             int lastMask = 0;
             string[] choices = Races;
-            return (seed, context) =>
+            return seed =>
             {
                 // Settings can change after the campaign has already generated its initial roster.
                 int mask = RaceMask;
@@ -57,8 +57,8 @@ namespace Campaign3
                     choices = Races.Where((_, i) => (mask & (1 << i)) != 0).ToArray();
                     lastMask = mask;
                 }
-                string race = choices[seed % choices.Length];
-                return IncludeNonHistorical ? all(race, seed) : historical.Generate(race, seed, context);
+                var generate = IncludeNonHistorical ? all : historical;
+                return generate(choices[seed % choices.Length], seed);
             };
         }
 

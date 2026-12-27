@@ -2,7 +2,6 @@
 // Compare generated appearances with complete preset outfits, including female fits.
 using System.IO;
 using System.Reflection;
-using CoreUtils;
 using IndexedCharacters;
 using Newtonsoft.Json.Linq;
 using UMA;
@@ -16,25 +15,28 @@ var profiles = (UMARandomizer[])typeof(IndexCharacterCreator).GetField("randomPr
 var presets = (UMAPreset[])typeof(IndexCharacterCreator).GetField("presets", flags).GetValue(creator);
 var recipes = UMAAssetIndexer.Instance.GetAllAssets<UMAWardrobeRecipe>().Where(r => r).ToDictionary(r => r.name);
 var rules = JObject.Parse(File.ReadAllText("Assets/StreamingAssets/Appearances/random.json"));
-var excluded = CorrectedAppearance.NonHistoricalExclusions(CorrectedAppearance.NonHistoricalRecipeNames());
+var tagged = CorrectedAppearance.NonHistoricalRecipeNames();
+var excluded = CorrectedAppearance.NonHistoricalExclusions(tagged);
 var historical = new HistoricalAppearance(profiles, excluded);
-var empty = new HistoricalAppearance(profiles, new HashSet<string>());
+var empty = CorrectedAppearance.CreateGenerator(profiles, new HashSet<string>());
 var standard = CorrectedAppearance.CreateGenerator(profiles);
 var results = new List<string>();
 string Slot(string id) => recipes[id].wardrobeSlot;
 string Clothing(IEnumerable<string> items) => string.Join("|", items
     .Where(id => Slot(id) is not ("Hair" or "Face" or "Beard" or "Eyebrows")).OrderBy(id => id, StringComparer.Ordinal));
 
-var templates = new HashSet<string>();
+var templates = new Dictionary<string, string>();
 foreach (var rule in rules["historicalOutfits"])
 foreach (string name in rule["presets"].Values<string>())
 {
     var preset = presets.Single(p => p.name == name);
     if (AssetDatabase.GetLabels(preset).Contains("non-historically")) throw new Exception(name);
     var ids = preset.Definition.Wardrobe;
-    templates.Add(Clothing(ids));
-    if ((string)rule["role"] is "Navy" or "Army" or "Infantry" or "Sailor")
-        templates.Add(Clothing(ids).Replace("Male_", "Female_"));
+    string role = (string)rule["role"];
+    string clothing = Clothing(ids);
+    templates[clothing] = role;
+    if (role is "Navy" or "Army" or "Infantry" or "Sailor")
+        templates[clothing.Replace("Male_", "Female_")] = role;
 }
 
 var human = profiles.SelectMany(p => p.RandomAvatars).First(p => p.RaceName == "Human Male 3.0");
@@ -59,11 +61,12 @@ foreach (var style in rules["historicalStyles"])
     {
         var raw = historical.Generate(race, i);
         if (i < 10 && raw != historical.Generate(race, i)) throw new Exception("Unstable seed " + i);
+        if (i < 10 && raw != empty(race, i)) throw new Exception("Empty exclusion set changed historical generation");
         var a = AvatarDefinition.FromCompressedString(raw);
         var ids = a.Wardrobe;
         string outfit = Clothing(ids);
         var h = ids.SingleOrDefault(s => Slot(s) == "Hair");
-        if (ids.Any(excluded.Contains) || !templates.Contains(outfit) || ids.GroupBy(Slot).Any(g => g.Count() > 1) ||
+        if (ids.Any(excluded.Contains) || !templates.ContainsKey(outfit) || ids.GroupBy(Slot).Any(g => g.Count() > 1) ||
             (h != null && !allowed.Contains(h)) || (h == null && race != "Human Male 3.0") ||
             (h == "BraidedQueue_Wardrobe" && !ids.Any(s => s is "SilkMaguaMale_Wardrobe" or "IndigoDuanguaMale_Wardrobe")))
             throw new Exception($"Unexpected outfit for {race} seed {i} " + string.Join(", ", ids));
@@ -76,24 +79,29 @@ foreach (var style in rules["historicalStyles"])
         hairstyles.Add(h ?? "bald");
         irises.Add(iris);
     }
-    results.Add($"{race} 1000 seeds, {outfits.Count} outfits, {hairstyles.Count} hair choices, {irises.Count} eye colors");
-
-    string Chest(Country country, int year, LeaderBackground role) =>
-        AvatarDefinition.FromCompressedString(empty.Generate(race, 7, new HistoricalAppearance.Context(year, country, new[] { role })))
-            .Wardrobe.Single(id => Slot(id) == "Chest");
-    if (!Chest(Country.Japan, 1905, LeaderBackground.Navy).StartsWith("JapaneseNavy") ||
-        !Chest(Country.Germany, 1900, LeaderBackground.Army).StartsWith("Waldersee") ||
-        !Chest(Country.Germany, 1917, LeaderBackground.Army).StartsWith("Hindenburg") ||
-        !Chest(Country.China, 1911, LeaderBackground.Army).StartsWith("NieCommand") ||
-        !Chest(Country.China, 1912, LeaderBackground.Army).StartsWith("YuanCommand") ||
-        !Chest(Country.Portugal, 1894, LeaderBackground.Navy).StartsWith(
-            race == "Human Male 3.0" ? "Civilian" : "VioletGigot"))
-        throw new Exception("Country, role, year or fallback failed for " + race);
+    var roles = outfits.Select(o => templates[o]).ToHashSet();
+    if (!roles.SetEquals(new[] { "Navy", "Army", "Sailor", "Infantry", "Formal", "Civilian" }))
+        throw new Exception("Incomplete historical pool for " + race);
+    results.Add($"{race} 1000 seeds, {outfits.Count} outfits, {roles.Count} categories, {hairstyles.Count} hair choices, {irises.Count} eye colors");
 }
 var unrestricted = Enumerable.Range(0, 100).Select(i =>
     AvatarDefinition.FromCompressedString(standard("Human Male 3.0", i))).ToList();
 if (!unrestricted.Any(a => !hair.Contains(Properties(a, "Hair"))) ||
-    !unrestricted.Any(a => !templates.Contains(Clothing(a.Wardrobe))))
+    !unrestricted.Any(a => !templates.ContainsKey(Clothing(a.Wardrobe))))
     throw new Exception("Ordinary randomization lost access to the wider pool");
+
+// Check the campaign entry point with the current model selection, leaving preferences intact.
+var settings = typeof(Campaign3.CampaignAppearanceSettings);
+var factory = settings.GetMethod("CreateGenerator", BindingFlags.Static | BindingFlags.NonPublic);
+var campaign = (Func<int, string>)factory.Invoke(null, new object[] { profiles, tagged });
+bool include = (bool)settings.GetProperty("IncludeNonHistorical", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
+for (int seed = 0; seed < 300; ++seed)
+{
+    string raw = campaign(seed);
+    string race = AvatarDefinition.FromCompressedString(raw).RaceName;
+    string expected = include ? standard(race, seed) : historical.Generate(race, seed);
+    if (raw != expected) throw new Exception($"Campaign pool differs for {race} seed {seed}");
+}
+results.Add($"Campaign matched 300 seeds, Include Non-historically = {include}");
 if (!previous.Equals(Random.state)) throw new Exception("The generator changed the caller's random state");
 return results;
