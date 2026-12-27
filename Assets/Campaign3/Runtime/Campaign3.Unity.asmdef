@@ -5,7 +5,9 @@
     "NavalCombat.Core",
     "NavalCombat.Application",
     "NavalCombat.Unity",
+    "glTFast",
     "Unity.InputSystem",
+    "Unity.RenderPipelines.Universal.Runtime",
     "CharacterAnimations.Playback",
     "UMA_Core",
     "IndexBasedCharacterCreator"

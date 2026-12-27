@@ -3,9 +3,12 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Xml.Linq;
 using UnityEditor;
 using UnityEditor.AddressableAssets;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using NavalCombat.Unity;
 
@@ -16,10 +19,74 @@ public static class VerifyContent
         if (!ok) throw new InvalidDataException(description);
     }
 
-    public static string Main()
+    static async Task CheckCouncil(ContentFiles files)
+    {
+        // Exercise the live internal loader without starting a campaign or exposing
+        // campaign presentation types to other player assemblies.
+        var type = typeof(Campaign3.NationalCampaign).Assembly.GetType("Campaign3.CouncilScene", true);
+        var xml = XElement.Parse(files.Text("Campaign3/Council/Scene.xml"));
+        var sign = xml.Element("speaker");
+        var preview = EditorSceneManager.NewPreviewScene();
+        try
+        {
+            var stage = new GameObject("Check council content");
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(stage, preview);
+            for (int count = 1; count <= 5; count++)
+            {
+                Mesh[] models;
+                Texture[] images;
+                var load = (Task)type.GetMethod("LoadAsync").Invoke(null,
+                    new object[] { files, stage.transform, count, CancellationToken.None });
+                await load;
+                using (var room = (IDisposable)load.GetType().GetProperty("Result").GetValue(load))
+                {
+                    var renderers = stage.GetComponentsInChildren<Renderer>();
+                    Check(stage.GetComponentsInChildren<Camera>().Length == 1 &&
+                        renderers.All(r => r.gameObject.layer == 28 &&
+                            r.sharedMaterials.All(m => m && m.shader.isSupported)),
+                        $"Missing camera or material in council layout {count}.");
+                    var filters = stage.GetComponentsInChildren<MeshFilter>();
+                    Check(filters.All(f => f.sharedMesh && f.sharedMesh.vertexCount > 0),
+                        $"Empty mesh in layout {count}.");
+                    models = filters.Select(f => f.sharedMesh).Where(m => !EditorUtility.IsPersistent(m)).Distinct().ToArray();
+                    Check(models.All(m => !m.isReadable), $"Readable council model in layout {count}.");
+                    var expected = xml.Descendants("model").Where(m => m.AncestorsAndSelf().All(node =>
+                        node.Attribute("delegates") is not XAttribute mask || mask.Value.Split(' ').Contains(count.ToString())))
+                        .Select(node => (string)node.Attribute("name") ?? "model").ToArray();
+                    var instances = stage.GetComponentsInChildren<Transform>()
+                        .Where(t => t.name == "GLB" && t.GetComponentInChildren<Renderer>()).ToArray();
+                    Check(expected.OrderBy(s => s).SequenceEqual(instances.Select(t => t.parent.name).OrderBy(s => s)),
+                        $"Missing GLB instance for {count} delegates.");
+                    images = renderers.SelectMany(r => r.sharedMaterials).Distinct()
+                        .SelectMany(m => m.GetTexturePropertyNames().Select(n => m.GetTexture(n)))
+                        .Concat(stage.GetComponentsInChildren<Light>().Select(l => l.cookie)).Where(t => t).Distinct().ToArray();
+                    Check(images.All(t => !t.isReadable), $"Readable texture in layout {count}.");
+                    var marker = sign == null ? null : stage.GetComponentsInChildren<Transform>()
+                        .Single(t => t.name == ((string)sign.Attribute("name") ?? "Speaker"));
+                    var seats = xml.Elements("layout").Single(l => (int)l.Attribute("count") == count).Elements("seat").ToArray();
+                    for (int i = 0; i < count; i++)
+                    {
+                        type.GetMethod("Highlight").Invoke(room, new object[] { i });
+                        if (marker && seats[i].Attribute("marker") is XAttribute xyz)
+                        {
+                            var v = xyz.Value.Split((char[])null, StringSplitOptions.RemoveEmptyEntries)
+                                .Select(n => float.Parse(n, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+                            Check(marker.localPosition == new Vector3(v[0], v[1], v[2]), $"Wrong marker for seat {i} in layout {count}.");
+                        }
+                    }
+                }
+                Check(stage.transform.childCount == 0 && models.All(m => !m) && images.All(t => !t),
+                    "A closed council retained scenery, meshes or textures.");
+            }
+        }
+        finally { EditorSceneManager.ClosePreviewScene(preview); }
+    }
+
+    public static async Task<string> Main()
     {
         if (Application.isPlaying) throw new InvalidOperationException("Run in Edit Mode.");
         var files = new ContentFiles(Application.streamingAssetsPath, null);
+        await CheckCouncil(files);
         var example = new ContentFiles(Application.streamingAssetsPath, Path.GetFullPath("Tools/Content"));
         var tracks = "Music/playlist.json";
         Check(Path.GetFullPath(example.Resolve(tracks)) == Path.GetFullPath("Tools/Content/ExampleMod/" + tracks),
@@ -84,6 +151,6 @@ public static class VerifyContent
         foreach (var p in paths.Where(p => p.StartsWith("Assets/StreamingAssets/")))
             Check(!dependencies.Contains(p) && settings.FindAssetEntry(AssetDatabase.AssetPathToGUID(p)) == null,
                 "Streaming file also referenced by Unity content: " + p);
-        return $"OK. {catalog.Count} naval catalog entries.";
+        return $"OK. {catalog.Count} naval catalog entries and five council layouts.";
     }
 }

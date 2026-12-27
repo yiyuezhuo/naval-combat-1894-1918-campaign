@@ -18,6 +18,7 @@ Mirror the layout under [Assets/StreamingAssets](../../Assets/StreamingAssets). 
 | --- | --- |
 | `Localization/NavalCombatStrings.zh-CN.xml` | Merge individual `<data name="..."><value>...</value></data>` entries inside `<root>`. English has no suffix. Other suffixes include `.ja-JP` and `.zh-TW`. Preserve format arguments such as `{0}`. |
 | `Localization/Campaign3.xml` | Merge `<text en="..." zh-CN="..." />` entries inside `<campaign>` by English template and selected language. |
+| `Campaign3/Council/` | Replace [the 3D war council](Council.md) with a complete `Scene.xml`, or override individual GLB models and PNG/JPG textures. |
 | `NavalCombat/*.scen.xml` | A new file appears in the scenario list. Match an existing filename to replace a scenario. References resolve against the same layered naval directory, including `Leaders.xml`, `ShipClasses.xml`, `NamedShips.xml` and built-in portraits. The standalone shipyard still edits its original catalog. |
 | `NavalCombat/ScenarioCatalog.json` | Optional metadata. Merge the `entries` array by scenario filename. Copy the structure of one existing record. |
 | `Geography/` | Shared by both campaigns. Use a 4096 × 2048 PNG map. Keep port keys, order, CSV neighbors and binary regions consistent. The [chart tools](../Campaign) generate related data together. `HistoricalGeography.xml` determines opening states in a new campaign. |

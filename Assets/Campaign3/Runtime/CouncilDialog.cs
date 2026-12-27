@@ -38,21 +38,37 @@ namespace Campaign3
             var delegates = council.Delegates.Select(id => world.People.First(o => o.Id == id)).ToList();
             var seats = new List<VisualElement>();
             CouncilChamber chamber = null;
-            if (!PortraitPreferences.PrefersPhoto)
+            var seating = new VisualElement();
+            scroll.Add(seating);
+            if (PortraitPreferences.PrefersPhoto) ShowPortraits();
+            else ShowChamber();
+
+            async void ShowChamber()
             {
                 chamber = new GameObject("War council chamber").AddComponent<CouncilChamber>();
                 chamber.transform.SetParent(transform, false);
                 var stage = new Image { name = "councilChamber", scaleMode = ScaleMode.ScaleToFit };
-                stage.AddToClassList("council-chamber"); scroll.Add(stage);
+                stage.AddToClassList("council-chamber"); seating.Add(stage);
                 stage.RegisterCallback<DetachFromPanelEvent>(_ =>
                 {
                     if (chamber != null) { chamber.gameObject.SetActive(false); Destroy(chamber.gameObject); }
+                    chamber = null;
                 });
-                chamber.Arrange(head, delegates);
+                bool ready = await chamber.ArrangeAsync(head, delegates);
+                // The council may have adjourned or moved on while glTFast loaded.
+                if (chamber == null) return;
+                if (!ready)
+                {
+                    stage.RemoveFromHierarchy();
+                    ShowPortraits();
+                    return;
+                }
                 stage.image = chamber.Picture;
-                Text(scroll, F($"Presiding · {head.Name}"), "muted");
+                chamber.Highlight(council.Turn);
+                Text(seating, F($"Presiding · {head.Name}"), "muted");
             }
-            else
+
+            void ShowPortraits()
             {
                 VisualElement Seat(VisualElement parent, Officer officer)
                 {
@@ -62,10 +78,11 @@ namespace Campaign3
                     icons.AttachTooltip(seat);
                     return seat;
                 }
-                var chair = Row(scroll); chair.AddToClassList("council-bench");
+                var chair = Row(seating); chair.AddToClassList("council-bench");
                 Seat(chair, head);
-                var bench = Row(scroll); bench.AddToClassList("council-bench");
+                var bench = Row(seating); bench.AddToClassList("council-bench");
                 foreach (var o in delegates) seats.Add(Seat(bench, o));
+                seats[council.Turn].AddToClassList("council-speaker");
             }
             var statement = Row(scroll);
             statement.AddToClassList("council-statement");

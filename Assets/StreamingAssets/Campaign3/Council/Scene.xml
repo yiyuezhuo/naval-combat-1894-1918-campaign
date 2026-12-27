@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- See Tools/Content/Council.md. Distances in metres, rotations in degrees, Y up. -->
+<council>
+  <camera target="0 1.48 .81" rotation="18 -10 0" distance="6" size="1.06" />
+  <light name="Council window light" position="-.70 1.78 0" rotation="35 49 0"
+         color="1 .86 .68" intensity="1.58" shadows=".78" cookie="Window.png" inverseAlpha="true" cookieMip="3" cookieSize="14.9 7.22" />
+  <light name="Council bounce" rotation="3 -30 0" color=".80 .874 1" intensity=".83" />
+
+  <material id="wood" texture="Walnut.jpg" color=".69 .53 .45" gloss=".37" />
+  <material id="trim" texture="Walnut.jpg" color=".44 .34 .28" gloss=".29" />
+  <material id="brass" color=".9 .68 .32" gloss=".37" metal=".6" />
+  <material id="paper" color=".77 .66 .48" />
+  <material id="plaster" texture="Plaster.jpg" color=".72 .886 .91" tiling=".46 .22" offset=".18 .48" />
+  <material id="panel" texture="Walnut.jpg" color=".45 .37 .34" tiling="6 1" />
+  <material id="cloth" texture="Wool.jpg" color=".34 .56 .48" tiling="5.3 1.33" gloss=".04" />
+  <material id="leather" texture="Leather.jpg" color="1 .59 .61" gloss=".29" />
+  <material id="world" texture="World1891.jpg" clamp="true" color=".41 .45 .46" tiling=".94 .66" offset=".03 .325" gloss=".04" />
+  <material id="survey" texture="EastAsia1880.jpg" clamp="true" color=".9 .85 .775" tiling="1 .6524" gloss=".045" />
+  <material id="ledger" texture="Ledger.png" clamp="true" tiling=".65 .62" offset=".166 .218" />
+
+  <set>
+    <cube name="Floor" position="0 -.1 0" scale="10 .2 9" material="panel" />
+    <cube name="Plaster" position="0 2.4 3.5" scale="10 4.8 .12" material="plaster" />
+    <cube name="Wainscot" position="0 .5 3.4" scale="10 1 .12" material="panel" />
+    <cube name="Panel stile" position="-4 .5 3.30" scale=".065 1 .08" material="wood" />
+    <cube name="Panel stile" position="-3.2 .5 3.30" scale=".065 1 .08" material="wood" />
+    <cube name="Panel stile" position="-2.4 .5 3.30" scale=".065 1 .08" material="wood" />
+    <cube name="Panel stile" position="-1.6 .5 3.30" scale=".065 1 .08" material="wood" />
+    <cube name="Panel stile" position="-.8 .5 3.30" scale=".065 1 .08" material="wood" />
+    <cube name="Panel stile" position="0 .5 3.30" scale=".065 1 .08" material="wood" />
+    <cube name="Panel stile" position=".8 .5 3.30" scale=".065 1 .08" material="wood" />
+    <cube name="Panel stile" position="1.6 .5 3.30" scale=".065 1 .08" material="wood" />
+    <cube name="Panel stile" position="2.4 .5 3.30" scale=".065 1 .08" material="wood" />
+    <cube name="Panel stile" position="3.2 .5 3.30" scale=".065 1 .08" material="wood" />
+    <cube name="Capping" position="0 .97 3.29" scale="10 .11 .12" material="wood" />
+    <cube name="Chair rail" position="0 1.04 3.27" scale="10 .035 .18" material="trim" />
+    <group name="Wall chart" position=".31 2.12 3.28">
+      <cube name="Chart backing" position="0 0 .11" scale="3.86 1.95 .10" material="trim" />
+      <cube name="Gilt frame" position="0 0 .04" scale="3.8 1.89 .06" material="brass" />
+      <quad name="World shipping routes, 1891" scale="3.75 1.84 1" material="world" />
+    </group>
+
+    <!-- All objects on the desk use local heights above the cloth. -->
+    <group name="Council table" position="0 .97 0">
+      <group name="Furniture">
+        <cube name="Apron" position="0 -.16 0" scale="5.44 .20 1.42" material="trim" />
+        <cube name="Walnut top" position="0 -.041 0" scale="5.55 .074 1.55" material="wood" />
+        <cube name="Brass fillet" position="0 -.082 0" scale="5.54 .012 1.54" material="brass" />
+        <cube name="Bullnose" position="0 -.03 -.773" rotation="45 0 0" scale="5.55 .041 .041" material="wood" />
+        <quad name="Inlaid baize" rotation="90 0 0" scale="5.31 1.33 1" material="cloth" />
+        <cube name="Pedestal" position="-2.26 -.60 0" scale=".25 .74 1.05" material="wood" />
+        <cube name="Pedestal" position="2.26 -.60 0" scale=".25 .74 1.05" material="wood" />
+        <cube name="Brass edging" position="0 0 -.665" scale="5.31 .005 .012" material="brass" />
+        <cube name="Brass edging" position="0 0 .665" scale="5.31 .005 .012" material="brass" />
+      </group>
+      <group name="Open ledger" position="-1.78 0 -.13" rotation="0 -8 0">
+        <cube name="Binding" position="0 .015 0" scale=".73 .03 .54" material="trim" />
+        <cube name="Pages" position="0 .05 0" scale=".69 .046 .50" material="paper" />
+        <quad name="Accounts" position="0 .076 0" rotation="90 0 0" scale=".69 .5 1" material="ledger" />
+        <cube name="Ribbon" position="-.09 .04 -.278" scale=".033 .006 .09" material="leather" />
+      </group>
+      <group name="Fountain pen" position="-1.83 .018 -.49" rotation="0 -12 0">
+        <cylinder name="Barrel" rotation="0 0 90" scale=".035 .205 .035" material="trim" />
+        <cylinder name="Band" position=".085 0 0" rotation="0 0 90" scale=".037 .015 .037" material="brass" />
+      </group>
+      <group name="Dispatches" position="1.78 0 -.08" rotation="0 4 0">
+        <cube name="Cover" position="0 .006 0" scale=".66 .012 .5" material="leather" />
+        <cube name="Papers" position="0 .025 0" scale=".62 .025 .47" material="paper" />
+        <cube name="Flap" position="0 .044 0" scale=".66 .014 .5" material="leather" />
+        <model name="Notebook" file="Notebook.glb" position=".01 .051 -.0013" rotation="0 76 0" scale="2.2 2.2 2.2" />
+      </group>
+      <group name="Plotting sheet" position=".24 0 -.05" rotation="0 4 0">
+        <cube name="Vellum" position="0 .005 0" scale="2.11 .01 1.055" material="paper" />
+        <quad name="East Asia, 1880" position="0 .013 0" rotation="90 0 0" scale="2.11 1.055 1" material="survey" />
+      </group>
+    </group>
+  </set>
+
+  <!-- The chair and each speaker use room coordinates. Seat order follows the agenda. -->
+  <layout count="1">
+    <chair position="-.826 0 -1.28" rotation="0 16 0" />
+    <seat position="0 0 1.07" rotation="0 180 0" />
+  </layout>
+  <layout count="2">
+    <chair position="-1.055 0 -1.28" rotation="0 16 0" />
+    <seat position="-.75 0 1.07" rotation="0 180 0" />
+    <seat position=".75 0 1.07" rotation="0 180 0" />
+  </layout>
+  <layout count="3">
+    <chair position="-.34 0 -1.28" rotation="0 16 0" />
+    <seat position="-1.26 0 1.07" rotation="0 180 0" />
+    <seat position="0 0 1.07" rotation="0 180 0" />
+    <seat position="1.26 0 1.07" rotation="0 180 0" />
+  </layout>
+  <layout count="4">
+    <chair position="-.77 0 -1.28" rotation="0 16 0" />
+    <seat position="-1.635 0 1.07" rotation="0 180 0" />
+    <seat position="-.545 0 1.07" rotation="0 180 0" />
+    <seat position=".545 0 1.07" rotation="0 180 0" />
+    <seat position="1.635 0 1.07" rotation="0 180 0" />
+  </layout>
+  <layout count="5">
+    <camera target="0 1.48 .81" rotation="18 -10 0" distance="6" size="1.1" />
+    <chair position="-1.12 0 -1.28" rotation="0 16 0" />
+    <seat position="-1.92 0 1.07" rotation="0 180 0" />
+    <seat position="-.96 0 1.07" rotation="0 180 0" />
+    <seat position="0 0 1.07" rotation="0 180 0" />
+    <seat position=".96 0 1.07" rotation="0 180 0" />
+    <seat position="1.92 0 1.07" rotation="0 180 0" />
+  </layout>
+</council>

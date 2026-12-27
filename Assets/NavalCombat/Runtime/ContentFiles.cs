@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using UnityEngine;
 
 namespace NavalCombat.Unity
@@ -112,6 +113,22 @@ namespace NavalCombat.Unity
         public string Text(string name) => Read(name, File.ReadAllText);
         public byte[] Bytes(string name) => Read(name, File.ReadAllBytes);
 
+        // Wait for decoding and instantiation before accepting a pack's candidate.
+        // Cancellation belongs to the caller, not to a broken override.
+        public async Task<T> ReadAsync<T>(string name, Func<string, Task<T>> parse)
+        {
+            var relative = Relative(name);
+            for (int i = roots.Count - 1; i > 0; i--)
+            {
+                var file = Path.Combine(roots[i], relative);
+                if (!File.Exists(file)) continue;
+                try { return await parse(file); }
+                catch (Exception e) when (e is not OperationCanceledException)
+                { Debug.LogWarning($"Ignoring {file}: {e.Message}"); }
+            }
+            return await parse(Path.Combine(BuiltIn, relative));
+        }
+
         public void Merge(string name, Action<string> apply)
         {
             foreach (var path in Layers(name))
@@ -122,7 +139,7 @@ namespace NavalCombat.Unity
             }
         }
 
-        // Shared across the two campaign scenes and the council room. Unity releases the
+        // Shared across the two campaign scenes. Unity releases the
         // runtime textures on exiting play mode. Keep a single non-readable copy in play.
         public Texture2D Chart => Texture("Geography/AdmiraltyChart.png", true);
         public Texture2D Texture(string name, bool mipmaps = false)

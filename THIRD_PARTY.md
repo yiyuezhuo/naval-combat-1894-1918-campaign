@@ -12,6 +12,7 @@
 | Main menu GitHub and Discord icons | [Bootstrap Icons v1.13.1](https://github.com/twbs/icons/tree/v1.13.1/icons), adapted for Unity tinting. [MIT license](Assets/StreamingAssets/NavalCombat/Credits/bootstrap-icons-LICENSE.txt) |
 | Music and sound | [Music catalog](Assets/StreamingAssets/Music/catalog.json), [music credits](Assets/StreamingAssets/NavalCombat/Credits/music.json), [naval effects](Assets/StreamingAssets/NavalCombat/Credits/sound-effects.json) and [campaign effects](Assets/StreamingAssets/NavalCombat/Credits/Campaign3Audio.json) |
 | Flags and geography | [Campaign flags](Assets/StreamingAssets/NavalCombat/Credits/Campaign3Flags.json) and [Natural Earth coastline records](Assets/StreamingAssets/NavalCombat/Coastlines) |
+| War council room | [Public-domain historical maps, CC0 models, materials and decorative artwork](Assets/StreamingAssets/NavalCombat/Credits/Campaign3Council.json) |
 | Officer portraits | [portrait register](Assets/StreamingAssets/NavalCombat/Credits/LeaderPortraitSources.json) |
 | Mixamo animation | [Assets/CharacterAnimations/Mixamo](Assets/CharacterAnimations/Mixamo) |
 

@@ -1,0 +1,88 @@
+{
+  "usage": "War council room in Campaign 3. Maps are historical set dressing. Both editions remain static throughout the campaign. The camera shows selected areas of the full scans through material UVs.",
+  "directory": "Assets/StreamingAssets/Campaign3/Council",
+  "historicalMaps": [
+    {
+      "file": "World1891.jpg",
+      "title": "Karte der Erde nach Mercator",
+      "year": 1891,
+      "artist": "Carl Friedrich Baur and Oswald Meinke, published by Julius Maier",
+      "source": "https://commons.wikimedia.org/wiki/File:1891_world_map_-_Karte_der_Erde_nach_Mercator%3B_Politische_%C3%9Cbersicht_und_Darstellung_des_Weltverkehrs_mit_Angabe_der_Dampferlinien%2C_der_unterseeischen_Kabel_etc.djvu",
+      "collection": "https://rcin.org.pl/dlibra/docmetadata?id=59929",
+      "edition": "Wikimedia Commons page 1, 1280 px JPEG",
+      "license": "Public domain"
+    },
+    {
+      "file": "EastAsia1880.jpg",
+      "title": "Map of eastern China, Japan, and Korea",
+      "year": 1880,
+      "artist": "Unknown, Library of Congress Geography and Map Division, G7820 1880 .M2",
+      "source": "https://commons.wikimedia.org/wiki/File:Map_of_eastern_China%2C_Japan%2C_and_Korea._LOC_2006458330.jpg",
+      "collection": "https://www.loc.gov/item/2006458330/",
+      "edition": "Wikimedia Commons 1280 px JPEG",
+      "license": "Public domain"
+    }
+  ],
+  "details": [
+    {
+      "file": "Ledger.png",
+      "title": "German ledger from 1828",
+      "artist": "RaphaelQS",
+      "source": "https://commons.wikimedia.org/wiki/File:Ledger.png",
+      "edition": "Wikimedia Commons 960 px PNG, page interiors only in view",
+      "license": "CC0 1.0"
+    },
+    {
+      "file": "Window.png",
+      "title": "Twenty-Five-Square Grid Cucoloris",
+      "source": "https://freesvg.org/twenty-five-square-grid-cucoloris",
+      "edition": "https://freesvg.org/img/1544714657.png",
+      "usage": "Unity imports the inverse alpha as a light cookie.",
+      "license": "CC0 1.0"
+    }
+  ],
+  "polyHaven": {
+    "license": "CC0 1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "edition": "1K colour maps. The closed notebook was converted from FBX to Y-up glTF 2.0 GLB with transforms baked, its origin centred at the base, the original JPEG albedo embedded and metallic/roughness factors set for the room. Other surface materials are tinted in Scene.xml.",
+    "assets": [
+      {
+        "files": [
+          "Walnut.jpg"
+        ],
+        "artist": "Jenelle van Heerden",
+        "source": "https://polyhaven.com/a/walnut_veneer"
+      },
+      {
+        "files": [
+          "Plaster.jpg"
+        ],
+        "artist": "Rob Tuytel",
+        "source": "https://polyhaven.com/a/grey_plaster"
+      },
+      {
+        "files": [
+          "Wool.jpg"
+        ],
+        "artist": "colormass and Rico Cilliers",
+        "source": "https://polyhaven.com/a/poly_wool_herringbone"
+      },
+      {
+        "files": [
+          "Leather.jpg"
+        ],
+        "artist": "Rob Tuytel",
+        "source": "https://polyhaven.com/a/leather_red_02",
+        "map": "coll1"
+      },
+      {
+        "files": [
+          "Notebook.glb"
+        ],
+        "artist": "DaDrood",
+        "source": "https://polyhaven.com/a/binder_notebook",
+        "variant": "binder_notebook_closed"
+      }
+    ]
+  }
+}
