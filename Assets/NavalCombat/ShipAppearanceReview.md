@@ -2,6 +2,12 @@
 
 This list holds unresolved decisions. The [guide](ShipAppearance.md) explains the recurring checks. Use the [scenario audit](Editor/ShipAppearanceAudit.cs) to refresh counts from disk. When an item is resolved, update the class source and notes, then remove the item or link the correcting commit. Keep the decisions about weapons and visual review separate.
 
+## New York, 1914
+
+The model follows the 20 broadside mounts in the catalogue. SEEKRIEG 5 USA-BB-Battleships p. 111 lists 20 five-inch guns with 230 rounds each and shows ten per side. The [US Navy ship history](https://www.history.navy.mil/research/histories/ship-histories/danfs/n/new-york-v.html) lists 21. The [Naval Historical Center class description](https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/usnshtp/bb/bb34cl.htm) places the extra gun in a stern casemate.
+
+The stern gun has no mount record and is omitted from the appearance. A separate armament review should check its firing arc and ammunition allowance before changing the 4,600-round magazine. Nevada (1916) already has its own stern mount.
+
 ## Yalu with foreign purchases, 17 September 1894
 
 All 28 classes in [SJS – Battle of Yalu River (Beiyang with foreign ships)](../StreamingAssets/NavalCombat/SJS%20-%20Battle%20of%20Yalu%20River%20%28Beiyang%20with%20foreign%20ships%29.scen.xml) now have manual appearances. The eight Chilean and Argentine fits cover ten of the 36 ships. All eight passed the scenario mesh audit and shipyard and battle checks. Keep the following items open for individual review.
