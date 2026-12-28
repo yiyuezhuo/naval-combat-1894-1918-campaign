@@ -36,6 +36,9 @@ public static class NavalUiValidation
             Check(image.image?.name=="Lemnos1913.jpg" && view.resolvedStyle.display==DisplayStyle.Flex,"Only the last requested scenario background is displayed");
             Check(root.Q<MarkdownRenderer>("scenarioMarkdown").Query<Label>().ToList().Any(l=>l.text.Contains("BG:") && l.text.Contains("<link=")),
                 "Scenario background attribution is a clickable link");
+            var schedule=root.Q<MarkdownRenderer>("scenarioMarkdown").value;
+            Check(schedule.Contains("1913-01-18 08:00:00 +02:00") && schedule.Contains("1913-01-18 14:42:00 +02:00"),
+                "Scenario preview includes the local start and end of a timed battle");
             Click(view);await Task.Delay(50);
             var full=root.Q<Image>("scenarioImageFull");
             Check(!root.Q("modal").ClassListContains("hidden") && full?.image==image.image && full.scaleMode==ScaleMode.ScaleToFit,
@@ -45,6 +48,11 @@ public static class NavalUiValidation
             Preview("SJS - Manual Single Ship Duel");
             for(int i=0;i<200 && root.Q<MarkdownRenderer>("scenarioMarkdown").value=="";i++)await Task.Delay(25);
             Check(image.image==null && view.ClassListContains("hidden"),"Scenarios without pictures clear the previous background");
+            Preview("TT - Tutorial 1 - Single Ship");
+            var preview=root.Q<MarkdownRenderer>("scenarioMarkdown");
+            for(int i=0;i<200 && preview.value=="";i++)await Task.Delay(25);
+            Check(preview.value.StartsWith("1894-09-17") && !preview.value.Contains("1895-04-17"),
+                "An untimed scenario omits its unused end date");
         }
         await game.OpenScenarioAsync("RJH - Battle of Ulsan.scen.xml");game.StartParticipation(BattleParticipationMode.FleetCommand);game.Session.SetSimulationSpeed(SimulationSpeed.Paused);
         Invoke("ClearDialogs",false);
@@ -190,6 +198,42 @@ public static class NavalUiValidation
         own.mapState=MapState.Destroyed;
         try
         {
+            var wrecks=root.Q<Button>("sunkenShips");
+            Check(wrecks.Q<Image>().vectorImage==Resources.Load<VectorImage>("Naval/HudIcons/report") &&
+                root.Q<Button>("report").Q<Image>().vectorImage!=null &&
+                root.Q<Button>("report").Q<Image>().vectorImage==Resources.Load<VectorImage>("Naval/HudIcons/battle-balance"),
+                "Sunken ships and the action report have separate icons");
+            await Task.Delay(100);
+            Check(!wrecks.ClassListContains("command-selected") && labels[own].ClassListContains("hidden"),
+                "Sunken ships are hidden by default");
+            game.World.SetMode("3D");game.World.CenterOn(own);game.World.Zoom(25);
+            Click(wrecks);await Task.Delay(100);
+            Check(wrecks.ClassListContains("command-selected") && labels[own].text.Contains(NavalText.Instance.Text("Ui.Sunk")),
+                "The wreck overlay identifies the ship as sunk");
+            var viewport=root.Q("viewport");
+            var pin=viewport.Q<Image>(className:"wreck-pin");
+            Check(pin?.vectorImage==wrecks.Q<Image>().vectorImage && pin.worldBound.width>20,"A 3D wreck pin marks the loss position");
+            var selection=game.Session.SelectedObjectId;
+            var mouse=new Event{type=EventType.MouseDown,button=0,mousePosition=pin.worldBound.center,clickCount=1};
+            using(var down=PointerDownEvent.GetPooled(mouse)){down.target=viewport;viewport.SendEvent(down);}
+            mouse.type=EventType.MouseUp;
+            using(var up=PointerUpEvent.GetPooled(mouse)){up.target=viewport;viewport.SendEvent(up);}
+            Check(root.Q<Label>("modalTitle").text==NavalDisplayNames.Ship(own) && root.Q<NavalHistoryChart>()!=null &&
+                root.Q<MultiColumnListView>(className:"dossier-log").itemsSource.Cast<string[]>().Any(r=>r[1].Contains(entry.description)) &&
+                game.Session.SelectedObjectId==selection,"Clicking a wreck opens its state and log without changing selection");
+            Invoke("CloseDialog");
+            game.World.SetMode("Chart");await Task.Delay(100);
+            var screenPoint=game.World.ViewCamera.WorldToScreenPoint(game.World.Project(own.position.LatDeg,own.position.LonDeg));
+            var wreckPoint=RuntimePanelUtils.ScreenToPanel(root.panel,new Vector2(screenPoint.x,Screen.height-screenPoint.y));
+            Invoke("MapSelect",wreckPoint,true);
+            Check(pin.ClassListContains("hidden") && !root.Q("modal").ClassListContains("hidden") &&
+                root.Q<Label>("modalTitle").text==NavalDisplayNames.Ship(own),"The chart marker also accepts a tap");
+            Invoke("CloseDialog");
+            Click(wrecks);await Task.Delay(100);
+            Invoke("MapSelect",wreckPoint,false);
+            Check(!wrecks.ClassListContains("command-selected") && labels[own].ClassListContains("hidden") &&
+                root.Q("modal").ClassListContains("hidden"),"Turning off the wreck overlay also disables inspection");
+            game.World.SetMode("3D");game.World.Fit();
             Click(root.Q<Button>("fleetOob"));
             var fleet=root.Q<TreeView>("units");
             Check(fleet.selectedItem==own && root.Q<Button>("fleetShipState").enabledSelf,"A sunk ship can be inspected from the order of battle");
@@ -202,15 +246,32 @@ public static class NavalUiValidation
             Invoke("CloseDialog");
             Click(root.Q<Button>("report"));
             var report=root.Q("victoryReport").Q<TabView>();
-            report.selectedTabIndex=1;
+            report.selectedTabIndex=1;await Task.Delay(150);
             var link=report.Q<Button>("reportShipState-"+own.objectId);
-            Check(link!=null && link.ClassListContains("sunk"),"The report links the sunk ship by ID");
+            Check(link!=null && link.text.Contains(NavalText.Instance.Text("Ui.Sunk")),"The report links the sunk ship by ID");
+            var reportList=link.GetFirstAncestorOfType<ScrollView>();
+            reportList.ScrollTo(link);await Task.Delay(100);
+            var plan=link.parent.Q<Image>(className:"victory-plan").image;
+            var metrics=link.parent.Query(className:"victory-metric").ToList();
+            var damageBar=link.parent.parent.Q(className:"victory-damage");
+            Check(damageBar.tooltip.Contains("→") && damageBar.tooltip.Contains("%") &&
+                !link.parent.Query<Label>().ToList().Any(l=>l.text.Contains("→")),
+                "The damage bar explains the change in damage on hover");
+            Check(report.Query(className:"victory-swatch").ToList().Count==3 && plan!=null,
+                "Three legend swatches and the ship's plan are visible");
+            var icons=new[]{"shots","hits","received","dp-lost","dp-inflicted"};
+            Check(metrics.Count==(game.Session.HasPlayerFog?0:5) && metrics.Select((metric,i)=>
+                metric.Q<Image>().vectorImage!=null && metric.Q<Image>().vectorImage==Resources.Load<VectorImage>("Naval/HudIcons/stat-"+icons[i]) &&
+                !string.IsNullOrEmpty(metric.tooltip) && !string.IsNullOrEmpty(metric.Q<Label>().text)).All(ok=>ok),
+                "Each allowed statistic has an icon, description and value in display order");
             Click(link);
             Check(root.Q<Label>("modalTitle").text==NavalDisplayNames.Ship(own) && root.Q<NavalHistoryChart>()!=null,
                 "The detail link opens the corresponding ship state");
             Invoke("CloseDialog");
-            Check(root.Q("victoryReport").Q<TabView>()==report && report.selectedTabIndex==1,"Closing ship state restores the detail tab");
-            Invoke("CloseDialog");
+            Check(root.Q("victoryReport").Q<TabView>()==report && report.selectedTabIndex==1 && plan!=null,
+                "Closing ship state restores the detail tab and plan");
+            Invoke("CloseDialog");await Task.Delay(80);
+            Check(plan==null,"Closing the report releases its ship plans");
         }
         finally
         {

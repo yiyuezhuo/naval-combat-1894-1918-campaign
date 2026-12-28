@@ -91,20 +91,26 @@ public sealed partial class NavalGame
         if(World.OnDeck)return;
         var screen=PanelToScreen(panel);var radius=touch?TouchPickRadius(panel):0;
         var ship=World.Pick(screen,radius);
-        if(ship==null)return;
+        if(ship==null)
+        {
+            var wreck=PickWreck(panel,touch);
+            if(wreck!=null)Execute(()=>OpenShipState(wreck));
+            return;
+        }
         if(World.ViewMode=="Bridge")World.BridgeTargetId=ship.objectId;else Select(ship);
     }
     void MapContext(Vector2 panel,bool touch=false,bool pointMenu=false)=>Execute(()=>
     {
         if(World.OnDeck && touch)return;
         var screen=PanelToScreen(panel);
+        var hit=World.Pick(screen,touch?TouchPickRadius(panel):0);
+        if(hit==null && PickWreck(panel,touch)!=null){CloseContext();return;}
         if(pointMenu)
         {
             CloseContext();
             if(World.SeaPoint(screen,out var location))ShowPointMenu(location,root.WorldToLocal(panel));
             return;
         }
-        var hit=World.Pick(screen,touch?TouchPickRadius(panel):0);
         if(hit!=null)ShowTacticalMenu(hit,root.WorldToLocal(panel));
         else{CloseContext();if(World.SeaPoint(screen,out var point))TryIssueMapCourse(point.LatDeg,point.LonDeg);}
     });

@@ -256,6 +256,8 @@ static class PixelMath
 public struct ShipClassPlaceholderImageRenderSettings
 {
     public bool hideFittings;
+    // Zero fits a single class to the canvas. A shared scale allows direct hull comparisons.
+    public double pixelsPerMeter;
     public int canvasWidth;
     public int canvasHeight;
     public int hullPadding;
@@ -511,7 +513,7 @@ public static class ShipClassPlaceholderImageRendererCore
         ShipClassPlaceholderRenderInput shipClass,
         ShipClassPlaceholderImageRenderSettings settings,
         RenderVariant variant,
-        RenderLayer layers) => RenderCore(shipClass, settings, variant, layers, null);
+        RenderLayer layers) => Render(shipClass, settings, variant, layers, null);
 
     /// <summary>Runs the same part placement as the 2D image without allocating or rasterizing pixels.</summary>
     public static ShipClassGraphicLayout BuildLayout(ShipClassPlaceholderRenderInput shipClass, ShipClassPlaceholderImageRenderSettings settings)
@@ -519,14 +521,14 @@ public static class ShipClassPlaceholderImageRendererCore
         return ShipGraphicLayoutBuilder.Build(shipClass);
     }
 
-    static RgbaImage RenderCore(ShipClassPlaceholderRenderInput shipClass, ShipClassPlaceholderImageRenderSettings settings,
-        RenderVariant variant, RenderLayer layers, ShipClassGraphicLayout layout)
+    public static RgbaImage Render(ShipClassPlaceholderRenderInput shipClass, ShipClassPlaceholderImageRenderSettings settings,
+        RenderVariant variant, RenderLayer layers, ShipClassGraphicLayout physical)
     {
         var palette = GetPalette(settings, variant);
         var background = layers == RenderLayer.WeaponsAndDetails
             ? new RgbaColor(0, 0, 0, 0)
             : palette.background;
-        var canvas = new PixelCanvas(settings.canvasWidth, settings.canvasHeight, background, layout);
+        var canvas = new PixelCanvas(settings.canvasWidth, settings.canvasHeight, background);
 
         var shipPixelRect = CalculateShipPixelRect(shipClass, settings);
         canvas.ShipRect = shipPixelRect;
@@ -540,7 +542,7 @@ public static class ShipClassPlaceholderImageRendererCore
         }
         CalculateHullEdges(shipClass, shipPixelRect, settings, topEdge, bottomEdge);
 
-        var physical = ShipGraphicLayoutBuilder.Build(shipClass);
+        physical ??= ShipGraphicLayoutBuilder.Build(shipClass);
         // Rasterize the semantic hull into scanline edges shared by deck and detail drawing.
         for (var px=0;px<topEdge.Length;px++)
         {
@@ -712,7 +714,7 @@ public static class ShipClassPlaceholderImageRendererCore
                 }
             }
         }
-        return layout == null ? canvas.ToImage() : default;
+        return canvas.ToImage();
     }
 
     public static int CalculateRecommendedCanvasWidth(ShipClassPlaceholderRenderInput shipClass, ShipClassPlaceholderImageRenderSettings settings)
@@ -725,8 +727,41 @@ public static class ShipClassPlaceholderImageRendererCore
         return PixelMath.CeilToInt(canvasWidth);
     }
 
+    // Static plans only need room for the displayed gun and spar positions. The rotating
+    // weapon views below keep the larger clearance required over the full training arc.
+    public static double FittedPixelsPerMeter(ShipClassPlaceholderRenderInput shipClass,
+        ShipClassGraphicLayout layout, ShipClassPlaceholderImageRenderSettings settings)
+    {
+        var (length, beam) = ShipGraphicLayoutBuilder.Dimensions(shipClass);
+        double halfLength = length * .5, halfSpan = beam * .55;
+        foreach (var part in layout.Parts)
+        {
+            if (part.Kind is ShipGraphicPartKind.Gun or ShipGraphicPartKind.DeckTorpedo)
+            {
+                var angle = ShipGraphicLayoutBuilder.Direction(part, shipClass) * Math.PI / 180;
+                var reach = (part.BarrelStart + part.BarrelLength) * settings.weaponScale;
+                var x = part.X * beam + part.GunPivotOffset.X + Math.Sin(angle) * reach;
+                var y = part.Y * length + part.GunPivotOffset.Y + Math.Cos(angle) * reach;
+                var spread = part.Barrels > 1 ? part.Width * beam / 2 : 0;
+                halfSpan = Math.Max(halfSpan, Math.Abs(x) + Math.Abs(Math.Cos(angle)) * spread);
+                halfLength = Math.Max(halfLength, Math.Abs(y) + Math.Abs(Math.Sin(angle)) * spread);
+            }
+            if (part.Yards != null)
+                foreach (var yard in part.Yards)
+                    halfSpan = Math.Max(halfSpan, Math.Abs(part.X * beam) + Math.Abs(yard.Tip(1,part.LongitudinalSlope).X));
+        }
+        return Math.Min((settings.canvasWidth * .5 - settings.hullPadding) / halfLength,
+                        (settings.canvasHeight * .5 - settings.hullPadding) / halfSpan);
+    }
+
     static PixelRect CalculateShipPixelRect(ShipClassPlaceholderRenderInput shipClass, ShipClassPlaceholderImageRenderSettings settings)
     {
+        if (settings.pixelsPerMeter > 0)
+        {
+            var (length, beam) = ShipGraphicLayoutBuilder.Dimensions(shipClass);
+            double width = length * settings.pixelsPerMeter, height = beam * settings.pixelsPerMeter;
+            return new PixelRect((settings.canvasWidth - width) / 2, (settings.canvasHeight - height) / 2, width, height);
+        }
         var visualPadding = EstimateVisualPadding(shipClass, settings);
         var availableWidth = settings.canvasWidth - visualPadding * 2d;
         var availableHeight = settings.canvasHeight - visualPadding * 2d;

@@ -1,4 +1,5 @@
 using CoreUtils;
+using NavalCombat.Avalonia.Services;
 using NavalCombatCore;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -7,14 +8,97 @@ namespace NavalCombat.Unity
 {
 public sealed partial class NavalGame
 {
-    VisualElement BuildVictoryReport()
+    // A report can stay underneath a ship dossier. Keep its plans until the report itself closes.
+    sealed class VictoryPlans : IDisposable
+    {
+        readonly Dictionary<ShipClass,Texture2D> cache=new();
+        readonly HashSet<ShipClass> classes=new();
+        readonly Dictionary<ShipClass,(ShipClassPlaceholderRenderInput input,ShipClassGraphicLayout layout)> layouts=new();
+        ShipClassPlaceholderImageRenderSettings settings=ShipDetailRenderer.DefaultSettings();
+        bool disposed;
+
+        public VictoryPlans()
+        {
+            settings.canvasWidth=960;
+            settings.canvasHeight=200;
+            settings.hullPadding=10;
+            settings.pixelsPerMeter=double.PositiveInfinity;
+        }
+
+        // Measure both sides together when the detail tab first becomes visible.
+        void Measure()
+        {
+            foreach(var shipClass in classes)
+            {
+                var input=ShipDetailRenderer.ClassInput(shipClass);
+                var layout=ShipGraphicLayoutBuilder.Build(input);
+                layouts.Add(shipClass,(input,layout));
+                settings.pixelsPerMeter=Math.Min(settings.pixelsPerMeter,
+                    ShipClassPlaceholderImageRendererCore.FittedPixelsPerMeter(input,layout,settings));
+            }
+            classes.Clear();
+        }
+
+        public void Populate(ScrollView list,List<(VisualElement row,ShipClass shipClass,Image image)> plans)
+        {
+            foreach(var plan in plans)classes.Add(plan.shipClass);
+            void UpdateVisible(float offset)
+            {
+                float height=list.contentViewport.layout.height;
+                if(disposed || !(height>0))return;
+                if(classes.Count>0)Measure();
+                foreach(var (row,shipClass,image) in plans)
+                {
+                    if(image.image!=null)continue;
+                    var bounds=row.layout;
+                    if(bounds.yMax<offset || bounds.yMin>offset+height)continue;
+                    if(!cache.TryGetValue(shipClass,out var plan))
+                    {
+                        var (input,layout)=layouts[shipClass];
+                        cache[shipClass]=plan=ShipDetailRenderer.RenderClassBitmap(input,settings,layout);
+                        layouts.Remove(shipClass);
+                    }
+                    image.image=plan;
+                }
+            }
+            list.contentViewport.RegisterCallback<GeometryChangedEvent>(_=>UpdateVisible(list.scrollOffset.y));
+            list.contentContainer.RegisterCallback<GeometryChangedEvent>(_=>UpdateVisible(list.scrollOffset.y));
+            list.verticalScroller.valueChanged+=UpdateVisible;
+        }
+
+        public void Dispose()
+        {
+            disposed=true;
+            foreach(var plan in cache.Values)Destroy(plan);
+            cache.Clear();
+            layouts.Clear();
+            classes.Clear();
+        }
+    }
+
+    VisualElement BuildVictoryReport(VictoryPlans plans)
     {
         var status=Session.Victory ?? VictoryStatus.Generate(Session.GameState);var body=new VisualElement{name="victoryReport"};
         body.AddToClassList("grow");var tabs=new TabView();body.Add(tabs);
         var summary=new Tab(Message("Summary","概要","汇总","彙總"));var detail=new Tab(Message("Detail","詳細","逐舰详情","逐艦詳情"));tabs.Add(summary);tabs.Add(detail);
         var summaryScroll=new ScrollView();summaryScroll.AddToClassList("grow");summary.Add(summaryScroll);
-        var legend = Text(Message("Yellow: remaining · Red: damage in this battle · Empty: initial damage","黄：残存 · 赤：今回損害 · 空：初期損害","黄色：剩余 · 红色：本场新增损伤 · 空白：初始损伤","黃色：剩餘 · 紅色：本場新增損傷 · 空白：初始損傷"), "victory-legend");
+        var legend = new VisualElement();
+        legend.AddToClassList("victory-legend");
         detail.Add(legend);
+        void Key(string css,string caption)
+        {
+            var item=new VisualElement();
+            item.AddToClassList("victory-key");
+            var swatch=new VisualElement();
+            swatch.AddToClassList("victory-swatch");
+            swatch.AddToClassList(css);
+            item.Add(swatch);
+            item.Add(new Label(caption));
+            legend.Add(item);
+        }
+        Key("victory-remaining",Message("Remaining","残存","剩余","剩餘"));
+        Key("victory-lost",Message("Damage in this battle","今回の損害","本场新增损伤","本場新增損傷"));
+        Key("victory-initial",Message("Initial damage","初期損害","初始损伤","初始損傷"));
         var columns = new VisualElement();
         columns.AddToClassList("columns");
         detail.Add(columns);
@@ -36,7 +120,7 @@ public sealed partial class NavalGame
             var rows=side.shipTypeLossItems.Select(s=>new[]{NavalText.Instance.GetEnum(s.shipType),s.undamaged.ToString(),s.light.ToString(),s.medium.ToString(),s.heavy.ToString(),s.sunk.ToString(),s.lossVictoryPoint.ToString("0.0")}).ToList();
             var table=new MultiColumnListView();table.style.height=40+28*Mathf.Min(10,rows.Count);
             ConfigureTable(table,rows,new[]{Message("Type","艦種","舰种","艦種"),Message("None","無傷","完好","完好"),Message("Light","軽微","轻伤","輕傷"),Message("Medium","中破","中伤","中傷"),Message("Heavy","大破","重伤","重傷"),Message("Sunk","沈没","沉没","沉沒"),"Loss VP"},new[]{170f,75f,75f,75f,75f,75f,100f});card.Add(table);
-            var column = VictoryDetailColumn(side, restricted);
+            var column = VictoryDetailColumn(side, restricted, plans);
             if (side.sideObjectId == Session.PlayerRootGroupId) columns.Insert(0, column);
             else columns.Add(column);
         }
@@ -44,7 +128,19 @@ public sealed partial class NavalGame
         return body;
     }
 
-    VisualElement VictoryDetailColumn(SideVictoryStatus side, bool restricted)
+    void VictoryMetric(VisualElement parent,string icon,string caption,string value)
+    {
+        var metric=new VisualElement{tooltip=caption,focusable=true};
+        metric.AddToClassList("victory-metric");
+        metric.AddToClassList("metric-"+icon);
+        var glyph=new Image{vectorImage=Resources.Load<VectorImage>("Naval/HudIcons/stat-"+icon),pickingMode=PickingMode.Ignore};
+        metric.Add(glyph);
+        metric.Add(new Label(value){pickingMode=PickingMode.Ignore});
+        tooltips.AttachTooltip(metric,above:true);
+        parent.Add(metric);
+    }
+
+    VisualElement VictoryDetailColumn(SideVictoryStatus side, bool restricted, VictoryPlans plans)
     {
         var column = new VisualElement();
         column.AddToClassList("victory-side");
@@ -55,20 +151,32 @@ public sealed partial class NavalGame
         string sunk = Message("Sunk","沈没","沉没","沉沒");
         header.Add(Text($"{sunk}  {side.shipDetailItems.Count(s => s.isSunk)} / {side.shipDetailItems.Count}", "victory-count"));
 
-        var list = new ScrollView();
+        // Reserve equal space for both sides, even when only one side needs to scroll.
+        var list = new ScrollView{verticalScrollerVisibility=ScrollerVisibility.AlwaysVisible};
         list.AddToClassList("grow");
         column.Add(list);
+        var images=new List<(VisualElement,ShipClass,Image)>();
         foreach (var ship in side.shipDetailItems)
         {
             var row = new VisualElement();
             row.AddToClassList("victory-ship");
             list.Add(row);
-            var label = ship.isSunk ? ship.name + " · " + sunk : ship.name;
+            var label = ship.isSunk ? $"{ship.name} <color=#ff837a>· {sunk}</color>" : ship.name;
             var log = EntityManager.Instance.Get<ShipLog>(ship.shipObjectId);
+            var heading=new VisualElement();
+            heading.AddToClassList("victory-ship-heading");
+            row.Add(heading);
+            if(log?.shipClass!=null && !log.IsLandBattery())
+            {
+                var plan=new Image{scaleMode=ScaleMode.ScaleToFit,pickingMode=PickingMode.Ignore};
+                plan.AddToClassList("victory-plan");
+                heading.Add(plan);
+                images.Add((row,log.shipClass,plan));
+            }
             TextElement title;
             if (log != null && Session.CanInspect(log))
             {
-                var link = ActionButton(row, label, () => OpenShipState(log));
+                var link = ActionButton(heading, label, () => OpenShipState(log));
                 link.name = "reportShipState-" + ship.shipObjectId;
                 link.tooltip = U("Ui.Ship State");
                 link.AddToClassList("dossier-inline-link");
@@ -77,31 +185,39 @@ public sealed partial class NavalGame
             else
             {
                 title = new Label(label);
-                row.Add(title);
+                heading.Add(title);
             }
             title.AddToClassList("section-title");
-            title.EnableInClassList("sunk", ship.isSunk);
-            var bar = new VisualElement();
+            title.enableRichText=true;
+            var bar = new VisualElement{focusable=true};
             bar.AddToClassList("victory-damage");
+            var damage=Message("Damage","損害","损伤","損傷");
+            bar.tooltip=$"{damage}  {ship.initialDamageRatio:P1} → {ship.currentDamageRatio:P1}";
+            tooltips.AttachTooltip(bar,above:true);
             row.Add(bar);
-            void Segment(double ratio, Color color)
+            void Segment(double ratio, string css)
             {
-                var segment = new VisualElement();
+                var segment = new VisualElement{pickingMode=PickingMode.Ignore};
                 segment.style.width = Length.Percent((float)(ratio * 100));
-                segment.style.backgroundColor = color;
+                segment.AddToClassList(css);
                 bar.Add(segment);
             }
-            Segment(ship.yellowRatio, new Color(.82f,.7f,.22f));
-            Segment(ship.redRatio, new Color(.75f,.24f,.2f));
-            Segment(ship.transparentRatio, Color.clear);
-            string damage = $"{Message("Damage","損害","损伤","損傷")} · {ship.initialDamageRatio:P1} → {ship.currentDamageRatio:P1}";
+            Segment(ship.yellowRatio,"victory-remaining");
+            Segment(ship.redRatio,"victory-lost");
+            Segment(ship.transparentRatio,"victory-initial");
             if (!restricted)
             {
-                damage += $"   {Message("Shots / hits / received","発射 / 命中 / 被弾","发射 / 命中 / 被命中","發射 / 命中 / 被命中")} · {ship.shotsFiredCount} / {ship.hitsLandedCount} / {ship.hitsTakenCount}";
-                damage += $"\nDP −{ship.damagePointLost:0.0}   {Message("Inflicted DP","与損害 DP","造成 DP 损失","造成 DP 損失")} · {ship.damagePointInflicted:0.0}";
+                var stats=new VisualElement();
+                stats.AddToClassList("victory-stats");
+                heading.Add(stats);
+                VictoryMetric(stats,"shots",Message("Shots fired","発射数","发射数","發射數"),ship.shotsFiredCount.ToString());
+                VictoryMetric(stats,"hits",Message("Hits landed","命中数","命中数","命中數"),ship.hitsLandedCount.ToString());
+                VictoryMetric(stats,"received",Message("Hits received","被弾数","被命中数","被命中數"),ship.hitsTakenCount.ToString());
+                VictoryMetric(stats,"dp-lost",Message("DP lost","損失 DP","损失 DP","損失 DP"),(-ship.damagePointLost).ToString("0.0;−0.0;0.0"));
+                VictoryMetric(stats,"dp-inflicted",Message("Inflicted DP","与損害 DP","造成 DP 损失","造成 DP 損失"),$"{ship.damagePointInflicted:0.0}");
             }
-            row.Add(Text(damage));
         }
+        plans.Populate(list,images);
         return column;
     }
 }

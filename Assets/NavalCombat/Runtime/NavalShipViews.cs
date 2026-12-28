@@ -31,6 +31,8 @@ public sealed partial class NavalWorld
     }
     readonly Dictionary<ShipLog,ShipView> shipViews=new();
     readonly HashSet<ShipLog> visibleShips=new();
+    internal bool ShowSunkenShips { get; set; }
+    internal static bool IsSunkenShip(ShipLog ship)=>ship.mapState==MapState.Destroyed && !ship.IsLandBattery();
     static Transform Child(string name,Transform parent)
     {
         var t=new GameObject(name).transform;t.SetParent(parent,false);return t;
@@ -130,12 +132,14 @@ public sealed partial class NavalWorld
         foreach(var ship in Session.GameState.shipLogsOnMapOrDestroyed)
         {
             if(!Session.CanDisplay(ship))continue;
+            // The final plunge continues in model views even with wreck markers hidden.
+            var sinking=SinkingMotion.At(ship,displayTime,Session.GameState.scenarioState.dateTime);
+            if(sinking.Submerged && (!ShowSunkenShips || ViewMode!="Chart"))continue;
             visibleShips.Add(ship);var view=GetShipView(ship);view.Root.gameObject.SetActive(true);
             var position=DisplayPosition(ship);
-            var sinking=SinkingMotion.At(ship,displayTime,Session.GameState.scenarioState.dateTime);
             view.SinkProgress=sinking.Progress;
             bool marker=RenderChartMarker(ship,position,sinking.Submerged);
-            if(view.Marker!=null)view.Marker.gameObject.SetActive(marker);
+            if(view.Marker!=null)view.Marker.gameObject.SetActive(marker && (ShowSunkenShips || !IsSunkenShip(ship)));
             bool closeUp=NearPreview(position);
             if(sinking.Submerged || (marker&&!closeUp))
             {

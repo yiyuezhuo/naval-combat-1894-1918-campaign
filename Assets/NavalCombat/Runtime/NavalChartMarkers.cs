@@ -41,10 +41,11 @@ public sealed partial class NavalWorld
         }
         chartRepresentations[ship]=next;return next;
     }
-    bool MarkerHit(ShipLog ship,Vector2 point,Vector3 center)
+    internal bool MarkerHit(ShipLog ship,Vector2 point,Vector3 center)
     {
         var delta=point-new Vector2(center.x,center.y);
         if(GetChartRepresentation(ship)==ChartRepresentation.Dot)return delta.sqrMagnitude<=8*8;
+        if(delta.sqrMagnitude>15*15+7*7)return false;
         var world=DisplayPosition(ship);
         var forwardPoint=ViewCamera.WorldToScreenPoint(world+Quaternion.Euler(0,DisplayHeading(ship),0)*Vector3.forward*100);
         var forward=new Vector2(forwardPoint.x-center.x,forwardPoint.y-center.y).normalized;
@@ -65,7 +66,7 @@ public sealed partial class NavalWorld
             var obj=new GameObject("Chart marker",typeof(MeshFilter),typeof(MeshRenderer));obj.transform.SetParent(view.Root,false);obj.layer=ChartOverlayLayer;
             obj.GetComponent<MeshRenderer>().sharedMaterial=lineMaterial;view.Marker=obj.GetComponent<MeshFilter>();
         }
-        var go=view.Marker.gameObject;go.SetActive(true);view.Marker.sharedMesh=mesh;
+        var go=view.Marker.gameObject;view.Marker.sharedMesh=mesh;
         go.name=$"{ship.GetMemberName()} — {representation}";
         go.transform.SetPositionAndRotation(position+Vector3.up*5,Quaternion.Euler(0,DisplayHeading(ship),0));go.transform.localScale=Vector3.one*ChartMetersPerPixel;
         return true;

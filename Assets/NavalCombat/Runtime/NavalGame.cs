@@ -339,8 +339,11 @@ public sealed partial class NavalGame : MonoBehaviour
         {
             var p=await source.LoadPreviewAsync(entry.Id,previewToken);if(this==null || revision!=previewRevision)return;
             const string lineBreak="  \n"; // Markdown hard break
+            var schedule=p.EndTime is { } end
+                ? L("BattleTimeRange",p.StartTime,end).Replace("\n",lineBreak)
+                : $"{p.StartTime:yyyy-MM-dd HH:mm zzz}";
             Q<MarkdownRenderer>("scenarioMarkdown").value=
-                $"{p.StartTime:yyyy-MM-dd HH:mm zzz}{lineBreak}"+
+                schedule+lineBreak+
                 $"{NavalText.Instance.Get("VisibilityDescription."+p.Visibility)} · {NavalText.Instance.Get("Sea State (Beaufort): {0}",p.SeaStateBeaufort)}{lineBreak}"+
                 ForceSummary(p.ShipCount,p.LandBatteryCount)+"\n\n"+
                 string.Join(lineBreak,p.Sides.Select(s=>s.Name+" · "+
@@ -405,6 +408,8 @@ public sealed partial class NavalGame : MonoBehaviour
         Session.GameState.InitializeLeaderEmbarkation();
         IndexCommanders();
         World.Attach(Session);selection=null;selectedPost=Session.RootGroups.FirstOrDefault();
+        SetSunkenShipsVisible(false);
+        ClearWreckMarkers();
         foreach(var label in mapLabels.Values)label.RemoveFromHierarchy();mapLabels.Clear();
         foreach(var ship in Session.GameState.shipLogs)
         {
@@ -620,21 +625,34 @@ public sealed partial class NavalGame : MonoBehaviour
     {
         var viewport=Q<VisualElement>("viewport");
         var occupied=new List<Rect>();
+        visibleWrecks.Clear();
         int usedLeaders=0;
         var area=new Rect(4,25,Mathf.Max(0,viewport.layout.width-8),Mathf.Max(0,viewport.layout.height-29));
-        foreach(var pair in mapLabels.OrderByDescending(p=>p.Key.objectId==World.SelectedId))
+        // Give active ships first choice of label space when the wreck overlay is on.
+        foreach(var pair in mapLabels.OrderBy(p=>p.Key.objectId==World.SelectedId?0:p.Key.IsOnMap()?1:2))
         {
             var ship=pair.Key;var label=pair.Value;
-            if(!Session.CanDisplay(ship)){label.AddToClassList("hidden");continue;}
-            label.text=NavalMapShipNames.Format(ship,shipNamePrefix,trimShipSuffix);
+            bool sunk=World.ShowSunkenShips && NavalWorld.IsSunkenShip(ship);
+            if((!ship.IsOnMap() && !sunk) || !Session.CanDisplay(ship))
+            {
+                label.AddToClassList("hidden");
+                if(wreckPins.TryGetValue(ship,out var pin))pin.AddToClassList("hidden");
+                continue;
+            }
+            var name=NavalMapShipNames.Format(ship,shipNamePrefix,trimShipSuffix);
+            label.text=sunk?U("Ui.Sunk")+" · "+name:name;
             var p=World.ViewCamera.WorldToScreenPoint(World.DisplayPosition(ship));
             var panel=RuntimePanelUtils.ScreenToPanel(root.panel,new Vector2(p.x,Screen.height-p.y));
             var local=viewport.WorldToLocal(panel);
-            bool visible=(World.ViewMode!="Bridge"||World.BridgeLabels) && ship.IsOnMap() && p.z>0 && area.Contains(local)
-                && (!hideSmallShipLabels || World.ShipLengthPixels(ship)>=shipLabelMinPixels);
+            bool inView=(World.ViewMode!="Bridge"||World.BridgeLabels) && p.z>0 && area.Contains(local);
+            bool pinned=sunk && inView && World.ViewMode=="3D";
+            if(sunk && inView)visibleWrecks.Add(ship);
+            if(pinned)local=PlaceWreckPin(ship,local,area,occupied);
+            else if(wreckPins.TryGetValue(ship,out var oldPin))oldPin.AddToClassList("hidden");
+            bool visible=inView && (!hideSmallShipLabels || World.ShipLengthPixels(ship)>=shipLabelMinPixels);
             var measured=label.MeasureTextSize(label.text,0,VisualElement.MeasureMode.Undefined,0,VisualElement.MeasureMode.Undefined);
             float width=Mathf.Min(150,Mathf.Max(30,measured.x+8)),height=Mathf.Max(20,measured.y+4);
-            var bounds=new Rect(local.x+10,local.y+8,width,height);
+            var bounds=pinned?new Rect(local.x+16,local.y-height*.5f,width,height):new Rect(local.x+10,local.y+8,width,height);
             bool Fits(Rect candidate)=>candidate.xMin>=area.xMin && candidate.xMax<=area.xMax && candidate.yMin>=area.yMin && candidate.yMax<=area.yMax
                 && !occupied.Any(r=>r.Overlaps(candidate));
             if(visible && shipLabelMode==0)visible=Fits(bounds);
@@ -684,6 +702,7 @@ public sealed partial class NavalGame : MonoBehaviour
             label.transform.position=new Vector3(bounds.x,bounds.y,0);
         }
         for(int i=usedLeaders;i<labelLeaders.Count;i++)labelLeaders[i].style.display=DisplayStyle.None;
+        UpdateWreckHover(area);
         UpdateTrackTimes(viewport,area,occupied);
     }
     void OnApplicationQuit()=>host?.Checkpoint(Session);

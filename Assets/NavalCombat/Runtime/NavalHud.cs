@@ -22,6 +22,19 @@ public sealed partial class NavalGame
     static string DelegateAiLabel() => Message("Full AI", "AI委任", "AI 托管", "AI 託管");
     static string ContactTitle()=>Message("Contact","接触艦","接触目标","接觸目標");
 
+    void ToggleSunkenShips()=>SetSunkenShipsVisible(!World.ShowSunkenShips);
+    void SetSunkenShipsVisible(bool visible)
+    {
+        World.ShowSunkenShips=visible;
+        var button=Q<Button>("sunkenShips");
+        var label=visible
+            ? Message("Hide sunken ships","沈没艦を非表示","隐藏沉船","隱藏沉船")
+            : Message("Show sunken ships","沈没艦を表示","显示沉船","顯示沉船");
+        button.EnableInClassList("command-selected",visible);
+        tooltips.UpdateTooltip(button,label);
+        Q<Button>("touchSunkenShips").text=label;
+    }
+
     void RefreshContactPresentation()
     {
         bool contact=IsSelectedContact;
@@ -94,6 +107,7 @@ public sealed partial class NavalGame
         fleetDynamic=new Button(()=>OpenFleetDialog(true)){name="fleetDynamic"};
         fleetOob=new Button(()=>OpenFleetDialog(false)){name="fleetOob"};
         actions.Add(fleetDynamic);actions.Add(fleetOob);actions.Add(Q<Button>("report"));
+        actions.Add(new Button(ToggleSunkenShips){name="sunkenShips"});
         actions.Add(new Button(OpenRangeDialog){name="rangesButton",text=RangeTitle()});
         var bridgeTools=Q<VisualElement>("bridgeControls");
         toolbarSurface.Add(bridgeTools);
@@ -150,7 +164,8 @@ public sealed partial class NavalGame
         SetupLeaderPreview();
         tooltips=new BattleToolbarIcons(Q<VisualElement>("root"));
         foreach(var (button,icon) in new[]{
-            ("settingsButton","settings"),("fleetDynamic","command"),("fleetOob","forces"),("report","report"),
+            ("settingsButton","settings"),("fleetDynamic","command"),("fleetOob","forces"),
+            ("report","battle-balance"),("sunkenShips","report"),
             ("rangesButton","ranges"),("chart","chart-2d"),("threeD","view-3d"),("bridge","bridge"),
             ("resetView","reset-view"),("zoomIn","zoom-in"),("zoomOut","zoom-out"),("fit","fit-fleet"),
             ("centerSelected","center-ship"),("tracksButton","tracks"),("helpButton","help"),("delegateAi","delegate-ai")})
@@ -195,6 +210,7 @@ public sealed partial class NavalGame
         fleetDynamic.tooltip=L("DynamicControl");
         fleetOob.tooltip=U("Ui.Order of Battle");
         Q<Button>("report").tooltip=L("ActionReport");
+        SetSunkenShipsVisible(World.ShowSunkenShips);
         damageSection.text=L("DamageCondition");armamentSection.text=L("Armament");
         Q<Button>("settingsButton").tooltip=L("Settings");
         Q<Button>("tracksButton").tooltip=TracksTitle();

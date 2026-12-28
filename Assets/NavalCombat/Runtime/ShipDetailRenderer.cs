@@ -61,20 +61,32 @@ public static class ShipDetailRenderer
         if (shipClass == null)
             return null;
 
+        var input = ClassInput(shipClass);
+        var settings = CreateSettings(input);
+        settings.hideFittings = hideFittings;
+        return RenderClassBitmap(input, settings);
+    }
+
+    internal static ShipClassPlaceholderRenderInput ClassInput(ShipClass shipClass)
+    {
         var input = ShipClassPlaceholderRenderAdapter.CreateRenderInput(shipClass);
         foreach (var mount in input.batteryRecords.SelectMany(battery => battery.mountLocationRecords))
             mount.mountDirectionDeg = double.NaN;
         foreach (var mount in input.torpedoMountRecords)
             mount.mountDirectionDeg = double.NaN;
 
-        var settings = CreateSettings(input);
-        settings.hideFittings = hideFittings;
+        return input;
+    }
+
+    internal static Texture2D RenderClassBitmap(ShipClassPlaceholderRenderInput input, ShipClassPlaceholderImageRenderSettings settings,
+        ShipClassGraphicLayout layout=null)
+    {
         var image = ShipClassPlaceholderImageRendererCore.Render(
             input,
             settings,
             ShipClassPlaceholderImageRendererCore.RenderVariant.Blueprint,
-            ShipClassPlaceholderImageRendererCore.RenderLayer.All);
-        return ToBitmap(image);
+            ShipClassPlaceholderImageRendererCore.RenderLayer.All, layout);
+        return ToBitmap(image, mipmaps:settings.pixelsPerMeter>0);
     }
 
     public static Texture2D RenderStaticBitmap(ShipLog ship)
@@ -98,9 +110,9 @@ public static class ShipDetailRenderer
         return ToBitmap(image);
     }
 
-    internal static ShipClassPlaceholderImageRenderSettings CreateSettings(ShipClassPlaceholderRenderInput input)
+    internal static ShipClassPlaceholderImageRenderSettings DefaultSettings()
     {
-        var settings = new ShipClassPlaceholderImageRenderSettings
+        return new ShipClassPlaceholderImageRenderSettings
         {
             canvasWidth = 1200,
             canvasHeight = CanvasHeight,
@@ -114,6 +126,11 @@ public static class ShipDetailRenderer
             sternFullness = 1.05d,
             weaponScale = 1d
         };
+    }
+
+    internal static ShipClassPlaceholderImageRenderSettings CreateSettings(ShipClassPlaceholderRenderInput input)
+    {
+        var settings = DefaultSettings();
         settings.canvasWidth = Math.Clamp(
             ShipClassPlaceholderImageRendererCore.CalculateRecommendedCanvasWidth(input, settings),
             320,
@@ -133,12 +150,12 @@ public static class ShipDetailRenderer
         return $"{ship.shipClass?.objectId}|{Directions(input.batteryRecords.SelectMany(record => record.mountLocationRecords))}|{Directions(input.torpedoMountRecords)}";
     }
 
-    static Texture2D ToBitmap(RgbaImage image)
+    static Texture2D ToBitmap(RgbaImage image,bool mipmaps=false)
     {
-        var bitmap = new Texture2D(image.width,image.height,TextureFormat.RGBA32,false);
+        var bitmap = new Texture2D(image.width,image.height,TextureFormat.RGBA32,mipmaps);
         var flipped=new byte[image.pixels.Length];
         for(int row=0;row<image.height;row++)System.Array.Copy(image.pixels,row*image.width*4,flipped,(image.height-1-row)*image.width*4,image.width*4);
-        bitmap.LoadRawTextureData(flipped);bitmap.Apply();
+        bitmap.SetPixelData(flipped,0);bitmap.Apply(mipmaps);
         return bitmap;
     }
 

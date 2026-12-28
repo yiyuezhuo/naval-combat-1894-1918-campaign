@@ -119,7 +119,8 @@ public sealed partial class NavalGame
             lastPhase=Session.Phase;
             host?.Finish(Session);
         }
-        var page=PushDialog(L("AfterActionReport"),BuildVictoryReport(),size:"large");
+        var plans=new VictoryPlans();
+        var page=PushDialog(L("AfterActionReport"),BuildVictoryReport(plans),plans.Dispose,"large");
         if(Session.Phase==BattlePhase.Ended)
         {
             page.Actions.Clear();ActionButton(page.Actions,L("ViewFinalSituation"),()=>ClearDialogs());

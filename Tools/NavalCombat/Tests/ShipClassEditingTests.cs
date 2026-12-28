@@ -9,6 +9,37 @@ public sealed class ShipClassEditingTests
     static ShipClassEditing New(){var e=new ShipClassEditing();e.New();return e;}
 
     [Fact]
+    public void SharedPlanScalePreservesHullLengthsAcrossDifferentBeams()
+    {
+        var battleship=new ShipClassPlaceholderRenderInput {type=PlaceholderShipType.Battleship,lengthFoot=308,beamFoot=59};
+        var boat=new ShipClassPlaceholderRenderInput {type=PlaceholderShipType.TorpedoBoat,lengthFoot=127,beamFoot=12};
+        var settings=new ShipClassPlaceholderImageRenderSettings {
+            canvasWidth=960,canvasHeight=200,hullPadding=10,lineWidth=3,weaponScale=1,bowSharpness=1,sternFullness=1
+        };
+        double Fit(ShipClassPlaceholderRenderInput input)=>ShipClassPlaceholderImageRendererCore.FittedPixelsPerMeter(
+            input,ShipGraphicLayoutBuilder.Build(input),settings);
+        settings.pixelsPerMeter=Math.Min(Fit(battleship),Fit(boat));
+
+        int HullPixels(ShipClassPlaceholderRenderInput input)
+        {
+            var plan=ShipClassPlaceholderImageRendererCore.Render(input,settings,
+                ShipClassPlaceholderImageRendererCore.RenderVariant.Blueprint);
+            int first=plan.width,last=-1;
+            for(int x=0;x<plan.width;x++)
+            {
+                if(plan.pixels[(plan.width*(plan.height/2)+x)*4+3]==0)continue;
+                first=Math.Min(first,x);
+                last=x;
+            }
+            Assert.InRange(first,1,plan.width/2);
+            Assert.InRange(last,plan.width/2,plan.width-2);
+            return last-first+1;
+        }
+        double ratio=(double)HullPixels(battleship)/HullPixels(boat);
+        Assert.InRange(ratio,2.38,2.48);
+    }
+
+    [Fact]
     public void ClassPlanShowsPlacedLightGunsAndIgnoresBroadsideTotals()
     {
         var ship=New().Ship;

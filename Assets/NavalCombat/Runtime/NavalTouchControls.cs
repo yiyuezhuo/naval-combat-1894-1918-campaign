@@ -25,6 +25,7 @@ public sealed partial class NavalGame
         Add("touchSpeed",OpenTouchSpeed);
         Add("touchView",OpenTouchView);
         Add("touchReport",OpenReport);
+        Add("touchSunkenShips",ToggleSunkenShips);
         Add("touchSettings",OpenSettingsDialog);
         Add("touchMenu",OpenPause);
         Add("touchHelp",()=>OpenHelp());
