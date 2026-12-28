@@ -137,7 +137,7 @@ namespace NavalCombatCore
         //     var dateTimeOffset = new DateTimeOffset(dateTime);
         //     return dateTimeOffset.ToOffset(TimeSpan.FromHours(referenceTimeZoneOffset));
         // }
-        public bool firstDisengaged;
+        public bool firstDisengaged; // Continued after this disengagement. Reset when the fleets close again.
         public bool firstReachEndDateTime;
 
         public bool hasEndDateTime;

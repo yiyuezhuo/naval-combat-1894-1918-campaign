@@ -40,26 +40,72 @@ public sealed class BattleConclusionTests
             Assert.Equal(AutomaticType.Automatic, member.doctrine.GetSearchlightAutomaticType());
         });
         session.AdvanceWallClock(1d / 480);
-        Assert.False(session.AwaitingMobilityDecision);
+        Assert.False(session.AwaitingEndDecision);
 
         foreach (var ship in other) ship.dynamicStatus.maxSpeedKnotsOffset = -1000;
         var before = session.GameState.scenarioState.dateTime;
         session.AdvanceWallClock(1);
         Assert.Equal(before.AddSeconds(1), session.GameState.scenarioState.dateTime);
-        Assert.True(session.AwaitingMobilityDecision);
+        Assert.Equal(BattleEndCause.FleetMobility, session.PendingEndCause);
         Assert.Equal(SimulationSpeed.Paused, session.Speed);
-        session.ResolveMobilityDecision(false);
+        session.ResolveEndDecision(false);
         Assert.Equal(SimulationSpeed.Accelerated, session.Speed);
         session.AdvanceWallClock(1d / 480);
-        Assert.False(session.AwaitingMobilityDecision);
+        Assert.False(session.AwaitingEndDecision);
         Assert.Equal(BattlePhase.Running, session.Phase);
 
         foreach (var ship in command.Walk<ShipLog>()) ship.dynamicStatus.maxSpeedKnotsOffset = -1000;
         session.AdvanceWallClock(1d / 480);
-        Assert.True(session.AwaitingMobilityDecision);
-        session.ResolveMobilityDecision(true);
+        Assert.Equal(BattleEndCause.FleetMobility, session.PendingEndCause);
+        session.ResolveEndDecision(true);
         Assert.Equal(BattleEndCause.FleetMobility, session.EndCause);
         Assert.Equal(BattlePhase.Ended, session.Phase);
+    }
+
+    [Fact]
+    public void DisengagementPausesOnlyOnceUntilFleetsCloseAndSeparateAgain()
+    {
+        var session = ScenarioFixture.LoadSession();
+        var fleet = session.RootGroups.First();
+        session.StartBattle(fleet.objectId);
+        var state = session.GameState.scenarioState;
+        void ShiftFleet(double longitude)
+        {
+            foreach (var ship in fleet.Walk<ShipLog>().Where(s => s.IsOnMap()))
+                ship.position.LonDeg += longitude;
+            // Separation is sampled once per simulation minute.
+            state.dateTime = state.dateTime.AddMinutes(1);
+        }
+
+        ShiftFleet(2);
+        var before = state.dateTime;
+        session.SetSimulationSpeed(SimulationSpeed.Maximum);
+        session.AdvanceWallClock(1);
+        Assert.Equal(before.AddSeconds(1), state.dateTime);
+        Assert.Equal(BattleEndCause.Disengagement, session.PendingEndCause);
+        Assert.Equal(BattlePhase.Running, session.Phase);
+        Assert.Null(session.Victory);
+        session.TogglePause();
+        session.DelegateToAi();
+        Assert.Equal(SimulationSpeed.Paused, session.Speed);
+
+        session.ResolveEndDecision(false);
+        Assert.Equal(SimulationSpeed.Maximum, session.Speed);
+        session.AdvanceWallClock(1);
+        Assert.False(session.AwaitingEndDecision);
+        Assert.Equal(before.AddSeconds(61), state.dateTime);
+
+        ShiftFleet(-2);
+        session.AdvanceWallClock(1d / 60);
+        Assert.False(session.AwaitingEndDecision);
+        ShiftFleet(2);
+        session.AdvanceWallClock(1d / 60);
+        Assert.Equal(BattleEndCause.Disengagement, session.PendingEndCause);
+        session.ResolveEndDecision(true);
+        Assert.Equal(BattleEndCause.Disengagement, session.EndCause);
+        Assert.Equal(BattlePhase.Ended, session.Phase);
+        Assert.False(session.AwaitingEndDecision);
+        Assert.NotNull(session.Victory);
     }
 
     [Theory]

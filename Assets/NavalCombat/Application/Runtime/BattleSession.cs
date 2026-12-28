@@ -109,8 +109,9 @@ public sealed class BattleSession
     public string ErrorDetails { get; private set; }
     public string EndReason { get; private set; }
     public BattleEndCause EndCause { get; private set; }
-    string pendingMobilitySituation;
-    public bool AwaitingMobilityDecision => pendingMobilitySituation != null;
+    (BattleEndCause cause, string mobilitySituation) pendingEnd;
+    public BattleEndCause PendingEndCause => pendingEnd.cause;
+    public bool AwaitingEndDecision => PendingEndCause != BattleEndCause.None;
     readonly List<(ShipLog ship, ShipLog enemy, double yards)> immobileShipLosses = new();
     public IReadOnlyList<(ShipLog ship, ShipLog enemy, double yards)> ImmobileShipLosses => immobileShipLosses;
     public VictoryStatus Victory { get; private set; }
@@ -293,7 +294,7 @@ public sealed class BattleSession
 
     public void DelegateToAi()
     {
-        if (Phase != BattlePhase.Running || AwaitingMobilityDecision) return;
+        if (Phase != BattlePhase.Running || AwaitingEndDecision) return;
         if (PlayerCommandObjectId != null)
         {
             var command = EntityManager.Instance.Get<IShipGroupMember>(PlayerCommandObjectId);
@@ -312,7 +313,7 @@ public sealed class BattleSession
 
     public void SetSimulationSpeed(SimulationSpeed speed)
     {
-        if (Phase != BattlePhase.Running || AwaitingMobilityDecision)
+        if (Phase != BattlePhase.Running || AwaitingEndDecision)
             return;
         timedSecondsRemaining = 0;
         if (speed != SimulationSpeed.Paused)
@@ -325,7 +326,7 @@ public sealed class BattleSession
 
     public void RunForMinutes(int minutes)
     {
-        if (minutes < 1 || minutes > 9 || Phase != BattlePhase.Running) return;
+        if (minutes < 1 || minutes > 9 || Phase != BattlePhase.Running || AwaitingEndDecision) return;
         SetSimulationSpeed(Speed == SimulationSpeed.Paused
             ? LastNonPausedSpeed ?? SimulationSpeed.Maximum : Speed);
         timedSecondsRemaining = minutes * 60;
@@ -372,17 +373,14 @@ public sealed class BattleSession
                 if (i == steps - 1) BeforeLastStep?.Invoke();
                 GameState.Step(1d);
                 hasStepInterval = true;
-                var (cause, reason) = GetAutoEndReason();
-                if (cause == BattleEndCause.FleetMobility)
+                var condition = GetAutoEndCondition();
+                if (condition.cause == BattleEndCause.TimeLimit)
                 {
-                    Speed = SimulationSpeed.Paused;
-                    accumulatedSimulationSeconds = 0;
-                    hasStepInterval = false;
+                    EndBattle(condition.cause, "The scenario end time has been reached.");
                     break;
                 }
-                if (cause != BattleEndCause.None)
-                    EndBattle(cause, reason);
-                else if (timedSecondsRemaining > 0 && --timedSecondsRemaining == 0)
+                pendingEnd = condition;
+                if (AwaitingEndDecision || (timedSecondsRemaining > 0 && --timedSecondsRemaining == 0))
                 {
                     Speed = SimulationSpeed.Paused;
                     accumulatedSimulationSeconds = 0;
@@ -927,32 +925,32 @@ public sealed class BattleSession
         value.value = setting == DoctrineSetting.Automatic ? AutomaticType.Automatic : AutomaticType.Manual;
     }
 
-    (BattleEndCause cause, string reason) GetAutoEndReason()
+    (BattleEndCause cause, string mobilitySituation) GetAutoEndCondition()
     {
         var state = GameState.scenarioState;
         if (state.hasEndDateTime && state.dateTime >= state.endDateTime)
-            return (BattleEndCause.TimeLimit, "The scenario end time has been reached.");
+            return (BattleEndCause.TimeLimit, null);
 
         var operationalRoots = GetOperationalRootGroups();
-        if (operationalRoots.Count > 1) state.acknowledgedMobilitySituation = null;
-        else if (!state.disableFirstRemainOneOperationalFleetPrompt)
+        if (operationalRoots.Count <= 1)
         {
+            state.firstDisengaged = false;
+            if (state.disableFirstRemainOneOperationalFleetPrompt) return default;
             var remaining = operationalRoots.FirstOrDefault()?.First();
             var key = remaining == null ? "none" : "fleet:" + (((IShipGroupMember)remaining).GetRootParent()?.objectId ?? remaining.objectId);
-            if (state.acknowledgedMobilitySituation != key)
-            {
-                pendingMobilitySituation = key;
-                return (BattleEndCause.FleetMobility, null);
-            }
+            return state.acknowledgedMobilitySituation == key ? default : (BattleEndCause.FleetMobility, key);
         }
 
+        state.acknowledgedMobilitySituation = null;
         var members = operationalRoots
             .Select(ships => ((IShipGroupMember)ships[0]).GetRootParent())
             .Where(member => member != null)
             .ToList();
-        if (GameState.AreOperationalRootGroupsDisengaged(members))
-            return (BattleEndCause.Disengagement, "The opposing fleets have disengaged.");
-        return (BattleEndCause.None, null);
+        if (!GameState.AreOperationalRootGroupsDisengaged(members))
+            state.firstDisengaged = false;
+        else if (!state.firstDisengaged)
+            return (BattleEndCause.Disengagement, null);
+        return default;
     }
 
     List<List<ShipLog>> GetOperationalRootGroups()
@@ -975,17 +973,25 @@ public sealed class BattleSession
 
     static bool IsOperationalShip(ShipLog ship) => ship?.CountsAsOperationalFleetMember() == true;
 
-    public void ResolveMobilityDecision(bool conclude)
+    public void ResolveEndDecision(bool conclude)
     {
-        if (!AwaitingMobilityDecision) return;
-        GameState.scenarioState.acknowledgedMobilitySituation = pendingMobilitySituation;
-        pendingMobilitySituation = null;
+        if (!AwaitingEndDecision) return;
+        var (cause, mobilitySituation) = pendingEnd;
+        pendingEnd = default;
         if (conclude)
         {
-            EndBattle(BattleEndCause.FleetMobility, "Fewer than two operational fleets remain.");
+            EndBattle(cause, cause == BattleEndCause.Disengagement
+                ? "The opposing fleets have disengaged."
+                : "Fewer than two operational fleets remain.");
             NotifyChanged();
+            return;
         }
-        else SetSimulationSpeed(LastNonPausedSpeed ?? SimulationSpeed.Realtime);
+
+        if (cause == BattleEndCause.Disengagement)
+            GameState.scenarioState.firstDisengaged = true;
+        else
+            GameState.scenarioState.acknowledgedMobilitySituation = mobilitySituation;
+        SetSimulationSpeed(LastNonPausedSpeed ?? SimulationSpeed.Realtime);
     }
 
     static bool IsArmed(ShipClass design) =>
@@ -1015,7 +1021,7 @@ public sealed class BattleSession
         Speed = SimulationSpeed.Paused;
         EndCause = cause;
         EndReason = reason;
-        pendingMobilitySituation = null;
+        pendingEnd = default;
         if (GameState.scenarioState.resolveImmobileShips) ResolveImmobileShips();
         Victory = VictoryStatus.Generate(GameState);
         Phase = BattlePhase.Ended;
@@ -1035,7 +1041,7 @@ public sealed class BattleSession
             GameState.TorpedoLaunched -= OnTorpedoLaunched;
         }
 
-        pendingMobilitySituation = null;
+        pendingEnd = default;
         immobileShipLosses.Clear();
         pendingGunneryShots.Clear(); pendingTorpedoLaunches.Clear();
         EndCause = BattleEndCause.None;

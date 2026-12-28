@@ -5,7 +5,7 @@ using CoreUtils;
 
 namespace NavalCombatCore
 {
-    public enum LeaderPost { Captain, Commander, DeputyCommander, ChiefOfStaff, StaffOfficer, VisitingOfficial }
+    public enum LeaderPost { Captain, Commander, DeputyCommander, ChiefOfStaff, StaffOfficer, VisitingOfficial, ExecutiveOfficer }
 
     public class EmbarkedLeader
     {
@@ -22,6 +22,7 @@ namespace NavalCombatCore
             LeaderPost.DeputyCommander => 20,
             LeaderPost.ChiefOfStaff => 30,
             LeaderPost.Captain => 40,
+            LeaderPost.ExecutiveOfficer => 45,
             _ => 50
         });
 

@@ -29,6 +29,7 @@ public sealed partial class NavalGame
         var title=entry.post switch
         {
             LeaderPost.Captain=>Message("Captain","艦長","舰长","艦長"),
+            LeaderPost.ExecutiveOfficer=>Message("Executive Officer","副長","副舰长","副艦長"),
             LeaderPost.DeputyCommander=>Message("Deputy Commander","副司令官","副司令","副司令"),
             LeaderPost.ChiefOfStaff=>Message("Chief of Staff","参謀長","参谋长","參謀長"),
             LeaderPost.StaffOfficer=>Message("Staff Officer","参謀","参谋","參謀"),

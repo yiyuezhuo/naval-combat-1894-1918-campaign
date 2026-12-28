@@ -28,6 +28,107 @@ public sealed class LeaderEmbarkationTests
     }
 
     [Fact]
+    public void ExecutiveOfficerRanksAfterCaptainAndBeforeStaffWithoutChangingDeputyCommand()
+    {
+        int Priority(LeaderPost post) => new EmbarkedLeader { post = post }.GetDisplayPriority();
+        Assert.Equal(20, Priority(LeaderPost.DeputyCommander));
+        Assert.Equal(45, Priority(LeaderPost.ExecutiveOfficer));
+        Assert.True(Priority(LeaderPost.Captain) < Priority(LeaderPost.ExecutiveOfficer));
+        Assert.True(Priority(LeaderPost.ExecutiveOfficer) < Priority(LeaderPost.StaffOfficer));
+    }
+
+    [Theory]
+    [InlineData("Cape Helles", "Hydra", "Pantaleon Kontostavlos", "Georgios Kakoulidis")]
+    [InlineData("Lemnos", "Hydra", "Pantaleon Kontostavlos", "Georgios Kakoulidis")]
+    [InlineData("Lemnos", "Aspis", "D. Dimopoulos", "Georgios Panas")]
+    public void BalkanWarExecutiveOfficersFollowTheirCaptains(string battle, string shipName, string captain, string executive)
+    {
+        var session = ScenarioFixture.LoadSession($"FBH - The Battle of {battle}.scen.xml");
+        session.StartObserverBattle();
+        var ship = session.GameState.shipLogs.Single(s => s.namedShip.name.english == shipName);
+        var entries = ship.embarkedLeaders.OrderBy(e => e.GetDisplayPriority()).ToList();
+        Assert.Equal(LeaderPost.Captain, entries[0].post);
+        Assert.Equal(captain, session.GameState.leaders.Single(l => l.objectId == entries[0].leaderObjectId).name.english);
+        var second = Assert.Single(entries, e => e.post == LeaderPost.ExecutiveOfficer);
+        Assert.Equal(executive, session.GameState.leaders.Single(l => l.objectId == second.leaderObjectId).name.english);
+        Assert.Equal(ship.objectId, second.commandObjectId);
+        Assert.Equal(45, second.GetDisplayPriority());
+    }
+
+    [Theory]
+    [InlineData("Cape Helles")]
+    [InlineData("Lemnos")]
+    public void AegeanFleetDivisionsKeepTheirCommandersAndLineAhead(string battle)
+    {
+        var session = ScenarioFixture.LoadSession($"FBH - The Battle of {battle}.scen.xml");
+        var state = session.GameState;
+        var fleet = session.RootGroups.Single(g => g.name.english == "Greek Aegean Fleet");
+        session.StartBattle(fleet.objectId);
+        var first = Assert.Single(fleet.GetChildren().OfType<ShipGroup>(), g => g.name.english == "1st Division");
+        var second = Assert.Single(fleet.GetChildren().OfType<ShipGroup>(), g => g.name.english == "2nd Division");
+        foreach (var division in new[] { first, second })
+        {
+            Assert.Equal(GroupType.Division, division.type);
+            Assert.Equal(fleet.objectId, division.parentObjectId);
+            Assert.All(division.GetChildren(), ship => Assert.Equal(division.objectId, ship.parentObjectId));
+        }
+
+        var averof = Assert.Single(first.Walk<ShipLog>());
+        Assert.Equal("Georgios Averof", averof.namedShip.name.english);
+        Assert.Same(averof, session.GetInitialSelectedShip());
+        var line = second.Walk<ShipLog>().ToList();
+        Assert.Equal(new[] { "Spetsai", "Hydra", "Psara" }, line.Select(s => s.namedShip.name.english));
+        var ahead = averof;
+        foreach (var ship in line)
+        {
+            Assert.Equal(ControlMode.FollowTarget, ship.controlMode);
+            Assert.Equal(ahead.objectId, ship.followedTargetObjectId);
+            ahead = ship;
+        }
+
+        void Commander(ShipGroup group, string name, ShipLog flagship)
+        {
+            Assert.Equal(name, group.leader.name.english);
+            var assignment = Assert.Single(state.shipLogs.SelectMany(s => s.embarkedLeaders),
+                e => e.commandObjectId == group.objectId && e.post == LeaderPost.Commander);
+            Assert.Equal(group.leader.objectId, assignment.leaderObjectId);
+            Assert.Contains(assignment, flagship.embarkedLeaders);
+        }
+        Commander(fleet, "Pavlos Kountouriotis", averof);
+        Commander(first, "Sofoklis Dousmanis", averof);
+        Commander(second, "Petros Ginis", line[0]);
+        Assert.Contains(averof.embarkedLeaders, e => e.leaderObjectId == first.leader.objectId &&
+            e.post == LeaderPost.Captain && e.commandObjectId == averof.objectId);
+    }
+
+    [Fact]
+    public void LemnosPatrolCommanderAndCaptainShareLeon()
+    {
+        var session = ScenarioFixture.LoadSession("FBH - The Battle of Lemnos.scen.xml");
+        var patrol = session.GameState.shipGroups.Single(g => g.name.english == "Straits Patrol");
+        session.StartRolePlayingBattle(patrol.objectId);
+
+        var ships = patrol.Walk<ShipLog>().ToList();
+        Assert.Equal(new[] { "Leon", "Aspis" }, ships.Select(s => s.namedShip.name.english));
+        var leon = ships[0];
+        var aspis = ships[1];
+        Assert.Same(leon, session.GetInitialSelectedShip());
+        Assert.Equal(ControlMode.Independent, leon.controlMode);
+        Assert.Equal(ControlMode.FollowTarget, aspis.controlMode);
+        Assert.Equal(leon.objectId, aspis.followedTargetObjectId);
+        Assert.Equal(500d, aspis.followDistanceYards);
+
+        Assert.Equal("Dimitrios Papachristos", patrol.leader.name.english);
+        Assert.Equal("I. Razikotsikas", leon.leader.name.english);
+        Assert.Equal("D. Dimopoulos", aspis.leader.name.english);
+        Assert.Equal(2, leon.embarkedLeaders.Count);
+        Assert.Contains(leon.embarkedLeaders, e => e.post == LeaderPost.Commander &&
+            e.leaderObjectId == patrol.leader.objectId && e.commandObjectId == patrol.objectId);
+        Assert.Contains(leon.embarkedLeaders, e => e.post == LeaderPost.Captain &&
+            e.leaderObjectId == leon.leader.objectId && e.commandObjectId == leon.objectId);
+    }
+
+    [Fact]
     public void PundoFangBoqianCommandsEscortGroupFromChiYuan()
     {
         var session = ScenarioFixture.LoadSession("SJH - Battle of Pundo.scen.xml");

@@ -582,7 +582,7 @@ public sealed partial class NavalGame : MonoBehaviour
         }
         var beforeAdvance=Session.GameState.scenarioState.dateTime;
         if(!modal)Session.AdvanceWallClock(Time.unscaledDeltaTime);
-        if(Session.AwaitingMobilityDecision && !modal) OpenMobilityDecision();
+        if(Session.AwaitingEndDecision && !modal) OpenEndDecision();
         if(Session.HasPlayerFog)
         {
             if(IsSelectedContact && (!Session.CanDisplay(SelectedShip) ||

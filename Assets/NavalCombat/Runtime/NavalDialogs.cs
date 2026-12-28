@@ -67,15 +67,22 @@ public sealed partial class NavalGame
         page.Actions.Clear();ActionButton(page.Actions,U("Ui.Pause.Cancel"),CloseDialog);
         ActionButton(page.Actions,U("Ui.Pause.Confirm"),()=>{ClearDialogs();action();});
     }
-    void OpenMobilityDecision()
+    void OpenEndDecision()
     {
         var title = Message("Conclude battle?", "戦闘を終了しますか？", "结束海战？", "結束海戰？");
-        var page = PushDialog(title, Text(Message(
-            "Fewer than two fleets remain operational. You can continue fighting with any weapons still available.",
-            "行動可能な艦隊が二つ未満になりました。使用可能な兵装で戦闘を続行できます。",
-            "仍能作战的舰队已不足两方。可以结束海战，也可以用剩余武器继续交战。",
-            "仍能作戰的艦隊已不足兩方。可以結束海戰，也可以用剩餘武器繼續交戰。")));
-        void Decide(bool end) { ClearDialogs(); Session.ResolveMobilityDecision(end); }
+        var body = Session.PendingEndCause == BattleEndCause.Disengagement
+            ? Message(
+                "The opposing fleets have disengaged. You can end the battle or continue the pursuit.",
+                "両艦隊は接触を失いました。海戦を終了するか、追撃を続けることができます。",
+                "敌我舰队已脱离接触。可以结束海战，也可以继续追击。",
+                "敵我艦隊已脫離接觸。可以結束海戰，也可以繼續追擊。")
+            : Message(
+                "Fewer than two fleets remain operational. You can continue fighting with any weapons still available.",
+                "行動可能な艦隊が二つ未満になりました。使用可能な兵装で戦闘を続行できます。",
+                "仍能作战的舰队已不足两方。可以结束海战，也可以用剩余武器继续交战。",
+                "仍能作戰的艦隊已不足兩方。可以結束海戰，也可以用剩餘武器繼續交戰。");
+        var page = PushDialog(title, Text(body));
+        void Decide(bool end) { ClearDialogs(); Session.ResolveEndDecision(end); }
         page.Actions.Clear();
         ActionButton(page.Actions, Message("Continue fighting","戦闘続行","继续交战","繼續交戰"), () => Decide(false));
         ActionButton(page.Actions, Message("Conclude battle","戦闘終了","结束海战","結束海戰"), () => Decide(true));

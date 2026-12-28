@@ -13,7 +13,7 @@
       <ShipLog>
         <objectId>ad0ddb2a-5242-5e31-a413-fa1dfcee0527</objectId>
         <namedShipObjectId>fdf25125-2f26-55c3-8afc-86958fafed45</namedShipObjectId>
-        <parentObjectId>81f81c34-4a2c-5b3e-9488-60d2c433bb02</parentObjectId>
+        <parentObjectId>c3427cf8-2127-5dad-acb7-8730a600715a</parentObjectId>
         <mapState>Deployed</mapState>
         <operationalState>Operational</operationalState>
         <speedKnots>8</speedKnots>
@@ -475,10 +475,10 @@
         <desiredHeadingDeg>200</desiredHeadingDeg>
         <followDistanceYards>500</followDistanceYards>
         <controlMode>FollowTarget</controlMode>
-        <followedTargetObjectId>79e86b09-d794-5448-9dce-4e74af03b7e2</followedTargetObjectId>
+        <followedTargetObjectId>bb652335-7bd0-5f6b-9e9b-1b7247ea4f59</followedTargetObjectId>
         <position>
-          <LatDeg>40.2387386</LatDeg>
-          <LonDeg>26.0916799</LonDeg>
+          <LatDeg>40.24260789</LatDeg>
+          <LonDeg>26.09351985</LonDeg>
         </position>
         <doctrine>
           <objectId>57bb3669-53a3-5330-b8fc-fcb45d9f8e06</objectId>
@@ -720,10 +720,10 @@
         <desiredHeadingDeg>200</desiredHeadingDeg>
         <followDistanceYards>500</followDistanceYards>
         <controlMode>FollowTarget</controlMode>
-        <followedTargetObjectId>dffcacb6-a37d-5375-a837-f5a7179b8133</followedTargetObjectId>
+        <followedTargetObjectId>79e86b09-d794-5448-9dce-4e74af03b7e2</followedTargetObjectId>
         <position>
-          <LatDeg>40.24260789</LatDeg>
-          <LonDeg>26.09351985</LonDeg>
+          <LatDeg>40.2387386</LatDeg>
+          <LonDeg>26.0916799</LonDeg>
         </position>
         <doctrine>
           <objectId>2b91ca16-f67e-5d40-9af5-e53a75e462f6</objectId>
@@ -2522,6 +2522,7 @@
           <referenceObjectId>d44ecde8-2649-5d72-9a8d-3d3b495272a3</referenceObjectId>
         </leaderReference>
         <childrenObjectIds>
+          <string>c3427cf8-2127-5dad-acb7-8730a600715a</string>
           <string>81f81c34-4a2c-5b3e-9488-60d2c433bb02</string>
         </childrenObjectIds>
         <doctrine>
@@ -2551,20 +2552,43 @@
       </ShipGroup>
       <ShipGroup>
         <name>
-          <english>Greek Main Body</english>
-          <japanese>ギリシャ主力部隊</japanese>
-          <chineseSimplified>希腊主力</chineseSimplified>
-          <chineseTraditional>希臘主力</chineseTraditional>
+          <english>1st Division</english>
+          <japanese>第1戦隊</japanese>
+          <chineseSimplified>第一分队</chineseSimplified>
+          <chineseTraditional>第一分隊</chineseTraditional>
         </name>
-        <objectId>81f81c34-4a2c-5b3e-9488-60d2c433bb02</objectId>
-        <type>Squadron</type>
+        <objectId>c3427cf8-2127-5dad-acb7-8730a600715a</objectId>
+        <type>Division</type>
         <formation>LineAhead</formation>
+        <leaderReference>
+          <referenceObjectId>e8f8dae6-dbda-5bdd-8d81-191d4899e433</referenceObjectId>
+        </leaderReference>
         <parentObjectId>58ca8424-c903-5d95-9cc6-c231cd897d15</parentObjectId>
         <childrenObjectIds>
           <string>ad0ddb2a-5242-5e31-a413-fa1dfcee0527</string>
+        </childrenObjectIds>
+        <doctrine>
+          <objectId>fe2808b8-5ac3-55fe-a49d-299ae33944ae</objectId>
+        </doctrine>
+      </ShipGroup>
+      <ShipGroup>
+        <name>
+          <english>2nd Division</english>
+          <japanese>第2戦隊</japanese>
+          <chineseSimplified>第二分队</chineseSimplified>
+          <chineseTraditional>第二分隊</chineseTraditional>
+        </name>
+        <objectId>81f81c34-4a2c-5b3e-9488-60d2c433bb02</objectId>
+        <type>Division</type>
+        <formation>LineAhead</formation>
+        <leaderReference>
+          <referenceObjectId>3c1c117d-1e2e-540e-9ccd-5c7b74e283d6</referenceObjectId>
+        </leaderReference>
+        <parentObjectId>58ca8424-c903-5d95-9cc6-c231cd897d15</parentObjectId>
+        <childrenObjectIds>
           <string>79e86b09-d794-5448-9dce-4e74af03b7e2</string>
-          <string>dffcacb6-a37d-5375-a837-f5a7179b8133</string>
           <string>bb652335-7bd0-5f6b-9e9b-1b7247ea4f59</string>
+          <string>dffcacb6-a37d-5375-a837-f5a7179b8133</string>
         </childrenObjectIds>
         <doctrine>
           <objectId>9fe7d181-70cd-50b5-816b-291c946d2115</objectId>
@@ -2630,19 +2654,13 @@
         <leaderObjectId>3c1c117d-1e2e-540e-9ccd-5c7b74e283d6</leaderObjectId>
         <shipObjectId>79e86b09-d794-5448-9dce-4e74af03b7e2</shipObjectId>
         <commandObjectId>81f81c34-4a2c-5b3e-9488-60d2c433bb02</commandObjectId>
-        <post>DeputyCommander</post>
-        <title>
-          <english>Battleship Division Commander</english>
-          <japanese>戦艦戦隊司令官</japanese>
-          <chineseSimplified>战列舰分队司令</chineseSimplified>
-          <chineseTraditional>戰艦分隊司令</chineseTraditional>
-        </title>
+        <post>Commander</post>
       </LeaderAppointment>
       <LeaderAppointment>
         <leaderObjectId>cb9adb51-0f98-53f2-9b7a-36cd9802ef2e</leaderObjectId>
         <shipObjectId>bb652335-7bd0-5f6b-9e9b-1b7247ea4f59</shipObjectId>
         <commandObjectId>bb652335-7bd0-5f6b-9e9b-1b7247ea4f59</commandObjectId>
-        <post>DeputyCommander</post>
+        <post>ExecutiveOfficer</post>
         <title>
           <english>Executive Officer</english>
           <japanese>副長</japanese>

@@ -22882,6 +22882,25 @@ https://hellenicnavy.gr/yponayarchos-dimitrios-papachristos-pn/</english>
  </Leader>
  <Leader>
   <name>
+   <english>I. Razikotsikas</english>
+   <japanese>I・ラジコツィカス</japanese>
+   <chineseSimplified>I. 拉齐科齐卡斯</chineseSimplified>
+   <chineseTraditional>I. 拉齊科齊卡斯</chineseTraditional>
+  </name>
+  <objectId>065f5ffd-8e69-5dcb-8263-4498ed79b01e</objectId>
+  <historicalCountry>Greece</historicalCountry>
+  <navalOperational>Unknown</navalOperational>
+  <navalTactical>Average</navalTactical>
+  <backgrounds>
+   <LeaderBackground>Navy</LeaderBackground>
+  </backgrounds>
+  <remark>
+   <english>Commanded Leon on patrol off the Dardanelles on the eve of the Battle of Lemnos.
+https://methormisakathektou.blog/ναυτικη-ιστορια/η-κατά-τις-παραμονές-της-ναυμαχίας-της/19/10/2025/</english>
+  </remark>
+ </Leader>
+ <Leader>
+  <name>
    <english>D. Dimopoulos</english>
    <japanese>D・ディモプロス</japanese>
    <chineseSimplified>D. 迪莫普洛斯</chineseSimplified>
