@@ -48,7 +48,7 @@ namespace NavalCombatCore
             public enum Role
             {
                 Line, // normal scoring
-                Melee, // defense, distance score is disable for this unit. Mainly for torpedo boat in "charge" (RTW black flag) mode specified by doctrine.
+                Screen, // Light forces get formation orders from TorpedoBoatPlanner.
                 Disengage // attack, distance score is disable for this unit. Mainly for damaged unit when doctrine enable this behaviour.
             }
 
@@ -264,28 +264,12 @@ namespace NavalCombatCore
             return firepowerScore * valueScore;
         }
 
-        // public enum AttackScoreMode
-        // {
-        //     Attacker,
-        //     Defender
-        // }
-
         public double EvaluateAttackScore(ExtrapolatedRecord shooter, List<ExtrapolatedRecord> targets, bool attackScore)
         {
             if(attackScore && shooter.role == ExtrapolatedRecord.Role.Disengage)
                 return 0; // Disable attack score for disengage unit
-            
-            if(attackScore)
-            {
-                return targets.Select(t => EvaluateAttackScore(shooter, t)).DefaultIfEmpty(0).Max();
-            }
-            else
-            {
-                // For defence scoring, melee role unit is not valid target (so all melee group would get 0 score for defence score) 
-                return targets.Where(t => t.role != ExtrapolatedRecord.Role.Melee)
-                    .Select(t => EvaluateAttackScore(shooter, t)).DefaultIfEmpty(0).Max();
-            }
-            
+
+            return targets.Select(t => EvaluateAttackScore(shooter, t)).DefaultIfEmpty(0).Max();
         }
 
         public double EvaluateAttackScore(List<ExtrapolatedRecord> shooters, List<ExtrapolatedRecord> targets, bool attackScore)
@@ -367,8 +351,17 @@ namespace NavalCombatCore
             DoExtrapolate(enemyLeadToSubInducedRecords, extrapolateSeconds);
 
             // Greedy friendly extrapolation based search
+            TorpedoBoatPlanner boats = null;
             foreach (var (friendlyLeadRecord, friendlySubRecords) in friendlyLeadToSubInducedRecords)
             {
+                if (friendlyLeadRecord.role == ExtrapolatedRecord.Role.Screen &&
+                    friendlyLeadRecord.original is ShipLog lead && lead.GetControlRoot() == lead &&
+                    friendlySubRecords.All(r => r.role == ExtrapolatedRecord.Role.Screen))
+                {
+                    boats ??= new TorpedoBoatPlanner(enemyRecords, friendlyLeadToSubInducedRecords.Keys, extrapolateSeconds);
+                    boats.Plan(lead, friendlySubRecords);
+                    continue;
+                }
                 // TODO: Add speed change (-20%, 0%, +20%)
                 var trials = new List<TrialRecord>();
                 for (var angle = 0d; angle < 360; angle += angleStepDeg)

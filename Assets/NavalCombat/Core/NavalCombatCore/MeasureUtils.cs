@@ -55,7 +55,7 @@ namespace NavalCombatCore
             };
         }
 
-        static TargetAspect GetXPresentAspectFromY(double XToYrelativeBearingToBowDeg)
+        internal static TargetAspect GetXPresentAspectFromY(double XToYrelativeBearingToBowDeg)
         {
             return Math.Min(
                 MeasureUtils.GetPositiveAngleDifference(XToYrelativeBearingToBowDeg, 90),
@@ -498,7 +498,7 @@ namespace NavalCombatCore
             return new();
         }
 
-        static double SolveArrivalSeconds((double x, double y) relativeTargetPosition, (double x, double y) targetVelocity, double projectileSpeedYardsPerSecond)
+        internal static double SolveArrivalSeconds((double x, double y) relativeTargetPosition, (double x, double y) targetVelocity, double projectileSpeedYardsPerSecond)
         {
             var px = relativeTargetPosition.x;
             var py = relativeTargetPosition.y;

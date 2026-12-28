@@ -576,6 +576,9 @@ namespace NavalCombatCore
 
         public List<BatteryStatus> batteryStatus = new();
         public TorpedoSectorStatus torpedoSectorStatus = new();
+        // Only an independent light-force leader owns maneuver orders.
+        public TorpedoManeuverState torpedoManeuver;
+        public bool IsTorpedoCraft() => shipClass.type is ShipType.Destroyer or ShipType.TorpedoBoat;
         public List<RapidFiringStatus> rapidFiringStatus = new();
         public DynamicStatus dynamicStatus = new();
         public SearchLightStatus searchLightHits = new();
@@ -1209,6 +1212,7 @@ namespace NavalCombatCore
 
             damagePoint = 0;
             loss = null;
+            torpedoManeuver = null;
             subStates.Clear();
             ClearLogs();
             timeLocLogs.Clear();
@@ -1459,6 +1463,7 @@ namespace NavalCombatCore
 
         public void ResetTorpedoExpenditureState()
         {
+            torpedoManeuver = null;
             foreach (var m in torpedoSectorStatus.mountStatus)
                 m.currentLoad = m.MountRecord.barrels;
             torpedoSectorStatus.ammunition = shipClass.torpedoSector.ammunitionCapacity - torpedoSectorStatus.mountStatus.Sum(m => m.reloadedLoad);
@@ -2530,10 +2535,12 @@ namespace NavalCombatCore
         // return 1d * batteryFirepower + 20d * torpedoThreat + 1d * rapidFiringFirepower;
         // TODO: Add Port/Starboard Rapid Firing
         // TODO: Add Torpedo Threat (ignore angle?)
-        public double EvaluateBowFirepowerScore() => EvaluateBatteryFirepowerScore(0, TargetAspect.Broad, 0, 0) + EvaluateTorpedoThreatScore() * 20;
-        public double EvaluateStarboardFirepowerScore() => EvaluateBatteryFirepowerScore(0, TargetAspect.Broad, 0, 90) + EvaluateRapidFiringFirepowerScore(0, 90) + EvaluateTorpedoThreatScore() * 20;
-        public double EvaluateSternFirepowerScore() => EvaluateBatteryFirepowerScore(0, TargetAspect.Broad, 0, 180) + EvaluateTorpedoThreatScore() * 20;
-        public double EvaluatePortFirepowerScore() => EvaluateBatteryFirepowerScore(0, TargetAspect.Broad, 0, 270) + EvaluateRapidFiringFirepowerScore(0, 270) + EvaluateTorpedoThreatScore() * 20;
+        // Light forces evaluate a loaded tube's actual launch opportunity in TorpedoBoatPlanner.
+        double LineTorpedoPower() => IsTorpedoCraft() ? 0 : EvaluateTorpedoThreatScore() * 20;
+        public double EvaluateBowFirepowerScore() => EvaluateBatteryFirepowerScore(0, TargetAspect.Broad, 0, 0) + LineTorpedoPower();
+        public double EvaluateStarboardFirepowerScore() => EvaluateBatteryFirepowerScore(0, TargetAspect.Broad, 0, 90) + EvaluateRapidFiringFirepowerScore(0, 90) + LineTorpedoPower();
+        public double EvaluateSternFirepowerScore() => EvaluateBatteryFirepowerScore(0, TargetAspect.Broad, 0, 180) + LineTorpedoPower();
+        public double EvaluatePortFirepowerScore() => EvaluateBatteryFirepowerScore(0, TargetAspect.Broad, 0, 270) + EvaluateRapidFiringFirepowerScore(0, 270) + LineTorpedoPower();
 
         public ControlMode GetControlMode() => controlMode;
         IExtrapolable IExtrapolable.GetFollowedTarget() => followedTarget;
@@ -2555,7 +2562,7 @@ namespace NavalCombatCore
         {
             return shipClass.type switch
             {
-                ShipType.TorpedoBoat or ShipType.Destroyer => LowLevelCoursePlanner.ExtrapolatedRecord.Role.Melee,
+                ShipType.TorpedoBoat or ShipType.Destroyer => LowLevelCoursePlanner.ExtrapolatedRecord.Role.Screen,
                 ShipType.Transport => LowLevelCoursePlanner.ExtrapolatedRecord.Role.Disengage,
                 _ => LowLevelCoursePlanner.ExtrapolatedRecord.Role.Line
             };

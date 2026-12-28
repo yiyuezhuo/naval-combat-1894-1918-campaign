@@ -634,7 +634,12 @@ namespace NavalCombatCore
                     continue;
                 }
 
-                if (shipLog.shipClass?.IsCombatShip() == true)
+                if (shipLog.torpedoManeuver != null && TorpedoBoatPlanner.RegroupOutsideCombat(shipLog, scenarioState.dateTime))
+                {
+                    shipLog.ClearManualRoute();
+                    shipLog.ClearAutomaticOperationalRouteState();
+                }
+                else if (shipLog.shipClass?.IsCombatShip() == true)
                 {
                     ApplyOperationalCombatRoute(shipLog, proximityInfo);
                 }
@@ -1169,6 +1174,8 @@ namespace NavalCombatCore
                         {
                             var desiredSpeedKnots = g.Select(s => s.GetMaxSpeedKnots()).Where(s => s >= 4).DefaultIfEmpty(leadMaxSpeed).Min();
                             leadShipLog.desiredSpeedKnots = Math.Max(0, desiredSpeedKnots - 2); // RTW stlye max speed - 2
+                            if (leadShipLog.torpedoManeuver is { } orders && orders.plannedAt == scenarioState.dateTime)
+                                leadShipLog.desiredSpeedKnots = Math.Min(leadShipLog.desiredSpeedKnots, orders.speedLimit);
                         }
                     }
                     // leadShipLog.desiredSpeedKnots = desiredSpeedKnots;// Group's max speed

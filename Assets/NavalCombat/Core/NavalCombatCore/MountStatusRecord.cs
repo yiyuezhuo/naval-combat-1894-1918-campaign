@@ -397,6 +397,8 @@ namespace NavalCombatCore
 
             currentLoad -= 1;
             platform.torpedoSectorStatus.RecordLaunch();
+            if (platform.IsTorpedoCraft())
+                platform.GetControlRoot().torpedoManeuver?.BreakAway(NavalGameState.Instance.scenarioState.dateTime);
 
             platform.firingTorpedos += 1;
             NavalGameState.Instance.PublishTorpedoLaunched(new TorpedoLaunchedEvent(
