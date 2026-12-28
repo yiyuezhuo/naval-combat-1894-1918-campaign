@@ -40,7 +40,8 @@ public sealed record ScenarioCatalogEntry(
 
 public sealed record ScenarioSidePreview(
     string Name,
-    int ShipCount);
+    int ShipCount,
+    int LandBatteryCount = 0);
 
 public sealed record ScenarioPreview(
     string Id,
@@ -57,7 +58,8 @@ public sealed record ScenarioPreview(
     IReadOnlyList<ScenarioSidePreview> Sides,
     bool CanStart,
     string UnavailableReason,
-    string BackgroundPicturePath = null);
+    string BackgroundPicturePath = null,
+    int LandBatteryCount = 0);
 
 public interface IScenarioDataSource
 {

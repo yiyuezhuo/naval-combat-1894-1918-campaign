@@ -321,6 +321,14 @@ public sealed partial class NavalGame : MonoBehaviour
             if(!token.IsCancellationRequested)Debug.LogWarning($"Cannot load scenario background {path}: {e.Message}");
         }
     }
+    static string ForceSummary(int ships,int batteries)
+    {
+        string vessels=ships==1 && NavalText.Instance.Culture=="en"?"1 ship":L("ValueShips",ships);
+        if(batteries==0)return vessels;
+        string shore=Message(batteries==1?"1 coast battery":$"{batteries} coast batteries",
+            $"海岸砲台 {batteries} 基",$"{batteries} 座岸炮阵地",$"{batteries} 座岸砲陣地");
+        return ships==0?shore:vessels+" · "+shore;
+    }
     async void Preview(ScenarioCatalogEntry entry)
     {
         previewCancellation?.Cancel();previewCancellation?.Dispose();previewCancellation=CancellationTokenSource.CreateLinkedTokenSource(lifetime.Token);
@@ -334,8 +342,9 @@ public sealed partial class NavalGame : MonoBehaviour
             Q<MarkdownRenderer>("scenarioMarkdown").value=
                 $"{p.StartTime:yyyy-MM-dd HH:mm zzz}{lineBreak}"+
                 $"{NavalText.Instance.Get("VisibilityDescription."+p.Visibility)} · {NavalText.Instance.Get("Sea State (Beaufort): {0}",p.SeaStateBeaufort)}{lineBreak}"+
-                L("ValueShips",p.ShipCount)+"\n\n"+
-                string.Join(lineBreak,p.Sides.Select(s=>$"{s.Name} · {s.ShipCount}"))+"\n\n"+
+                ForceSummary(p.ShipCount,p.LandBatteryCount)+"\n\n"+
+                string.Join(lineBreak,p.Sides.Select(s=>s.Name+" · "+
+                    (p.LandBatteryCount==0?s.ShipCount.ToString():ForceSummary(s.ShipCount,s.LandBatteryCount))))+"\n\n"+
                 p.Description+(p.CanStart?"":"\n\n"+p.UnavailableReason);
             Q<Button>("load").SetEnabled(p.CanStart&&!busy);
             await LoadScenarioBackground(p.BackgroundPicturePath,previewToken);
@@ -495,7 +504,8 @@ public sealed partial class NavalGame : MonoBehaviour
         else
         {
             var ships=((ShipGroup)selection).Walk<ShipLog>().ToList();
-            Q<Label>("shipStats").text=L("ValueShips",ships.Count)+"\n"+string.Join("\n",ships.Select(s=>$"{s.GetMemberName()} · {s.speedKnots:0.0} kn · {s.mapState}"));
+            int batteries=ships.Count(s=>s.IsLandBattery());
+            Q<Label>("shipStats").text=ForceSummary(ships.Count-batteries,batteries)+"\n"+string.Join("\n",ships.Select(s=>$"{s.GetMemberName()} · {s.speedKnots:0.0} kn · {s.mapState}"));
         }
         refreshing=false;
     }

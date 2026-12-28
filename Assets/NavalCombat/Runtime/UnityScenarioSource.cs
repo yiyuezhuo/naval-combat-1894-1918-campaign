@@ -45,7 +45,7 @@ public sealed class UnityScenarioSource : FileScenarioDataSource
     }
     public override Task<IReadOnlyList<ScenarioCatalogEntry>> ScanScenariosAsync(CancellationToken cancellationToken=default)
     {
-        cancellationToken.ThrowIfCancellationRequested();sharedXml.Clear();
+        cancellationToken.ThrowIfCancellationRequested();sharedXml.Clear();ClearPreviewCache();
         var entries=NavalScenarioCatalog.Load();
 #if UNITY_EDITOR || UNITY_STANDALONE
         var known=entries.Select(e=>e.FileName).ToHashSet(StringComparer.Ordinal);

@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Text;
 using System.Xml;
 using System.Xml.Linq;
 using NavalCombat.Application;
@@ -13,6 +12,9 @@ public class FileScenarioDataSource : IScenarioDataSource, IScenarioCatalogSourc
     const string ScenarioSuffix = ".scen.xml";
 
     readonly string dataDirectory;
+    BatteryIndex batteryIndex;
+    sealed record BatteryIndex(string ClassesPath, string ShipsPath, HashSet<string> NamedShipIds);
+    protected void ClearPreviewCache() => batteryIndex = null;
     protected virtual string Language => "en";
     protected virtual string UnnamedCommand => "Unnamed command";
     protected virtual string NoDescription => "No description supplied.";
@@ -54,6 +56,7 @@ public class FileScenarioDataSource : IScenarioDataSource, IScenarioCatalogSourc
         CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
+        ClearPreviewCache();
         if (!Directory.Exists(dataDirectory))
             throw new DirectoryNotFoundException($"The scenario data folder was not found: {dataDirectory}");
 
@@ -80,7 +83,66 @@ public class FileScenarioDataSource : IScenarioDataSource, IScenarioCatalogSourc
         using var text = new StringReader(xml);
         using var reader = XmlReader.Create(text,CreateReaderSettings(false));
         var document = XDocument.Load(reader);
-        return CreatePreview(scenarioId, document);
+        var state = RequiredChild(document.Root, "navalGameState");
+        var batteries = Child(state, "shipLogs")?.HasElements == true
+            ? await LandBatteryIdsAsync(state, Child(document.Root, "streamingAssetReference"), cancellationToken)
+            : new HashSet<string>();
+        return CreatePreview(scenarioId, document, batteries);
+    }
+
+    // Previewing a scenario must not replace the active battle's entity registry.
+    // Resolve NamedShip -> ShipClass once per catalog, retaining only the shore positions.
+    async Task<HashSet<string>> LandBatteryIdsAsync(XElement state, XElement reference, CancellationToken token)
+    {
+        var classes = Child(state, "shipClasses");
+        var ships = Child(state, "namedShips");
+        var classesPath = classes?.HasElements == true || ParseBoolean(ChildValue(state, "shipClassesBuiltin"))
+            ? null : ResolveWithinDataDirectory(ChildValue(reference, "shipClassesPath", "ShipClasses.xml"));
+        var shipsPath = ships?.HasElements == true || ParseBoolean(ChildValue(state, "namedShipsBuiltin"))
+            ? null : ResolveWithinDataDirectory(ChildValue(reference, "namedShipsPath", "NamedShips.xml"));
+        var shared = classesPath != null && shipsPath != null;
+        if (shared && batteryIndex is { } cached && cached.ClassesPath == classesPath && cached.ShipsPath == shipsPath)
+            return cached.NamedShipIds;
+
+        var classesXml = classesPath == null ? null : await ReadTextAsync(classesPath, token);
+        var shipsXml = shipsPath == null ? null : await ReadTextAsync(shipsPath, token);
+        HashSet<string> BuildIndex()
+        {
+            var classIds = MatchingIds(classesXml, classes, "type", type => type == nameof(ShipType.LandBattery), token);
+            return MatchingIds(shipsXml, ships, "shipClassObjectId", classIds.Contains, token);
+        }
+#if UNITY_WEBGL && !UNITY_EDITOR
+        var ids = BuildIndex();
+#else
+        var ids = await Task.Run(BuildIndex, token);
+#endif
+        if (shared) batteryIndex = new BatteryIndex(classesPath, shipsPath, ids);
+        return ids;
+    }
+
+    static HashSet<string> MatchingIds(string xml, XElement embedded, string field, Func<string, bool> matches, CancellationToken token)
+    {
+        var ids = new HashSet<string>(StringComparer.Ordinal);
+        using var reader = xml == null ? embedded?.CreateReader() :
+            XmlReader.Create(new StringReader(xml), CreateReaderSettings(false));
+        if (reader == null) return ids;
+        string id = null, value = null;
+        while (reader.Read())
+        {
+            // Only direct fields of each catalog entry count. Mounts and other subobjects have their own IDs.
+            if (reader.Depth == 2 && reader.NodeType == XmlNodeType.Element)
+            {
+                if (reader.LocalName == "objectId") id = reader.ReadString().Trim();
+                else if (reader.LocalName == field) value = reader.ReadString().Trim();
+            }
+            else if (reader.Depth == 1 && reader.NodeType == XmlNodeType.EndElement)
+            {
+                token.ThrowIfCancellationRequested();
+                if (!string.IsNullOrEmpty(id) && matches(value)) ids.Add(id);
+                id = value = null;
+            }
+        }
+        return ids;
     }
 
     async Task<string> ReadReferencedFileAsync(string relativePath, CancellationToken cancellationToken)
@@ -154,7 +216,7 @@ public class FileScenarioDataSource : IScenarioDataSource, IScenarioCatalogSourc
         CloseInput = false
     };
 
-    ScenarioPreview CreatePreview(string scenarioId, XDocument document)
+    ScenarioPreview CreatePreview(string scenarioId, XDocument document, HashSet<string> batteryIds)
     {
         var root = document.Root ?? throw new InvalidDataException("The scenario XML has no root element.");
         var gameState = RequiredChild(root, "navalGameState");
@@ -175,9 +237,12 @@ public class FileScenarioDataSource : IScenarioDataSource, IScenarioCatalogSourc
         var rootGroups = groupParents.Values
             .Where(group => string.IsNullOrWhiteSpace(group.ParentId))
             .ToList();
-        var rootShipCounts = rootGroups.ToDictionary(group => group.Id, _ => 0, StringComparer.Ordinal);
+        var rootCounts = rootGroups.ToDictionary(group => group.Id, _ => (Ships: 0, Batteries: 0), StringComparer.Ordinal);
+        int batteryCount = 0;
         foreach (var ship in shipElements)
         {
+            bool battery = batteryIds.Contains(ChildValue(ship, "namedShipObjectId"));
+            if (battery) batteryCount++;
             var currentId = ChildValue(ship, "parentObjectId");
             var visited = new HashSet<string>(StringComparer.Ordinal);
             while (!string.IsNullOrWhiteSpace(currentId)
@@ -186,7 +251,10 @@ public class FileScenarioDataSource : IScenarioDataSource, IScenarioCatalogSourc
             {
                 if (string.IsNullOrWhiteSpace(group.ParentId))
                 {
-                    rootShipCounts[group.Id]++;
+                    var counts = rootCounts[group.Id];
+                    if (battery) counts.Batteries++;
+                    else counts.Ships++;
+                    rootCounts[group.Id] = counts;
                     break;
                 }
                 currentId = group.ParentId;
@@ -196,7 +264,7 @@ public class FileScenarioDataSource : IScenarioDataSource, IScenarioCatalogSourc
         var sides = rootGroups
             .Select(group => new ScenarioSidePreview(
                 string.IsNullOrWhiteSpace(group.Name) ? UnnamedCommand : group.Name,
-                rootShipCounts[group.Id]))
+                rootCounts[group.Id].Ships, rootCounts[group.Id].Batteries))
             .ToList();
 
         var startTime = ParseDateTimeOffset(ChildValue(scenarioState, "dateTime"), "scenario start time");
@@ -211,7 +279,7 @@ public class FileScenarioDataSource : IScenarioDataSource, IScenarioCatalogSourc
             description = NoDescription;
         }
 
-        var canStart = shipElements.Count > 0 && rootShipCounts.Values.Any(count => count > 0);
+        var canStart = rootCounts.Values.Any(count => count.Ships + count.Batteries > 0);
         var unavailableReason = canStart
             ? null
             : EmptyTemplate;
@@ -232,12 +300,13 @@ public class FileScenarioDataSource : IScenarioDataSource, IScenarioCatalogSourc
             ParseInteger(ChildValue(scenarioState, "seaStateBeaufort")),
             ParseBoolean(ChildValue(scenarioState, "hasMoonlight"), defaultValue: true),
             ParseBoolean(ChildValue(scenarioState, "surpriseAttack")),
-            shipElements.Count,
+            shipElements.Count - batteryCount,
             groupElements.Count,
             sides,
             canStart,
             unavailableReason,
-            ChildValue(Child(scenarioState, "backgroundPictureReference"), "path"));
+            ChildValue(Child(scenarioState, "backgroundPictureReference"), "path"),
+            batteryCount);
     }
 
     static DateTimeOffset ParseDateTimeOffset(string value, string fieldName)

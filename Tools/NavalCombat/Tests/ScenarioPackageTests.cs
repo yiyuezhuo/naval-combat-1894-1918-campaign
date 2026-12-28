@@ -1,9 +1,38 @@
+using NavalCombat.Application.Persistence;
 using NavalCombatCore;
 
 namespace NavalCombat.Tests;
 
 public sealed class ScenarioPackageTests
 {
+    [Fact]
+    public async Task PreviewCountsCoastBatteriesSeparatelyForEachFleet()
+    {
+        var source = new FileScenarioDataSource(Path.Combine(AppContext.BaseDirectory, "TestData"));
+        async Task Check(string scenario, params (string Name, int Ships, int Batteries)[] expected)
+        {
+            var preview = await source.LoadPreviewAsync(scenario + ".scen.xml");
+            Assert.True(preview.CanStart);
+            Assert.Equal(expected.Sum(s => s.Ships), preview.ShipCount);
+            Assert.Equal(expected.Sum(s => s.Batteries), preview.LandBatteryCount);
+            Assert.Equal(expected.Length, preview.Sides.Count);
+            foreach (var (name, ships, batteries) in expected)
+            {
+                var side = Assert.Single(preview.Sides, s => s.Name == name);
+                Assert.Equal(ships, side.ShipCount);
+                Assert.Equal(batteries, side.LandBatteryCount);
+            }
+        }
+
+        await Check("FBH - The Battle of Cape Helles", ("Greek Aegean Fleet", 4, 0), ("Ottoman Fleet", 4, 4));
+        await Check("FBH - The Battle of Lemnos", ("Greek Aegean Fleet", 6, 0), ("Ottoman Fleet", 6, 4));
+        await Check("SJH - Diversionary Bombardment of Port Arthur", ("4th Flying Squadron", 4, 0), ("Port Arthur Coast Batteries", 0, 3));
+        await Check("RJH - Battle of Ulsan", ("Vladivostok Squadron", 3, 0), ("2nd Fleet", 7, 0));
+        var empty = await source.LoadPreviewAsync("TT - Tutorial 7 - Custom Scenario.scen.xml");
+        Assert.False(empty.CanStart);
+        Assert.Equal(0, empty.ShipCount + empty.LandBatteryCount);
+    }
+
     [Fact]
     public void UlsanPackageLoadsAllReferencedCatalogs()
     {
