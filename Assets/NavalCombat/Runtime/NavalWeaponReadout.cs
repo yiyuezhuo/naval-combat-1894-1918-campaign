@@ -74,12 +74,19 @@ public sealed partial class NavalGame
                 .Where(mount => mount.IsOperational() && mount.GetFiringTarget() != null)
                 .Select(mount => mount.ammunitionType)
                 .ToHashSet();
+            string summary = null;
+            if (debugMode)
+            {
+                var targets = assignments.Select(a => a.Target.objectId).Distinct().Count();
+                var idle = status.mountStatus.Count(m => m.IsOperational() && m.GetFiringTarget() == null);
+                summary = $"Targets {targets} · Idle mounts {idle}";
+            }
             BatteryWeapons.Add(new BatteryWeaponStatusViewModel(
                 NavalDisplayNames.Global(record.name),
                 $"{record.shellSizeInch:0.##}''",
                 $"×({currentBarrels}/{totalBarrels})",
                 BuildBatteryAmmunition(status.ammunition, ammunitionTypesInUse),
-                groups));
+                groups) { AssignmentSummary = summary });
         }
 
         for (var rapidIndex = 0; rapidIndex < ship.rapidFiringStatus.Count; rapidIndex++)
@@ -217,7 +224,7 @@ public sealed partial class NavalGame
             return NavalCombatStrings.Text("Core.TrackingSystemState.BeginTracking");
         if (states.Contains(TrackingSystemState.Tracking))
             return NavalCombatStrings.Text("Core.TrackingSystemState.Tracking");
-        return string.Empty;
+        return NavalCombatStrings.Text("Core.Tracking (Local Control): x{0}", "0.5");
     }
 
     static double? GetBatteryFiringIntervalSeconds(

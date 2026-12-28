@@ -29,6 +29,194 @@ public sealed class WeaponTargetAssignmentTests
         return (mikasa, suvarov, zhemchug);
     }
 
+    static (ShipLog ship, BatteryStatus gun, ShipLog a, ShipLog b) SplitBattery(bool main = false)
+    {
+        var (ship, a, b) = Tsushima();
+        var gun = ship.batteryStatus.Single(g => g.GetBatteryRecord().shellSizeInch == (main ? 12 : 6));
+        foreach (var other in ship.batteryStatus.Where(g => g != gun)) other.ammunition = new();
+        foreach (var rapid in ship.rapidFiringStatus) rapid.ammunition = 0;
+        foreach (var tube in ship.torpedoSectorStatus.mountStatus) tube.currentLoad = 0;
+        a.position = EastOf(ship, 5500);
+        b.position = EastOf(ship, -5500);
+        if (main) ship.headingDeg = 90;
+        return (ship, gun, a, b);
+    }
+
+    [Theory]
+    [InlineData(false, 7)]
+    [InlineData(true, 1)]
+    public void OppositeArcsSplitWithIndependentDirectorsAndStableProgress(bool main, int mountsPerTarget)
+    {
+        var (ship, gun, a, b) = SplitBattery(main);
+        var solver = new WeaponTargetAssignmentSolver();
+        solver.Solve([ship], [a, b]);
+        foreach (var target in new[] { a, b })
+        {
+            var bearing = MeasureStats.Measure(ship, target).observerToTargetBearingRelativeToBowDeg;
+            var firing = gun.mountStatus.Where(m => m.GetFiringTarget() == target).ToList();
+            Assert.Equal(mountsPerTarget, firing.Count);
+            Assert.All(firing, m => Assert.True(m.MountRecord.IsInArc(bearing)));
+            Assert.Single(gun.fireControlSystemStatusRecords, f => f.GetTarget() == target);
+        }
+
+        foreach (var m in gun.mountStatus) m.processSeconds = 37;
+        foreach (var f in gun.fireControlSystemStatusRecords) f.Step(120);
+        gun.NotifyHitOnTarget(a);
+        var directors = gun.fireControlSystemStatusRecords.Select(f => (f.GetTarget(), f.trackingState)).ToArray();
+        solver.Solve([ship], [b, a]);
+        Assert.All(gun.mountStatus, m => Assert.Equal(37, m.processSeconds));
+        Assert.Equal(directors, gun.fireControlSystemStatusRecords.Select(f => (f.GetTarget(), f.trackingState)));
+
+        var inspection = solver.CreateInspectionSession([ship], [a, b]);
+        Assert.True(inspection.StepNext());
+        var row = Assert.Single(inspection.CurrentRows);
+        Assert.Equal(1, row.assignedTargets);
+        Assert.Equal(mountsPerTarget, row.remainingMounts);
+        Assert.Equal(mountsPerTarget, row.candidateMounts);
+        Assert.True(row.isCurrentTarget);
+        Assert.True(inspection.StepNext());
+        Assert.Empty(inspection.CurrentRows);
+        Assert.All(gun.mountStatus, m => Assert.Equal(37, m.processSeconds));
+        Assert.Equal(directors, gun.fireControlSystemStatusRecords.Select(f => (f.GetTarget(), f.trackingState)));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    public void RemainingGunsUseLocalControlWhenDirectorsRunOut(int working)
+    {
+        var (ship, gun, a, b) = SplitBattery();
+        foreach (var f in gun.fireControlSystemStatusRecords.Skip(working))
+            f.trackingState = TrackingSystemState.Destroyed;
+        var solver = new WeaponTargetAssignmentSolver();
+        var inspection = solver.CreateInspectionSession([ship], [a, b]);
+        Assert.Equal(working == 0, inspection.BestRow.localControl);
+        var before = inspection.CurrentRows.Single(r => r != inspection.BestRow);
+        Assert.True(inspection.StepNext());
+        var other = Assert.Single(inspection.CurrentRows);
+        Assert.True(other.localControl);
+        if (working == 1) Assert.True(other.tryAddedFirepowerScoreBase < before.tryAddedFirepowerScoreBase);
+        Assert.True(inspection.StepNext());
+
+        using var context = GunneryFireContext.Begin();
+        int local = 0;
+        foreach (var target in new[] { a, b })
+        {
+            var mount = gun.mountStatus.First(m => m.GetFiringTarget() == target);
+            var rate = mount.GetCurrentHitProbabilityBreakdown(context);
+            Assert.True(rate.canFire, rate.blockedReason.ToString());
+            Assert.Equal(0, rate.overConcentrationOffset);
+            if (rate.trackingLocalControl) local++;
+        }
+        Assert.Equal(2 - working, local);
+    }
+
+    [Fact]
+    public void OverlappingArcsRemoveOnlyCommittedMountsAndRepriceOtherTargets()
+    {
+        var (ship, gun, a, b) = SplitBattery();
+        // Two unique mounts and one shared mount. Either target can win first.
+        foreach (var m in gun.mountStatus) m.MountRecord.arcOverride = [];
+        MountArcRecord east = new() { startDeg = 70, CoverageDeg = 40 };
+        MountArcRecord west = new() { startDeg = 250, CoverageDeg = 40 };
+        gun.mountStatus[0].MountRecord.arcOverride = [east];
+        gun.mountStatus[1].MountRecord.arcOverride = [east, west];
+        gun.mountStatus[2].MountRecord.arcOverride = [west];
+        var solver = new WeaponTargetAssignmentSolver();
+        var inspection = solver.CreateInspectionSession([ship], [a, b]);
+        var first = inspection.BestRow;
+        var other = inspection.CurrentRows.Single(r => r != first);
+        Assert.Equal(3, first.remainingMounts);
+        Assert.Equal(2, first.candidateMounts);
+        Assert.True(inspection.StepNext());
+        var second = Assert.Single(inspection.CurrentRows);
+        Assert.Equal(other.targetName, second.targetName);
+        Assert.Equal(1, second.candidateMounts);
+        Assert.Equal(1, second.remainingMounts);
+        Assert.Equal(other.tryAddedFirepowerScoreBase / 2, second.tryAddedFirepowerScoreBase, 8);
+        Assert.True(inspection.StepNext());
+        Assert.False(inspection.CanStep);
+        var expected = gun.mountStatus.Select(m => m.GetFiringTarget()).ToArray();
+        Assert.Equal(3, expected.Count(t => t != null));
+        Assert.Same(a, expected[0]);
+        Assert.Same(b, expected[2]);
+        gun.ResetFiringTarget();
+        solver.Solve([ship], [a, b]);
+        Assert.Equal(expected, gun.mountStatus.Select(m => m.GetFiringTarget()));
+    }
+
+    [Fact]
+    public void BlockedSplitRetainsOnlyStillViableOrders()
+    {
+        var (ship, gun, a, b) = SplitBattery();
+        var solver = new WeaponTargetAssignmentSolver();
+        solver.Solve([ship], [a, b]);
+        var targets = gun.mountStatus.Select(m => m.GetFiringTarget()).ToArray();
+        gun.AddSubState(new BatteryTargetChangeBlocker());
+        solver.Solve([ship], [b, a]);
+        Assert.Equal(targets, gun.mountStatus.Select(m => m.GetFiringTarget()));
+        a.position = EastOf(ship, 50000);
+        solver.Solve([ship], [a, b]);
+        Assert.Equal(7, gun.mountStatus.Count(m => m.GetFiringTarget() == b));
+        Assert.Equal(7, gun.mountStatus.Count(m => m.GetFiringTarget() == null));
+        Assert.DoesNotContain(gun.fireControlSystemStatusRecords, f => f.GetTarget() == a);
+    }
+
+    [Fact]
+    public void ShipLevelTargetRestrictsAllMountsAndDirectors()
+    {
+        var (ship, gun, a, b) = SplitBattery();
+        var solver = new WeaponTargetAssignmentSolver();
+        solver.Solve([ship], [a, b]);
+        ship.shipLevelFiringTargetObjectId = a.objectId;
+        solver.Solve([ship], [a, b]);
+        Assert.Equal(7, gun.mountStatus.Count(m => m.GetFiringTarget() == a));
+        Assert.Equal(7, gun.mountStatus.Count(m => m.GetFiringTarget() == null));
+        Assert.DoesNotContain(gun.fireControlSystemStatusRecords, f => f.GetTarget() == b);
+    }
+
+    [Fact]
+    public void RemainingMountsStayIdleWhenAddingFireWouldReduceTotalScore()
+    {
+        var (ship, battleship, cruiser) = Tsushima();
+        battleship.position = EastOf(ship, 5500);
+        cruiser.position = EastOf(ship, -5500);
+        var secondary = ship.batteryStatus.Single(g => g.GetBatteryRecord().shellSizeInch == 6);
+        var solver = new WeaponTargetAssignmentSolver();
+        var inspection = solver.CreateInspectionSession([ship], [battleship, cruiser]);
+        while (inspection.StepNext()) { }
+        var unused = Assert.Single(inspection.CurrentRows);
+        Assert.Equal(7, unused.candidateMounts);
+        Assert.Equal(1, unused.currentOverConcentrationScore);
+        Assert.True(unused.finalGain < 0);
+
+        foreach (var battery in ship.GetBatteries()) battery.ResetFiringTarget();
+        solver.Solve([ship], [battleship, cruiser]);
+        Assert.Equal(7, secondary.mountStatus.Count(m => m.GetFiringTarget() == cruiser));
+        Assert.Equal(7, secondary.mountStatus.Count(m => m.GetFiringTarget() == null));
+    }
+
+    [Fact]
+    public void SpareDirectorKeepsTrackingUntilAnotherTargetNeedsIt()
+    {
+        var (ship, gun, a, b) = SplitBattery();
+        ((IWTABattery)gun).SetFiringTarget(a);
+        foreach (var director in gun.fireControlSystemStatusRecords) director.Step(120);
+        var solver = new WeaponTargetAssignmentSolver();
+        solver.Solve([ship], [a]);
+        Assert.All(gun.fireControlSystemStatusRecords, director =>
+        {
+            Assert.Same(a, director.GetTarget());
+            Assert.Equal(TrackingSystemState.Tracking, director.trackingState);
+        });
+
+        solver.Solve([ship], [a, b]);
+        var retained = Assert.Single(gun.fireControlSystemStatusRecords, d => d.GetTarget() == a);
+        var switched = Assert.Single(gun.fireControlSystemStatusRecords, d => d.GetTarget() == b);
+        Assert.Equal(TrackingSystemState.Tracking, retained.trackingState);
+        Assert.Equal(TrackingSystemState.BeginTracking, switched.trackingState);
+    }
+
     [Fact]
     public void ArmorAndReturnFireSeparateMainAndSecondaryTargetsAtEqualRange()
     {

@@ -24,6 +24,7 @@ public sealed class BatteryWeaponStatusViewModel(
 {
     public string Name { get; } = name;
     public string Caliber { get; } = caliber;
+    public string AssignmentSummary { get; init; }
     public string Barrels { get; } = barrels;
     public IReadOnlyList<AmmunitionStockViewModel> Ammunition { get; } = ammunition.ToList();
     public IReadOnlyList<WeaponFiringGroupViewModel> FiringGroups { get; } = firingGroups.ToList();

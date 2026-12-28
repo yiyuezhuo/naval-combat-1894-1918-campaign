@@ -61,7 +61,7 @@ internal sealed class FirepowerProjection
     {
         public readonly BatteryRecord record;
         public readonly double maxRange;
-        public readonly List<(GunMountRecord mount, double barrels, AmmunitionType armored, AmmunitionType light)> mounts = new();
+        public readonly List<(int index, GunMountRecord mount, double barrels, AmmunitionType armored, AmmunitionType light)> mounts = new();
 
         public Gun(BatteryStatus battery, Doctrine doctrine)
         {
@@ -72,14 +72,15 @@ internal sealed class FirepowerProjection
             var ap = battery.ChooseAmmunitionByPreferredType(AmmunitionType.ArmorPiercing);
             var he = battery.ChooseAmmunitionByPreferredType(AmmunitionType.HighExplosive);
             var directional = battery.DirectionalFireControlFactor();
-            foreach (var mount in battery.mountStatus)
+            for (var index = 0; index < battery.mountStatus.Count; index++)
             {
+                var mount = battery.mountStatus[index];
                 if (mount.MountRecord == null || !mount.IsOperational()) continue;
                 var armored = auto ? ap
                     : fallback ? battery.ChooseAmmunitionByPreferredType(mount.ammunitionType) : mount.ammunitionType;
                 if (battery.ammunition.GetValue(armored) <= 0) continue;
                 var light = auto ? he : armored;
-                mounts.Add((mount.MountRecord, BatteryStatus.EffectiveBarrelsOnMount(mount) * directional, armored, light));
+                mounts.Add((index, mount.MountRecord, BatteryStatus.EffectiveBarrelsOnMount(mount) * directional, armored, light));
             }
         }
     }
@@ -98,8 +99,10 @@ internal sealed class FirepowerProjection
     // Score in hundredths of a DP per two minutes. I1 returns percent, keeping
     // this near the scale of the existing torpedo and long-term threat scores.
     // Target tracking and concentration are handled separately by the solver.
-    public double Score(Ship source, IWTABattery weapon, Ship target, double yards, double bearing, TargetAspect aspect)
+    public double Score(Ship source, IWTABattery weapon, Ship target, double yards, double bearing, TargetAspect aspect,
+        out double localFactor, List<(int index, double power)> contributions = null)
     {
+        localFactor = 1;
         if (weapon is RapidFiringBatteryStatusOneSide side)
         {
             if (yards > source.rapidRange || NavalUtils.GetBatterySide(bearing) != side.side) return 0;
@@ -131,8 +134,13 @@ internal sealed class FirepowerProjection
             fireControl = Math.Max(fireControl, RuleChart.GetCloseRangeFireControlScore(yards, speed, aspect));
         if (fireControl <= 0) return 0;
 
+        var probability = RuleChart.GetHitProbP100(fireControl + target.design.targetSizeModifier);
+        // Local control halves the projected control score before target size, not the final probability.
+        if (contributions != null)
+            localFactor = RuleChart.GetHitProbP100(fireControl / 2d + target.design.targetSizeModifier) / probability;
+        var scale = range.rateOfFire * probability * CoreParameter.Instance.globalHitCoef;
         double salvo = 0;
-        foreach (var (mount, barrels, armored, light) in gun.mounts)
+        foreach (var (index, mount, barrels, armored, light) in gun.mounts)
         {
             if (!mount.IsInArc(bearing) || barrels <= 0) continue;
             var ammo = target.preferredAmmo == AmmunitionType.HighExplosive ? light : armored;
@@ -143,9 +151,9 @@ internal sealed class FirepowerProjection
                 damage.Add(key, mean);
             }
             salvo += barrels * mean;
+            if (mean > 0) contributions?.Add((index, barrels * mean * scale));
         }
-        return salvo * range.rateOfFire * RuleChart.GetHitProbP100(fireControl + target.design.targetSizeModifier)
-            * CoreParameter.Instance.globalHitCoef;
+        return salvo * scale;
     }
 
     public double ReturnFire(Ship enemy, Ship friendly, MeasureStats stats, out bool torpedoThreat)
@@ -158,7 +166,7 @@ internal sealed class FirepowerProjection
         double score = 0;
         foreach (var weapon in enemy.batteries)
             if (weapon is not TorpedoBattery)
-                score += Score(enemy, weapon, friendly, yards, bearing, aspect);
+                score += Score(enemy, weapon, friendly, yards, bearing, aspect, out _);
 
         // The normal torpedo assignment deliberately allows turning and closing.
         // Immediate danger requires loaded tubes actually bearing and in range.

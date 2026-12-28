@@ -215,7 +215,12 @@ public sealed partial class NavalGame
         void Row(VisualElement parent,string left,string right,string css="status-row") {var row=new VisualElement();row.AddToClassList(css);row.Add(Text(left,"status-key"));row.Add(Text(right,"status-value"));parent.Add(row);}
         Row(damage,L("DamageCondition"),DamageTierSummary);Row(damage,U("Core.HitLocationMerchantVessel.Propulsion"),PropulsionDamageSummary);Row(damage,L("Machinery"),MachineryDamageSummary);Row(damage,L("MachineryFlooding"),MachineryFloodingSummary);Row(damage,L("DamageControl"),DamageControlSummary);
         void Groups(IEnumerable<WeaponFiringGroupViewModel> groups){foreach(var g in groups)Row(weapons,"→ "+g.TargetName,string.Join(" · ",new[]{g.Allocation,g.Timing,g.Ammunition,g.FireControlState}.Where(s=>!string.IsNullOrWhiteSpace(s))));}
-        foreach(var b in BatteryWeapons){Row(weapons,b.Caliber+" "+b.Barrels,string.Join(" · ",b.Ammunition.Select(a=>a.Text)),"weapon-row");Groups(b.FiringGroups);}
+        foreach(var b in BatteryWeapons)
+        {
+            Row(weapons,b.Caliber+" "+b.Barrels,string.Join(" · ",b.Ammunition.Select(a=>a.Text)),"weapon-row");
+            if (b.AssignmentSummary != null) Row(weapons,"Assignment",b.AssignmentSummary);
+            Groups(b.FiringGroups);
+        }
         foreach(var b in RapidFiringWeapons){Row(weapons,b.Label+" "+b.Barrels,b.Ammunition,"weapon-row");Groups(b.FiringGroups);}
         foreach(var b in TorpedoWeapons){Row(weapons,b.Tubes,b.Ammunition+" · "+b.Reloads,"weapon-row");Groups(b.FiringGroups);}
     }

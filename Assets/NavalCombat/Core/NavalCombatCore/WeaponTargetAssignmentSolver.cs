@@ -77,6 +77,7 @@ namespace NavalCombatCore
             // Solver states
             public double underFirepower;
             public int overConcentrationScore;
+            internal int revision;
 
             public override string ToString()
             {
@@ -102,10 +103,10 @@ namespace NavalCombatCore
             public TargetRecord currentTarget;
             public double currentTargetFireEffectivenessFactor = 1d;
             // Solver States
-            internal readonly List<(Engagement pair, double firepower)> candidates = new();
-            public TargetRecord assignedTarget;
-            public int overConcentrationCoef = 1; // regular corrected fire: +1, barrage fire: +2, RF Batteries: +0 (DoB) or +2 (Literally)?
-                                                  // TODO: Switch to double
+            internal readonly List<Candidate> candidates = new();
+            internal MountPlan plan;
+            public TargetRecord assignedTarget; // Single-target weapons only (rapid fire and torpedoes).
+            public int overConcentrationCoef = 1;
             public bool isChangeTargetBlocked;
 
             public override string ToString()
@@ -128,32 +129,153 @@ namespace NavalCombatCore
             }
         }
 
-        readonly struct CandidateEvaluation
+        // One entry per battery/target. Only the selected battery needs its
+        // candidate powers refreshed when some of its mounts become occupied.
+        internal sealed class Candidate
         {
-            public readonly double tryAddedFirepowerScoreBase;
-            public readonly double tryAddedFirepowerScoreEffective;
-            public readonly int tryAddedOverconcentrationScore;
-            public readonly double rawGainBeforeStickiness;
-            public readonly double changeTargetMultiplier;
-            public readonly double finalGain;
-            public readonly bool isCurrentTarget;
+            public BatteryRecord battery;
+            public Engagement pair;
+            public int start, end; // slice of MountPlan.contributions
+            public double preference, localFactor;
+            public int mountCount, director = -1;
+            public double power, retention = 1;
+            public bool current;
+            public double EffectivePower => power * retention;
+            public int scoredRevision = -1;
+            public double cachedGain;
+        }
 
-            public CandidateEvaluation(
-                double tryAddedFirepowerScoreBase,
-                double tryAddedFirepowerScoreEffective,
-                int tryAddedOverconcentrationScore,
-                double rawGainBeforeStickiness,
-                double changeTargetMultiplier,
-                double finalGain,
-                bool isCurrentTarget)
+        internal sealed class MountPlan
+        {
+            readonly BatteryStatus gun;
+            readonly ShipLog[] mounts, directors;
+            readonly bool[] eligible, operational;
+            readonly List<(int index, double power)> contributions;
+            internal int availableCount { get; private set; }
+            internal int assignedCount { get; private set; }
+
+            internal MountPlan(BatteryStatus gun, List<(int index, double power)> contributions)
             {
-                this.tryAddedFirepowerScoreBase = tryAddedFirepowerScoreBase;
-                this.tryAddedFirepowerScoreEffective = tryAddedFirepowerScoreEffective;
-                this.tryAddedOverconcentrationScore = tryAddedOverconcentrationScore;
-                this.rawGainBeforeStickiness = rawGainBeforeStickiness;
-                this.changeTargetMultiplier = changeTargetMultiplier;
-                this.finalGain = finalGain;
-                this.isCurrentTarget = isCurrentTarget;
+                this.gun = gun;
+                this.contributions = contributions;
+                mounts = new ShipLog[gun.mountStatus.Count];
+                eligible = new bool[mounts.Length];
+                directors = new ShipLog[gun.fireControlSystemStatusRecords.Count];
+                operational = new bool[directors.Length];
+                for (int i = 0; i < directors.Length; i++)
+                    operational[i] = gun.fireControlSystemStatusRecords[i].IsOperational();
+            }
+
+            // Keep an existing solution first. Prefer an idle station over
+            // taking one already tracking a different, still viable target.
+            int ChooseDirector(ShipLog target, bool locked)
+            {
+                int best = -1, bestRank = -1;
+                for (int i = 0; i < directors.Length; i++)
+                {
+                    if (!operational[i] || directors[i] != null) continue;
+                    var fcs = gun.fireControlSystemStatusRecords[i];
+                    bool same = fcs.targetObjectId == target.objectId;
+                    if (locked && !same) continue;
+                    int rank = same ? fcs.trackingState switch
+                    {
+                        TrackingSystemState.Hitting => 4,
+                        TrackingSystemState.Tracking => 3,
+                        _ => 2
+                    } : fcs.targetObjectId == null ? 1 : 0;
+                    if (rank > bestRank) { bestRank = rank; best = i; }
+                }
+                return best;
+            }
+
+            bool Available(int index, ShipLog target, bool locked) =>
+                mounts[index] == null && (!locked || gun.mountStatus[index].firingTargetObjectId == target.objectId);
+
+            internal void Refresh(Candidate candidate)
+            {
+                candidate.scoredRevision = -1;
+                var target = (ShipLog)candidate.pair.target.original;
+                bool locked = candidate.battery.isChangeTargetBlocked;
+                double power = 0, progress = 0;
+                int count = 0, retained = 0;
+                for (int i = candidate.start; i < candidate.end; i++)
+                {
+                    var (index, share) = contributions[i];
+                    if (!Available(index, target, locked)) continue;
+                    if (!eligible[index]) { eligible[index] = true; availableCount++; }
+                    power += share;
+                    count++;
+                    var mount = gun.mountStatus[index];
+                    if (mount.firingTargetObjectId != target.objectId) continue;
+                    progress += mount.processSeconds;
+                    retained++;
+                }
+
+                candidate.mountCount = count;
+                candidate.power = power * candidate.preference;
+                if (count == 0) return;
+                candidate.current = retained > 0;
+                candidate.retention = 1 + progress / (120d * count);
+                candidate.director = ChooseDirector(target, locked);
+                if (candidate.director < 0)
+                    candidate.power *= candidate.localFactor;
+                else
+                {
+                    var fcs = gun.fireControlSystemStatusRecords[candidate.director];
+                    if (fcs.targetObjectId == target.objectId &&
+                        (fcs.trackingState == TrackingSystemState.Tracking || fcs.trackingState == TrackingSystemState.Hitting))
+                        candidate.retention += currentTargetTrackingEffectivenessBonus;
+                }
+            }
+
+            internal void Assign(Candidate choice)
+            {
+                var target = (ShipLog)choice.pair.target.original;
+                for (int i = choice.start; i < choice.end; i++)
+                {
+                    var index = contributions[i].index;
+                    if (!Available(index, target, choice.battery.isChangeTargetBlocked)) continue;
+                    mounts[index] = target;
+                    availableCount--;
+                }
+                if (choice.director >= 0) directors[choice.director] = target;
+                assignedCount++;
+
+                // Every bearing mount was consumed for this target. It cannot
+                // be picked a second time or add a second concentration point.
+                var candidates = choice.battery.candidates;
+                if (availableCount == 0) { candidates.Clear(); return; }
+                int keep = 0;
+                for (int i = 0; i < candidates.Count; i++)
+                {
+                    var candidate = candidates[i];
+                    if (candidate == choice) continue;
+                    Refresh(candidate);
+                    if (candidate.mountCount > 0) candidates[keep++] = candidate;
+                }
+                candidates.RemoveRange(keep, candidates.Count - keep);
+            }
+
+            internal void Apply(bool partial = false)
+            {
+                // Step-by-step inspection must not reset the timers of mounts
+                // and directors whose assignments have yet to be decided.
+                for (int i = 0; i < mounts.Length; i++)
+                    if (!partial || mounts[i] != null)
+                        gun.mountStatus[i].SetFiringTarget(mounts[i]);
+                for (int i = 0; i < directors.Length; i++)
+                {
+                    var station = gun.fireControlSystemStatusRecords[i];
+                    if (directors[i] == null)
+                    {
+                        if (partial) continue;
+                        // A spare director may already have a valid solution
+                        // on one of the chosen targets. Do not erase its track.
+                        if (operational[i] && station.GetTarget() is ShipLog tracked &&
+                            System.Array.IndexOf(directors, tracked) >= 0) continue;
+                    }
+                    station.SetTrackingTarget(directors[i]);
+                }
             }
         }
 
@@ -162,24 +284,11 @@ namespace NavalCombatCore
             var state = InitializeSolverState(shooterObjects, targetObjects);
             ApplyNonChangeableAssignments(state);
 
-            // Pick a local optimal in every step until decision space become a empty set. 
-            while (true)
+            var active = state.shooters.SelectMany(s => s.batteries).Where(b => b.candidates.Count > 0).ToList();
+            while (TryFindBestDecision(active, out var best))
             {
-                var hasDecision = TryFindBestDecision(state, out var bestBattery, out var bestTarget, out var bestGain, out var bestFirepowerScore);
-
-                if (!hasDecision)
-                    break;
-                if (bestGain <= 0)
-                    break;
-
-                // DEBUG
-                // if (bestDecisionRecord.battery.currentTarget != bestDecisionRecord.target)
-                // {
-                //     var r = bestDecisionRecord;
-                //     UnityEngine.Debug.LogWarning($"Retarget: ({r.shooter}, {r.battery}) {r.battery} -> {r.target}");
-                // }
-
-                ApplyDecision(bestBattery, bestTarget, bestFirepowerScore);
+                ApplyDecision(best);
+                if (best.battery.candidates.Count == 0) active.Remove(best.battery);
             }
 
             // Apply result
@@ -216,6 +325,9 @@ namespace NavalCombatCore
             }).ToList();
 
             var oriToTarget = targets.ToDictionary(t => t.original, t => t);
+            // One append-only buffer per solve, indexed by candidate. A battery
+            // with no shot never needs a plan or a scan of its directors.
+            var contributions = new List<(int index, double power)>();
 
             foreach (var shooter in shooters)
             {
@@ -229,15 +341,15 @@ namespace NavalCombatCore
 
                 foreach (var battery in shooter.batteries)
                 {
-                    var currentTargetObject = battery.original.GetCurrentFiringTarget();
-                    if (currentTargetObject != null)
+                    if (source != null && battery.original is BatteryStatus) continue;
+
+                    var current = battery.original.GetCurrentFiringTarget();
+                    if (current == null) continue;
+                    battery.currentTarget = oriToTarget.GetValueOrDefault(current);
+                    if (battery.currentTarget != null)
                     {
-                        battery.currentTarget = oriToTarget.GetValueOrDefault(currentTargetObject);
-                        if (battery.currentTarget != null)
-                        {
-                            battery.isChangeTargetBlocked = battery.original.IsChangeTargetBlocked();
-                            battery.currentTargetFireEffectivenessFactor = GetCurrentTargetFireEffectivenessFactor(battery);
-                        }
+                        battery.isChangeTargetBlocked = battery.original.IsChangeTargetBlocked();
+                        battery.currentTargetFireEffectivenessFactor = GetCurrentTargetFireEffectivenessFactor(battery);
                     }
                 }
 
@@ -255,15 +367,20 @@ namespace NavalCombatCore
 
                     foreach (var battery in shooter.batteries)
                     {
-                        var requiredTarget = battery.isChangeTargetBlocked ? battery.currentTarget : shooter.manualFireTarget;
-                        if (requiredTarget != null && requiredTarget != target)
-                            continue;
-
+                        int start = contributions.Count;
+                        double localFactor = 1;
                         var power = ships
-                            ? projection.Score(source, battery.original, target.projection, yards, bearing, aspect)
+                            ? projection.Score(source, battery.original, target.projection, yards, bearing, aspect, out localFactor, contributions)
                             : battery.original.EvaluateFirepowerScore(yards, aspect, target.speedKnots, bearing);
                         // A powerless battery must not earn the under-fire bonus on another battery's fire.
                         if (!(power > 0d)) continue;
+                        if (ships && battery.original is BatteryStatus gun && battery.plan == null)
+                        {
+                            battery.isChangeTargetBlocked = gun.IsChangeTargetBlocked();
+                            battery.plan = new MountPlan(gun, contributions);
+                        }
+                        var requiredTarget = battery.isChangeTargetBlocked ? battery.currentTarget : shooter.manualFireTarget;
+                        if (requiredTarget != null && requiredTarget != target) continue;
                         if (pair == null)
                         {
                             var torpedoes = false;
@@ -279,7 +396,19 @@ namespace NavalCombatCore
                                 urgency = torpedoes && yards < torpedoThreatRangeYards ? torpedoThreatTargetUrgencyFactor : 1d
                             };
                         }
-                        battery.candidates.Add((pair, power * preference));
+                        var candidate = new Candidate
+                        {
+                            battery = battery, pair = pair, preference = preference, localFactor = localFactor,
+                            start = start, end = contributions.Count, power = power * preference,
+                            current = battery.currentTarget == target,
+                            retention = battery.currentTarget == target ? battery.currentTargetFireEffectivenessFactor : 1
+                        };
+                        if (battery.plan != null)
+                        {
+                            battery.plan.Refresh(candidate);
+                            if (candidate.mountCount == 0) continue;
+                        }
+                        battery.candidates.Add(candidate);
                     }
                 }
             }
@@ -293,49 +422,50 @@ namespace NavalCombatCore
             {
                 foreach (var battery in shooter.batteries)
                 {
-                    if (battery.assignedTarget != null)
-                        continue;
-
-                    // A locked battery was restricted to its current target above.
-                    if (battery.isChangeTargetBlocked && battery.candidates.Count == 1)
-                    {
-                        ApplyDecision(battery, battery.currentTarget, battery.candidates[0].firepower * battery.currentTargetFireEffectivenessFactor);
-                    }
+                    if (!battery.isChangeTargetBlocked) continue;
+                    // Locked plans contain only the original in-arc mounts for
+                    // each target. These may already be split across targets.
+                    while (battery.candidates.Count > 0)
+                        ApplyDecision(battery.candidates[0]);
                 }
             }
         }
 
-        internal bool TryFindBestDecision(WeaponTargetAssignmentSolverState state, out BatteryRecord bestBattery, out TargetRecord bestTarget, out double bestGain, out double bestFirepowerScore)
+        double RawGain(Candidate candidate)
         {
-            bool hasDecision = false;
-            bestBattery = null;
-            bestTarget = null;
-            bestGain = 0d;
-            bestFirepowerScore = 0d;
+            var pair = candidate.pair;
+            var target = pair.target;
+            return GetTargettingScoreGain(pair.blendedThreat, target.survivability, pair.urgency,
+                target.underFirepower, target.overConcentrationScore, candidate.EffectivePower,
+                candidate.battery.overConcentrationCoef);
+        }
 
-            foreach (var shooter in state.shooters)
+        double ChangeMultiplier(Candidate candidate) => candidate.current ? 1 + changeTargetCoef : 1;
+
+        bool TryFindBestDecision(List<BatteryRecord> active, out Candidate best)
+        {
+            best = null;
+            double bestGain = 0;
+            foreach (var battery in active)
             {
-                foreach (var battery in shooter.batteries)
+                foreach (var candidate in battery.candidates)
                 {
-                    if (battery.assignedTarget != null)
-                        continue;
-
-                    foreach (var (pair, firepowerScore) in battery.candidates)
+                    // A decision affects its own battery (Refresh) and every
+                    // candidate aiming at the selected target (revision).
+                    var revision = candidate.pair.target.revision;
+                    if (candidate.scoredRevision != revision)
                     {
-                        var evaluation = EvaluateCandidate(battery, pair, firepowerScore);
-                        if (!hasDecision || evaluation.finalGain > bestGain)
-                        {
-                            hasDecision = true;
-                            bestBattery = battery;
-                            bestTarget = pair.target;
-                            bestGain = evaluation.finalGain;
-                            bestFirepowerScore = evaluation.tryAddedFirepowerScoreEffective;
-                        }
+                        candidate.scoredRevision = revision;
+                        candidate.cachedGain = RawGain(candidate) * ChangeMultiplier(candidate);
+                    }
+                    if (candidate.cachedGain > bestGain)
+                    {
+                        bestGain = candidate.cachedGain;
+                        best = candidate;
                     }
                 }
             }
-
-            return hasDecision;
+            return best != null;
         }
 
         internal List<WeaponTargetAssignmentGainRow> BuildGainRows(WeaponTargetAssignmentSolverState state, out WeaponTargetAssignmentGainRow bestRow)
@@ -350,22 +480,21 @@ namespace NavalCombatCore
             {
                 foreach (var battery in shooter.batteries)
                 {
-                    if (battery.assignedTarget != null)
-                        continue;
-
-                    foreach (var (pair, firepowerScore) in battery.candidates)
+                    foreach (var candidate in battery.candidates)
                     {
                         scanOrder++;
+                        var pair = candidate.pair;
                         var target = pair.target;
-                        var evaluation = EvaluateCandidate(battery, pair, firepowerScore);
+                        var gain = RawGain(candidate);
+                        var multiplier = ChangeMultiplier(candidate);
                         var row = new WeaponTargetAssignmentGainRow
                         {
                             scanOrder = scanOrder,
                             shooterName = ResolveObjectShortName(shooter.original),
                             batteryName = ResolveBatteryShortName(battery.original),
                             targetName = ResolveObjectShortName(target.original),
-                            finalGain = evaluation.finalGain,
-                            rawGainBeforeStickiness = evaluation.rawGainBeforeStickiness,
+                            finalGain = gain * multiplier,
+                            rawGainBeforeStickiness = gain,
                             distanceYards = pair.distanceYards,
                             targetSelfFirepower = pair.blendedThreat,
                             targetLongTermThreat = target.selfFirepowerScore,
@@ -375,14 +504,18 @@ namespace NavalCombatCore
                             targetUrgencyFactor = pair.urgency,
                             currentUnderFirepower = target.underFirepower,
                             currentOverConcentrationScore = target.overConcentrationScore,
-                            tryAddedFirepowerScoreBase = evaluation.tryAddedFirepowerScoreBase,
-                            tryAddedFirepowerScoreEffective = evaluation.tryAddedFirepowerScoreEffective,
-                            tryAddedOverconcentrationScore = evaluation.tryAddedOverconcentrationScore,
-                            isCurrentTarget = evaluation.isCurrentTarget,
-                            currentTargetFireEffectivenessFactor = battery.currentTargetFireEffectivenessFactor,
-                            changeTargetMultiplier = evaluation.changeTargetMultiplier,
-                            batteryRecord = battery,
-                            targetRecord = target,
+                            tryAddedFirepowerScoreBase = candidate.power,
+                            tryAddedFirepowerScoreEffective = candidate.EffectivePower,
+                            tryAddedOverconcentrationScore = battery.overConcentrationCoef,
+                            isCurrentTarget = candidate.current,
+                            currentTargetFireEffectivenessFactor = candidate.retention,
+                            changeTargetMultiplier = multiplier,
+                            remainingMounts = battery.plan?.availableCount ?? 0,
+                            candidateMounts = candidate.mountCount,
+                            assignedTargets = battery.plan?.assignedCount ?? 0,
+                            directorIndex = candidate.director,
+                            localControl = battery.plan != null && candidate.director < 0,
+                            candidate = candidate,
                         };
                         rows.Add(row);
 
@@ -399,43 +532,20 @@ namespace NavalCombatCore
             return rows;
         }
 
-        CandidateEvaluation EvaluateCandidate(BatteryRecord battery, Engagement pair, double tryAddedFirepowerScoreBase)
+        internal static void ApplyDecision(Candidate choice)
         {
-            var target = pair.target;
-            var isCurrentTarget = battery.currentTarget == target;
-            var tryAddedFirepowerScoreEffective = tryAddedFirepowerScoreBase;
-            if (isCurrentTarget)
+            var battery = choice.battery;
+            var target = choice.pair.target;
+            target.underFirepower += choice.EffectivePower;
+            target.overConcentrationScore += battery.overConcentrationCoef;
+            target.revision++;
+            if (battery.plan != null)
+                battery.plan.Assign(choice);
+            else
             {
-                tryAddedFirepowerScoreEffective *= battery.currentTargetFireEffectivenessFactor;
+                battery.assignedTarget = target;
+                battery.candidates.Clear();
             }
-
-            var tryAddedOverconcentrationScore = battery.overConcentrationCoef;
-            var rawGainBeforeStickiness = GetTargettingScoreGain(
-                pair.blendedThreat,
-                target.survivability,
-                pair.urgency,
-                target.underFirepower,
-                target.overConcentrationScore,
-                tryAddedFirepowerScoreEffective,
-                tryAddedOverconcentrationScore);
-            var changeTargetMultiplier = isCurrentTarget ? 1 + changeTargetCoef : 1d;
-            var finalGain = rawGainBeforeStickiness * changeTargetMultiplier;
-
-            return new CandidateEvaluation(
-                tryAddedFirepowerScoreBase,
-                tryAddedFirepowerScoreEffective,
-                tryAddedOverconcentrationScore,
-                rawGainBeforeStickiness,
-                changeTargetMultiplier,
-                finalGain,
-                isCurrentTarget);
-        }
-
-        internal void ApplyDecision(BatteryRecord bestBattery, TargetRecord bestTarget, double bestFirepowerScore)
-        {
-            bestBattery.assignedTarget = bestTarget; // TODO: Too harsh to battery which is capable to shoot multiply targets?
-            bestTarget.underFirepower += bestFirepowerScore;
-            bestTarget.overConcentrationScore += bestBattery.overConcentrationCoef;
         }
 
         internal void ApplyAssignmentsToOriginal(WeaponTargetAssignmentSolverState state)
@@ -444,7 +554,8 @@ namespace NavalCombatCore
             {
                 foreach (var battery in shooter.batteries)
                 {
-                    battery.original.SetFiringTarget(battery.assignedTarget?.original);
+                    if (battery.plan != null) battery.plan.Apply();
+                    else battery.original.SetFiringTarget(battery.assignedTarget?.original);
                 }
             }
         }
@@ -553,28 +664,6 @@ namespace NavalCombatCore
 
             var factor = 1d;
 
-            if (battery.original is BatteryStatus gunBattery)
-            {
-                var currentTargetShip = battery.currentTarget.original as ShipLog;
-                var hasTrackingBonus = gunBattery.fireControlSystemStatusRecords.Any(fcs =>
-                    fcs.IsOperational() &&
-                    fcs.GetTarget() == currentTargetShip &&
-                    (fcs.trackingState == TrackingSystemState.Tracking || fcs.trackingState == TrackingSystemState.Hitting)
-                );
-                if (hasTrackingBonus)
-                {
-                    factor += currentTargetTrackingEffectivenessBonus;
-                }
-
-                var averageProcessSeconds = gunBattery.mountStatus
-                    .Where(mnt => mnt.IsOperational() && mnt.GetFiringTarget() == currentTargetShip)
-                    .Select(mnt => mnt.processSeconds)
-                    .DefaultIfEmpty(0d)
-                    .Average();
-                factor += averageProcessSeconds / 120d;
-                return factor;
-            }
-
             if (battery.original is RapidFiringBatteryStatusOneSide rapidBattery)
             {
                 var currentTargetShip = battery.currentTarget.original as ShipLog;
@@ -623,8 +712,11 @@ namespace NavalCombatCore
         public double currentTargetFireEffectivenessFactor;
         public double changeTargetMultiplier;
 
-        internal WeaponTargetAssignmentSolver.BatteryRecord batteryRecord;
-        internal WeaponTargetAssignmentSolver.TargetRecord targetRecord;
+        // Snapshot before this decision. Remaining mounts have at least one
+        // viable target. A director index of -1 means no station was selected.
+        public int remainingMounts, candidateMounts, assignedTargets, directorIndex;
+        public bool localControl;
+        internal WeaponTargetAssignmentSolver.Candidate candidate;
     }
 
     public sealed class WeaponTargetAssignmentInspectionSession
@@ -655,10 +747,13 @@ namespace NavalCombatCore
             if (!CanStep)
                 return false;
 
-            solver.ApplyDecision(BestRow.batteryRecord, BestRow.targetRecord, BestRow.tryAddedFirepowerScoreEffective);
-            BestRow.batteryRecord.original.SetFiringTarget(BestRow.targetRecord.original);
+            var choice = BestRow.candidate;
+            WeaponTargetAssignmentSolver.ApplyDecision(choice);
             StepIndex++;
             RecomputeDecisionSpace();
+            if (!CanStep) solver.ApplyAssignmentsToOriginal(state);
+            else if (choice.battery.plan != null) choice.battery.plan.Apply(partial: true);
+            else choice.battery.original.SetFiringTarget(choice.pair.target.original);
             return true;
         }
     }
