@@ -67,7 +67,7 @@ public sealed partial class NavalGame
     {
         deckPad=new VisualElement {name="deckPad"};
         deckPad.AddToClassList("hud-overlay");
-        Q<VisualElement>("viewport").Add(deckPad);
+        AddBelowHud(deckPad);
         foreach (var (label,direction) in new[]{("◀",Vector2.left),("▲",Vector2.up),("▼",Vector2.down),("▶",Vector2.right)})
         {
             var key=new Button{text=label};

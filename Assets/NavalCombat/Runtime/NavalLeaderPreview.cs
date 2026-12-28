@@ -47,7 +47,7 @@ public sealed partial class NavalGame
         hudLeaderPortrait=new NavalLeaderPortraitView(this,Portraits,()=>CycleHudLeader(-1),()=>CycleHudLeader(1),topAlignedPhotos:true);
         leaderPreview=hudLeaderPortrait.Root;leaderPreview.name="leaderPreview";leaderPreview.AddToClassList("hud-overlay");
         hudLeaderPortrait.Mode.name="leaderPreviewMode";
-        Q<VisualElement>("viewport").Add(leaderPreview);
+        mapInput.Add(leaderPreview);
     }
 
     void CycleHudLeader(int direction)
@@ -64,7 +64,8 @@ public sealed partial class NavalGame
 
     float HudPreviewSize()=>Mathf.Min(Mathf.Clamp(root.layout.height*.32f,120,280),root.layout.width*.31f);
 
-    void UpdateLeaderPreview(bool shipVisible)
+    (bool shown,float right,float width,float height) leaderLayout;
+    void UpdateLeaderPreview(bool shipVisible,float size)
     {
         if(hudLeaderPortrait==null)return;
         var ship=IsSelectedContact?null:SelectedShip;
@@ -89,18 +90,22 @@ public sealed partial class NavalGame
         }
         hudLeaderPortrait.SetLeader(leader,role,leaders.Count>1,station?.shipClass?.country==Country.China);
         bool visible=hudLeaderPortrait.ReserveSpace;
-        leaderPreview.style.display=leader!=null?DisplayStyle.Flex:DisplayStyle.None;
-        float size=HudPreviewSize();
-        float width=size*.8f;
-        var viewport=Q<VisualElement>("viewport");
-        float right=shipVisible?Mathf.Max(8,viewport.worldBound.xMax-previewSquare.worldBound.xMin)+4:8;
+        float mapRight=mapInput.worldBound.xMax;
+        float right=shipVisible?Mathf.Max(8,mapRight-previewSquare.worldBound.xMin)+4:8;
         if(float.IsNaN(right))right=size+12;
-        float actualWidth=visible?width:leaders.Count>1?170:110;
-        leaderPreview.style.right=right;leaderPreview.style.width=actualWidth;leaderPreview.style.height=visible?size:22;
-        leaderPreview.BringToFront();
-        float previewLeft=leader!=null?viewport.worldBound.xMax-right-actualWidth:
-            shipVisible?previewSquare.worldBound.xMin:viewport.worldBound.xMax-8;
-        float footerRight=Q<VisualElement>("battle").worldBound.xMax-previewLeft+8;
+        float width=visible?size*.8f:leaders.Count>1?170:110;
+        float height=visible?size:22;
+        if(leaderLayout!=(leader!=null,right,width,height))
+        {
+            leaderLayout=(leader!=null,right,width,height);
+            leaderPreview.style.display=leader!=null?DisplayStyle.Flex:DisplayStyle.None;
+            leaderPreview.style.right=right;
+            leaderPreview.style.width=width;
+            leaderPreview.style.height=height;
+        }
+        float previewLeft=leader!=null?mapRight-right-width:
+            shipVisible?previewSquare.worldBound.xMin:mapRight-8;
+        float footerRight=battleScreen.worldBound.xMax-previewLeft+8;
         if(float.IsFinite(footerRight))LayoutOfficerCards(Mathf.Max(8,footerRight),size*.45f);
         World.ViewCamera.cullingMask&=~(1<<NavalLeaderStage.Layer);
     }

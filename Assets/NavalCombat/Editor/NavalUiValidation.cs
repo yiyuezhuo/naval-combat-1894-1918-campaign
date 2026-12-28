@@ -56,6 +56,19 @@ public static class NavalUiValidation
         }
         await game.OpenScenarioAsync("RJH - Battle of Ulsan.scen.xml");game.StartParticipation(BattleParticipationMode.FleetCommand);game.Session.SetSimulationSpeed(SimulationSpeed.Paused);
         Invoke("ClearDialogs",false);
+        // Check before LateUpdate so a per-frame reorder cannot hide a bad insertion order.
+        var map=root.Q("viewport");
+        var inspector=map.Q(className:"inspector-column");
+        var hud=new[]{inspector,map.Q("touchActions"),map.Q("touchToggle"),map.Q("leaderPreview")};
+        Check(map.Children().TakeLast(hud.Length).SequenceEqual(hud) &&
+            map.Query<Label>(className:"ship-label").ToList().All(label=>map.IndexOf(label)<map.IndexOf(inspector)),
+            "Map labels start below the inspector, touch controls and leader portrait");
+        Click(root.Q<Button>("report"));
+        var reportPage=root.Q("victoryReport");
+        Check(reportPage!=null,"Action report opens in the battle dialog");
+        Invoke("ClearDialogs",true);
+        Check(reportPage.panel==null && root.Q("modalBody").childCount==0 && root.Q("modalActions").childCount==0,
+            "Clearing dialogs detaches the report and its actions");
         Click(root.Q<Button>("fleetDynamic"));await Task.Delay(80);
         var dynamicTree=root.Q<TreeView>("dynamicUnits");
         Check(dynamicTree?.selectedItem is ShipLog,"Dynamic command dialog selects the current ship");
@@ -153,6 +166,8 @@ public static class NavalUiValidation
         Invoke("CloseDialog");await Task.Delay(60);
         Check(root.Q<VisualElement>("modalBody").Q<TabView>()==dossierTabs && dossierTabs.selectedTabIndex==1,"Closing armor help restores the protection tab");
         Invoke("CloseDialog");
+        Check(dossierTabs.panel==null && root.Q("modalBody").childCount==0 && root.Q("modalActions").childCount==0,
+            "Closing the last dialog detaches the dossier and its actions");
         var classes=game.Session.GameState.shipClasses;
         var battery=classes.SelectMany(c=>c.batteryRecords).First(b=>b.fireControlType?.code==FCSCode.Q &&
             b.fireControlType.role==FireControlSystemRole.Primary && b.fireControlType.era==FireControlSystemEra.Predreadnought);

@@ -8,7 +8,17 @@ namespace NavalCombat.Unity
 {
 public sealed partial class NavalGame
 {
-    Button fleetDynamic,fleetOob;
+    Button fleetDynamic,fleetOob,bridgeButton,centerButton,pauseButton;
+    readonly Button[] speedButtons=new Button[SpeedRates.Length];
+    VisualElement battleScreen,maneuverOrders,damageTable,weaponReadout;
+    Label battleStatus,shipStats,currentManeuver,damageAlerts;
+    ScrollView battleLog,shipInspector;
+    FloatField headingField,speedField;
+    Slider headingSlider,speedSlider;
+    ProgressBar damageBar;
+    Image vesselImage;
+    VisualElement mapScale;
+    Label mapNorth,mapScaleText,cursorRange;
     Label battleClock, battleClockTooltip;
     VisualElement viewHint;
     BattleToolbarIcons tooltips;
@@ -39,12 +49,12 @@ public sealed partial class NavalGame
     {
         bool contact=IsSelectedContact;
         contactPanel.style.display=contact?DisplayStyle.Flex:DisplayStyle.None;
-        Q<ScrollView>("inspector").style.display=contact?DisplayStyle.None:DisplayStyle.Flex;
+        shipInspector.style.display=contact?DisplayStyle.None:DisplayStyle.Flex;
         previewMode.style.display=contact?DisplayStyle.None:DisplayStyle.Flex;
         if(!contact)return;
         var ship=SelectedShip;
         contactName.text=ContactTitle()+" · "+ship.GetMemberName();
-        contactType.text=Q<Label>("shipStats").text;
+        contactType.text=shipStats.text;
         contactCourse.text=L("CurrentCourseValue",ship.headingDeg)+" · "+Message("Speed","速力","航速","航速")+$" {ship.speedKnots:0.0} kn";
         var severity=ShipTypeLossItem.ClassifyDamage(ship) switch
         {
@@ -72,8 +82,14 @@ public sealed partial class NavalGame
     float nextPlanUpdate;
     static bool IsHudTarget(VisualElement target)=>HasHudParent(target);
     static bool HasHudParent(VisualElement target){for(var p=target;p!=null;p=p.parent)if(p.ClassListContains("hud-overlay"))return true;return false;}
+    // Map elements share the viewport's coordinates, but always draw below the HUD.
+    void AddBelowHud(VisualElement element) => mapInput.Insert(mapInput.IndexOf(hudRight),element);
+
     void SetupBattleHud()
     {
+        battleScreen=Q<VisualElement>("battle");
+        battleStatus=Q<Label>("status");
+        battleLog=Q<ScrollView>("battleLog");
         var parked=new VisualElement{name="hudLegacyControls"};parked.style.display=DisplayStyle.None;root.Add(parked);
         parked.Add(Q<DropdownField>("language"));
         var mast=root.Q<VisualElement>(className:"masthead");
@@ -101,8 +117,13 @@ public sealed partial class NavalGame
         });
         battleClock.RegisterCallback<PointerLeaveEvent>(_=>battleClockTooltip.AddToClassList("hidden"));
         var speedControls=new VisualElement{name="hudSpeedControls"};timeControls.Add(speedControls);
-        speedControls.Add(Q<Button>("pause"));
-        foreach(var rate in SpeedRates) speedControls.Add(Q<Button>("speed"+rate));
+        pauseButton=Q<Button>("pause");
+        speedControls.Add(pauseButton);
+        for(int i=0;i<SpeedRates.Length;i++)
+        {
+            speedButtons[i]=Q<Button>("speed"+SpeedRates[i]);
+            speedControls.Add(speedButtons[i]);
+        }
         timePanel.Add(Q<Button>("menu"));
         fleetDynamic=new Button(()=>OpenFleetDialog(true)){name="fleetDynamic"};
         fleetOob=new Button(()=>OpenFleetDialog(false)){name="fleetOob"};
@@ -127,8 +148,15 @@ public sealed partial class NavalGame
         var heightGroup=new VisualElement();heightGroup.AddToClassList("bridge-height");bridgeTools.Add(heightGroup);
         heightGroup.Add(new Label{name="bridgeHeightLabel"});heightGroup.Add(height);
         foreach(var n in new[]{"chart","threeD","bridge","resetView","zoomIn","zoomOut","fit"})actions.Add(Q<Button>(n));
-        actions.Add(new Button(CenterSelectedShip){name="centerSelected"});
-        var viewport=Q<VisualElement>("viewport");
+        bridgeButton=Q<Button>("bridge");
+        centerButton=new Button(CenterSelectedShip){name="centerSelected"};
+        actions.Add(centerButton);
+
+        // Back to front: map, inspector, touch controls, leader portrait.
+        SetupMapReference();
+        hudRight=root.Q<VisualElement>(className:"inspector-column");
+        mapInput.Add(hudRight);
+        hudRight.AddToClassList("hud-overlay");
         SetupTouchControls();
         actions.Add(new Button(OpenTracks){name="tracksButton",text=TracksTitle()});
         actions.Add(new Button(() => Session?.DelegateToAi()){name="delegateAi"});
@@ -136,29 +164,37 @@ public sealed partial class NavalGame
         SetupOfficerCards(log);
         log.Query<Label>(className:"section-title").ForEach(l=>l.style.display=DisplayStyle.None);
         log.Add(new Button(OpenLogDetails){name="logDetails",text=Message("Details","詳細","显示详情","顯示詳情")});
-        var right=hudRight=root.Q<VisualElement>(className:"inspector-column");viewport.Add(right);right.AddToClassList("hud-overlay");
         contactPanel=new VisualElement{name="contactPanel"};contactPanel.AddToClassList("hud-section");
-        right.Insert(0,contactPanel);contactPanel.style.display=DisplayStyle.None;
+        hudRight.Insert(0,contactPanel);contactPanel.style.display=DisplayStyle.None;
         contactPanel.Add(contactName=Text("","section-title"));contactPanel.Add(contactType=Text(""));
         contactPanel.Add(contactCourse=Text(""));contactPanel.Add(contactDamage=Text(""));contactPanel.Add(contactArmament=Text(""));
-        var inspector=Q<ScrollView>("inspector");
-        inspector.horizontalScrollerVisibility=ScrollerVisibility.Hidden;
-        inspector.contentContainer.style.width=Length.Percent(100);
+        shipInspector=Q<ScrollView>("inspector");
+        shipInspector.horizontalScrollerVisibility=ScrollerVisibility.Hidden;
+        shipInspector.contentContainer.style.width=Length.Percent(100);
         shipSection=new Foldout{name="shipSection",value=true};damageSection=new Foldout{name="damageSection",value=true};armamentSection=new Foldout{name="armamentSection",value=true};
         foreach(var section in new[]{shipSection,damageSection,armamentSection})section.AddToClassList("hud-section");
-        var stats=Q<Label>("shipStats");var maneuver=Q<VisualElement>("maneuverOrders");
-        var damage=Q<ProgressBar>("damageBar");var table=Q<VisualElement>("damageTable");var alerts=Q<Label>("damageAlerts");var weapons=Q<VisualElement>("weaponReadout");
-        foreach(var child in inspector.contentContainer.Children().ToList())parked.Add(child);
-        shipSection.contentContainer.Add(stats);shipSection.Add(maneuver);inspector.Add(shipSection);
-        inspector.Add(damageSection);damageSection.Add(table);damageSection.Add(alerts);
+        shipStats=shipInspector.Q<Label>("shipStats");
+        maneuverOrders=shipInspector.Q<VisualElement>("maneuverOrders");
+        headingField=maneuverOrders.Q<FloatField>("heading");
+        speedField=maneuverOrders.Q<FloatField>("speed");
+        headingSlider=maneuverOrders.Q<Slider>("headingSlider");
+        speedSlider=maneuverOrders.Q<Slider>("speedSlider");
+        currentManeuver=maneuverOrders.Q<Label>("currentManeuver");
+        damageBar=shipInspector.Q<ProgressBar>("damageBar");
+        damageTable=shipInspector.Q<VisualElement>("damageTable");
+        damageAlerts=shipInspector.Q<Label>("damageAlerts");
+        weaponReadout=shipInspector.Q<VisualElement>("weaponReadout");
+        foreach(var child in shipInspector.contentContainer.Children().ToList())parked.Add(child);
+        shipSection.contentContainer.Add(shipStats);shipSection.Add(maneuverOrders);shipInspector.Add(shipSection);
+        shipInspector.Add(damageSection);damageSection.Add(damageTable);damageSection.Add(damageAlerts);
         var damageHeader=new VisualElement{name="damageHeader"};
-        damageSection.hierarchy.Insert(1,damageHeader);damageHeader.Add(damage);
-        inspector.Add(armamentSection);armamentCompact=new Label{name="armamentCompact"};armamentCompact.AddToClassList("armament-compact");armamentSection.hierarchy.Insert(1,armamentCompact);armamentSection.Add(weapons);
+        damageSection.hierarchy.Insert(1,damageHeader);damageHeader.Add(damageBar);
+        shipInspector.Add(armamentSection);armamentCompact=new Label{name="armamentCompact"};armamentCompact.AddToClassList("armament-compact");armamentSection.hierarchy.Insert(1,armamentCompact);armamentSection.Add(weaponReadout);
         armamentCompact.style.display=DisplayStyle.None;
         armamentSection.RegisterValueChangedCallback(e=>armamentCompact.style.display=e.newValue?DisplayStyle.None:DisplayStyle.Flex);
         previewMode=new DropdownField(new List<string>{"2D","3D",Message("Hidden","非表示","隐藏","隱藏")},1){name="previewMode"};
-        var preview=Q<Image>("vesselPlan");previewSquare=new VisualElement{name="previewSquare"};previewSquare.AddToClassList("preview-square");
-        right.Add(previewSquare);previewSquare.Add(preview);right.Add(previewMode);
+        vesselImage=Q<Image>("vesselPlan");previewSquare=new VisualElement{name="previewSquare"};previewSquare.AddToClassList("preview-square");
+        hudRight.Add(previewSquare);previewSquare.Add(vesselImage);hudRight.Add(previewMode);
         previewMode.RegisterValueChangedCallback(_=>{previewShip=null;UpdateHudPreview();});
         previewSquare.RegisterCallback<GeometryChangedEvent>(_=>UpdateHudPreview());
         SetupLeaderPreview();
@@ -171,13 +207,21 @@ public sealed partial class NavalGame
             ("centerSelected","center-ship"),("tracksButton","tracks"),("helpButton","help"),("delegateAi","delegate-ai")})
             tooltips.Attach(Q<Button>(button),icon);
         LocalizeHud();
-        var compassSpace=new VisualElement{name="mapCompass",pickingMode=PickingMode.Ignore};viewport.Add(compassSpace);
-        var compass=new Label("N ↑"){name="mapNorth",pickingMode=PickingMode.Ignore};compassSpace.Add(compass);
-        var scaleBar=new VisualElement{name="mapScale",pickingMode=PickingMode.Ignore};
-        scaleBar.Add(new Label{name="mapScaleText",pickingMode=PickingMode.Ignore});viewport.Add(scaleBar);
-        viewport.Add(new Label{name="cursorRange",pickingMode=PickingMode.Ignore});
+    }
+    void SetupMapReference()
+    {
+        var compassSpace=new VisualElement{name="mapCompass",pickingMode=PickingMode.Ignore};
+        mapNorth=new Label("N ↑"){name="mapNorth",pickingMode=PickingMode.Ignore};
+        compassSpace.Add(mapNorth);
+        mapInput.Add(compassSpace);
+        mapScale=new VisualElement{name="mapScale",pickingMode=PickingMode.Ignore};
+        mapScaleText=new Label{name="mapScaleText",pickingMode=PickingMode.Ignore};
+        mapScale.Add(mapScaleText);
+        mapInput.Add(mapScale);
+        cursorRange=new Label{name="cursorRange",pickingMode=PickingMode.Ignore};
+        mapInput.Add(cursorRange);
         mapConditions=new Label{name="mapConditions",pickingMode=PickingMode.Ignore};
-        viewport.Add(mapConditions);
+        mapInput.Add(mapConditions);
     }
     bool HasBattleTimeRange()
     {
@@ -204,7 +248,7 @@ public sealed partial class NavalGame
         LocalizeLeaderPreview();
         LocalizeTouchControls();
         RefreshViewHint();
-        Q<Button>("centerSelected").tooltip=Message("Center on selected ship","選択艦に視点を移動","定位到选中的舰艇","定位到選取的艦艇");
+        centerButton.tooltip=Message("Center on selected ship","選択艦に視点を移動","定位到选中的舰艇","定位到選取的艦艇");
         Q<Button>("delegateAi").tooltip = DelegateAiLabel()+" · "+Message("Automate maneuver, fire and searchlights at 480×", "操艦・射撃・探照灯を自動化し480倍速へ",
             "将机动、射击、探照灯交给 AI，并切换到 480 倍速", "將機動、射擊、探照燈交給 AI，並切換到 480 倍速");
         fleetDynamic.tooltip=L("DynamicControl");
@@ -220,7 +264,7 @@ public sealed partial class NavalGame
         Q<Button>("zoomIn").tooltip=U("Ui.Shell.ZoomIn");
         Q<Button>("zoomOut").tooltip=U("Ui.Shell.ZoomOut");
         LocalizeDeckActions();
-        Q<Button>("bridge").tooltip=U("Ui.Bridge.Enter");
+        bridgeButton.tooltip=U("Ui.Bridge.Enter");
         Q<Button>("fit").tooltip=U("Ui.Shell.FitAllCurrentShipPositions");
         Q<Button>("resetView").tooltip=U("Ui.Shell.Reset");
         Q<Button>("logDetails").text=Message("Details","詳細","显示详情","顯示詳情");
@@ -229,9 +273,9 @@ public sealed partial class NavalGame
     }
     void RefreshHudLog()
     {
-        var scroll=Q<ScrollView>("battleLog");scroll.Clear();
-        foreach(var row in battleTableRows.Take(6))scroll.Add(Text($"{row[0]}  {row[1]}  {row[2]}","hud-log-line"));
-        if(battleTableRows.Count==0)scroll.Add(Text(Message("No combat events","戦闘記録なし","暂无战斗记录","暫無戰鬥記錄"),"hud-log-line"));
+        battleLog.Clear();
+        foreach(var row in battleTableRows.Take(6))battleLog.Add(Text($"{row[0]}  {row[1]}  {row[2]}","hud-log-line"));
+        if(battleTableRows.Count==0)battleLog.Add(Text(Message("No combat events","戦闘記録なし","暂无战斗记录","暫無戰鬥記錄"),"hud-log-line"));
     }
     void RefreshInspectorSummary()
     {
@@ -347,24 +391,36 @@ public sealed partial class NavalGame
             Message("Press Space to pause or resume","スペースキーで一時停止／再開","按空格键暂停或继续","按空白鍵暫停或繼續"),Message("Space","Space","空格","空白"));
     }
 
+    (bool shown,int mode,float size) previewLayout;
     void UpdateHudPreview()
     {
         if(previewMode==null)return;
         RefreshTouchControls();
         UpdateMapReference();
         RefreshViewHint();
-        officerFooter.BringToFront();hudRight.BringToFront();
-        touchActions.BringToFront();touchToggle.BringToFront();
-        bool show=SelectedShip!=null&&!IsSelectedContact&&previewMode.index!=2;previewSquare.style.display=show?DisplayStyle.Flex:DisplayStyle.None;
-        UpdateLeaderPreview(show);
+        bool show=SelectedShip!=null&&!IsSelectedContact&&previewMode.index!=2;
         float size=HudPreviewSize();
-        previewMode.style.bottom=show?size-24:0;
+        if(previewLayout!=(show,previewMode.index,size))
+        {
+            previewLayout=(show,previewMode.index,size);
+            previewSquare.style.display=show?DisplayStyle.Flex:DisplayStyle.None;
+            previewMode.style.bottom=show?size-24:0;
+            previewSquare.style.width=size;
+            previewSquare.style.height=size;
+            if(show && previewMode.index==1)
+            {
+                vesselImage.style.rotate=new Rotate(0);
+                vesselImage.style.width=Length.Percent(100);
+                vesselImage.style.height=Length.Percent(100);
+                vesselImage.style.left=0;
+                vesselImage.style.top=0;
+            }
+        }
+        UpdateLeaderPreview(show,size);
         if(!show){World.HideShipPreview();return;}
-        previewSquare.style.width=size;previewSquare.style.height=size;
-        var image=Q<Image>("vesselPlan");
+        var image=vesselImage;
         if(previewMode.index==1)
         {
-            image.style.rotate=new Rotate(0);image.style.width=Length.Percent(100);image.style.height=Length.Percent(100);image.style.left=0;image.style.top=0;
             image.image=World.UpdateShipPreview(SelectedShip);return;
         }
         World.HideShipPreview();
@@ -395,22 +451,24 @@ public sealed partial class NavalGame
                 strings.Get("Sea State (Beaufort): {0}",state.seaStateBeaufort);
             displayedConditions=(state.visibility,state.seaStateBeaufort,strings.Culture);
         }
-        var range=Q<Label>("cursorRange");range.text="";
+        string range="";
         if(mapHover.HasValue && !modal && SelectedShip!=null && World.SeaPoint(PanelToScreen(mapHover.Value),out var point))
         {
             var origin=World.Unproject(World.DisplayPosition(SelectedShip));
             GeographicLib.Geodesic.WGS84.Inverse(origin.LatDeg,origin.LonDeg,point.LatDeg,point.LonDeg,out var metersToCursor,out _,out _);
             double yards=metersToCursor/.9144;
-            range.text=yards<=35000?$"↔ {yards:N0} yd":$"↔ {metersToCursor/1852:0.0} nmi";
+            range=yards<=35000?$"↔ {yards:N0} yd":$"↔ {metersToCursor/1852:0.0} nmi";
         }
-        var north=Q<Label>("mapNorth");var scale=Q<VisualElement>("mapScale");
+        cursorRange.text=range;
         var camera=World.ViewCamera;
-        north.style.rotate=new Rotate(-camera.transform.eulerAngles.y);
+        mapNorth.style.rotate=new Rotate(-camera.transform.eulerAngles.y);
         var center=new Vector2(Screen.width*.5f,Screen.height*.5f);
-        bool visible=World.ViewMode!="Bridge" && World.SeaPoint(center,out var a) && World.SeaPoint(center+Vector2.right*100,out var b);
-        scale.style.display=visible?DisplayStyle.Flex:DisplayStyle.None;
-        if(!visible)return;
-        World.SeaPoint(center,out a);World.SeaPoint(center+Vector2.right*100,out b);
+        if(World.ViewMode=="Bridge" || !World.SeaPoint(center,out var a) || !World.SeaPoint(center+Vector2.right*100,out var b))
+        {
+            mapScale.style.display=DisplayStyle.None;
+            return;
+        }
+        mapScale.style.display=DisplayStyle.Flex;
         float meters=Vector3.Distance(World.Project(a.LatDeg,a.LonDeg),World.Project(b.LatDeg,b.LonDeg));
         if(meters<=0)return;
         bool nautical=meters>=1852;
@@ -419,8 +477,8 @@ public sealed partial class NavalGame
         float unit=Mathf.Pow(10,Mathf.Floor(Mathf.Log10(units))),n=units/unit;
         float value=(n>=5?5:n>=2?2:1)*unit;
         float panelRatio=RuntimePanelUtils.ScreenToPanel(root.panel,new Vector2(100,0)).x-RuntimePanelUtils.ScreenToPanel(root.panel,Vector2.zero).x;
-        scale.style.width=panelRatio*value*metersPerUnit/meters;
-        Q<Label>("mapScaleText").text=nautical?$"{value:0.#} nmi":$"{value:0.#} yd";
+        mapScale.style.width=panelRatio*value*metersPerUnit/meters;
+        mapScaleText.text=nautical?$"{value:0.#} nmi":$"{value:0.#} yd";
     }
 }
 }

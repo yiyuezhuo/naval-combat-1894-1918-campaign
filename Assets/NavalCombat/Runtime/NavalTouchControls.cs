@@ -7,14 +7,14 @@ namespace NavalCombat.Unity
 public sealed partial class NavalGame
 {
     ScrollView touchActions;
-    Button touchToggle,touchPause;
+    Button touchToggle,touchPause,touchSpeed;
     bool touchActionsVisible=true;
     const string HelpSeenKey="Naval.HelpSeen.v1";
     string HelpTitle()=>Message("Help","ヘルプ","帮助","說明");
 
     void SetupTouchControls()
     {
-        var viewport=Q<VisualElement>("viewport");
+        var viewport=mapInput;
         touchActions=new ScrollView(ScrollViewMode.Vertical){name="touchActions",horizontalScrollerVisibility=ScrollerVisibility.Hidden};
         touchActions.AddToClassList("hud-overlay");viewport.Add(touchActions);
         Button Add(string name,Action action)
@@ -22,7 +22,7 @@ public sealed partial class NavalGame
             var button=ActionButton(touchActions,"",action);button.name=name;button.AddToClassList("touch-action");return button;
         }
         touchPause=Add("touchPause",()=>{Session?.TogglePause();RefreshTouchControls();});
-        Add("touchSpeed",OpenTouchSpeed);
+        touchSpeed=Add("touchSpeed",OpenTouchSpeed);
         Add("touchView",OpenTouchView);
         Add("touchReport",OpenReport);
         Add("touchSunkenShips",ToggleSunkenShips);
@@ -43,7 +43,7 @@ public sealed partial class NavalGame
     {
         if(touchActions==null)return;
         Q<Button>("helpButton").tooltip=HelpTitle();
-        Q<Button>("touchSpeed").text=Message("Time speed","時間倍率","推进速率","推進速率");
+        touchSpeed.text=Message("Time speed","時間倍率","推进速率","推進速率");
         Q<Button>("touchView").text=Message("View","視点","视角","視角");
         Q<Button>("touchReport").text=L("ActionReport");
         Q<Button>("touchSettings").text=L("Settings");
@@ -64,7 +64,7 @@ public sealed partial class NavalGame
         touchPause.text=Session?.Speed==SimulationSpeed.Paused
             ?Message("Play","再生","播放","播放") : Message("Pause","一時停止","暂停","暫停");
         touchPause.SetEnabled(Session?.Phase==BattlePhase.Running);
-        Q<Button>("touchSpeed").SetEnabled(Session?.Phase==BattlePhase.Running);
+        touchSpeed.SetEnabled(Session?.Phase==BattlePhase.Running);
     }
     ScrollView TouchChoices()
     {

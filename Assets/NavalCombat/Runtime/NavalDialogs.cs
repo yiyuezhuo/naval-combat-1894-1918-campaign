@@ -19,6 +19,18 @@ public sealed partial class NavalGame
         public Action Dispose;
     }
     readonly Stack<DialogPage> pages=new();
+    VisualElement dialogLayer,dialogFrame,dialogBody,dialogActions;
+    Label dialogTitle;
+
+    void SetupDialogFrame()
+    {
+        dialogLayer=Q<VisualElement>("modal");
+        dialogFrame=dialogLayer.Q<VisualElement>(className:"dialog");
+        dialogTitle=dialogFrame.Q<Label>("modalTitle");
+        dialogBody=dialogFrame.Q<VisualElement>("modalBody");
+        dialogActions=dialogFrame.Q<VisualElement>("modalActions");
+    }
+
     VisualElement contextMenu;
     static string U(string key,params object[] args)=>NavalCombatStrings.Text(key,args);
     static Label Text(string value,string css="prose") {var label=new Label(value);label.AddToClassList(css);return label;}
@@ -40,24 +52,35 @@ public sealed partial class NavalGame
     {
         if(pages.Count==0)return;
         var page=pages.Peek();
-        var frame=root.Q<VisualElement>(className:"dialog");foreach(var size in new[]{"compact","medium","large"})frame.EnableInClassList("dialog-"+size,page.Size==size);
-        Q<Label>("modalTitle").text=page.Title;
-        Q<VisualElement>("modalBody").Clear();Q<VisualElement>("modalBody").Add(page.Body);
-        Q<VisualElement>("modalActions").Clear();Q<VisualElement>("modalActions").Add(page.Actions);
-        Q<VisualElement>("modal").RemoveFromClassList("hidden");
+        foreach(var size in new[]{"compact","medium","large"})dialogFrame.EnableInClassList("dialog-"+size,page.Size==size);
+        dialogTitle.text=page.Title;
+        dialogBody.Clear();dialogBody.Add(page.Body);
+        dialogActions.Clear();dialogActions.Add(page.Actions);
+        dialogLayer.RemoveFromClassList("hidden");
         page.Actions.Q<Button>()?.Focus();
+    }
+    void HideDialogFrame()
+    {
+        modal=false;
+        dialogLayer.AddToClassList("hidden");
+        // Pages still on the stack are restored by RenderDialog. Release the last page's tree.
+        dialogBody.Clear();
+        dialogActions.Clear();
+        dialogTitle.text="";
     }
     void CloseDialog()
     {
         if(pages.Count>0)pages.Pop().Dispose?.Invoke();
         if(pages.Count>0){RenderDialog();return;}
-        modal=false;Q<VisualElement>("modal").AddToClassList("hidden");
+        HideDialogFrame();
         audioPlayer.SetPresentationState(CurrentScreen=="battle",false,World);
         if(Session?.Phase==BattlePhase.Running)Session.SetSimulationSpeed(modalSpeed);
     }
     void ClearDialogs(bool resume=false)
     {
-        while(pages.Count>0)pages.Pop().Dispose?.Invoke();modal=false;Q<VisualElement>("modal").AddToClassList("hidden");CloseContext();
+        while(pages.Count>0)pages.Pop().Dispose?.Invoke();
+        HideDialogFrame();
+        CloseContext();
         audioPlayer.SetPresentationState(CurrentScreen=="battle",false,World);
         if(resume && Session?.Phase==BattlePhase.Running)Session.SetSimulationSpeed(modalSpeed);
     }

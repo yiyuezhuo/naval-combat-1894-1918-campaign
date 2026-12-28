@@ -34,7 +34,7 @@ public sealed partial class NavalGame
     {
         officerFooter=new VisualElement{name="officerFooter",pickingMode=PickingMode.Ignore};
         officerFooter.AddToClassList("hud-overlay");
-        Q<VisualElement>("battle").Add(officerFooter);
+        battleScreen.Add(officerFooter);
         officerFooter.Add(log);
         officerScroll=new ScrollView(ScrollViewMode.Horizontal){name="officerCards",
             verticalScrollerVisibility=ScrollerVisibility.Hidden,horizontalScrollerVisibility=ScrollerVisibility.Auto};

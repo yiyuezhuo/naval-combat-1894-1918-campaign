@@ -211,18 +211,20 @@ public sealed partial class NavalGame
     }
     void RefreshStatusRows()
     {
-        var damage=Q<VisualElement>("damageTable");damage.Clear();var weapons=Q<VisualElement>("weaponReadout");weapons.Clear();if(SelectedShip==null || IsSelectedContact)return;
+        damageTable.Clear();
+        weaponReadout.Clear();
+        if(SelectedShip==null || IsSelectedContact)return;
         void Row(VisualElement parent,string left,string right,string css="status-row") {var row=new VisualElement();row.AddToClassList(css);row.Add(Text(left,"status-key"));row.Add(Text(right,"status-value"));parent.Add(row);}
-        Row(damage,L("DamageCondition"),DamageTierSummary);Row(damage,U("Core.HitLocationMerchantVessel.Propulsion"),PropulsionDamageSummary);Row(damage,L("Machinery"),MachineryDamageSummary);Row(damage,L("MachineryFlooding"),MachineryFloodingSummary);Row(damage,L("DamageControl"),DamageControlSummary);
-        void Groups(IEnumerable<WeaponFiringGroupViewModel> groups){foreach(var g in groups)Row(weapons,"→ "+g.TargetName,string.Join(" · ",new[]{g.Allocation,g.Timing,g.Ammunition,g.FireControlState}.Where(s=>!string.IsNullOrWhiteSpace(s))));}
+        Row(damageTable,L("DamageCondition"),DamageTierSummary);Row(damageTable,U("Core.HitLocationMerchantVessel.Propulsion"),PropulsionDamageSummary);Row(damageTable,L("Machinery"),MachineryDamageSummary);Row(damageTable,L("MachineryFlooding"),MachineryFloodingSummary);Row(damageTable,L("DamageControl"),DamageControlSummary);
+        void Groups(IEnumerable<WeaponFiringGroupViewModel> groups){foreach(var g in groups)Row(weaponReadout,"→ "+g.TargetName,string.Join(" · ",new[]{g.Allocation,g.Timing,g.Ammunition,g.FireControlState}.Where(s=>!string.IsNullOrWhiteSpace(s))));}
         foreach(var b in BatteryWeapons)
         {
-            Row(weapons,b.Caliber+" "+b.Barrels,string.Join(" · ",b.Ammunition.Select(a=>a.Text)),"weapon-row");
-            if (b.AssignmentSummary != null) Row(weapons,"Assignment",b.AssignmentSummary);
+            Row(weaponReadout,b.Caliber+" "+b.Barrels,string.Join(" · ",b.Ammunition.Select(a=>a.Text)),"weapon-row");
+            if (b.AssignmentSummary != null) Row(weaponReadout,"Assignment",b.AssignmentSummary);
             Groups(b.FiringGroups);
         }
-        foreach(var b in RapidFiringWeapons){Row(weapons,b.Label+" "+b.Barrels,b.Ammunition,"weapon-row");Groups(b.FiringGroups);}
-        foreach(var b in TorpedoWeapons){Row(weapons,b.Tubes,b.Ammunition+" · "+b.Reloads,"weapon-row");Groups(b.FiringGroups);}
+        foreach(var b in RapidFiringWeapons){Row(weaponReadout,b.Label+" "+b.Barrels,b.Ammunition,"weapon-row");Groups(b.FiringGroups);}
+        foreach(var b in TorpedoWeapons){Row(weaponReadout,b.Tubes,b.Ammunition+" · "+b.Reloads,"weapon-row");Groups(b.FiringGroups);}
     }
 }
 }

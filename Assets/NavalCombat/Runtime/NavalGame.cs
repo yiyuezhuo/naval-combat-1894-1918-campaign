@@ -145,6 +145,7 @@ public sealed partial class NavalGame : MonoBehaviour
     {
         var document = GetComponent<UIDocument>();
         root = document.rootVisualElement;
+        SetupDialogFrame();
         errors = new RuntimeErrors(root);
         NavalHostServices.InitializeLanguage();
         GameUiTheme.AttachDropdowns(root);
@@ -251,8 +252,8 @@ public sealed partial class NavalGame : MonoBehaviour
         string T(string en,string ja,string cn,string tw)=>new[]{en,ja,cn,tw}[lang];
         Q<Button>("menu").text=T("Menu","メニュー","菜单","選單");LocalizeHud();LocalizeCatalog();
         Q<TextField>("search").label=T("Search","検索","搜索","搜尋");
-        Q<Slider>("headingSlider").label=T("Course °","針路 °","航向 °","航向 °");Q<FloatField>("heading").label="";
-        Q<Slider>("speedSlider").label=T("Speed kn","速力 kn","航速 kn","航速 kn");Q<FloatField>("speed").label="";
+        headingSlider.label=T("Course °","針路 °","航向 °","航向 °");headingField.label="";
+        speedSlider.label=T("Speed kn","速力 kn","航速 kn","航速 kn");speedField.label="";
         Q<Slider>("scale").label=T("Scale","縮尺","比例","比例");
         Q<DropdownField>("coastline").label=T("Coast","海岸","海岸","海岸");
         Q<Toggle>("music").label=T("Music","音楽","音乐","音樂");
@@ -414,7 +415,7 @@ public sealed partial class NavalGame : MonoBehaviour
         foreach(var ship in Session.GameState.shipLogs)
         {
             var label=new Label(ship.GetMemberName()){pickingMode=PickingMode.Ignore};label.AddToClassList("ship-label");
-            Q<VisualElement>("viewport").Add(label);mapLabels.Add(ship,label);
+            AddBelowHud(label);mapLabels.Add(ship,label);
         }
         coastline.Load(World,Q<DropdownField>("coastline").value);audioPlayer.Attach(Session,World);
     }
@@ -481,8 +482,8 @@ public sealed partial class NavalGame : MonoBehaviour
     void RefreshSelection(bool rebuild)
     {
         if(root==null)return;
-        Q<Button>("bridge").SetEnabled(selection is ShipLog s && s.IsOnMap() && !IsSelectedContact);
-        Q<Button>("centerSelected").SetEnabled(CanCenterOn(SelectedShip));
+        bridgeButton.SetEnabled(selection is ShipLog s && s.IsOnMap() && !IsSelectedContact);
+        centerButton.SetEnabled(CanCenterOn(SelectedShip));
         if(selection==null)return;
         shipSection.text=selection.GetMemberName();
         refreshing=true;
@@ -490,27 +491,26 @@ public sealed partial class NavalGame : MonoBehaviour
         {
             var shipClass=ship.shipClass;
             var classLabel=L("ValueClass",NavalDisplayNames.Global(shipClass.name));
-            Q<Label>("shipStats").text=$"{NavalMapShipNames.FormatShipType(shipClass,shipNamePrefix)} · {shipClass.displacementTons:N0} t · {classLabel}";
+            shipStats.text=$"{NavalMapShipNames.FormatShipType(shipClass,shipNamePrefix)} · {shipClass.displacementTons:N0} t · {classLabel}";
             if (!IsSelectedContact)
             {
                 // Map and formation orders change these targets without selecting a different ship.
-                void SyncOrder(string name, double value)
+                void SyncOrder(FloatField field, double value)
                 {
-                    var field = Q<FloatField>(name);
                     if (field == pendingOrder.field) return;
                     if (!rebuild && root.focusController?.focusedElement is VisualElement focus &&
                         (field == focus || field.Contains(focus))) return;
                     if (rebuild || field.value != (float)value) field.SetValueWithoutNotify((float)value);
                 }
-                SyncOrder("heading", ship.desiredHeadingDeg);
-                SyncOrder("speed", ship.desiredSpeedKnots);
+                SyncOrder(headingField, ship.desiredHeadingDeg);
+                SyncOrder(speedField, ship.desiredSpeedKnots);
             }
         }
         else
         {
             var ships=((ShipGroup)selection).Walk<ShipLog>().ToList();
             int batteries=ships.Count(s=>s.IsLandBattery());
-            Q<Label>("shipStats").text=ForceSummary(ships.Count-batteries,batteries)+"\n"+string.Join("\n",ships.Select(s=>$"{s.GetMemberName()} · {s.speedKnots:0.0} kn · {s.mapState}"));
+            shipStats.text=ForceSummary(ships.Count-batteries,batteries)+"\n"+string.Join("\n",ships.Select(s=>$"{s.GetMemberName()} · {s.speedKnots:0.0} kn · {s.mapState}"));
         }
         refreshing=false;
     }
@@ -607,9 +607,9 @@ public sealed partial class NavalGame : MonoBehaviour
         if(Session.Phase!=lastPhase){lastPhase=Session.Phase;if(Session.Phase==BattlePhase.Ended)ShowReport();if(Session.Phase==BattlePhase.Faulted)OpenFault(Session.ErrorMessage,Session.ErrorDetails);}
         if(Time.unscaledTime<nextRefresh)return;nextRefresh=Time.unscaledTime+.25f;
         RefreshBattleClock();
-        Q<Button>("pause").EnableInClassList("command-selected",(int)Session.Speed==0);
-        foreach(var speed in SpeedRates)Q<Button>("speed"+speed).EnableInClassList("command-selected",(int)Session.Speed==speed);
-        Q<Label>("status").text=Time.unscaledTime<noticeUntil?notice:$"{Session.ScenarioTitle} · {Session.ParticipationMode} · {Session.Phase}";
+        pauseButton.EnableInClassList("command-selected",(int)Session.Speed==0);
+        for(int i=0;i<SpeedRates.Length;i++)speedButtons[i].EnableInClassList("command-selected",(int)Session.Speed==SpeedRates[i]);
+        battleStatus.text=Time.unscaledTime<noticeUntil?notice:$"{Session.ScenarioTitle} · {Session.ParticipationMode} · {Session.Phase}";
         RefreshSelection(false);
         if(IsSelectedContact)RefreshContactPresentation();
 
@@ -623,7 +623,7 @@ public sealed partial class NavalGame : MonoBehaviour
     readonly List<VisualElement> labelLeaders=new();
     void UpdateMapLabels()
     {
-        var viewport=Q<VisualElement>("viewport");
+        var viewport=mapInput;
         var occupied=new List<Rect>();
         visibleWrecks.Clear();
         int usedLeaders=0;

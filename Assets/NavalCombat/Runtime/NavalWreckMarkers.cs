@@ -99,7 +99,7 @@ public sealed partial class NavalGame
         {
             wreckHint=new Label{pickingMode=PickingMode.Ignore};
             wreckHint.AddToClassList("battle-icon-tooltip");
-            mapInput.Add(wreckHint);
+            AddBelowHud(wreckHint);
         }
         var time=ship.loss!=null && ship.loss.time!=default?$"  {Session.ToScenarioTime(ship.loss.time):HH:mm:ss}":"";
         wreckHint.text=mapLabels[ship].text+time+"\n"+U("Ui.Ship State");

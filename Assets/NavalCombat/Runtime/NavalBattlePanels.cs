@@ -40,8 +40,8 @@ public sealed partial class NavalGame
         debugMode=PlayerPrefs.GetInt("Naval.DebugMode",0)!=0;
         Q<Label>("archiveSystemLanguage").text=$"Application.systemLanguage: {UnityEngine.Application.systemLanguage}";
         Q<Label>("archiveSystemLanguage").EnableInClassList("hidden",!debugMode);
-        BindOrder("heading",(id,value)=>Session.SetDesiredHeading(id,value));
-        BindOrder("speed",(id,value)=>Session.SetDesiredSpeed(id,value));
+        BindOrder(headingField,headingSlider,(id,value)=>Session.SetDesiredHeading(id,value));
+        BindOrder(speedField,speedSlider,(id,value)=>Session.SetDesiredSpeed(id,value));
         Click("bridgeExit",()=>World.SetMode("Chart"));Click("bridgeAhead",World.BridgeAhead);
         Q<Toggle>("bridgeLock").RegisterValueChangedCallback(e=>World.BridgeLock=e.newValue);
         Q<Toggle>("bridgeLabels").RegisterValueChangedCallback(e=>World.BridgeLabels=e.newValue);
@@ -53,7 +53,7 @@ public sealed partial class NavalGame
     void FinishOrderEdit()
     {
         if(root.focusController?.focusedElement is not FloatField field ||
-            !Q<VisualElement>("maneuverOrders").Contains(field) || pendingOrder.field==field)return;
+            !maneuverOrders.Contains(field) || pendingOrder.field==field)return;
 
         // Map selection runs inside PointerDown. Blur and its change event can be
         // queued until after Select has switched ships and refreshed the inspector.
@@ -71,10 +71,8 @@ public sealed partial class NavalGame
         });
     }
 
-    void BindOrder(string name, Action<string,float> issue)
+    void BindOrder(FloatField field, Slider slider, Action<string,float> issue)
     {
-        var slider=Q<Slider>(name+"Slider");
-        var field=Q<FloatField>(name);
         field.isDelayed=true;
         void Apply(BaseField<float> control, ChangeEvent<float> e)
         {
@@ -120,7 +118,7 @@ public sealed partial class NavalGame
             Q<VisualElement>("bridgeControls").EnableInClassList("hidden",displayedViewMode!="Bridge");
             Q<Button>("chart").EnableInClassList("command-selected",displayedViewMode=="Chart");
             Q<Button>("threeD").EnableInClassList("command-selected",displayedViewMode=="3D");
-            Q<Button>("bridge").EnableInClassList("command-selected",displayedViewMode=="Bridge");
+            bridgeButton.EnableInClassList("command-selected",displayedViewMode=="Bridge");
         }
         bool details=Time.unscaledTime>=nextPanelRefresh;
         RefreshInspector(details);
@@ -132,34 +130,31 @@ public sealed partial class NavalGame
     void RefreshInspector(bool details)
     {
         bool showShip=SelectedShip!=null && !IsSelectedContact;
-        Q<VisualElement>("maneuverOrders").EnableInClassList("hidden",!showShip);
+        maneuverOrders.EnableInClassList("hidden",!showShip);
         if(showShip)
         {
             var wasRefreshing=refreshing;refreshing=true;
             try
             {
-                Q<VisualElement>("maneuverOrders").SetEnabled(CanManeuver(SelectedShip));
-                Q<Slider>("headingSlider").SetValueWithoutNotify((float)SelectedShip.desiredHeadingDeg);
-                var speed=Q<Slider>("speedSlider");
+                maneuverOrders.SetEnabled(CanManeuver(SelectedShip));
+                headingSlider.SetValueWithoutNotify((float)SelectedShip.desiredHeadingDeg);
                 var min=MinimumOrderSpeed;
                 var max=(float)Math.Max(min+.1,MaximumOrderSpeed);
                 // Both ranges include zero. Avoid queuing a clamp event when narrowing either limit.
-                if(speed.value<(float)min || speed.value>max)speed.SetValueWithoutNotify(0);
-                speed.lowValue=(float)min;
-                speed.highValue=max;
-                speed.SetValueWithoutNotify((float)SelectedShip.desiredSpeedKnots);
+                if(speedSlider.value<(float)min || speedSlider.value>max)speedSlider.SetValueWithoutNotify(0);
+                speedSlider.lowValue=(float)min;
+                speedSlider.highValue=max;
+                speedSlider.SetValueWithoutNotify((float)SelectedShip.desiredSpeedKnots);
             }
             finally{refreshing=wasRefreshing;}
-            Q<Label>("currentManeuver").text=CurrentManeuverSummary;
+            currentManeuver.text=CurrentManeuverSummary;
         }
-        var damage=Q<ProgressBar>("damageBar");
-        damage.value=showShip?(float)DamagePercent:0;
-        damage.title=showShip?$"{DamagePercent:0.0}%":"";
+        damageBar.value=showShip?(float)DamagePercent:0;
+        damageBar.title=showShip?$"{DamagePercent:0.0}%":"";
         if(!details)return;
         if(!IsSelectedContact){RebuildSelectedDamageStatus();RebuildSelectedWeaponStatuses();}
-        var alerts=Q<Label>("damageAlerts");
-        alerts.EnableInClassList("validation-error",showShip && DamageAlerts.Count>0);
-        alerts.text=!showShip?"":DamageAlerts.Count>0?string.Join("\n",DamageAlerts.Select(a=>a.Text)):L("NoImmediateCriticalCondition");
+        damageAlerts.EnableInClassList("validation-error",showShip && DamageAlerts.Count>0);
+        damageAlerts.text=!showShip?"":DamageAlerts.Count>0?string.Join("\n",DamageAlerts.Select(a=>a.Text)):L("NoImmediateCriticalCondition");
         RefreshInspectorSummary();
         RefreshStatusRows();
     }

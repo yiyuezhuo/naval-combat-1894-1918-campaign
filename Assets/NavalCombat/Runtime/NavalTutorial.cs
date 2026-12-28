@@ -44,10 +44,10 @@ public sealed partial class NavalGame
             // The training scenario lists the two friendly cruisers first, in sailing order.
             var ships = Session.GameState.shipLogs;
             (lead, wing) = (ships[0], ships[1]);
-            viewport = game.Q<VisualElement>("viewport");
-            speedRow = game.Q<Slider>("speedSlider").parent;
+            viewport = game.mapInput;
+            speedRow = game.speedSlider.parent;
             layer = new VisualElement { name = "tutorialLayer", pickingMode = PickingMode.Ignore };
-            game.Q<VisualElement>("battle").Add(layer);
+            game.battleScreen.Insert(game.battleScreen.IndexOf(game.officerFooter),layer);
             marker = new VisualElement { name = "tutorialTarget", pickingMode = PickingMode.Ignore };
             marker.Add(new VisualElement { name = "tutorialArrow", pickingMode = PickingMode.Ignore });
             layer.Add(marker);
