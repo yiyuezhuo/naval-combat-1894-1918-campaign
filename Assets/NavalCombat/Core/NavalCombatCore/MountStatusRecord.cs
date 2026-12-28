@@ -874,7 +874,7 @@ namespace NavalCombatCore
             // 1 ship firing at target with 1 battery: 0
             // For each additional primary, secondary or teriary battery of any ship firing at same target: -1
             // For every primary, secondary or tertiary battery of any ship using barrage fire at same target: -2
-            breakdown.overConcentrationOffset = Math.Min(0, -(targetSup.batteriesFiredAtMe.Count - 1));
+            breakdown.overConcentrationOffset = RuleChart.GetOverConcentrationOffset(targetSup.batteriesFiredAtMe.Count);
             fireControlScore += breakdown.overConcentrationOffset;
 
             // Size of target ship

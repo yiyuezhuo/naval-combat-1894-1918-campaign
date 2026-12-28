@@ -98,11 +98,13 @@ internal sealed class FirepowerProjection
 
     // Score in hundredths of a DP per two minutes. I1 returns percent, keeping
     // this near the scale of the existing torpedo and long-term threat scores.
-    // Target tracking and concentration are handled separately by the solver.
+    // For assignment, keep gun contributions per percentage point of hit
+    // probability. The solver applies local control and concentration after
+    // choosing the participating mounts and director.
     public double Score(Ship source, IWTABattery weapon, Ship target, double yards, double bearing, TargetAspect aspect,
-        out double localFactor, List<(int index, double power)> contributions = null)
+        out double fireControl, List<(int index, double power)> contributions = null)
     {
-        localFactor = 1;
+        fireControl = 0;
         if (weapon is RapidFiringBatteryStatusOneSide side)
         {
             if (yards > source.rapidRange || NavalUtils.GetBatterySide(bearing) != side.side) return 0;
@@ -129,16 +131,12 @@ internal sealed class FirepowerProjection
         foreach (var row in gun.record.fireControlTableRecords)
             if (speed <= row.speedThresholdKnot) { control = row; break; }
         if (control == null) return 0;
-        var fireControl = control.GetValue(range.rangeBand, aspect);
+        fireControl = control.GetValue(range.rangeBand, aspect);
         if (yards <= 4500 && range.rangeBand == RangeBand.Short)
             fireControl = Math.Max(fireControl, RuleChart.GetCloseRangeFireControlScore(yards, speed, aspect));
         if (fireControl <= 0) return 0;
 
-        var probability = RuleChart.GetHitProbP100(fireControl + target.design.targetSizeModifier);
-        // Local control halves the projected control score before target size, not the final probability.
-        if (contributions != null)
-            localFactor = RuleChart.GetHitProbP100(fireControl / 2d + target.design.targetSizeModifier) / probability;
-        var scale = range.rateOfFire * probability * CoreParameter.Instance.globalHitCoef;
+        var scale = range.rateOfFire * CoreParameter.Instance.globalHitCoef;
         double salvo = 0;
         foreach (var (index, mount, barrels, armored, light) in gun.mounts)
         {
@@ -153,7 +151,7 @@ internal sealed class FirepowerProjection
             salvo += barrels * mean;
             if (mean > 0) contributions?.Add((index, barrels * mean * scale));
         }
-        return salvo * scale;
+        return salvo * scale * RuleChart.GetHitProbP100(fireControl + target.design.targetSizeModifier);
     }
 
     public double ReturnFire(Ship enemy, Ship friendly, MeasureStats stats, out bool torpedoThreat)

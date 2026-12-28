@@ -32,16 +32,8 @@ namespace NavalCombatCore
 
     public class WeaponTargetAssignmentSolver // WTA Problem Solver
     {
-        // The primary goal is to reduce hostile potential firepower effectiveness. Thus:
-        // 1. Fire Suppression: Deliver minimal firepower to enemy to create "under-fire" debuff to decrease their current fire projection.
-        // 2. Mission Kill: Prior to attack low-survivability platform with high firepower.
-        // 3. Prevent Over-concentration: it is possible that some available batteries are not used.
-        // 4. Firepower stickiness: Firing platforms tend to remain engaged with the same target to avoid target-switching debuffs and to preserve visual coherence.
-
-        // Though global optimal solution seems too "rational" for a era that gunnery officer make decision independently, the algorithm self is greedy and cannot be very closer to the global optimal solution.
-
-        public double underfireCoef = 0.1d;
-        public double overconcentrateCoef = 0.2d;
+        // Greedily reduce enemy firepower, accounting for lost accuracy on
+        // already assigned guns and the cost of giving up a tracking solution.
         public double changeTargetCoef = 0d; // Legacy flat stickiness is disabled in favor of state-based retention bonuses.
         public static double currentTargetTrackingEffectivenessBonus = 0.2d; // Bonus when keeping fire on a target already under Tracking/Hitting.
         public double longTermThreatWeight = 0.025d;
@@ -78,6 +70,27 @@ namespace NavalCombatCore
             public double underFirepower;
             public int overConcentrationScore;
             internal int revision;
+            List<Candidate> assignedGuns;
+            internal double nextGunLoss { get; private set; }
+
+            internal void AddFire(Candidate choice)
+            {
+                underFirepower += choice.NetPower;
+                if (choice.battery.overConcentrationCoef == 0) return;
+
+                // Only ordinary batteries affect concentration. A committed
+                // candidate keeps its mounts, director and retention factor.
+                (assignedGuns ??= new()).Add(choice);
+                overConcentrationScore += choice.battery.overConcentrationCoef;
+                revision++;
+
+                // All candidates adding one more gun battery face the same
+                // loss on existing fire. Recompute it once per assignment.
+                nextGunLoss = 0;
+                foreach (var gun in assignedGuns)
+                    nextGunLoss += gun.EffectivePowerAt(overConcentrationScore)
+                        - gun.EffectivePowerAt(overConcentrationScore + 1);
+            }
 
             public override string ToString()
             {
@@ -136,13 +149,26 @@ namespace NavalCombatCore
             public BatteryRecord battery;
             public Engagement pair;
             public int start, end; // slice of MountPlan.contributions
-            public double preference, localFactor;
+            public double preference, baseFireControl;
             public int mountCount, director = -1;
-            public double power, retention = 1;
+            public double fixedPower, gunPowerPerPercent, retention = 1;
             public bool current;
-            public double EffectivePower => power * retention;
             public int scoredRevision = -1;
             public double cachedGain;
+
+            // The close-range override is already in baseFireControl. Local
+            // control halves FC before target size and the concentration offset.
+            public double ProjectedFireControl => (director < 0 ? baseFireControl / 2 : baseFireControl)
+                + pair.target.projection.design.targetSizeModifier;
+
+            public double PowerAt(int batteryCount) => battery.plan == null ? fixedPower
+                : gunPowerPerPercent * RuleChart.GetHitProbP100(
+                    ProjectedFireControl + RuleChart.GetOverConcentrationOffset(batteryCount));
+
+            public double EffectivePowerAt(int batteryCount) => PowerAt(batteryCount) * retention;
+            public double AddedPower => EffectivePowerAt(pair.target.overConcentrationScore + battery.overConcentrationCoef);
+            public double ExistingLoss => battery.overConcentrationCoef == 0 ? 0 : pair.target.nextGunLoss;
+            public double NetPower => AddedPower - ExistingLoss;
         }
 
         internal sealed class MountPlan
@@ -212,14 +238,12 @@ namespace NavalCombatCore
                 }
 
                 candidate.mountCount = count;
-                candidate.power = power * candidate.preference;
+                candidate.gunPowerPerPercent = power * candidate.preference;
                 if (count == 0) return;
                 candidate.current = retained > 0;
                 candidate.retention = 1 + progress / (120d * count);
                 candidate.director = ChooseDirector(target, locked);
-                if (candidate.director < 0)
-                    candidate.power *= candidate.localFactor;
-                else
+                if (candidate.director >= 0)
                 {
                     var fcs = gun.fireControlSystemStatusRecords[candidate.director];
                     if (fcs.targetObjectId == target.objectId &&
@@ -368,11 +392,10 @@ namespace NavalCombatCore
                     foreach (var battery in shooter.batteries)
                     {
                         int start = contributions.Count;
-                        double localFactor = 1;
+                        double fireControl = 0;
                         var power = ships
-                            ? projection.Score(source, battery.original, target.projection, yards, bearing, aspect, out localFactor, contributions)
+                            ? projection.Score(source, battery.original, target.projection, yards, bearing, aspect, out fireControl, contributions)
                             : battery.original.EvaluateFirepowerScore(yards, aspect, target.speedKnots, bearing);
-                        // A powerless battery must not earn the under-fire bonus on another battery's fire.
                         if (!(power > 0d)) continue;
                         if (ships && battery.original is BatteryStatus gun && battery.plan == null)
                         {
@@ -398,8 +421,8 @@ namespace NavalCombatCore
                         }
                         var candidate = new Candidate
                         {
-                            battery = battery, pair = pair, preference = preference, localFactor = localFactor,
-                            start = start, end = contributions.Count, power = power * preference,
+                            battery = battery, pair = pair, preference = preference, baseFireControl = fireControl,
+                            start = start, end = contributions.Count, fixedPower = power * preference,
                             current = battery.currentTarget == target,
                             retention = battery.currentTarget == target ? battery.currentTargetFireEffectivenessFactor : 1
                         };
@@ -431,13 +454,11 @@ namespace NavalCombatCore
             }
         }
 
-        double RawGain(Candidate candidate)
+        static double RawGain(Candidate candidate)
         {
             var pair = candidate.pair;
-            var target = pair.target;
-            return GetTargettingScoreGain(pair.blendedThreat, target.survivability, pair.urgency,
-                target.underFirepower, target.overConcentrationScore, candidate.EffectivePower,
-                candidate.battery.overConcentrationCoef);
+            var targetValue = (1 + pair.blendedThreat) / (1 + pair.target.survivability) * pair.urgency;
+            return targetValue * candidate.NetPower;
         }
 
         double ChangeMultiplier(Candidate candidate) => candidate.current ? 1 + changeTargetCoef : 1;
@@ -504,8 +525,10 @@ namespace NavalCombatCore
                             targetUrgencyFactor = pair.urgency,
                             currentUnderFirepower = target.underFirepower,
                             currentOverConcentrationScore = target.overConcentrationScore,
-                            tryAddedFirepowerScoreBase = candidate.power,
-                            tryAddedFirepowerScoreEffective = candidate.EffectivePower,
+                            tryAddedFirepowerScoreBase = candidate.PowerAt(1),
+                            tryAddedFirepowerScoreEffective = candidate.AddedPower,
+                            existingFirepowerLoss = candidate.ExistingLoss,
+                            projectedFireControl = battery.plan == null ? 0 : candidate.ProjectedFireControl,
                             tryAddedOverconcentrationScore = battery.overConcentrationCoef,
                             isCurrentTarget = candidate.current,
                             currentTargetFireEffectivenessFactor = candidate.retention,
@@ -536,9 +559,7 @@ namespace NavalCombatCore
         {
             var battery = choice.battery;
             var target = choice.pair.target;
-            target.underFirepower += choice.EffectivePower;
-            target.overConcentrationScore += battery.overConcentrationCoef;
-            target.revision++;
+            target.AddFire(choice);
             if (battery.plan != null)
                 battery.plan.Assign(choice);
             else
@@ -595,33 +616,6 @@ namespace NavalCombatCore
             }
 
             return battery?.ToString() ?? "[Invalid]";
-        }
-
-        public double GetTargettingScore(double targetSelfFirepower, double targetSurvivability, double targetUrgencyFactor, double targetUnderFirepower, int overConcentrationScore)
-        {
-            // var score = targetSelfFirepower / (1 + targetSurvivability) * targetUnderFirepower;
-            var targetValue = (1 + targetSelfFirepower) / (1 + targetSurvivability) * targetUrgencyFactor;
-            var score = targetValue * targetUnderFirepower;
-            if (overConcentrationScore == 1)
-            {
-                score *= 1 + underfireCoef;
-            }
-            else if (overConcentrationScore >= 2)
-            {
-                score *= 1 - overconcentrateCoef * (overConcentrationScore - 1);
-            }
-            return score;
-        }
-
-        public double GetTargettingScoreGain(double targetSelfFirepower, double targetSurvivability, double targetUrgencyFactor,
-            double currentTargetUnderFirepower, int currentOverConcentrationScore,
-            double newBatteryFirepower, int tryAddedOverconcentrationScore)
-        {
-            var currentScore = GetTargettingScore(targetSelfFirepower, targetSurvivability, targetUrgencyFactor,
-                currentTargetUnderFirepower, currentOverConcentrationScore);
-            var newScore = GetTargettingScore(targetSelfFirepower, targetSurvivability, targetUrgencyFactor,
-                currentTargetUnderFirepower + newBatteryFirepower, currentOverConcentrationScore + tryAddedOverconcentrationScore);
-            return newScore - currentScore;
         }
 
         static double GetSubjectiveCloseRangePreferenceFactor(double distanceYards)
@@ -707,6 +701,8 @@ namespace NavalCombatCore
         public int currentOverConcentrationScore;
         public double tryAddedFirepowerScoreBase;
         public double tryAddedFirepowerScoreEffective;
+        public double existingFirepowerLoss;
+        public double projectedFireControl;
         public int tryAddedOverconcentrationScore;
         public bool isCurrentTarget;
         public double currentTargetFireEffectivenessFactor;

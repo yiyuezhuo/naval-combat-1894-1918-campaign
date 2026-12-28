@@ -182,6 +182,9 @@ namespace NavalCombatCore
             return closeRangeFireControlTable[rowIdx, colIdx];
         }
 
+        // Each additional ordinary battery costs every battery on this target one FC point.
+        public static int GetOverConcentrationOffset(int batteryCount) => Math.Min(0, 1 - batteryCount);
+
         // Chart I1 - Surface Gunfire combat resolution (first row, other row is direct derivation from Binomial Distribution)
         public static double GetHitProbP100(double fireControlScore)
         {

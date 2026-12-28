@@ -74,6 +74,8 @@ public sealed class WeaponTargetAssignmentTests
         Assert.Equal(mountsPerTarget, row.remainingMounts);
         Assert.Equal(mountsPerTarget, row.candidateMounts);
         Assert.True(row.isCurrentTarget);
+        Assert.Equal(1.2 + 37d / 120, row.currentTargetFireEffectivenessFactor, 8);
+        Assert.Equal(0, row.currentOverConcentrationScore);
         Assert.True(inspection.StepNext());
         Assert.Empty(inspection.CurrentRows);
         Assert.All(gun.mountStatus, m => Assert.Equal(37, m.processSeconds));
@@ -217,6 +219,87 @@ public sealed class WeaponTargetAssignmentTests
         Assert.Equal(TrackingSystemState.BeginTracking, switched.trackingState);
     }
 
+    static double TargetValue(WeaponTargetAssignmentGainRow row) =>
+        (1 + row.targetSelfFirepower) * row.targetUrgencyFactor / (1 + row.targetSurvivability);
+
+    [Theory]
+    [InlineData(5500, 9, 6, false)]
+    [InlineData(3500, 11, 11, true)]
+    [InlineData(1500, 14, 14, true)]
+    public void ConcentrationUsesEachGunsRangeAdjustedHitTable(int yards, int mainFc, int secondaryFc, bool bothFire)
+    {
+        var (ship, target, _) = Tsushima();
+        target.position = EastOf(ship, yards);
+        var main = ship.batteryStatus.Single(g => g.GetBatteryRecord().shellSizeInch == 12);
+        var solver = new WeaponTargetAssignmentSolver();
+        var inspection = solver.CreateInspectionSession([ship], [target]);
+        var first = inspection.BestRow;
+        Assert.Equal(1, first.tryAddedOverconcentrationScore);
+        Assert.Equal(0, first.existingFirepowerLoss);
+        Assert.Equal(first.tryAddedFirepowerScoreBase * TargetValue(first), first.finalGain, 8);
+        bool mainFirst = first.batteryName == main.GetBatteryRecord().name.GetShortName();
+        double fc1 = mainFirst ? mainFc : secondaryFc;
+        double fc2 = mainFirst ? secondaryFc : mainFc;
+        Assert.Equal(fc1, first.projectedFireControl);
+
+        Assert.True(inspection.StepNext());
+        var second = Assert.Single(inspection.CurrentRows, r => r.tryAddedOverconcentrationScore == 1);
+        Assert.Equal(fc2, second.projectedFireControl);
+        double P(double fc) => RuleChart.GetHitProbP100(fc);
+        var loss = first.tryAddedFirepowerScoreBase * (1 - P(fc1 - 1) / P(fc1));
+        var added = second.tryAddedFirepowerScoreBase * P(fc2 - 1) / P(fc2);
+        Assert.Equal(loss, second.existingFirepowerLoss, 8);
+        Assert.Equal(added, second.tryAddedFirepowerScoreEffective, 8);
+        Assert.Equal((added - loss) * TargetValue(second), second.finalGain, 8);
+        Assert.Equal(bothFire, second.finalGain > 0);
+        foreach (var other in inspection.CurrentRows.Where(r => r.tryAddedOverconcentrationScore == 0))
+        {
+            Assert.Equal(0, other.existingFirepowerLoss);
+            Assert.Equal(other.tryAddedFirepowerScoreBase * TargetValue(other), other.finalGain, 8);
+        }
+
+        foreach (var battery in ship.GetBatteries()) battery.ResetFiringTarget();
+        solver.Solve([ship], [target]);
+        Assert.Equal(bothFire ? 2 : 1, ship.batteryStatus.Count(g => g.mountStatus.Any(m => m.GetFiringTarget() == target)));
+    }
+
+    [Fact]
+    public void ThirdBatteryRepricesBothLockedGunsIncludingLocalControl()
+    {
+        var (ship, target, _) = Tsushima();
+        target.position = EastOf(ship, 5500);
+        var other = NavalGameState.Instance.shipLogsOnMap.Single(s => s.namedShip.name.english == "Shikishima");
+        other.position = ship.position.Clone();
+        other.headingDeg = ship.headingDeg;
+        other.speedKnots = ship.speedKnots;
+        var main = ship.batteryStatus.Single(g => g.GetBatteryRecord().shellSizeInch == 12);
+        var secondary = ship.batteryStatus.Single(g => g.GetBatteryRecord().shellSizeInch == 6);
+        foreach (var fcs in secondary.fireControlSystemStatusRecords)
+            fcs.trackingState = TrackingSystemState.Destroyed;
+        var solver = new WeaponTargetAssignmentSolver();
+        var rows = solver.CreateInspectionSession([ship], [target]).CurrentRows;
+        var normal = rows.Single(r => r.batteryName == main.GetBatteryRecord().name.GetShortName());
+        var local = rows.Single(r => r.batteryName == secondary.GetBatteryRecord().name.GetShortName());
+        Assert.True(local.localControl);
+        Assert.Equal(3.5, local.projectedFireControl); // 5 / 2 + 1 for size
+        foreach (var gun in new[] { main, secondary })
+        {
+            ((IWTABattery)gun).SetFiringTarget(target);
+            gun.AddSubState(new BatteryTargetChangeBlocker());
+        }
+
+        var inspection = solver.CreateInspectionSession([ship, other], [target]);
+        var third = inspection.CurrentRows.First(r => r.tryAddedOverconcentrationScore == 1);
+        Assert.Equal(2, third.currentOverConcentrationScore);
+        double At(WeaponTargetAssignmentGainRow r, int penalty) => r.tryAddedFirepowerScoreBase *
+            RuleChart.GetHitProbP100(r.projectedFireControl - penalty) / RuleChart.GetHitProbP100(r.projectedFireControl);
+        var current = At(normal, 1) + At(local, 1);
+        var after = At(normal, 2) + At(local, 2);
+        Assert.Equal(current, third.currentUnderFirepower, 8);
+        Assert.Equal(current - after, third.existingFirepowerLoss, 8);
+        Assert.Equal(At(third, 2), third.tryAddedFirepowerScoreEffective, 8);
+    }
+
     [Fact]
     public void ArmorAndReturnFireSeparateMainAndSecondaryTargetsAtEqualRange()
     {
@@ -343,7 +426,7 @@ public sealed class WeaponTargetAssignmentTests
     }
 
     [Fact]
-    public void RapidFireCannotGiveAnOutOfRangeBatteryAnUnderFireBonus()
+    public void RapidFireDoesNotBringOutOfRangeBatteriesIntoTheAssignment()
     {
         var (averof, aspis, fort) = Lemnos();
         var solver = new WeaponTargetAssignmentSolver();
