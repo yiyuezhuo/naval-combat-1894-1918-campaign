@@ -2359,7 +2359,9 @@ namespace NavalCombatCore
 
         double IWTAObject.EvaluateSurvivability()
         {
-            return shipClass?.EvaluateSurvivability() ?? 0;
+            // WTA already prices protection by shell, range and hit location.
+            // Preserve the design DP denominator and leave maneuver scoring alone.
+            return shipClass?.damagePoint ?? 0;
         }
 
         public double EvaluateBatteryFirepowerScore()
@@ -2380,16 +2382,19 @@ namespace NavalCombatCore
             return torpedoBarrelsAvailable * torpedoThreatPerBarrel;
         }
 
+        internal double TorpedoAssignmentRangeYards()
+        {
+            var setting = shipClass.torpedoSector.torpedoSettings.LastOrDefault();
+            return setting == null ? 0 : 100 + setting.rangeYards * CoreParameter.Instance.automaticTorpedoFiringRangeRelaxedCoef;
+        }
+
         public double EvaluateTorpedoThreatScore(double distanceYards, double bearingRelativeToBowDeg)
         {
+            var range = TorpedoAssignmentRangeYards();
+            if (range <= 0) return 0;
             var sc = shipClass;
             var classSector = sc.torpedoSector;
-            // AngleDifferenceFromArc
-            var setting = classSector.torpedoSettings.LastOrDefault();
-            if (setting == null)
-                return 0;
-
-            var rangeCoef = 1 - distanceYards / (100 + setting.rangeYards * CoreParameter.Instance.automaticTorpedoFiringRangeRelaxedCoef);
+            var rangeCoef = 1 - distanceYards / range;
             if (rangeCoef <= 0)
                 return 0;
 

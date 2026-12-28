@@ -88,21 +88,15 @@ namespace NavalCombatCore
             ctx.SetAmmunition(batteryRecord.shellSizeInch, batteryRecord.ammunitionCapacity, ammunition);
         }
 
-        public double GetEffectiveBarrels(IEnumerable<MountStatusRecord> considieredMounts) // modified by ROF, FC value modifier and etc
-        {
-            var barrels = considieredMounts.Sum(m => m.barrels *
+        internal static double EffectiveBarrelsOnMount(MountStatusRecord m) => m.barrels *
                 m.GetSubStates<IRateOfFireModifier>().Select(m => m.GetRateOfFireCoef()).DefaultIfEmpty(1).Min() *
-                m.GetSubStates<IFireControlValueModifier>().Select(m => Math.Max(0, m.GetFireControlValueCoef() + m.GetFireControlValueOffset() * 0.05d)).DefaultIfEmpty(1).Min()
-            );
+                m.GetSubStates<IFireControlValueModifier>().Select(m => Math.Max(0, m.GetFireControlValueCoef() + m.GetFireControlValueOffset() * 0.05d)).DefaultIfEmpty(1).Min();
 
-            var localizedMod = GetSubStates<ILocalizedDirectionalFireControlValueModifier>().FirstOrDefault();
-            if (localizedMod != null)
-            {
-                barrels *= 0.9d;
-            }
+        internal double DirectionalFireControlFactor() =>
+            GetSubStates<ILocalizedDirectionalFireControlValueModifier>().Any() ? 0.9d : 1d;
 
-            return barrels;
-        }
+        public double GetEffectiveBarrels(IEnumerable<MountStatusRecord> consideredMounts) =>
+            consideredMounts.Sum(EffectiveBarrelsOnMount) * DirectionalFireControlFactor();
 
         public double EvaluateFirepowerScore()
         {
@@ -143,21 +137,14 @@ namespace NavalCombatCore
         {
             var shellSize = GetBatteryRecord()?.shellSizeInch ?? 0;
             var doctrine = EntityManager.Instance.GetParent<ShipLog>(this)?.doctrine;
-            if (doctrine == null || shellSize == 0)
-                return true;
+            return distanceYards <= MaxDoctrineRange(doctrine, shellSize);
+        }
 
-            Unspecifiable<double> d = null;
-            if (shellSize > 8)
-            {
-                d = doctrine.GetMaximumFiringDistanceYardsFor200mmPlus();
-            }
-            else if (shellSize > 4)
-            {
-                d = doctrine.GetMaximumFiringDistanceYardsFor100mmTo200mm();
-            }
-            if (d == null || !d.isSpecified)
-                return true;
-            return distanceYards <= d.value;
+        internal static double MaxDoctrineRange(Doctrine doctrine, double shellSize)
+        {
+            var limit = shellSize > 8 ? doctrine?.GetMaximumFiringDistanceYardsFor200mmPlus()
+                : shellSize > 4 ? doctrine?.GetMaximumFiringDistanceYardsFor100mmTo200mm() : null;
+            return limit?.isSpecified == true ? limit.value : double.PositiveInfinity;
         }
 
         public void SetFiringTargetAutomatic(ShipLog target) // For automatic fire
@@ -339,10 +326,15 @@ namespace NavalCombatCore
         /// <summary>
         /// Choose "closest" ammunition type which has > 0 capacity.
         /// </summary>
+        internal static AmmunitionType PreferredAmmunitionFor(ShipLog target) => target.EvaluateArmorScore() < 0.5
+            ? AmmunitionType.HighExplosive : AmmunitionType.ArmorPiercing;
+
         public AmmunitionType ChooseAmmunitionByPreferredType(AmmunitionType preferAmmu)
         {
-            var fallbackChain = ammunitionTypeFallbackChain[preferAmmu];
-            return fallbackChain.Prepend(preferAmmu).Where(t => ammunition.GetValue(t) >= 1).DefaultIfEmpty(preferAmmu).First();
+            if (ammunition.GetValue(preferAmmu) > 0) return preferAmmu;
+            foreach (var type in ammunitionTypeFallbackChain[preferAmmu])
+                if (ammunition.GetValue(type) > 0) return type;
+            return preferAmmu;
         }
 
         public int GetOverConcentrationCoef()

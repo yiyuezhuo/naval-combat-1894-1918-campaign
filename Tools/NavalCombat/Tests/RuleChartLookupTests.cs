@@ -53,6 +53,44 @@ public sealed class RuleChartLookupTests
     }
 
     [Fact]
+    public void ShellProjectionWeightsLocationsAndDetonationWithoutDrawingCombatRandomNumbers()
+    {
+        var gun = new BatteryRecord { damageRating = 5, penetrationTableBaseType = AmmunitionType.ArmorPiercing };
+        var range = new PenetrationTableRecord
+        {
+            rangeBand = RangeBand.Medium,
+            horizontalPenetrationInchs = 1,
+            verticalPenetrationInchs = 8
+        };
+        var target = new ShipClass { type = ShipType.LandBattery };
+        target.armorRating.deck.effectInch = 2;
+        target.armorRating.mainBelt.effectInch = 8;
+        double Mean(double belt = 1) => RuleChart.ExpectedShellDamage(gun, range,
+            AmmunitionType.ArmorPiercing, target, TargetAspect.Broad, belt);
+
+        // K4, rating 5. The AP weights sum to 105, not 100.
+        const double detonation = (7 * 5 + 15 * 30 + 18 * 45 + 28 * 25) / 105d;
+        const double through = 10;
+        var stopped = 9 * CoreParameter.Instance.noPenetrationDamageCoef;
+        var random = RandomUtils.rand;
+        try
+        {
+            RandomUtils.SetSeed(73);
+            // Ten percent deck, 89 percent side, one percent ineffective.
+            Assert.Equal(.10 * stopped + .89 * detonation, Mean(), 9);
+            Assert.Equal(.10 * stopped + .89 * (.30 * detonation + .70 * through), Mean(.5), 9);
+            Assert.Equal(.99 * stopped, Mean(2), 9);
+            target.type = ShipType.Transport;
+            Assert.Equal(.20 * detonation + .80 * through, Mean(), 9);
+            Assert.Equal(new Random(73).NextDouble(), RandomUtils.NextFloat());
+        }
+        finally
+        {
+            RandomUtils.rand = random;
+        }
+    }
+
+    [Fact]
     public void ShellDamageFactorClampsToFirstAndLastBands()
     {
         static RuleChart.ShellDamageResult Resolve(double damageFactor) => RuleChart.ResolveShellDamageResult(

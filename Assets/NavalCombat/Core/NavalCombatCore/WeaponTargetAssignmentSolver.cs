@@ -46,10 +46,8 @@ namespace NavalCombatCore
         public static double currentTargetTrackingEffectivenessBonus = 0.2d; // Bonus when keeping fire on a target already under Tracking/Hitting.
         public double longTermThreatWeight = 0.025d;
         public double shortTermThreatWeight = 0.975d;
-        public static double shortThreatMinDistanceFactor = 0.33d;
-        public static double shortThreatMaxDistanceFactor = 3d;
 
-        // Urgency boost for knife-fight distances where enemy torpedo danger is assumed to be imminent.
+        // Urgency boost for loaded tubes bearing at knife-fight distances.
         public static double torpedoThreatRangeYards = 1500d;
         public static double torpedoThreatTargetUrgencyFactor = 2.0d;
         public static double subjectiveCloseRangePreferenceMinFactor = 0.5d;
@@ -59,7 +57,6 @@ namespace NavalCombatCore
             public IWTAObject original;
             // Frozen Values
             public List<BatteryRecord> batteries = new();
-            public Dictionary<TargetRecord, MeasureStats> measurements = new();
             public TargetRecord manualFireTarget;
             // Solver States
 
@@ -75,8 +72,7 @@ namespace NavalCombatCore
             // Frozen Values
             public double survivability;
             public double selfFirepowerScore;
-            public double shortTermThreatScore;
-            public double blendedThreatScore;
+            internal FirepowerProjection.Ship projection;
             public double speedKnots;
             // Solver states
             public double underFirepower;
@@ -88,6 +84,17 @@ namespace NavalCombatCore
             }
         }
 
+        // All batteries on a ship share the same return-fire estimate. Another
+        // ship on the same side may be out of range or on the enemy's blind side.
+        internal sealed class Engagement
+        {
+            public TargetRecord target;
+            public double distanceYards;
+            public double shortTermThreat;
+            public double blendedThreat;
+            public double urgency;
+        }
+
         public class BatteryRecord
         {
             public IWTABattery original;
@@ -95,7 +102,7 @@ namespace NavalCombatCore
             public TargetRecord currentTarget;
             public double currentTargetFireEffectivenessFactor = 1d;
             // Solver States
-            public Dictionary<TargetRecord, double> firepowerScoreMap = new();
+            internal readonly List<(Engagement pair, double firepower)> candidates = new();
             public TargetRecord assignedTarget;
             public int overConcentrationCoef = 1; // regular corrected fire: +1, barrage fire: +2, RF Batteries: +0 (DoB) or +2 (Literally)?
                                                   // TODO: Switch to double
@@ -123,9 +130,6 @@ namespace NavalCombatCore
 
         readonly struct CandidateEvaluation
         {
-            public readonly MeasureStats stats;
-            public readonly double threatDistanceFactor;
-            public readonly double targetUrgencyFactor;
             public readonly double tryAddedFirepowerScoreBase;
             public readonly double tryAddedFirepowerScoreEffective;
             public readonly int tryAddedOverconcentrationScore;
@@ -135,9 +139,6 @@ namespace NavalCombatCore
             public readonly bool isCurrentTarget;
 
             public CandidateEvaluation(
-                MeasureStats stats,
-                double threatDistanceFactor,
-                double targetUrgencyFactor,
                 double tryAddedFirepowerScoreBase,
                 double tryAddedFirepowerScoreEffective,
                 int tryAddedOverconcentrationScore,
@@ -146,9 +147,6 @@ namespace NavalCombatCore
                 double finalGain,
                 bool isCurrentTarget)
             {
-                this.stats = stats;
-                this.threatDistanceFactor = threatDistanceFactor;
-                this.targetUrgencyFactor = targetUrgencyFactor;
                 this.tryAddedFirepowerScoreBase = tryAddedFirepowerScoreBase;
                 this.tryAddedFirepowerScoreEffective = tryAddedFirepowerScoreEffective;
                 this.tryAddedOverconcentrationScore = tryAddedOverconcentrationScore;
@@ -197,6 +195,7 @@ namespace NavalCombatCore
 
         internal WeaponTargetAssignmentSolverState InitializeSolverState(IEnumerable<IWTAObject> shooterObjects, IEnumerable<IWTAObject> targetObjects)
         {
+            var projection = new FirepowerProjection();
             var shooters = shooterObjects.Select(s => new ShooterRecord()
             {
                 original = s,
@@ -212,6 +211,7 @@ namespace NavalCombatCore
                 original = t,
                 survivability = t.EvaluateSurvivability(),
                 selfFirepowerScore = t.EvaluateFirepowerScore(),
+                projection = t is ShipLog ship ? projection.Capture(ship, ship.GetBatteries().ToList()) : null,
                 speedKnots = t.GetSpeedKnots(),
             }).ToList();
 
@@ -219,6 +219,8 @@ namespace NavalCombatCore
 
             foreach (var shooter in shooters)
             {
+                var source = shooter.original is ShipLog ship
+                    ? projection.Capture(ship, shooter.batteries.Select(b => b.original).ToList()) : null;
                 var manualFireTarget = shooter.original.GetManualFireTarget();
                 if (manualFireTarget != null)
                 {
@@ -241,14 +243,15 @@ namespace NavalCombatCore
 
                 foreach (var target in targets)
                 {
-                    if (shooter.original is ShipLog firingShip && target.original is ShipLog enemy &&
-                        !NavalGameState.Instance.CanSee(firingShip, enemy)) continue;
-                    var stats = shooter.measurements[target] = MeasureStats.Measure(shooter.original, target.original);
-                    var pairShortTermThreat = target.selfFirepowerScore * GetThreatDistanceFactor(stats.distanceYards);
-                    if (pairShortTermThreat > target.shortTermThreatScore)
-                    {
-                        target.shortTermThreatScore = pairShortTermThreat;
-                    }
+                    var ships = source != null && target.projection != null;
+                    if (ships && (!NavalGameState.Instance.CanSee(source.log, target.projection.log)
+                        || !source.MayReach(target.projection))) continue;
+                    var stats = MeasureStats.Measure(shooter.original, target.original);
+                    var yards = stats.distanceYards;
+                    var bearing = stats.observerToTargetBearingRelativeToBowDeg;
+                    var aspect = stats.targetPresentAspectFromObserver;
+                    var preference = GetSubjectiveCloseRangePreferenceFactor(yards);
+                    Engagement pair = null;
 
                     foreach (var battery in shooter.batteries)
                     {
@@ -256,27 +259,32 @@ namespace NavalCombatCore
                         if (requiredTarget != null && requiredTarget != target)
                             continue;
 
-                        var firepowerScore = battery.original.EvaluateFirepowerScore(
-                                stats.distanceYards,
-                                stats.targetPresentAspectFromObserver,
-                                target.speedKnots,
-                                stats.observerToTargetBearingRelativeToBowDeg)
-                            * GetSubjectiveCloseRangePreferenceFactor(stats.distanceYards);
+                        var power = ships
+                            ? projection.Score(source, battery.original, target.projection, yards, bearing, aspect)
+                            : battery.original.EvaluateFirepowerScore(yards, aspect, target.speedKnots, bearing);
                         // A powerless battery must not earn the under-fire bonus on another battery's fire.
-                        if (firepowerScore > 0d)
-                            battery.firepowerScoreMap[target] = firepowerScore;
+                        if (!(power > 0d)) continue;
+                        if (pair == null)
+                        {
+                            var torpedoes = false;
+                            var immediate = ships
+                                ? projection.ReturnFire(target.projection, source, stats, out torpedoes)
+                                : target.selfFirepowerScore;
+                            pair = new Engagement
+                            {
+                                target = target,
+                                distanceYards = yards,
+                                shortTermThreat = immediate,
+                                blendedThreat = target.selfFirepowerScore * longTermThreatWeight + immediate * shortTermThreatWeight,
+                                urgency = torpedoes && yards < torpedoThreatRangeYards ? torpedoThreatTargetUrgencyFactor : 1d
+                            };
+                        }
+                        battery.candidates.Add((pair, power * preference));
                     }
                 }
             }
 
-            foreach (var target in targets)
-            {
-                target.blendedThreatScore =
-                    target.selfFirepowerScore * longTermThreatWeight
-                    + target.shortTermThreatScore * shortTermThreatWeight;
-            }
-
-            return new WeaponTargetAssignmentSolverState(shooters, targets);
+            return new WeaponTargetAssignmentSolverState(shooters);
         }
 
         internal void ApplyNonChangeableAssignments(WeaponTargetAssignmentSolverState state)
@@ -288,10 +296,10 @@ namespace NavalCombatCore
                     if (battery.assignedTarget != null)
                         continue;
 
-                    if (battery.currentTarget != null && battery.isChangeTargetBlocked &&
-                        battery.firepowerScoreMap.TryGetValue(battery.currentTarget, out var firepowerScore))
+                    // A locked battery was restricted to its current target above.
+                    if (battery.isChangeTargetBlocked && battery.candidates.Count == 1)
                     {
-                        ApplyDecision(battery, battery.currentTarget, firepowerScore * battery.currentTargetFireEffectivenessFactor);
+                        ApplyDecision(battery, battery.currentTarget, battery.candidates[0].firepower * battery.currentTargetFireEffectivenessFactor);
                     }
                 }
             }
@@ -312,17 +320,14 @@ namespace NavalCombatCore
                     if (battery.assignedTarget != null)
                         continue;
 
-                    foreach (var target in state.targets)
+                    foreach (var (pair, firepowerScore) in battery.candidates)
                     {
-                        if (!battery.firepowerScoreMap.TryGetValue(target, out var firepowerScore))
-                            continue;
-
-                        var evaluation = EvaluateCandidate(shooter, battery, target, firepowerScore);
+                        var evaluation = EvaluateCandidate(battery, pair, firepowerScore);
                         if (!hasDecision || evaluation.finalGain > bestGain)
                         {
                             hasDecision = true;
                             bestBattery = battery;
-                            bestTarget = target;
+                            bestTarget = pair.target;
                             bestGain = evaluation.finalGain;
                             bestFirepowerScore = evaluation.tryAddedFirepowerScoreEffective;
                         }
@@ -348,13 +353,11 @@ namespace NavalCombatCore
                     if (battery.assignedTarget != null)
                         continue;
 
-                    foreach (var target in state.targets)
+                    foreach (var (pair, firepowerScore) in battery.candidates)
                     {
-                        if (!battery.firepowerScoreMap.TryGetValue(target, out var firepowerScore))
-                            continue;
-
                         scanOrder++;
-                        var evaluation = EvaluateCandidate(shooter, battery, target, firepowerScore);
+                        var target = pair.target;
+                        var evaluation = EvaluateCandidate(battery, pair, firepowerScore);
                         var row = new WeaponTargetAssignmentGainRow
                         {
                             scanOrder = scanOrder,
@@ -363,13 +366,13 @@ namespace NavalCombatCore
                             targetName = ResolveObjectShortName(target.original),
                             finalGain = evaluation.finalGain,
                             rawGainBeforeStickiness = evaluation.rawGainBeforeStickiness,
-                            distanceYards = evaluation.stats.distanceYards,
-                            targetSelfFirepower = target.blendedThreatScore,
+                            distanceYards = pair.distanceYards,
+                            targetSelfFirepower = pair.blendedThreat,
                             targetLongTermThreat = target.selfFirepowerScore,
-                            targetShortTermThreat = target.shortTermThreatScore,
-                            threatDistanceFactor = evaluation.threatDistanceFactor,
+                            targetShortTermThreat = pair.shortTermThreat,
+                            threatDistanceFactor = 1d, // Range is already included in projected fire.
                             targetSurvivability = target.survivability,
-                            targetUrgencyFactor = evaluation.targetUrgencyFactor,
+                            targetUrgencyFactor = pair.urgency,
                             currentUnderFirepower = target.underFirepower,
                             currentOverConcentrationScore = target.overConcentrationScore,
                             tryAddedFirepowerScoreBase = evaluation.tryAddedFirepowerScoreBase,
@@ -396,11 +399,9 @@ namespace NavalCombatCore
             return rows;
         }
 
-        CandidateEvaluation EvaluateCandidate(ShooterRecord shooter, BatteryRecord battery, TargetRecord target, double tryAddedFirepowerScoreBase)
+        CandidateEvaluation EvaluateCandidate(BatteryRecord battery, Engagement pair, double tryAddedFirepowerScoreBase)
         {
-            var stats = shooter.measurements[target];
-            var threatDistanceFactor = GetThreatDistanceFactor(stats.distanceYards);
-            var targetUrgencyFactor = GetTargetUrgencyFactor(stats.distanceYards);
+            var target = pair.target;
             var isCurrentTarget = battery.currentTarget == target;
             var tryAddedFirepowerScoreEffective = tryAddedFirepowerScoreBase;
             if (isCurrentTarget)
@@ -410,9 +411,9 @@ namespace NavalCombatCore
 
             var tryAddedOverconcentrationScore = battery.overConcentrationCoef;
             var rawGainBeforeStickiness = GetTargettingScoreGain(
-                target.blendedThreatScore,
+                pair.blendedThreat,
                 target.survivability,
-                targetUrgencyFactor,
+                pair.urgency,
                 target.underFirepower,
                 target.overConcentrationScore,
                 tryAddedFirepowerScoreEffective,
@@ -421,9 +422,6 @@ namespace NavalCombatCore
             var finalGain = rawGainBeforeStickiness * changeTargetMultiplier;
 
             return new CandidateEvaluation(
-                stats,
-                threatDistanceFactor,
-                targetUrgencyFactor,
                 tryAddedFirepowerScoreBase,
                 tryAddedFirepowerScoreEffective,
                 tryAddedOverconcentrationScore,
@@ -515,11 +513,6 @@ namespace NavalCombatCore
             return newScore - currentScore;
         }
 
-        static double GetTargetUrgencyFactor(double distanceYards)
-        {
-            return distanceYards < torpedoThreatRangeYards ? torpedoThreatTargetUrgencyFactor : 1d;
-        }
-
         static double GetSubjectiveCloseRangePreferenceFactor(double distanceYards)
         {
             if (distanceYards <= 2000d)
@@ -538,23 +531,6 @@ namespace NavalCombatCore
             }
 
             return subjectiveCloseRangePreferenceMinFactor;
-        }
-
-        static double GetThreatDistanceFactor(double distanceYards)
-        {
-            var preferenceFactor = GetSubjectiveCloseRangePreferenceFactor(distanceYards);
-            var denominator = 1d - subjectiveCloseRangePreferenceMinFactor;
-            if (denominator <= 0d)
-                return shortThreatMaxDistanceFactor;
-
-            var normalizedPreference = (preferenceFactor - subjectiveCloseRangePreferenceMinFactor) / denominator;
-            if (normalizedPreference < 0d)
-                normalizedPreference = 0d;
-            else if (normalizedPreference > 1d)
-                normalizedPreference = 1d;
-
-            return shortThreatMinDistanceFactor
-                + (shortThreatMaxDistanceFactor - shortThreatMinDistanceFactor) * normalizedPreference;
         }
 
         static double LerpByDistance(double startValue, double endValue, double distanceYards, double startDistanceYards, double endDistanceYards)
@@ -617,14 +593,9 @@ namespace NavalCombatCore
     internal sealed class WeaponTargetAssignmentSolverState
     {
         public readonly List<WeaponTargetAssignmentSolver.ShooterRecord> shooters;
-        public readonly List<WeaponTargetAssignmentSolver.TargetRecord> targets;
-
-        public WeaponTargetAssignmentSolverState(
-            List<WeaponTargetAssignmentSolver.ShooterRecord> shooters,
-            List<WeaponTargetAssignmentSolver.TargetRecord> targets)
+        public WeaponTargetAssignmentSolverState(List<WeaponTargetAssignmentSolver.ShooterRecord> shooters)
         {
             this.shooters = shooters;
-            this.targets = targets;
         }
     }
 

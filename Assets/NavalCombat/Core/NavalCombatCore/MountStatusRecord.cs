@@ -688,17 +688,10 @@ namespace NavalCombatCore
             if (ctx == null || target == null)
                 return ammunitionType;
 
-            var selected = ammunitionType;
             var isAmmoSwitchAuto = ctx.shipLog?.doctrine?.GetAmmunitionSwitchAutomaticType() == AutomaticType.Automatic;
-            if (isAmmoSwitchAuto)
-            {
-                var tgtArmorScore = target.EvaluateArmorScore();
-                selected = tgtArmorScore < 0.5
-                    ? ctx.batteryStatus.ChooseAmmunitionByPreferredType(AmmunitionType.HighExplosive)
-                    : ctx.batteryStatus.ChooseAmmunitionByPreferredType(AmmunitionType.ArmorPiercing);
-            }
-
-            return selected;
+            return isAmmoSwitchAuto
+                ? ctx.batteryStatus.ChooseAmmunitionByPreferredType(BatteryStatus.PreferredAmmunitionFor(target))
+                : ammunitionType;
         }
 
         bool IsAmmunitionFireable(FullContext ctx, AmmunitionType ammo)
@@ -1088,21 +1081,7 @@ namespace NavalCombatCore
                 if (!ctx.fullyResolved || !NavalGameState.Instance.CanSee(ctx.shipLog, tgt))
                     return;
 
-                var isAmmoSwitchAuto = ctx.shipLog.doctrine.GetAmmunitionSwitchAutomaticType() == AutomaticType.Automatic;
-                if (isAmmoSwitchAuto)
-                {
-                    var tgtArmorScore = tgt.EvaluateArmorScore();
-                    if (tgtArmorScore < 0.5)
-                    {
-                        // ctx.batteryStatus.
-                        ammunitionType = ctx.batteryStatus.ChooseAmmunitionByPreferredType(AmmunitionType.HighExplosive);
-                    }
-                    else
-                    {
-                        ammunitionType = ctx.batteryStatus.ChooseAmmunitionByPreferredType(AmmunitionType.ArmorPiercing);
-                    }
-                    // ammunitionType
-                }
+                ammunitionType = ResolvePreferredAmmunitionType(ctx, tgt);
 
                 var ammoFallbackable = ctx.shipLog.doctrine.GetAmmunitionFallbackable();
                 bool IsAmmoFireable()

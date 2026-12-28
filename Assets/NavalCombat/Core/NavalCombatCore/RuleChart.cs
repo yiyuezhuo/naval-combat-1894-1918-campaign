@@ -146,23 +146,22 @@ namespace NavalCombatCore
             return (ArmorLocation)idx;
         }
 
-        public static ArmorLocation RollArmorLocationLandBattery(RangeBand rangeBand)
+        static double[] LandBatteryWeights(RangeBand rangeBand) => rangeBand switch
         {
-            var weights = rangeBand switch
-            {
-                RangeBand.Short => new[] { 5.0, 94.0, 1.0 },
-                RangeBand.Medium => new[] { 10.0, 89.0, 1.0 },
-                _ => new[] { 20.0, 79.0, 1.0 } // Long / Extreme
-            };
+            RangeBand.Short => new[] { 5.0, 94.0, 1.0 },
+            RangeBand.Medium => new[] { 10.0, 89.0, 1.0 },
+            _ => new[] { 20.0, 79.0, 1.0 } // Long / Extreme
+        };
 
-            var idx = RandomUtils.SampleIndex(weights);
-            return idx switch
-            {
-                0 => ArmorLocation.Deck,
-                1 => ArmorLocation.MainBelt,
-                _ => ArmorLocation.Ineffective
-            };
-        }
+        static ArmorLocation LandBatteryLocation(int index) => index switch
+        {
+            0 => ArmorLocation.Deck,
+            1 => ArmorLocation.MainBelt,
+            _ => ArmorLocation.Ineffective
+        };
+
+        public static ArmorLocation RollArmorLocationLandBattery(RangeBand rangeBand)
+            => LandBatteryLocation(RandomUtils.SampleIndex(LandBatteryWeights(rangeBand)));
 
 
         // Chart J6 - Close Range Fire Control
@@ -326,21 +325,27 @@ namespace NavalCombatCore
             {AmmunitionType.HighExplosive, new() {armored = 0.9d, unarmored = 0.9d}},
         };
 
-        public static HitPenDetType ResolveHitPenDetType(double effPenInch, double effArmorInch, AmmunitionType ammoType)
+        // Only a possible pass-through requires a random draw during resolution.
+        static (HitPenDetType outcome, double detonateChance) PenetrationOutcome(
+            double effPenInch, double effArmorInch, AmmunitionType ammoType)
         {
             var unarmored = effArmorInch <= 0.5d;
             if (!unarmored)
             {
                 if (effPenInch < effArmorInch)
-                    return HitPenDetType.NoPenetration;
-                else if (effPenInch >= effArmorInch && effPenInch < effArmorInch * 2)
-                    return HitPenDetType.PenetrateWithDetonate;
+                    return (HitPenDetType.NoPenetration, 0);
+                if (effPenInch < effArmorInch * 2)
+                    return (HitPenDetType.PenetrateWithDetonate, 1);
             }
-            var _detonateProb = ammoDetonateProbMap[ammoType];
-            var detonateProb = unarmored ? _detonateProb.unarmored : _detonateProb.armored;
-            if (RandomUtils.rand.NextDouble() <= detonateProb)
-                return HitPenDetType.PenetrateWithDetonate;
-            return HitPenDetType.PassThrough;
+            var chances = ammoDetonateProbMap[ammoType];
+            return (HitPenDetType.PassThrough, unarmored ? chances.unarmored : chances.armored);
+        }
+
+        public static HitPenDetType ResolveHitPenDetType(double effPenInch, double effArmorInch, AmmunitionType ammoType)
+        {
+            var (outcome, chance) = PenetrationOutcome(effPenInch, effArmorInch, ammoType);
+            return outcome == HitPenDetType.PassThrough && RandomUtils.rand.NextDouble() <= chance
+                ? HitPenDetType.PenetrateWithDetonate : outcome;
         }
 
         // K4 - Shell Damage Factors
@@ -434,12 +439,62 @@ namespace NavalCombatCore
             { AmmunitionType.HighExplosive, (9, new double[] { 25, 75 } )}
         };
 
+        static int DamageRow(double[] thresholds, double rating)
+        {
+            for (var i = thresholds.Length - 1; i > 0; i--)
+                if (rating >= thresholds[i]) return i;
+            return 0;
+        }
+
+        // Mean direct DP conditional on a hit. Include ineffective locations in the
+        // denominator. Special damage and subsequent flooding/fire are not rolled here.
+        public static double ExpectedShellDamage(BatteryRecord gun, PenetrationTableRecord range,
+            AmmunitionType ammo, ShipClass target, TargetAspect aspect, double mainBeltCoef = 1d)
+        {
+            var row = DamageRow(shellDamageFactorsTable.rows, gun.damageRating);
+            var cells = shellDamageFactorsTable.cells;
+            var (offset, weights) = classAHitWeights[ammo];
+            double detonated = 0, sum = 0;
+            for (var i = 0; i < weights.Length; i++)
+            {
+                detonated += cells[row, offset + i] * weights[i];
+                sum += weights[i];
+            }
+            detonated /= sum;
+            var through = cells[row, 12];
+            var stopped = cells[row, 14 + (int)ammo] * CoreParameter.Instance.noPenetrationDamageCoef;
+            double Damage(double penetration, double armor)
+            {
+                var (outcome, chance) = PenetrationOutcome(penetration, armor, ammo);
+                return outcome == HitPenDetType.NoPenetration ? stopped : chance * detonated + (1 - chance) * through;
+            }
+
+            var schema = target.GetDamageSchema();
+            if (schema == DamageSchema.MerchantVessal) return Damage(1, 0);
+
+            var horizontal = GetAdjustedPenetrationByType(gun.penetrationTableBaseType,
+                range.horizontalPenetrationInchs, gun.shellSizeInch, ammo);
+            var vertical = GetAdjustedPenetrationByType(gun.penetrationTableBaseType,
+                range.verticalPenetrationInchs, gun.shellSizeInch, ammo);
+            var fort = schema == DamageSchema.LandBattery;
+            var locations = fort ? LandBatteryWeights(range.rangeBand) : GetLocationWeights(aspect, range.rangeBand);
+            double total = 0, damage = 0;
+            for (var i = 0; i < locations.Length; i++)
+            {
+                total += locations[i];
+                var loc = fort ? LandBatteryLocation(i) : (ArmorLocation)i;
+                if (loc == ArmorLocation.Ineffective) continue;
+                var armor = target.armorRating.GetArmorEffectiveInch(loc);
+                if (loc == ArmorLocation.MainBelt) armor *= mainBeltCoef;
+                var pen = armorLocationToAngleType[loc] == ArmorLocationAngleType.Horizontal ? horizontal : vertical;
+                damage += locations[i] * Damage(pen, armor);
+            }
+            return damage / total;
+        }
+
         public static ShellDamageResult ResolveShellDamageResult(double damageFactor, HitPenDetType hitPenDetType, AmmunitionType ammoType)
         {
-            var row = shellDamageFactorsTable.rows.Select((value, index) => (value, index))
-                .Where(r => damageFactor >= r.value)
-                .DefaultIfEmpty((value: shellDamageFactorsTable.rows[0], index: 0))
-                .Last();
+            var row = DamageRow(shellDamageFactorsTable.rows, damageFactor);
             var damagePoint = 0d;
             // var causeDamageEffect = false;
             double damageEffectProb = 0;
@@ -449,19 +504,19 @@ namespace NavalCombatCore
                     var (baseOffset, subOffsetWeights) = classAHitWeights[ammoType];
                     var colIdx = baseOffset + RandomUtils.SampleIndex(subOffsetWeights);
 
-                    damagePoint = shellDamageFactorsTable.cells[row.index, colIdx];
-                    damageEffectProb = shellDamageFactorsTable.cells[row.index, 11] * 0.01;
+                    damagePoint = shellDamageFactorsTable.cells[row, colIdx];
+                    damageEffectProb = shellDamageFactorsTable.cells[row, 11] * 0.01;
                     // causeDamageEffect = RandomUtils.rand.NextDouble() < damageEffectProb;
                     break;
                 case HitPenDetType.PassThrough:
-                    damagePoint = shellDamageFactorsTable.cells[row.index, 12];
-                    damageEffectProb = shellDamageFactorsTable.cells[row.index, 13] * 0.01;
+                    damagePoint = shellDamageFactorsTable.cells[row, 12];
+                    damageEffectProb = shellDamageFactorsTable.cells[row, 13] * 0.01;
                     // causeDamageEffect = RandomUtils.rand.NextDouble() < damageEffectProb;
                     break;
                 case HitPenDetType.NoPenetration:
                     var noPenetrationDamageCoef = CoreParameter.Instance.noPenetrationDamageCoef;
-                    damagePoint = shellDamageFactorsTable.cells[row.index, 14 + (int)ammoType] * noPenetrationDamageCoef;
-                    damageEffectProb = shellDamageFactorsTable.cells[row.index, 18] * 0.01 * noPenetrationDamageCoef;
+                    damagePoint = shellDamageFactorsTable.cells[row, 14 + (int)ammoType] * noPenetrationDamageCoef;
+                    damageEffectProb = shellDamageFactorsTable.cells[row, 18] * 0.01 * noPenetrationDamageCoef;
                     // causeDamageEffect = RandomUtils.rand.NextDouble() < damageEffectProb;
                     break;
             }
@@ -507,10 +562,21 @@ namespace NavalCombatCore
             ParseFloatInvariant, x => x, ParseFloatInvariant
         );
 
+        static readonly double[] rapidDamageWeights = { 25, 50, 25 };
+
+        internal static double ExpectedRapidFireDamage(double rating)
+        {
+            var row = DamageRow(rapidFiringBatteryDamageTable.rows, rating);
+            double damage = 0;
+            for (var i = 0; i < rapidDamageWeights.Length; i++)
+                damage += rapidDamageWeights[i] * rapidFiringBatteryDamageTable.cells[row, i];
+            return damage / 100d;
+        }
+
         public static double RollRapidFireBatteryDamage(double rapidFiringBatteryRating)
         {
-            var rowIdx = rapidFiringBatteryDamageTable.rows.Select((r, i) => (r, i)).LastOrDefault(ri => rapidFiringBatteryRating >= ri.r).i;
-            var colIdx = RandomUtils.SampleIndex(new double[] { 25, 50, 25 });
+            var rowIdx = DamageRow(rapidFiringBatteryDamageTable.rows, rapidFiringBatteryRating);
+            var colIdx = RandomUtils.SampleIndex(rapidDamageWeights);
             return rapidFiringBatteryDamageTable.cells[rowIdx, colIdx];
         }
 

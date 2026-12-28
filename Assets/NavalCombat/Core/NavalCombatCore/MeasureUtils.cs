@@ -11,7 +11,7 @@ namespace NavalCombatCore
         public double targetToObserverTrueBearingRelativeToNorthDeg;
         public double observerToTargetBearingRelativeToBowDeg;
         public double targetToObserverBearingRelativeToBowDeg;
-        public TargetAspect observerPresentAspectFromTarget => GetXPresentAspectFromY(observerToTargetTrueBearingRelativeToNorthDeg);
+        public TargetAspect observerPresentAspectFromTarget => GetXPresentAspectFromY(observerToTargetBearingRelativeToBowDeg);
         public TargetAspect targetPresentAspectFromObserver => GetXPresentAspectFromY(targetToObserverBearingRelativeToBowDeg);
 
         public static MeasureStats Measure(IDF3Model observer, IDF3Model target)
