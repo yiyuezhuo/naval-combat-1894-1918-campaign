@@ -498,6 +498,9 @@
   <data name="Core.ControlMode.RelativeToTarget" xml:space="preserve">
     <value>相对目标</value>
   </data>
+  <data name="Core.ControlMode.ScreenTarget" xml:space="preserve">
+    <value>掩护目标</value>
+  </data>
   <data name="Core.ControlSystemDisabledModifier({0}) ({1})" xml:space="preserve">
     <value>控制系统失效修正({0}) ({1})</value>
   </data>
@@ -7188,6 +7191,63 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   </data>
   <data name="Ui.Shell.Follow" xml:space="preserve">
     <value>跟随</value>
+  </data>
+  <data name="Ui.Shell.DestroyerOrders" xml:space="preserve">
+    <value>驱逐队命令</value>
+  </data>
+  <data name="Ui.Shell.DivisionManeuver" xml:space="preserve">
+    <value>当前战术状态</value>
+  </data>
+  <data name="Ui.Shell.DivisionCooldown" xml:space="preserve">
+    <value>雷击冷却</value>
+  </data>
+  <data name="Ui.Shell.DivisionTarget" xml:space="preserve">
+    <value>雷击目标</value>
+  </data>
+  <data name="Ui.Shell.SortieLeader" xml:space="preserve">
+    <value>出击队长</value>
+  </data>
+  <data name="Ui.Shell.PrepareDivisionAttack" xml:space="preserve">
+    <value>准备分队雷击</value>
+  </data>
+  <data name="Ui.Shell.OrderDivisionAttack" xml:space="preserve">
+    <value>命令分队雷击</value>
+  </data>
+  <data name="Core.TorpedoManeuverOrder.Automatic" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Core.TorpedoManeuverOrder.Screen" xml:space="preserve">
+    <value>掩护</value>
+  </data>
+  <data name="Core.TorpedoManeuver.Screen" xml:space="preserve">
+    <value>掩护</value>
+  </data>
+  <data name="Core.TorpedoManeuverOrder.PrepareAttack" xml:space="preserve">
+    <value>准备雷击</value>
+  </data>
+  <data name="Core.TorpedoManeuver.PrepareAttack" xml:space="preserve">
+    <value>准备雷击</value>
+  </data>
+  <data name="Core.TorpedoManeuverOrder.TorpedoAttack" xml:space="preserve">
+    <value>雷击</value>
+  </data>
+  <data name="Core.TorpedoManeuver.TorpedoAttack" xml:space="preserve">
+    <value>雷击</value>
+  </data>
+  <data name="Core.TorpedoManeuverOrder.BreakAway" xml:space="preserve">
+    <value>脱离交战</value>
+  </data>
+  <data name="Core.TorpedoManeuver.BreakAway" xml:space="preserve">
+    <value>脱离交战</value>
+  </data>
+  <data name="Core.TorpedoManeuverOrder.Regroup" xml:space="preserve">
+    <value>集结</value>
+  </data>
+  <data name="Core.TorpedoManeuver.Regroup" xml:space="preserve">
+    <value>集结</value>
+  </data>
+  <data name="Ui.Shell.Screen" xml:space="preserve">
+    <value>掩护</value>
   </data>
   <data name="Ui.Shell.Following" xml:space="preserve">
     <value>跟随</value>

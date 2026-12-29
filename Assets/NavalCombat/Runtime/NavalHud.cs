@@ -180,6 +180,8 @@ public sealed partial class NavalGame
         headingSlider=maneuverOrders.Q<Slider>("headingSlider");
         speedSlider=maneuverOrders.Q<Slider>("speedSlider");
         currentManeuver=maneuverOrders.Q<Label>("currentManeuver");
+        divisionOrderButton=new Button(OpenDivisionOrders){name="divisionOrderButton"};
+        maneuverOrders.Add(divisionOrderButton);
         damageBar=shipInspector.Q<ProgressBar>("damageBar");
         damageTable=shipInspector.Q<VisualElement>("damageTable");
         damageAlerts=shipInspector.Q<Label>("damageAlerts");

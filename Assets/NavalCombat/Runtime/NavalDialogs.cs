@@ -217,6 +217,11 @@ public sealed partial class NavalGame
         root.RegisterCallback<GeometryChangedEvent>(Position);
         menu.RegisterCallback<DetachFromPanelEvent>(_=>root.UnregisterCallback<GeometryChangedEvent>(Position));
     }
+    void IssueDivisionOrder(ShipLog leader,TorpedoManeuverOrder order,ShipLog target=null)
+    {
+        Session.SetTorpedoManeuverOrder(leader.objectId,order,target?.objectId);
+    }
+
     public void ShowTacticalMenu(ShipLog hit,Vector2 panelPosition)
     {
         CloseContext();if(hit==null || Session==null || !Session.CanDisplay(hit))return;
@@ -279,6 +284,7 @@ public sealed partial class NavalGame
             return button;
         }
         bool can=Session.Phase==BattlePhase.Running&&Session.IsPlayerShip(actor)&&actor.mapState==MapState.Deployed&&actor.operationalState==ShipOperationalState.Operational;
+        bool division=can && actor.IsManeuverLeader() && Session.CanOrderTorpedoDivision(actor);
         bool contact=Session.IsContact(hit);
         if(contact)
         {
@@ -290,6 +296,16 @@ public sealed partial class NavalGame
         {
             if(can&&!actor.IsLandBattery())
             {
+                if(division)
+                {
+                    var orders=Group("contextDivision",L("DestroyerOrders"));
+                    foreach(TorpedoManeuverOrder order in Enum.GetValues(typeof(TorpedoManeuverOrder)))
+                    {
+                        var selectedOrder=actor.torpedoManeuver?.order==order;
+                        var label=(selectedOrder?"✓ ":"")+NavalCombatStrings.EnumLabel(order);
+                        Item(label,()=>IssueDivisionOrder(actor,order),parent:orders).name="division"+order;
+                    }
+                }
                 Item(L("Detach"),()=>Session.DetachShip(actor.objectId));
                 Item(U("Ui.Reverse Control Chain"),()=>Session.ReverseControlChain(actor.objectId));
                 Item(U("Ui.Arrange formation in relative bearing"),()=>OpenFormation(actor,"RelativeFormation"));
@@ -300,6 +316,9 @@ public sealed partial class NavalGame
         {
             Item(L("Follow"),()=>Session.SetFollowTarget(actor.objectId,hit.objectId));
             Item(L("Relative"),()=>Session.SetRelativeTarget(actor.objectId,hit.objectId));
+            if(division || (actor.IsTorpedoCraft() && Session.CanOrderTorpedoDivision(actor)))
+                Item(L("Screen"),()=>Session.SetScreenTarget(actor.objectId,hit.objectId),
+                    actor.CanBeScreened() && hit.CanBeScreened() && actor.CheckGiveControlTo(hit)==ShipLog.CheckGiveControlToResult.Ok).name="contextScreen";
             var advanced=Group("contextAdvanced",L("AdvancedOrders"));
             Item(L("AdvancedFollow"),()=>OpenFormation(actor,"FollowParameters",hit),parent:advanced).name="contextAdvancedFollow";
             Item(L("AdvancedRelative"),()=>OpenFormation(actor,"RelativeParameters",hit),parent:advanced).name="contextAdvancedRelative";
@@ -313,6 +332,13 @@ public sealed partial class NavalGame
         }
         if(can && Session.GetSideId(actor)!=Session.GetSideId(hit))
         {
+            if(division && !hit.IsLandBattery())
+            {
+                Item(L("PrepareDivisionAttack"),()=>IssueDivisionOrder(actor,TorpedoManeuverOrder.PrepareAttack,hit))
+                    .name="contextPrepareDivisionAttack";
+                Item(L("OrderDivisionAttack"),()=>IssueDivisionOrder(actor,TorpedoManeuverOrder.TorpedoAttack,hit))
+                    .name="contextOrderDivisionAttack";
+            }
             Item(L("ManualTarget")+"…",()=>OpenManualTarget(actor,hit),
                 hit.mapState==MapState.Deployed && hit.operationalState==ShipOperationalState.Operational && Session.GameState.CanSee(actor,hit))
                 .name="contextManualTarget";

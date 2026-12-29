@@ -214,6 +214,7 @@ namespace NavalCombatCore
         Independent, // Player/Top AI set desired speed, heading and etc to control the ship directly.
         FollowTarget,
         RelativeToTarget,
+        ScreenTarget,
     }
 
     public class TorpedoBattery : IWTABattery
@@ -578,6 +579,19 @@ namespace NavalCombatCore
         public TorpedoSectorStatus torpedoSectorStatus = new();
         // Only an independent light-force leader owns maneuver orders.
         public TorpedoManeuverState torpedoManeuver;
+        public bool CanLeadTorpedoDivision(IEnumerable<ShipLog> members)
+        {
+            bool boats = IsTorpedoCraft();
+            if (!boats && shipClass.type != ShipType.LightCruiser) return false;
+            foreach (var member in members)
+            {
+                if (member == this) continue;
+                if (!member.IsTorpedoCraft()) return false;
+                boats = true;
+            }
+            return boats;
+        }
+
         public bool IsTorpedoCraft() => shipClass.type is ShipType.Destroyer or ShipType.TorpedoBoat;
         public List<RapidFiringStatus> rapidFiringStatus = new();
         public DynamicStatus dynamicStatus = new();
@@ -623,12 +637,40 @@ namespace NavalCombatCore
         {
             get => EntityManager.Instance.GetOnMapShipLog(relativeTargetObjectId);
         }
+        // A screen is an order reference, not a formation predecessor. Its
+        // destroyers retain their own control root, speed and tactical planner.
+        public string screenTargetObjectId;
+        public string automaticScreenGroupId; // Null for an explicitly assigned screen.
+        [XmlIgnore] public ShipLog screenTarget => controlMode == ControlMode.ScreenTarget
+            ? EntityManager.Instance.GetOnMapShipLog(screenTargetObjectId) : null;
+        public bool UsesAutomaticManeuver() =>
+            torpedoManeuver?.playerDirected == true ||
+            (controlMode == ControlMode.ScreenTarget && automaticScreenGroupId == null) ||
+            doctrine.GetManeuverAutomaticType() == AutomaticType.Automatic;
+        public bool IsManeuverLeader() => GetEffectiveControlMode() is ControlMode.Independent or ControlMode.ScreenTarget;
+        public bool CanBeScreened() => mapState == MapState.Deployed &&
+            operationalState == ShipOperationalState.Operational && !IsLandBattery() && GetMaxSpeedKnots() > 4;
+        public void AssignScreen(ShipLog target, bool automatic)
+        {
+            controlMode = ControlMode.ScreenTarget;
+            screenTargetObjectId = target.objectId;
+            automaticScreenGroupId = automatic ? parentObjectId : null;
+            followedTargetObjectId = relativeTargetObjectId = null;
+            ClearManualRoute();
+            ClearAutomaticOperationalRouteState();
+        }
+        public void ClearScreen()
+        {
+            if (controlMode == ControlMode.ScreenTarget) controlMode = ControlMode.Independent;
+            screenTargetObjectId = automaticScreenGroupId = null;
+        }
         public ControlMode GetEffectiveControlMode()
         {
             if (controlMode == ControlMode.FollowTarget && followedTarget != null)
                 return ControlMode.FollowTarget;
             if (controlMode == ControlMode.RelativeToTarget && relativeToTarget != null)
                 return ControlMode.RelativeToTarget;
+            if (screenTarget != null) return ControlMode.ScreenTarget;
             return ControlMode.Independent;
         }
         public (ControlMode, ShipLog) GetControlModeAndTargetInlucdeNonMap()
@@ -637,6 +679,8 @@ namespace NavalCombatCore
                 return (ControlMode.FollowTarget, EntityManager.Instance.Get<ShipLog>(followedTargetObjectId));
             if (controlMode == ControlMode.RelativeToTarget)
                 return (ControlMode.RelativeToTarget, EntityManager.Instance.Get<ShipLog>(relativeTargetObjectId));
+            if (controlMode == ControlMode.ScreenTarget)
+                return (ControlMode.ScreenTarget, EntityManager.Instance.Get<ShipLog>(screenTargetObjectId));
             return (ControlMode.Independent, null);
         }
 
@@ -683,8 +727,9 @@ namespace NavalCombatCore
             if(this == other)
                 return CheckGiveControlToResult.LoopingDetected;
             
-            if(other.GetControlPredecessorsOnMap().Contains(this))
-                return CheckGiveControlToResult.LoopingDetected;
+            var visited = new HashSet<ShipLog> { this };
+            for (var ship = other; ship != null; ship = ship.screenTarget ?? ship.GetControlPredecessorOnMap())
+                if (!visited.Add(ship)) return CheckGiveControlToResult.LoopingDetected;
             
             var thisMember = (IShipGroupMember)this;
             var otherMember = (IShipGroupMember)other;
@@ -989,7 +1034,7 @@ namespace NavalCombatCore
         public static bool IsFormationLeadCandidate(ShipLog shipLog)
         {
             return shipLog != null &&
-                   shipLog.GetEffectiveControlMode() == ControlMode.Independent &&
+                   shipLog.IsManeuverLeader() &&
                    shipLog.mapState == MapState.Deployed &&
                    shipLog.GetMaxSpeedKnots() > 4d;
         }
@@ -1063,7 +1108,7 @@ namespace NavalCombatCore
         {
             if (BattleLeaderRules.Current == LeaderRuleMode.None)
                 return 1d;
-            if (GetEffectiveControlMode() != ControlMode.Independent)
+            if (!IsManeuverLeader())
                 return 1d;
 
             var totalDelay = 0d;
@@ -1548,7 +1593,7 @@ namespace NavalCombatCore
                 return;
             }
              
-            if(doctrine.GetManeuverAutomaticType() == AutomaticType.Automatic)
+            if(UsesAutomaticManeuver())
             {
                 var isRecentCollided = recentCollisionClock.remainSeconds > 0;
                 if(isRecentCollided) // Recent collision => astern movement
@@ -1568,6 +1613,21 @@ namespace NavalCombatCore
             var decelerationKnotsCapPerSec = decelerationKnotsCapPer2Min / 120d;
 
             var effectiveControlMode = GetEffectiveControlMode();
+            // Only the first edge from the cruiser changes during a sortie.
+            // Preserve the original follow distances and relative stations for return.
+            var followedTarget = effectiveControlMode == ControlMode.FollowTarget ? this.followedTarget : null;
+            var relativeToTarget = effectiveControlMode == ControlMode.RelativeToTarget ? this.relativeToTarget : null;
+            var parent = followedTarget ?? relativeToTarget;
+            if (parent?.torpedoManeuver?.sortieLeaderId is string leaderId && IsTorpedoCraft())
+            {
+                var commander = EntityManager.Instance.GetOnMapShipLog(leaderId);
+                if (commander == this) return;
+                if (commander != null)
+                {
+                    if (effectiveControlMode == ControlMode.FollowTarget) followedTarget = commander;
+                    else relativeToTarget = commander;
+                }
+            }
             if (effectiveControlMode == ControlMode.FollowTarget)
             {
                 if (followedTarget != null)

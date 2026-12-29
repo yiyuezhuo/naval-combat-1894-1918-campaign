@@ -304,7 +304,7 @@ public sealed partial class NavalWorld : MonoBehaviour
         var lineWidth=Mathf.Max(1,distance/1600);
         if(ViewMode!="Bridge")
             foreach(var ship in Session.GameState.shipLogsOnMap)
-                if(ship.GetEffectiveControlMode()==ControlMode.Independent && (Session.IsObserverMode || Session.IsPlayerSideMember(ship)))
+                if(ship.IsManeuverLeader() && (Session.IsObserverMode || Session.IsPlayerSideMember(ship)))
                     DrawCourseOrder(ship,DisplayPosition(ship)+Vector3.up*OverlayHeight(3));
         if(selected!=null)
         {

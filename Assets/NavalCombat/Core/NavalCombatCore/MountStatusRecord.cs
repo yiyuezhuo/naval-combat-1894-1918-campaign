@@ -359,8 +359,16 @@ namespace NavalCombatCore
                 reloadingSeconds = 0;
             }
 
-            // fire on target
+            // The helm can receive a new order between fire-control ticks.
+            // Only redirect automatic torpedoes, never a manual tube or a gun.
             var tgt = GetFiringTarget();
+            if (platform.IsTorpedoCraft() && platform.doctrine.GetFireAutomaticType() == AutomaticType.Automatic &&
+                platform.GetControlRoot().torpedoManeuver is { playerDirected: true } orders)
+            {
+                if (orders.order != TorpedoManeuverOrder.Automatic && orders.mode != TorpedoManeuver.TorpedoAttack) return;
+                if (orders.DirectedTorpedoTarget is string id)
+                    tgt = EntityManager.Instance.GetOnMapShipLog(id);
+            }
 
             if (tgt == null || !IsOperational() || currentLoad <= 0 || !platform.torpedoSectorStatus.CanLaunch())
                 return;
@@ -398,7 +406,7 @@ namespace NavalCombatCore
             currentLoad -= 1;
             platform.torpedoSectorStatus.RecordLaunch();
             if (platform.IsTorpedoCraft())
-                platform.GetControlRoot().torpedoManeuver?.BreakAway(NavalGameState.Instance.scenarioState.dateTime);
+                platform.GetControlRoot().torpedoManeuver?.RecordLaunch(NavalGameState.Instance.scenarioState.dateTime);
 
             platform.firingTorpedos += 1;
             NavalGameState.Instance.PublishTorpedoLaunched(new TorpedoLaunchedEvent(

@@ -171,7 +171,7 @@ public sealed partial class NavalGame
             trackMinTons=float.IsFinite(tons.value)?Mathf.Max(0,tons.value):0;tons.SetValueWithoutNotify(trackMinTons);
             trackDynamicLeaders=dynamicLeaders.value;trackStaticLeaders=staticLeaders.value;
             foreach(var ship in ships)
-                if((!Session.IsContact(ship)||!trackDynamicLeaders&&!trackStaticLeaders)&&ship.shipClass.displacementTons>=trackMinTons&&(!trackDynamicLeaders||ship.GetEffectiveControlMode()==ControlMode.Independent)&&(!trackStaticLeaders||World.IsStaticTrackLeader(ship.objectId)))World.SetTrack(ship,true);
+                if((!Session.IsContact(ship)||!trackDynamicLeaders&&!trackStaticLeaders)&&ship.shipClass.displacementTons>=trackMinTons&&(!trackDynamicLeaders||ship.IsManeuverLeader())&&(!trackStaticLeaders||World.IsStaticTrackLeader(ship.objectId)))World.SetTrack(ship,true);
             list.RefreshItems();
         });
         ActionButton(controls,Message("Clear all tracks","全航跡を消去","清除所有航迹","清除所有航跡"),()=>{World.ClearTracks();list.RefreshItems();});

@@ -498,6 +498,9 @@
   <data name="Core.ControlMode.RelativeToTarget" xml:space="preserve">
     <value>Relative To Target</value>
   </data>
+  <data name="Core.ControlMode.ScreenTarget" xml:space="preserve">
+    <value>Screen Target</value>
+  </data>
   <data name="Core.ControlSystemDisabledModifier({0}) ({1})" xml:space="preserve">
     <value>Control System Disabled Modifier({0}) ({1})</value>
   </data>
@@ -7255,6 +7258,63 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   </data>
   <data name="Ui.Shell.Follow" xml:space="preserve">
     <value>Follow</value>
+  </data>
+  <data name="Ui.Shell.DestroyerOrders" xml:space="preserve">
+    <value>Destroyer Orders</value>
+  </data>
+  <data name="Ui.Shell.DivisionManeuver" xml:space="preserve">
+    <value>Current maneuver</value>
+  </data>
+  <data name="Ui.Shell.DivisionCooldown" xml:space="preserve">
+    <value>Attack cooldown</value>
+  </data>
+  <data name="Ui.Shell.DivisionTarget" xml:space="preserve">
+    <value>Torpedo target</value>
+  </data>
+  <data name="Ui.Shell.SortieLeader" xml:space="preserve">
+    <value>Sortie leader</value>
+  </data>
+  <data name="Ui.Shell.PrepareDivisionAttack" xml:space="preserve">
+    <value>Prepare Torpedo Attack</value>
+  </data>
+  <data name="Ui.Shell.OrderDivisionAttack" xml:space="preserve">
+    <value>Order Torpedo Attack</value>
+  </data>
+  <data name="Core.TorpedoManeuverOrder.Automatic" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="Core.TorpedoManeuverOrder.Screen" xml:space="preserve">
+    <value>Screen</value>
+  </data>
+  <data name="Core.TorpedoManeuver.Screen" xml:space="preserve">
+    <value>Screen</value>
+  </data>
+  <data name="Core.TorpedoManeuverOrder.PrepareAttack" xml:space="preserve">
+    <value>Prepare Attack</value>
+  </data>
+  <data name="Core.TorpedoManeuver.PrepareAttack" xml:space="preserve">
+    <value>Prepare Attack</value>
+  </data>
+  <data name="Core.TorpedoManeuverOrder.TorpedoAttack" xml:space="preserve">
+    <value>Torpedo Attack</value>
+  </data>
+  <data name="Core.TorpedoManeuver.TorpedoAttack" xml:space="preserve">
+    <value>Torpedo Attack</value>
+  </data>
+  <data name="Core.TorpedoManeuverOrder.BreakAway" xml:space="preserve">
+    <value>Break Away</value>
+  </data>
+  <data name="Core.TorpedoManeuver.BreakAway" xml:space="preserve">
+    <value>Break Away</value>
+  </data>
+  <data name="Core.TorpedoManeuverOrder.Regroup" xml:space="preserve">
+    <value>Regroup</value>
+  </data>
+  <data name="Core.TorpedoManeuver.Regroup" xml:space="preserve">
+    <value>Regroup</value>
+  </data>
+  <data name="Ui.Shell.Screen" xml:space="preserve">
+    <value>Screen</value>
   </data>
   <data name="Ui.Shell.Following" xml:space="preserve">
     <value>Following</value>

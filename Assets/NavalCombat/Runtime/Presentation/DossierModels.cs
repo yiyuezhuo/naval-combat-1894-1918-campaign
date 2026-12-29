@@ -418,14 +418,30 @@ public static class DossierSnapshotFactory
             Fact(NavalCombatStrings.Text("Ui.Shell.SearchlightDoctrine"), Doctrine(ship.doctrine.searchlightAutomaticType, ship.doctrine.GetSearchlightAutomaticType())),
         };
         var commandRows = new List<DossierRowSnapshot>();
+        if (ship.GetControlRoot().torpedoManeuver is { } division)
+        {
+            commandFacts.Add(Fact(NavalCombatStrings.Text("Ui.Shell.DestroyerOrders"), Friendly(division.order)));
+            commandFacts.Add(Fact(NavalCombatStrings.Text("Ui.Shell.DivisionManeuver"), Friendly(division.mode)));
+            var remaining = division.retryAt - session.GameState.scenarioState.dateTime;
+            if (remaining > TimeSpan.Zero)
+                commandFacts.Add(Fact(NavalCombatStrings.Text("Ui.Shell.DivisionCooldown"), remaining.ToString(@"mm\:ss")));
+            var objective = EntityManager.Instance.GetOnMapShipLog(division.targetId ?? division.orderedTargetId);
+            if (objective != null && session.CanDisplay(objective))
+                commandRows.Add(ShipReferenceRow(NavalCombatStrings.Text("Ui.Shell.DivisionTarget"), objective, null));
+            if (EntityManager.Instance.GetOnMapShipLog(division.sortieLeaderId) is { } sortie)
+                commandRows.Add(ShipReferenceRow(NavalCombatStrings.Text("Ui.Shell.SortieLeader"), sortie, null));
+        }
         var controlTarget = ship.GetEffectiveControlMode() switch
         {
             ControlMode.FollowTarget => ship.followedTarget,
             ControlMode.RelativeToTarget => ship.relativeToTarget,
+            ControlMode.ScreenTarget => ship.screenTarget,
             _ => null,
         };
         if (ship.GetEffectiveControlMode() == ControlMode.FollowTarget)
             commandRows.Add(ShipReferenceRow(NavalCombatStrings.Text("Ui.Shell.Following"), controlTarget, NavalCombatStrings.Text("Ui.Shell.DistanceValue", Yards(ship.followDistanceYards))));
+        else if (ship.GetEffectiveControlMode() == ControlMode.ScreenTarget)
+            commandRows.Add(ShipReferenceRow(Friendly(ControlMode.ScreenTarget), controlTarget, null));
         else if (ship.GetEffectiveControlMode() == ControlMode.RelativeToTarget)
             commandRows.Add(ShipReferenceRow(NavalCombatStrings.Text("Ui.Shell.RelativeTo"), controlTarget,
                 NavalCombatStrings.Text("Ui.Shell.DistanceValueBearingValue", Yards(ship.relativeToTargetDistanceYards), ship.relativeToTargetAzimuth)
@@ -589,7 +605,7 @@ public static class DossierSnapshotFactory
         while (queue.Count > 0)
         {
             var current = queue.Dequeue();
-            foreach (var child in ships.Where(candidate => candidate.GetControlPredecessorOnMap() == current.Ship))
+            foreach (var child in ships.Where(candidate => (candidate.screenTarget ?? candidate.GetControlPredecessorOnMap()) == current.Ship))
             {
                 if (!visited.Add(child.objectId))
                     continue;

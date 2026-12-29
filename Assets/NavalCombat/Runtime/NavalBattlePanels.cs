@@ -126,6 +126,19 @@ public sealed partial class NavalGame
         nextPanelRefresh=Time.unscaledTime+1;
         RefreshBattleTable();
     }
+    Button divisionOrderButton;
+
+    void OpenDivisionOrders()
+    {
+        var leader=SelectedShip;
+        if(!Session.CanOrderTorpedoDivision(leader))return;
+        var menu=new GenericDropdownMenu();
+        foreach(TorpedoManeuverOrder order in Enum.GetValues(typeof(TorpedoManeuverOrder)))
+            menu.AddItem(NavalCombatStrings.EnumLabel(order),leader.torpedoManeuver?.order==order,
+                ()=>Tactical(()=>IssueDivisionOrder(leader,order)));
+        menu.DropDown(divisionOrderButton.worldBound,divisionOrderButton,true);
+    }
+
     // Selection changes bypass both timers without postponing the next battle log update.
     void RefreshInspector(bool details)
     {
@@ -148,6 +161,16 @@ public sealed partial class NavalGame
             }
             finally{refreshing=wasRefreshing;}
             currentManeuver.text=CurrentManeuverSummary;
+            bool showDivision=CanManeuver(SelectedShip) && SelectedShip.IsManeuverLeader() &&
+                Session.CanOrderTorpedoDivision(SelectedShip);
+            divisionOrderButton.EnableInClassList("hidden",!showDivision);
+            if(showDivision)
+            {
+                var state=SelectedShip.torpedoManeuver;
+                divisionOrderButton.text=state==null ? L("DestroyerOrders")+" ▾" :
+                    $"{NavalCombatStrings.EnumLabel(state.order)} · {NavalCombatStrings.EnumLabel(state.mode)} ▾";
+                divisionOrderButton.tooltip=L("DestroyerOrders");
+            }
         }
         damageBar.value=showShip?(float)DamagePercent:0;
         damageBar.title=showShip?$"{DamagePercent:0.0}%":"";

@@ -108,7 +108,7 @@ namespace NavalCombatCore
                 if (!flagships.TryAdd(group, null)) return flagships[group];
                 var children = group.GetChildren().ToList();
                 var formations = children.OfType<ShipGroup>().Select(ResolveFlagship).Where(s => s != null);
-                var heads = children.OfType<ShipLog>().Where(s => s.controlMode == ControlMode.Independent)
+                var heads = children.OfType<ShipLog>().Where(s => s.controlMode is ControlMode.Independent or ControlMode.ScreenTarget)
                     .OrderByDescending(s => s.shipClass?.displacementTons ?? 0)
                     .ThenBy(s => s.objectId, StringComparer.Ordinal);
                 // Stable ordering preserves the order of battle between equivalent

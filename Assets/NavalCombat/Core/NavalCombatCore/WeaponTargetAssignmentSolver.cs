@@ -358,6 +358,8 @@ namespace NavalCombatCore
                 var source = shooter.original is ShipLog ship
                     ? projection.Capture(ship, shooter.batteries.Select(b => b.original).ToList()) : null;
                 var manualFireTarget = shooter.original.GetManualFireTarget();
+                var torpedoTarget = source?.log.IsTorpedoCraft() == true
+                    ? source.log.GetControlRoot().torpedoManeuver?.DirectedTorpedoTarget : null;
                 if (manualFireTarget != null)
                 {
                     shooter.manualFireTarget = oriToTarget.GetValueOrDefault(manualFireTarget);
@@ -391,6 +393,8 @@ namespace NavalCombatCore
 
                     foreach (var battery in shooter.batteries)
                     {
+                        if (torpedoTarget != null && battery.original is TorpedoBattery &&
+                            target.projection?.log.objectId != torpedoTarget) continue;
                         int start = contributions.Count;
                         double fireControl = 0;
                         var power = ships

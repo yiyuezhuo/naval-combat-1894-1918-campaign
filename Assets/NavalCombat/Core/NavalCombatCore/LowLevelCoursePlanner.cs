@@ -354,12 +354,12 @@ namespace NavalCombatCore
             TorpedoBoatPlanner boats = null;
             foreach (var (friendlyLeadRecord, friendlySubRecords) in friendlyLeadToSubInducedRecords)
             {
-                if (friendlyLeadRecord.role == ExtrapolatedRecord.Role.Screen &&
-                    friendlyLeadRecord.original is ShipLog lead && lead.GetControlRoot() == lead &&
-                    friendlySubRecords.All(r => r.role == ExtrapolatedRecord.Role.Screen))
+                if (friendlyLeadRecord.original is ShipLog lead && lead.GetControlRoot() == lead &&
+                    (lead.IsTorpedoCraft() || lead.shipClass.type == ShipType.LightCruiser) &&
+                    lead.CanLeadTorpedoDivision(friendlySubRecords.Select(r => (ShipLog)r.original)))
                 {
                     boats ??= new TorpedoBoatPlanner(enemyRecords, friendlyLeadToSubInducedRecords.Keys, extrapolateSeconds);
-                    boats.Plan(lead, friendlySubRecords);
+                    boats.Plan(lead, friendlySubRecords.Select(r => (ShipLog)r.original).ToList());
                     continue;
                 }
                 // TODO: Add speed change (-20%, 0%, +20%)

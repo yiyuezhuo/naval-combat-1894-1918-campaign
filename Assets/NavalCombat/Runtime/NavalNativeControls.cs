@@ -59,17 +59,21 @@ public sealed partial class NavalGame
     static string DynamicControlText(ShipLog ship)
     {
         static string Distance(double yards)=>U("Core.{0} yards",yards.ToString("0.#"));
+        var status=ship.torpedoManeuver is {} state
+            ? $" · {U("Core.TorpedoManeuverOrder."+state.order)} / {U("Core.TorpedoManeuver."+state.mode)}" : "";
         switch(ship.GetEffectiveControlMode())
         {
             case ControlMode.FollowTarget:
                 return $"{L("Follow")} {Distance(ship.followDistanceYards)}";
+            case ControlMode.ScreenTarget:
+                return $"{L("Screen")} {ship.screenTarget.GetMemberName()}{status}";
             case ControlMode.RelativeToTarget:
                 var bearing=ship.relativeToAbsolute
                     ? Message("True bearing","絶対方位","绝对方位","絕對方位")
                     : Message("Relative bearing","相対方位","相对方位","相對方位");
                 return $"{bearing} {ship.relativeToTargetAzimuth:0.#}° · {Distance(ship.relativeToTargetDistanceYards)}";
             default:
-                return L("IndependentNavigation");
+                return L("IndependentNavigation")+status;
         }
     }
 
@@ -138,7 +142,7 @@ public sealed partial class NavalGame
     List<TreeViewItemData<IShipGroupMember>> DynamicNodes()
     {
         var ships=Session.GameState.shipLogs.Where(Session.CanInspect).ToList();
-        var children=ships.ToLookup(ship=>ship.GetControlPredecessor());
+        var children=ships.ToLookup(ship=>ship.screenTarget ?? ship.GetControlPredecessor());
         var visited=new HashSet<ShipLog>();
         TreeViewItemData<IShipGroupMember> Node(ShipLog ship)
         {

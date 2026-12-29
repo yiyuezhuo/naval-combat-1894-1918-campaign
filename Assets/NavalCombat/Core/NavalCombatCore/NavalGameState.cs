@@ -184,11 +184,11 @@ namespace NavalCombatCore
 
         static ObstacleAvoidanceParameters ResolveObstacleAvoidanceParameters(ShipLog shipLog)
         {
-            if (shipLog?.doctrine.GetManeuverAutomaticType() == AutomaticType.Automatic)
+            if (shipLog?.UsesAutomaticManeuver() == true)
             {
                 var controlRoot = shipLog.GetControlRoot();
                 if (controlRoot != null
-                    && controlRoot.GetEffectiveControlMode() == ControlMode.Independent
+                    && controlRoot.IsManeuverLeader()
                     && Instance.TryGetShipHostileProximityInfo(controlRoot, out var proximityInfo))
                 {
                     return proximityInfo.automaticManeuverMode == AutomaticManeuverMode.Tactical
@@ -615,16 +615,81 @@ namespace NavalCombatCore
                 shipLog.position.LatDeg, shipLog.position.LonDeg));
         }
 
+        // A player command (or the end of a salvo) must not advance the global
+        // weapon/helm clock or reassign other formations' courses.
+        public void ReplanTorpedoDivision(ShipLog leader)
+        {
+            var side = FindRoot(leader);
+            var members = new List<ShipLog>();
+            var enemies = new List<ShipLog>();
+            foreach (var ship in shipLogsOnMap)
+            {
+                if (!IsSnapshotManeuverCandidateShip(ship)) continue;
+                if (FindRoot(ship) != side)
+                {
+                    if (SideHasContact(side.objectId, ship)) enemies.Add(ship);
+                }
+                else if (ship.GetControlRoot() == leader) members.Add(ship);
+            }
+            if (!leader.CanLeadTorpedoDivision(members))
+            {
+                leader.torpedoManeuver = null;
+                leader.ClearScreen();
+                return;
+            }
+            new TorpedoBoatPlanner(enemies, new[] { leader }, CoreParameter.Instance.extrapolateSeconds)
+                .Plan(leader, members);
+            var state = leader.torpedoManeuver;
+            if (state != null) leader.desiredSpeedKnots = Math.Min(state.speedLimit,
+                Math.Max(0, members.Min(s => s.GetMaxSpeedKnots()) - 2));
+        }
+
+        void UpdateTorpedoOrders(List<ShipLog> ships)
+        {
+            var now = scenarioState.dateTime;
+            foreach (var lead in ships)
+            {
+                var state = lead.torpedoManeuver;
+                if (state == null || (!state.needsPlan && state.sortieLeaderId == null && state.mode != TorpedoManeuver.TorpedoAttack) ||
+                    !lead.UsesAutomaticManeuver() || !lead.IsManeuverLeader() ||
+                    !lead.CanBeScreened() || lead.IsSurpriseRestricted()) continue;
+                if (state.mode == TorpedoManeuver.TorpedoAttack)
+                {
+                    var victim = EntityManager.Instance.GetOnMapShipLog(state.targetId);
+                    if ((state.salvoUntil != default && now >= state.salvoUntil) ||
+                        victim == null || victim.operationalState != ShipOperationalState.Operational ||
+                        !SideHasContact(FindRoot(lead).objectId, victim))
+                        state.BreakAway(now);
+                }
+                if (state.sortieLeaderId != null)
+                {
+                    var boat = EntityManager.Instance.GetOnMapShipLog(state.sortieLeaderId);
+                    if (boat == null || !boat.CanBeScreened() || boat.GetControlRoot() != lead)
+                        state.needsPlan = true;
+                }
+                if (state.needsPlan) ReplanTorpedoDivision(lead);
+            }
+        }
+
         HashSet<ShipLog> ApplyAutomaticManeuverModes(IReadOnlyList<ShipLog> autoOperationalShipLogs)
         {
             var tacticalControlRoots = new HashSet<ShipLog>();
+            var formations = shipLogsOnMap.ToLookup(s => s.GetControlRoot());
             foreach (var shipLog in autoOperationalShipLogs)
             {
-                if (shipLog.GetEffectiveControlMode() != ControlMode.Independent)
+                if (!shipLog.IsManeuverLeader())
                     continue;
                 if (!TryGetShipHostileProximityInfo(shipLog, out var proximityInfo))
                     continue;
 
+                bool screen = shipLog.CanLeadTorpedoDivision(formations[shipLog]);
+                if (!screen && shipLog.torpedoManeuver != null)
+                {
+                    shipLog.torpedoManeuver = null;
+                    shipLog.ClearScreen();
+                    if (!shipLog.UsesAutomaticManeuver()) continue;
+                }
+                var support = screen ? TorpedoBoatPlanner.FindSupport(shipLog) : null;
                 if (proximityInfo.automaticManeuverMode == AutomaticManeuverMode.Tactical)
                 {
                     shipLog.ClearAutomaticOperationalRouteState();
@@ -634,7 +699,13 @@ namespace NavalCombatCore
                     continue;
                 }
 
-                if (shipLog.torpedoManeuver != null && TorpedoBoatPlanner.RegroupOutsideCombat(shipLog, scenarioState.dateTime))
+                if (screen && shipLog.torpedoManeuver is { } pending &&
+                    (pending.sortieLeaderId != null || pending.order == TorpedoManeuverOrder.TorpedoAttack))
+                {
+                    ReplanTorpedoDivision(shipLog);
+                    continue;
+                }
+                if (screen && TorpedoBoatPlanner.ScreenOutsideCombat(shipLog, support, proximityInfo.nearestEnemy, scenarioState.dateTime))
                 {
                     shipLog.ClearManualRoute();
                     shipLog.ClearAutomaticOperationalRouteState();
@@ -926,68 +997,92 @@ namespace NavalCombatCore
             return p;
         }
 
-        static Dictionary<ControlMode, int> controModeToScore = new()
-        {
-            {ControlMode.RelativeToTarget, -1},
-            {ControlMode.FollowTarget, -2} // priority
-        };
-
-
         public void ProcessZeroSpeedFormationAdjustment()
         {
-            var immobilizedShipLogSet = shipLogs.Where(shipLog => shipLog.mapState != MapState.Deployed || shipLog.GetMaxSpeedKnots() <= 4).ToHashSet();
+            var detached = shipLogs.Where(s => s.mapState != MapState.Deployed ||
+                s.operationalState != ShipOperationalState.Operational || s.GetMaxSpeedKnots() <= 4).ToHashSet();
+            if (detached.Count == 0) return;
 
-            foreach(var grouping in shipLogsOnMap.GroupBy(shipLog => shipLog.GetControlPredecessor()))
+            // Only actual formation members compete for leadership. Resolve lost
+            // followers first so two consecutive casualties can be skipped in one step.
+            var children = shipLogs.Where(s => s.controlMode is ControlMode.FollowTarget or ControlMode.RelativeToTarget)
+                .ToLookup(s => s.GetControlPredecessor(), s => (ship: s, priority: formationControlModePriority[s.controlMode]));
+            var successors = new Dictionary<ShipLog, ShipLog>();
+            ShipLog Promote(ShipLog lost)
             {
-                var predShipLog = grouping.Key;
-                
-                if(predShipLog != null && // Handle subs which is not effective independent 
-                    immobilizedShipLogSet.Contains(predShipLog)) // but predecessor is sunk, missing or lost of speed
+                if (successors.TryGetValue(lost, out var result)) return result;
+                successors[lost] = null;
+                foreach (var (child, _) in children[lost].OrderBy(s => s.priority))
                 {
-                    var subShipLogs = grouping.ToList();
-                    subShipLogs.Sort((s1, s2) => controModeToScore.GetValueOrDefault(s1.controlMode).CompareTo(controModeToScore.GetValueOrDefault(s2.controlMode)));
-                    
-                    // Handle inherit
-                    var inheritShipLog = subShipLogs[0];
-                    var predShipLogControlMode = predShipLog.GetEffectiveControlMode();
-                    if(predShipLogControlMode == ControlMode.Independent)
+                    var next = detached.Contains(child) ? Promote(child) : child;
+                    if (next == null) continue;
+                    if (result == null)
                     {
-                        inheritShipLog.controlMode = ControlMode.Independent;
+                        result = next;
+                        InheritFormationOrder(lost, next);
                     }
-                    else if(predShipLogControlMode == ControlMode.FollowTarget)
-                    {
-                        inheritShipLog.controlMode = ControlMode.FollowTarget;
-                        inheritShipLog.followedTargetObjectId = predShipLog.followedTargetObjectId;
-                    }
-                    else if(predShipLogControlMode == ControlMode.RelativeToTarget) // Those shit should be refactored
-                    {
-                        inheritShipLog.controlMode = ControlMode.RelativeToTarget;
-                        inheritShipLog.relativeTargetObjectId = predShipLog.relativeTargetObjectId;
-                        inheritShipLog.relativeToTargetAzimuth = predShipLog.relativeToTargetAzimuth;
-                        inheritShipLog.relativeToTargetDistanceYards = predShipLog.relativeToTargetDistanceYards;
-                        inheritShipLog.relativeToAbsolute = predShipLog.relativeToAbsolute;
-                    }
-
-                    // Handle retarget
-                    foreach(var subShipLog in subShipLogs.Skip(1))
-                    {
-                        if(subShipLog.controlMode == ControlMode.FollowTarget)
-                        {
-                            subShipLog.followedTargetObjectId = inheritShipLog.objectId;
-                        }
-                        else if(subShipLog.controlMode == ControlMode.RelativeToTarget)
-                        {
-                            subShipLog.relativeTargetObjectId = inheritShipLog.objectId;
-                        }
-                    }
+                    else if (next.controlMode == ControlMode.FollowTarget)
+                        next.followedTargetObjectId = result.objectId;
+                    else if (next.controlMode == ControlMode.RelativeToTarget)
+                        next.relativeTargetObjectId = result.objectId;
                 }
+                SetIndependentControl(lost);
+                lost.ClearScreen();
+                return successors[lost] = result;
             }
+            foreach (var lost in detached)
+                if (lost.controlMode != ControlMode.Independent || children.Contains(lost)) Promote(lost);
 
-            // Auto-detach
-            foreach(var immobilizedShipLog in immobilizedShipLogSet)
+            // Retarget screens after both columns have promoted their successors.
+            foreach (var lead in shipLogsOnMap)
             {
-                immobilizedShipLog.controlMode = ControlMode.Independent;
+                if (lead.controlMode != ControlMode.ScreenTarget) continue;
+                var old = EntityManager.Instance.Get<ShipLog>(lead.screenTargetObjectId);
+                if (old != null && !detached.Contains(old)) continue;
+                var next = old == null ? null : successors.GetValueOrDefault(old);
+                bool Eligible(ShipLog candidate) => candidate != null && candidate.CanBeScreened() &&
+                    (old.IsTorpedoCraft() || !candidate.IsTorpedoCraft()) &&
+                    lead.CheckGiveControlTo(candidate) == ShipLog.CheckGiveControlToResult.Ok;
+                if (old != null && !Eligible(next))
+                {
+                    // A tail ship may have no dynamic follower. Stay with its
+                    // division rather than silently moving a player order to another fleet.
+                    next = ((IShipGroupMember)old).GetParentGroup()?.GetChildren().OfType<ShipLog>()
+                        .Where(Eligible).OrderBy(s => MeasureStats.Approximation.HaversineDistanceYards(old, s)).FirstOrDefault();
+                }
+                if (next != null) lead.screenTargetObjectId = next.objectId;
+                else lead.ClearScreen();
             }
+        }
+
+        static void InheritFormationOrder(ShipLog lost, ShipLog next)
+        {
+            next.controlMode = lost.controlMode;
+            next.followedTargetObjectId = lost.followedTargetObjectId;
+            next.relativeTargetObjectId = lost.relativeTargetObjectId;
+            if (lost.controlMode == ControlMode.RelativeToTarget)
+            {
+                next.relativeToTargetAzimuth = lost.relativeToTargetAzimuth;
+                next.relativeToTargetDistanceYards = lost.relativeToTargetDistanceYards;
+                next.relativeToAbsolute = lost.relativeToAbsolute;
+            }
+            if (lost.controlMode != ControlMode.ScreenTarget && lost.torpedoManeuver == null) return;
+            if (!next.IsTorpedoCraft())
+            {
+                next.ClearScreen();
+                return;
+            }
+            next.screenTargetObjectId = lost.screenTargetObjectId;
+            next.automaticScreenGroupId = lost.automaticScreenGroupId == null ? null : next.parentObjectId;
+            next.torpedoManeuver = lost.torpedoManeuver;
+            if (next.torpedoManeuver is { } orders)
+            {
+                orders.sortieLeaderId = null;
+                orders.needsPlan = true;
+            }
+            lost.torpedoManeuver = null;
+            next.ClearManualRoute();
+            next.ClearAutomaticOperationalRouteState();
         }
 
         public void _ProcessZeroSpeedFormationAdjustment()
@@ -1120,12 +1215,15 @@ namespace NavalCombatCore
         void StepCore(double deltaSeconds)
         {
             scenarioState.doingStep = true;
+            // Transfer orders before either tactical or operational AI can reassign a lost target.
+            ProcessZeroSpeedFormationAdjustment();
             var shipLogsOnMapList = shipLogs.Where(x => x.mapState == MapState.Deployed).ToList();
+            UpdateTorpedoOrders(shipLogsOnMapList);
             var autoOperationalShipLogs = shipLogsOnMapList.Where(s =>
                 s.operationalState == ShipOperationalState.Operational
                 && !s.IsLandBattery()
                 && !s.IsSurpriseRestricted()
-                && s.doctrine.GetManeuverAutomaticType() == AutomaticType.Automatic
+                && s.UsesAutomaticManeuver()
             ).ToList();
             var obstacleAvoidOperationalShipLogs = shipLogsOnMapList.Where(s =>
                 s.operationalState == ShipOperationalState.Operational
@@ -1156,9 +1254,13 @@ namespace NavalCombatCore
                     var planner = new LowLevelCoursePlanner();
                     planner.Plan(
                         meShipLogs.Where(s =>
-                            s.doctrine.GetManeuverAutomaticType() == AutomaticType.Automatic
-                            && s.GetControlRoot().doctrine.GetManeuverAutomaticType() == AutomaticType.Automatic
-                            && tacticalControlRoots.Contains(s.GetControlRoot())),
+                        {
+                            var root = s.GetControlRoot();
+                            // Follow/Relative members of a manual fleet still supply
+                            // their tubes and formation speed to a screen order.
+                            return tacticalControlRoots.Contains(root) &&
+                                (root.controlMode == ControlMode.ScreenTarget || root.torpedoManeuver?.playerDirected == true || s.UsesAutomaticManeuver());
+                        }),
                         enemies,
                         CoreParameter.Instance.extrapolateSeconds
                     ); // Extrapolate 360s
@@ -1167,7 +1269,7 @@ namespace NavalCombatCore
                 foreach(var g in shipLogsOnMapList.GroupBy(s => s.GetControlRoot()))
                 {
                     var leadShipLog = g.Key;
-                    if(leadShipLog.doctrine.GetManeuverAutomaticType() == AutomaticType.Automatic)
+                    if(leadShipLog.UsesAutomaticManeuver())
                     {
                         var leadMaxSpeed = leadShipLog.GetMaxSpeedKnots();
                         if (!leadShipLog.IsSurpriseRestricted())
@@ -1198,9 +1300,6 @@ namespace NavalCombatCore
                 // }
 
             }
-
-            // Reset Formation - zero speed is detached automatically, "children" reset their targets according to detached unit's previous command.
-            ProcessZeroSpeedFormationAdjustment(); // TODO: Is it too frequenct to do it every step?
 
             // Advance
             scenarioState.Step(deltaSeconds);

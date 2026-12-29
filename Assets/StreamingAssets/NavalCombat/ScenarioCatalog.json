@@ -565,6 +565,18 @@
       }
     },
     {
+      "file": "RJS - Tsushima Flotilla Test.scen.xml",
+      "historical": false,
+      "startUtc": "1905-05-27T04:39:00Z",
+      "recommendation": "neutral",
+      "names": {
+        "english": "RJS - Tsushima Flotilla Test",
+        "japanese": "RJS - 日本海海戦（軽巡指揮テスト）",
+        "chineseSimplified": "RJS - 对马海战（轻巡领队测试）",
+        "chineseTraditional": "RJS - 對馬海戰（輕巡領隊測試）"
+      }
+    },
+    {
       "file": "TT - Tutorial 4 - Formation Control.scen.xml",
       "historical": false,
       "startUtc": "1904-08-10T04:53:00Z",
