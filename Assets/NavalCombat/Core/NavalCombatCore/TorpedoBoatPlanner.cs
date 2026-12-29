@@ -18,6 +18,8 @@ public sealed class TorpedoManeuverState
     public DateTime since;
     public DateTime retryAt;
     public int committedShips;
+    // Keep the last observed bearing for a withdrawal that runs out of contact.
+    public double threatBearingDeg = -1;
     [XmlIgnore] internal DateTime plannedAt;
     [XmlIgnore] internal double speedLimit;
     [XmlIgnore] public double attackScore, expectedDamageFraction;
@@ -40,6 +42,8 @@ public sealed class TorpedoManeuverState
 // torpedo-boat formations receive orders. Followers keep their formation.
 internal sealed class TorpedoBoatPlanner
 {
+    const double StationDepthYards = 2000;
+    const double SupportRangeYards = 10000;
     readonly List<ShipLog> enemies;
     readonly FirepowerProjection projection = new();
     readonly Dictionary<ShipLog, FirepowerProjection.Ship> snapshots = new();
@@ -81,9 +85,19 @@ internal sealed class TorpedoBoatPlanner
     static ShipLog FindSupport(ShipLog lead)
     {
         if (((IShipGroupMember)lead).GetRootParent() is not ShipGroup side) return null;
-        return side.Walk<ShipLog>().Where(s => Active(s) && s.shipClass.type is
-            ShipType.Battleship or ShipType.Battlecruiser or ShipType.ArmoredCruiser or ShipType.LightCruiser)
-            .OrderBy(s => MeasureStats.Approximation.HaversineDistanceYards(lead, s)).FirstOrDefault();
+        // A cruiser scouting ahead of the line should not pull the screen through it.
+        ShipLog line = null, nearest = null;
+        double lineDistance = SupportRangeYards, nearestDistance = double.PositiveInfinity;
+        foreach (var ship in side.Walk<ShipLog>())
+        {
+            if (!Active(ship)) continue;
+            bool capital = ship.shipClass.type is ShipType.Battleship or ShipType.Battlecruiser;
+            if (!capital && ship.shipClass.type is not (ShipType.ArmoredCruiser or ShipType.LightCruiser)) continue;
+            double distance = MeasureStats.Approximation.HaversineDistanceYards(lead, ship);
+            if (capital && distance < lineDistance) (line, lineDistance) = (ship, distance);
+            if (distance < nearestDistance) (nearest, nearestDistance) = (ship, distance);
+        }
+        return line ?? nearest;
     }
 
     // Crossing the tactical boundary or losing contact must not turn an
@@ -99,12 +113,78 @@ internal sealed class TorpedoBoatPlanner
         }
         state.Set(TorpedoManeuver.Regroup, now);
         var support = FindSupport(lead);
-        if (support != null) lead.desiredHeadingDeg = Bearing(Offset(lead, support) + Velocity(support) * 120);
+        if (support != null)
+        {
+            var anchor = Offset(lead, support) + Velocity(support) * 120;
+            lead.desiredHeadingDeg = Bearing(Station(anchor, state));
+        }
         return true;
     }
 
     readonly record struct Contact(ShipLog ship, Vec position, Vec velocity, double distance);
     readonly record struct Approach(ShipLog boat, Contact target, double course, double seconds, double quality);
+
+    // Use only the side's contacts. Sum bearings with inverse-range weighting,
+    // so a remote squadron has less influence than the local battle line.
+    static Vec ThreatDirection(List<Contact> contacts, Vec supportPosition)
+    {
+        Vec line = default, other = default;
+        foreach (var contact in contacts)
+        {
+            if (contact.ship.IsTorpedoCraft() || !contact.ship.shipClass.IsCombatShip()) continue;
+            var offset = contact.position - supportPosition;
+            var weighted = offset * (1 / Math.Max(1000 * 1000, offset.LengthSquared()));
+            if (contact.ship.shipClass.type is ShipType.Battleship or ShipType.Battlecruiser or ShipType.ArmoredCruiser)
+                line += weighted;
+            else
+                other += weighted;
+        }
+        if (line.LengthSquared() > 1e-16) return Vec.Normalize(line);
+        if (other.LengthSquared() > 1e-16) return Vec.Normalize(other);
+        return Vec.Normalize(contacts[0].position - supportPosition);
+    }
+
+    static Vec Station(Vec anchor, TorpedoManeuverState state)
+    {
+        if (state.threatBearingDeg < 0) return anchor;
+        var threat = Direction(state.threatBearingDeg);
+        var lateral = new Vec(threat.Y, -threat.X);
+        return anchor - threat * StationDepthYards
+            + lateral * Math.Clamp(Vec.Dot(-anchor, lateral), -2000, 2000);
+    }
+
+    // A provisional approach can move along the line toward its launch point.
+    // Keep a boat in cover until the attack is committed. Boats already out on
+    // the engaged side and detached formations can still approach normally.
+    static Vec StageApproach(Vec goal, ShipLog support, Vec position, Vec anchor, TorpedoManeuverState state)
+    {
+        if (support == null || position.LengthSquared() >= SupportRangeYards * SupportRangeYards ||
+            support.shipClass.type is not (ShipType.Battleship or ShipType.Battlecruiser or ShipType.ArmoredCruiser))
+            return goal;
+        var threat = Direction(state.threatBearingDeg);
+        if (Vec.Dot(position, threat) < 0) return goal;
+        double forward = Vec.Dot(goal - anchor, threat);
+        return goal - threat * Math.Max(0, forward + 1000);
+    }
+
+    // Intercept a run against the protected ship even if another contact is
+    // closer to the screen. Do not chase a passing boat away from the line.
+    static Contact? IncomingBoat(List<Contact> contacts, Vec supportPosition, Vec supportVelocity)
+    {
+        Contact? incoming = null;
+        double closest = 5000 * 5000;
+        foreach (var contact in contacts)
+        {
+            if (!contact.ship.IsTorpedoCraft()) continue;
+            var offset = contact.position - supportPosition;
+            double distance = offset.LengthSquared();
+            if (distance >= closest) continue;
+            if (distance > 2200 * 2200 && Vec.Dot(offset, contact.velocity - supportVelocity) >= 0) continue;
+            incoming = contact;
+            closest = distance;
+        }
+        return incoming;
+    }
 
     // Predict a firing position rather than aiming for the enemy's hull.
     // The final solution, visual contact and friendly-fire check still belong
@@ -216,6 +296,9 @@ internal sealed class TorpedoBoatPlanner
             contacts.Add(new Contact(enemy, relative, Velocity(enemy), Math.Sqrt(relative.LengthSquared())));
         }
         contacts.Sort((a, b) => a.distance.CompareTo(b.distance));
+        var supportPosition = support == null ? default : Offset(lead, support);
+        if (contacts.Count > 0)
+            state.threatBearingDeg = Bearing(ThreatDirection(contacts, supportPosition));
         bool attacking = state.mode == TorpedoManeuver.TorpedoAttack;
         if (attacking && state.targetId != null) attacks[state.targetId]--;
         double durability = group.Sum(s => Math.Max(0, s.shipClass.damagePoint - s.damagePoint));
@@ -264,7 +347,7 @@ internal sealed class TorpedoBoatPlanner
                     if (escort.ship.IsTorpedoCraft() && escort.distance < target.distance) screened = true;
                 }
                 bool busy = target.ship.GetFiringToTargets().Any(t => !t.IsTorpedoCraft());
-                bool supported = support != null && Offset(lead, support).LengthSquared() < 10000 * 10000;
+                bool supported = support != null && supportPosition.LengthSquared() < SupportRangeYards * SupportRangeYards;
                 bool vulnerable = target.ship.speedKnots < 6 || target.ship.damagePoint > target.ship.shipClass.damagePoint * 0.5;
                 double risk = Exposure(lead, contacts, attack, speed, durability, visibility);
                 state.expectedDamageFraction = risk;
@@ -303,36 +386,31 @@ internal sealed class TorpedoBoatPlanner
         else
             state.Set(TorpedoManeuver.Screen, now);
 
-        Screen(lead, support, contacts, state, run, speed);
+        Screen(lead, support, supportPosition, contacts, state, run, speed);
     }
 
-    // Escort the nearest friendly line ship, contest approaching light forces
-    // and avoid crossing the enemy battle line to get back to station.
-    static void Screen(ShipLog lead, ShipLog support, List<Contact> contacts, TorpedoManeuverState state,
+    // Keep the screen on the disengaged side unless intercepting or attacking.
+    static void Screen(ShipLog lead, ShipLog support, Vec supportPosition, List<Contact> contacts, TorpedoManeuverState state,
         Approach? run, double speed)
     {
         if (contacts.Count == 0) return;
         bool leaving = state.mode == TorpedoManeuver.BreakAway;
         bool preparing = state.mode == TorpedoManeuver.PrepareAttack;
-        var anchor = support == null ? default : Offset(lead, support) + Velocity(support) * 120;
+        var supportVelocity = support == null ? default : Velocity(support);
+        var anchor = supportPosition + supportVelocity * 120;
         var nearest = contacts[0];
         Vec goal;
         if (leaving)
             goal = -Vec.Normalize(nearest.position) * 5000;
         else if (preparing && run.HasValue)
-            goal = Direction(run.Value.course) * 4000;
-        else if (state.mode == TorpedoManeuver.Screen && nearest.ship.IsTorpedoCraft() &&
-            (nearest.position - anchor).LengthSquared() < 5000 * 5000)
-            goal = nearest.position + nearest.velocity * 120 - Vec.Normalize(nearest.position) * 2200;
+            goal = StageApproach(Direction(run.Value.course) * 4000, support, supportPosition, anchor, state);
+        else if (state.mode == TorpedoManeuver.Screen &&
+            IncomingBoat(contacts, supportPosition, supportVelocity) is Contact incoming)
+            goal = incoming.position + incoming.velocity * 120 - Vec.Normalize(incoming.position) * 2200;
         else if (support == null)
             goal = nearest.position - Vec.Normalize(nearest.position) * 5500;
         else
-        {
-            var screen = Vec.Normalize(nearest.position - anchor);
-            var lateral = new Vec(screen.Y, -screen.X);
-            goal = anchor + screen * (state.mode == TorpedoManeuver.Regroup ? 0 : 2000)
-                + lateral * Math.Clamp(Vec.Dot(-anchor, lateral), -2000, 2000);
-        }
+            goal = Station(anchor, state);
         // Compare the next decision interval, including the closest point
         // along it. A formation cannot jump across a danger zone in one tick.
         double best = double.PositiveInfinity;

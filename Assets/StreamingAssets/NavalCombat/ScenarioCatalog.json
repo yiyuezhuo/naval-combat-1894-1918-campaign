@@ -553,6 +553,18 @@
       }
     },
     {
+      "file": "RJS - Tsushima Destroyer Test.scen.xml",
+      "historical": false,
+      "startUtc": "1905-05-27T04:39:00Z",
+      "recommendation": "neutral",
+      "names": {
+        "english": "RJS - Tsushima Destroyer Test",
+        "japanese": "RJS - 日本海海戦（駆逐艦テスト）",
+        "chineseSimplified": "RJS - 对马海战（驱逐舰测试）",
+        "chineseTraditional": "RJS - 對馬海戰（驅逐艦測試）"
+      }
+    },
+    {
       "file": "TT - Tutorial 4 - Formation Control.scen.xml",
       "historical": false,
       "startUtc": "1904-08-10T04:53:00Z",

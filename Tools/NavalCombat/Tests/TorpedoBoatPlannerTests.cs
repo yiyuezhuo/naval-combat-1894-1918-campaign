@@ -35,6 +35,111 @@ public sealed class TorpedoBoatPlannerTests
         foreach (var gun in ship.rapidFiringStatus) gun.ammunition = 0;
     }
 
+    static void Place(ShipLog ship, ShipLog from, double bearing, double yards, double heading = 0, double speed = 0)
+    {
+        Geodesic.WGS84.Direct(from.position.LatDeg, from.position.LonDeg, bearing, yards * .9144, out var lat, out var lon);
+        ship.mapState = MapState.Deployed;
+        ship.controlMode = ControlMode.Independent;
+        ship.position = new(lat, lon);
+        ship.headingDeg = ship.desiredHeadingDeg = heading;
+        ship.speedKnots = ship.desiredSpeedKnots = speed;
+    }
+
+    static (NavalGameState game, ShipLog boat, ShipLog support, ShipLog enemy, ShipLog raider) ScreenEncounter()
+    {
+        var (game, boat, enemy) = Encounter(11000, false);
+        foreach (var tube in boat.torpedoSectorStatus.mountStatus) tube.currentLoad = 0;
+        var support = game.shipLogs.Single(s => s.namedShip.name.english == "Mikasa");
+        var raider = game.shipLogs.First(s => s.shipClass?.type == ShipType.Destroyer &&
+            ((IShipGroupMember)s).GetRootParent() == ((IShipGroupMember)enemy).GetRootParent());
+        Place(support, boat, 270, 500);
+        Place(raider, support, 270, 3700, 270, 15);
+        return (game, boat, support, enemy, raider);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ScreenAndRegroupUseDisengagedSideDespiteACloserRetiringRaider(bool regroup)
+    {
+        var (game, boat, _, enemy, raider) = ScreenEncounter();
+        if (regroup)
+            boat.torpedoManeuver = new() { mode = TorpedoManeuver.Regroup, retryAt = game.scenarioState.dateTime.AddMinutes(4) };
+        new LowLevelCoursePlanner().Plan([boat], [raider, enemy], 360);
+        Assert.Equal(regroup ? TorpedoManeuver.Regroup : TorpedoManeuver.Screen, boat.torpedoManeuver.mode);
+        Assert.InRange(boat.torpedoManeuver.threatBearingDeg, 89, 91);
+        Assert.InRange(boat.desiredHeadingDeg, 250, 290);
+    }
+
+    [Fact]
+    public void ScreenUsesGroupBearingAndReversesWhenTheBattleLineChangesSides()
+    {
+        var (game, boat, support, enemy, _) = ScreenEncounter();
+        var wing = game.shipLogs.First(s => s.shipClass?.type == ShipType.Battleship && s != enemy &&
+            ((IShipGroupMember)s).GetRootParent() == ((IShipGroupMember)enemy).GetRootParent());
+        var planner = new LowLevelCoursePlanner();
+        Place(enemy, support, 45, 10000);
+        Place(wing, support, 135, 10000);
+        planner.Plan([boat], [enemy, wing], 360);
+        Assert.InRange(boat.torpedoManeuver.threatBearingDeg, 89, 91);
+        Assert.InRange(boat.desiredHeadingDeg, 250, 290);
+        Place(enemy, support, 225, 10000);
+        Place(wing, support, 315, 10000);
+        planner.Plan([boat], [wing, enemy], 360);
+        Assert.InRange(boat.torpedoManeuver.threatBearingDeg, 269, 271);
+        Assert.InRange(boat.desiredHeadingDeg, 70, 110);
+    }
+
+    [Fact]
+    public void ScreenInterceptsIncomingBoatButRegroupKeepsWithdrawing()
+    {
+        var (game, boat, support, enemy, raider) = ScreenEncounter();
+        var passing = game.shipLogs.First(s => s.shipClass?.type == ShipType.Destroyer && s != raider &&
+            ((IShipGroupMember)s).GetRootParent() == ((IShipGroupMember)enemy).GetRootParent());
+        Place(passing, support, 270, 2900, 270, 15);
+        Place(raider, support, 90, 4700, 270, 15);
+        void Plan() => new LowLevelCoursePlanner().Plan([boat], [passing, enemy, raider], 360);
+        Plan();
+        Assert.Equal(TorpedoManeuver.Screen, boat.torpedoManeuver.mode);
+        // The 1,800-yard keep-out cost can turn a head-on intercept oblique.
+        Assert.InRange(boat.desiredHeadingDeg, 45, 135);
+        boat.torpedoManeuver = new() { mode = TorpedoManeuver.Regroup, retryAt = game.scenarioState.dateTime.AddMinutes(4) };
+        Plan();
+        Assert.InRange(boat.desiredHeadingDeg, 250, 290);
+    }
+
+    [Fact]
+    public void RegroupKeepsLastKnownDisengagedSideAfterContactIsLost()
+    {
+        var (game, boat, support, enemy, raider) = ScreenEncounter();
+        Place(support, boat, 90, 500);
+        new LowLevelCoursePlanner().Plan([boat], [enemy], 360);
+        boat.torpedoManeuver.mode = TorpedoManeuver.BreakAway;
+        boat.torpedoManeuver.retryAt = game.scenarioState.dateTime.AddMinutes(5);
+        boat.desiredHeadingDeg = 90;
+        raider.mapState = enemy.mapState = MapState.NotDeployed;
+        game.scenarioState.weaponSimulationAssignmentClock.accumulateSecond = 119;
+        game.Step(1);
+        Assert.Equal(TorpedoManeuver.Regroup, boat.torpedoManeuver.mode);
+        Assert.InRange(boat.desiredHeadingDeg, 250, 290);
+    }
+
+    [Fact]
+    public void ScreeningFormationUsesNearbyBattleLineInsteadOfForwardCruiser()
+    {
+        var (game, boat, support, enemy, _) = ScreenEncounter();
+        var scout = game.shipLogs.First(s => s.shipClass?.type == ShipType.LightCruiser &&
+            ((IShipGroupMember)s).GetRootParent() == ((IShipGroupMember)boat).GetRootParent());
+        Place(support, boat, 270, 4500);
+        Place(scout, boat, 90, 3500);
+        var planner = new LowLevelCoursePlanner();
+        planner.Plan([boat], [enemy], 360);
+        Assert.InRange(boat.desiredHeadingDeg, 250, 290);
+        support.mapState = MapState.NotDeployed;
+        planner.Plan([boat], [enemy], 360);
+        Assert.InRange(boat.desiredHeadingDeg, 70, 110);
+    }
+
     [Fact]
     public void DaylightExposureDiscouragesApproachToABattleLine()
     {
@@ -126,12 +231,15 @@ public sealed class TorpedoBoatPlannerTests
             ship.position = boat.position.Clone();
             return ship;
         }
-        Activate("Mikasa");
+        Place(Activate("Mikasa"), boat, 90, 250);
         var second = Activate("Oboro");
+        second.headingDeg = 270;
         var planner = new LowLevelCoursePlanner();
         planner.Plan([boat, second], [target], 360);
         Assert.Equal(TorpedoManeuver.TorpedoAttack, boat.torpedoManeuver.mode);
         Assert.Equal(TorpedoManeuver.PrepareAttack, second.torpedoManeuver.mode);
+        Assert.InRange(boat.desiredHeadingDeg, 45, 135);
+        Assert.InRange(second.desiredHeadingDeg, 225, 315);
         game.scenarioState.dateTime = game.scenarioState.dateTime.AddMinutes(2);
         planner.Plan([second, boat], [target], 360);
         Assert.Equal(TorpedoManeuver.TorpedoAttack, boat.torpedoManeuver.mode);
