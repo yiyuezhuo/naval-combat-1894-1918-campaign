@@ -1061,6 +1061,10 @@ MonoBehaviour:
     - USGeneralLaceBoots_Wardrobe
     - USGeneralFieldBoots_Wardrobe
     - USGeneralCap_Wardrobe
+    - GPTGirlGown_Wardrobe
+    - GPTGirlHair_Wardrobe
+    - GPTGirlRibbon_Wardrobe
+    - GPTGirlShoes_Wardrobe
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: b621af904d31fdd4b8cf6958a197059d, type: 2}

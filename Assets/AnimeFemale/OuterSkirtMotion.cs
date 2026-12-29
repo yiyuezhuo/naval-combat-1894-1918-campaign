@@ -149,7 +149,7 @@ internal sealed class OuterSkirtMotion
         bool closed = VesperPanelSetup.CivilianSkirt(slot.slotName);
         var solver = new OuterSkirtMotion(sectors.Length, wardrobe, closed, VesperPanelSetup.CivilianCoat(slot.slotName), slot.slotName is "MeijiKomon" or "MeijiFurisode" or "MeijiMarshalFurisode" ||
             VesperPanelSetup.GalleryOutfit(slot.slotName) || slot.slotName is "QingAdmiralQipao" or "NoirOutfit" or "RedHighPriestRobe" or "WhiteHighPriestRobe" or
-            "StarHealerOutfit" or "LaurelHealerOutfit" or "CrownHealerOutfit");
+            "StarHealerOutfit" or "LaurelHealerOutfit" or "CrownHealerOutfit" or "GPTGirlGown");
         for (int i = 0; i < BodyBones.Length; i++)
         {
             int index = Index(BodyBones[i]);
@@ -244,7 +244,7 @@ internal sealed class OuterSkirtMotion
             "ReimuOutfit" or "AliceMargatroidOutfit" or "KoishiOutfit" or "DaiyouseiOutfit" or
             "YukineOutfit" or "SayuriOutfit" or "PearlKnightOutfit" or "NoirOutfit" or
             "RedHighPriestRobe" or "WhiteHighPriestRobe" or "IWS2000Outfit" or "KyudoSkirt" or "ChapelClericOutfit" or "MitredClericOutfit" or "LunaciaOutfit" or "ElysiaOutfit" or
-            "StarHealerOutfit" or "LaurelHealerOutfit" or "CrownHealerOutfit")
+            "StarHealerOutfit" or "LaurelHealerOutfit" or "CrownHealerOutfit" or "GPTGirlGown")
             solver.MeasureRestClearance();
         return solver;
     }

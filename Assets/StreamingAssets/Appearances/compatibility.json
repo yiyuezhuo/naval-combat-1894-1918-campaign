@@ -258,6 +258,13 @@
     ],
     "headwear": [
         {
+            "helmet": "GPTGirlRibbon_Wardrobe",
+            "hair": [
+                "GPTGirlHair_Wardrobe"
+            ],
+            "requireMatch": true
+        },
+        {
             "helmet": "HumanKomonShimadaPins_Wardrobe",
             "hair": [
                 "HumanKomonShimada_Wardrobe",

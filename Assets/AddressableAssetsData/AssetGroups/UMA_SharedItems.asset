@@ -332,6 +332,14 @@ MonoBehaviour:
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 082562c62c280814c9d12b0f3f24d772
+    m_Address: UMA/OverlayDataAsset-GPTGirlRibbon_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - GPTGirlRibbon_Wardrobe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 08286b20eab501d439cd99cee202c141
     m_Address: UMA/OverlayDataAsset-WineStrapShoes_overlay
     m_ReadOnly: 0
@@ -2063,6 +2071,14 @@ MonoBehaviour:
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2e1f140e07d94c54bb33c600036b0763
+    m_Address: UMA/OverlayDataAsset-GPTGirlHair_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - GPTGirlHair_Wardrobe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2e8c0594bffbf5346a7bb923c54fbdc4
     m_Address: UMA/OverlayDataAsset-PanueloDress_overlay
     m_ReadOnly: 0
@@ -2567,6 +2583,14 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - QingAdmiralQipao_Wardrobe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 39e3418b18da51e46ab6f1e1cef43ebd
+    m_Address: UMA/SlotDataAsset-GPTGirlShoes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - GPTGirlShoes_Wardrobe
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
@@ -6166,6 +6190,14 @@ MonoBehaviour:
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8d1676694697b4f44a09c2065153a26e
+    m_Address: UMA/SlotDataAsset-GPTGirlRibbon
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - GPTGirlRibbon_Wardrobe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8d35674ea30792240bd0424bac314a37
     m_Address: UMA/SlotDataAsset-BosporusTrousersFemale
     m_ReadOnly: 0
@@ -8942,6 +8974,14 @@ MonoBehaviour:
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c924e52a5135537469d185741261efaf
+    m_Address: UMA/OverlayDataAsset-GPTGirlShoes_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - GPTGirlShoes_Wardrobe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c99deb19886509e4a940438979d9c2ef
     m_Address: UMA/SlotDataAsset-PanueloDress
     m_ReadOnly: 0
@@ -10342,6 +10382,14 @@ MonoBehaviour:
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e85fca965cb93e34aace7fe9e7ec62ea
+    m_Address: UMA/OverlayDataAsset-GPTGirlGown_overlay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - GPTGirlGown_Wardrobe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e8a2abeda0ea09c4bb484552de125912
     m_Address: UMA/SlotDataAsset-ForestGreenBow
     m_ReadOnly: 0
@@ -10449,6 +10497,14 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - RedLaceWhiteStockings_Wardrobe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eb6ca2829de83e74f9b2e6ac5673a6e8
+    m_Address: UMA/SlotDataAsset-GPTGirlHair
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - GPTGirlHair_Wardrobe
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
@@ -11300,6 +11356,14 @@ MonoBehaviour:
     - UMA_Base
     - UMA_Default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ff99399ff3e1d874bac1debf8d268dce
+    m_Address: UMA/SlotDataAsset-GPTGirlGown
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - GPTGirlGown_Wardrobe
+    - UMA_Base
+    - UMA_Default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ffb19d9565134924899cd9e2423aa461
     m_Address: UMA/SlotDataAsset-ChangKaishenHair
     m_ReadOnly: 0
@@ -11322,3 +11386,6 @@ MonoBehaviour:
     m_Schemas:
     - {fileID: 11400000, guid: e5e55ccf48efc194b811922438982ae0, type: 2}
     - {fileID: 11400000, guid: e9d164cd89a168c469661ccc93e03a82, type: 2}
+    m_SchemaDisplayOrder: []
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

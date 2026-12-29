@@ -44,6 +44,7 @@
     {"parent":"FrenchNavyServiceCoatMale_Recipe","items":["RoyalNavyServiceTrousersMale_Recipe"]},
     {"parent":"FrenchSailorJumperMale_Recipe","items":["FrenchSailorTrousersMale_Recipe"]},
     {"parent":"FrenchSchoolHair_Wardrobe","items":["ClaretHairBow_Wardrobe"]},
+    {"parent":"GPTGirlHair_Wardrobe","items":["GPTGirlRibbon_Wardrobe"]},
     {"parent":"Gallery1Hair_Wardrobe","items":["InkRibbonPair_Wardrobe"]},
     {"parent":"GalleryNocturneHair_Wardrobe","items":["LongBlackRibbonPair_Wardrobe"]},
     {"parent":"GermanInfantryTunicMale_Recipe","items":["GermanInfantryTrousersMale_Recipe"]},

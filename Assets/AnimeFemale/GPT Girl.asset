@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a961175c4cf79284bb490d510e7327bb, type: 3}
+  m_Name: GPT Girl
+  m_EditorClassIdentifier: UMA_Core::UMA.CharacterSystem.UMAPreset
+  Definition:
+    RaceName: Anime Female
+    Wardrobe:
+    - GPTGirlGown_Wardrobe
+    - GPTGirlHair_Wardrobe
+    - GPTGirlRibbon_Wardrobe
+    - GPTGirlShoes_Wardrobe
+    - underwear_white_Recipe
+    Colors:
+    - name: Eyes
+      count: 2
+      channels:
+      - chan: 0
+        mCol: 4286036847
+        aCol: 0
+      shaderParms: []
+    Dna:
+    - Name: eyeStyle
+      val: 6667
+    - Name: eyeSize
+      val: 4600
+    - Name: eyeAspect
+      val: 3840
+    - Name: eyeTilt
+      val: 4650
+    - Name: eyeSpacing
+      val: 4700
+    - Name: browHeight
+      val: 3800
+    - Name: mouthClosed
+      val: 10000
+    - Name: mouthWidth
+      val: 2650
+    - Name: chinSize
+      val: 4100
+    - Name: jawWidth
+      val: 4250
+    - Name: lowerFaceTaper
+      val: 6300
+    - Name: height
+      val: 4900
+    - Name: headSize
+      val: 6020
+    - Name: headWidth
+      val: 4600
+    - Name: shoulderWidth
+      val: 3400
+    - Name: waist
+      val: 2100
+    - Name: breastSize
+      val: 3500
+    - Name: armLength
+      val: 1850
+    - Name: forearmLength
+      val: 4050
+    - Name: armWidth
+      val: 2700
+    - Name: handsSize
+      val: 3600
+    - Name: lowerWeight
+      val: 2800
+    - Name: upperWeight
+      val: 3100
+    - Name: lowerMuscle
+      val: 2400
+    - Name: legsSize
+      val: 3300
+    - Name: legSeparation
+      val: 1600
+    - Name: feetSize
+      val: 3600
+  Icon: {fileID: 2800000, guid: f4d650bac47810240a241d9ee94edd5e, type: 3}
+  WardrobeRecipes:
+  - {fileID: 11400000, guid: 178c0e90af03e724182f59cc241b8ec1, type: 2}
+  - {fileID: 11400000, guid: 0433e5d75a017c4409062f6d7082e4e0, type: 2}
+  - {fileID: 11400000, guid: 979cba7222ac36d4f954a32202751d61, type: 2}
+  - {fileID: 11400000, guid: 251fe3904d9391e4687a48e29b878a68, type: 2}
+  - {fileID: 11400000, guid: 4abed756f16a55e478deb6c18b594722, type: 2}
