@@ -371,14 +371,11 @@ namespace NavalCombatCore
                 if (wave != null && division.sortieLeaderId != null)
                 {
                     if (!wave.Detached || orders.mode != TorpedoManeuver.TorpedoAttack) return;
-                    tgt = EntityManager.Instance.GetOnMapShipLog(orders.targetId);
                 }
-                else if (division.playerDirected || division.independent)
-                {
-                    if (division.order != TorpedoManeuverOrder.Automatic && division.mode != TorpedoManeuver.TorpedoAttack) return;
-                    if (division.DirectedTorpedoTarget is string id)
-                        tgt = EntityManager.Instance.GetOnMapShipLog(id);
-                }
+                else if (division.playerDirected && division.order != TorpedoManeuverOrder.Automatic &&
+                    division.mode != TorpedoManeuver.TorpedoAttack) return;
+                if (orders.DirectedTorpedoTargetFor(platform.objectId) is string id)
+                    tgt = EntityManager.Instance.GetOnMapShipLog(id);
             }
 
             if (tgt == null || !IsOperational() || currentLoad <= 0 || !platform.torpedoSectorStatus.CanLaunch())

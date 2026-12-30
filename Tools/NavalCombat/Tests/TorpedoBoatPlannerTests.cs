@@ -219,6 +219,104 @@ public sealed class TorpedoBoatPlannerTests
     }
 
     [Fact]
+    public void RaidBypassesAnOutlyingPicketUnlessItWasOrderedAsTheTarget()
+    {
+        var (game, boat, target) = Encounter(5500);
+        var picket = game.shipLogs.First(s => s.shipClass?.type == ShipType.Destroyer &&
+            NavalGameState.FindRoot(s) == NavalGameState.FindRoot(target));
+        Place(picket, boat, 90, 1200);
+        var state = boat.torpedoManeuver = new()
+            { mission = TorpedoMission.IndependentAttack, objectivePosition = target.position.Clone() };
+        var planner = new LowLevelCoursePlanner();
+        planner.Plan([boat], [picket], 360);
+        Assert.Equal(TorpedoManeuver.Search, state.mode);
+        Assert.Null(state.lastContactPosition);
+        Assert.Null(state.targetId);
+        state.Issue(TorpedoManeuverOrder.TorpedoAttack, picket.objectId, game.scenarioState.dateTime);
+        planner.Plan([boat], [target, picket], 360);
+        Assert.Equal(picket.objectId, state.DirectedTorpedoTargetFor(boat.objectId));
+    }
+
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    public void AutomaticTubeUsesBoatAimUnlessPlayerNamesAShipOrControlsTheTube(bool pinned, bool manual)
+    {
+        var (game, boat, primary) = Encounter(300);
+        var secondary = game.shipLogs.First(s => s != primary && s.shipClass?.type == ShipType.Battleship &&
+            NavalGameState.FindRoot(s) == NavalGameState.FindRoot(primary));
+        Place(secondary, boat, 120, 300);
+        boat.doctrine.fireAutomaticType.value = manual ? AutomaticType.Manual : AutomaticType.Automatic;
+        boat.torpedoManeuver = new()
+        {
+            mode = TorpedoManeuver.TorpedoAttack, targetId = primary.objectId, committedShips = 2,
+            playerDirected = pinned, orderedTargetId = pinned ? primary.objectId : null,
+            boatAims = [new() { boatId = boat.objectId, targetId = secondary.objectId }]
+        };
+        var tube = boat.torpedoSectorStatus.mountStatus.First(t => t.currentLoad > 0);
+        tube.MountRecord.arcOverride = [new() { startDeg = 0, CoverageDeg = 360 }];
+        if (!manual)
+        {
+            new WeaponTargetAssignmentSolver().Solve([boat], [primary, secondary]);
+            Assert.Same(pinned ? primary : secondary, tube.GetFiringTarget());
+        }
+        // A helm decision can change between allocation and launch.
+        tube.SetFiringTarget(primary);
+        using var context = TorpedoAttackContext.Begin();
+        tube.Step(0);
+        var shot = Assert.Single(game.launchedTorpedos);
+        Assert.Equal(pinned || manual ? primary.objectId : secondary.objectId, shot.desiredTargetObjectId);
+    }
+
+    [Fact]
+    public void SeparateColumnsShareCommitmentsAndDoNotCountTheirOwnRunTwice()
+    {
+        var (game, boat, target) = Encounter(3800);
+        var other = game.shipLogs.First(s => s != target && s.shipClass?.type == ShipType.Battleship &&
+            NavalGameState.FindRoot(s) == NavalGameState.FindRoot(target));
+        var follower = game.shipLogs.Single(s => s.namedShip.name.english == "Oboro");
+        Place(other, boat, 100, 3850);
+        Place(follower, boat, 270, 100, 90, 27);
+        DisarmGuns(target);
+        DisarmGuns(other);
+        var planner = new LowLevelCoursePlanner();
+        planner.Plan([boat, follower], [target, other], 360);
+        Assert.Equal(target.objectId, boat.torpedoManeuver.targetId);
+        Assert.Equal(other.objectId, follower.torpedoManeuver.targetId);
+        game.scenarioState.dateTime = game.scenarioState.dateTime.AddMinutes(2);
+        planner.Plan([follower, boat], [target, other], 360);
+        Assert.Equal(target.objectId, boat.torpedoManeuver.targetId);
+        Assert.Equal(other.objectId, follower.torpedoManeuver.targetId);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void OnlyFriendlyTorpedoesStillInTheWaterAffectRanking(bool friendly)
+    {
+        var (game, boat, target) = Encounter(3800);
+        var other = game.shipLogs.First(s => s != target && s.shipClass?.type == ShipType.Battleship &&
+            NavalGameState.FindRoot(s) == NavalGameState.FindRoot(target));
+        Place(other, boat, 100, 3850);
+        DisarmGuns(target);
+        DisarmGuns(other);
+        var torpedo = new LaunchedTorpedo
+        {
+            shooterId = friendly ? boat.objectId : other.objectId, desiredTargetObjectId = target.objectId,
+            mapState = MapState.Deployed, position = boat.position.Clone(), maxRangeYards = 5000, speedKnots = 30, headingDeg = 90
+        };
+        game.launchedTorpedos.Add(torpedo);
+        var planner = new LowLevelCoursePlanner();
+        planner.Plan([boat], [target, other], 360);
+        Assert.Equal(friendly ? other.objectId : target.objectId, boat.torpedoManeuver.targetId);
+        torpedo.mapState = MapState.Destroyed;
+        boat.torpedoManeuver = null;
+        planner.Plan([boat], [target, other], 360);
+        Assert.Equal(target.objectId, boat.torpedoManeuver.targetId);
+    }
+
+    [Fact]
     public void DaylightCommitmentDiscouragesAnotherFormationWithoutInterruptingTheFirst()
     {
         var (game, boat, target) = Encounter(4200, false);

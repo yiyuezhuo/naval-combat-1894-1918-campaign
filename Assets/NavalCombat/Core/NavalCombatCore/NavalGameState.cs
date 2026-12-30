@@ -621,6 +621,7 @@ namespace NavalCombatCore
         {
             var side = FindRoot(leader);
             var members = new List<ShipLog>();
+            var leaders = new List<ShipLog>();
             var enemies = new List<ShipLog>();
             foreach (var ship in shipLogsOnMap)
             {
@@ -629,7 +630,11 @@ namespace NavalCombatCore
                 {
                     if (SideHasContact(side.objectId, ship)) enemies.Add(ship);
                 }
-                else if (ship.GetControlRoot() == leader) members.Add(ship);
+                else
+                {
+                    if (ship == leader || ship.torpedoManeuver != null) leaders.Add(ship);
+                    if (ship.GetControlRoot() == leader) members.Add(ship);
+                }
             }
             if (!leader.CanLeadTorpedoDivision(members))
             {
@@ -637,7 +642,7 @@ namespace NavalCombatCore
                 leader.ClearScreen();
                 return;
             }
-            new TorpedoBoatPlanner(enemies, new[] { leader }, CoreParameter.Instance.extrapolateSeconds)
+            new TorpedoBoatPlanner(enemies, leaders, CoreParameter.Instance.extrapolateSeconds)
                 .Plan(leader, members);
             var state = leader.torpedoManeuver;
             if (state != null && !(leader.IsTorpedoCraft() && state.HasDetachedWaves)) leader.desiredSpeedKnots = Math.Min(state.speedLimit,
@@ -665,6 +670,19 @@ namespace NavalCombatCore
                     {
                         orders.nextTurnCheck = default;
                         orders.needsPlan = true;
+                    }
+                    else
+                    {
+                        foreach (var aim in orders.boatAims)
+                        {
+                            if (aim.targetId == orders.targetId || orders.turningOut.Contains(aim.boatId)) continue;
+                            var boat = EntityManager.Instance.GetOnMapShipLog(aim.boatId);
+                            var target = EntityManager.Instance.GetOnMapShipLog(aim.targetId);
+                            if (boat != null && target?.operationalState == ShipOperationalState.Operational &&
+                                CanSee(boat, target)) continue;
+                            orders.needsPlan = true;
+                            break;
+                        }
                     }
                 }
                 if (state.waves != null)

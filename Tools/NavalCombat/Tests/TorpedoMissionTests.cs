@@ -57,6 +57,53 @@ public sealed class TorpedoMissionTests
     }
 
     [Fact]
+    public void PortArthurColumnsApproachDifferentSectorsAndLaunchAtLocalAlternatives()
+    {
+        var session = ScenarioFixture.LoadSession("RJH - Torpedo Attack, Port Arthur.scen.xml");
+        session.StartObserverBattle();
+        var game = session.GameState;
+        game.SetFogOfWar(false);
+        RandomUtils.SetSeed(12345);
+        var leaders = game.shipLogsOnMap.Where(s => s.torpedoManeuver?.mission == TorpedoMission.IndependentAttack).ToList();
+        var boats = game.shipLogsOnMap.Where(s => leaders.Contains(s.GetControlRoot())).ToDictionary(s => s.objectId);
+        for (int i = 0; i < 500; i++) game.Step(1);
+        var primaries = leaders.Select(l => l.torpedoManeuver.targetId).ToHashSet();
+        Assert.DoesNotContain(null, primaries);
+        Assert.True(primaries.Count >= 2);
+        Assert.All(leaders, l => Assert.Equal(Mode.TorpedoAttack, l.torpedoManeuver.mode));
+
+        bool split = false;
+        game.TorpedoLaunched += e =>
+        {
+            if (!boats.TryGetValue(e.ShooterId, out var boat)) return;
+            var orders = boat.GetTorpedoOrders();
+            var fired = game.launchedTorpedos.Last();
+            Assert.Equal(orders.DirectedTorpedoTargetFor(boat.objectId), fired.desiredTargetObjectId);
+            if (fired.desiredTargetObjectId != orders.targetId) split = true;
+        };
+        for (int i = 500; i < 800; i++) game.Step(1);
+        foreach (var leader in leaders)
+        {
+            var aims = leader.torpedoManeuver.boatAims.ToList();
+            var restored = RoundTrip(leader);
+            Assert.All(aims, a => Assert.Equal(a.targetId, restored.DirectedTorpedoTargetFor(a.boatId)));
+        }
+        // A deep objective puts the outer cruiser across the approach.
+        // Check the separation even when the fixture has collisions disabled.
+        var wing = Ship(session, "Shinonome");
+        var cruiser = Ship(session, "Novik");
+        double closest = double.PositiveInfinity;
+        for (int i = 800; i < 1100; i++)
+        {
+            game.Step(1);
+            closest = Math.Min(closest, MeasureUtils.ApproximateDistanceYards(wing.position, cruiser.position));
+        }
+        Assert.True(closest > (wing.GetLengthFoot() + cruiser.GetLengthFoot()) * MeasureUtils.footToYard / 2);
+        Assert.True(split);
+        Assert.All(leaders, l => Assert.Empty(l.torpedoManeuver.boatAims));
+    }
+
+    [Fact]
     public void SearchBeginsWithoutContactAndNavigationSurvivesSaveAndOrders()
     {
         var session = ScenarioFixture.LoadSession(FirstNight);

@@ -42,6 +42,7 @@ public sealed partial class TorpedoManeuverState
     }
 
     [XmlIgnore] public bool HasDetachedWaves => waves != null && waves.Any(w => w.departed && !w.recovered);
+    internal const double SalvoSeconds = 45;
     public DateTime salvoUntil;
     // Persist the temporary helm independently of the permanent control tree.
     public bool formationHelm;
@@ -64,8 +65,16 @@ public sealed partial class TorpedoManeuverState
     public bool needsPlan;
     public TorpedoManeuver mode;
     public string targetId;
-    [XmlIgnore] public string DirectedTorpedoTarget =>
-        (playerDirected || independent) && mode == TorpedoManeuver.TorpedoAttack ? targetId : null;
+    public List<TorpedoBoatAim> boatAims = new();
+
+    public string DirectedTorpedoTargetFor(string boatId)
+    {
+        if (mode != TorpedoManeuver.TorpedoAttack) return null;
+        if (orderedTargetId != null) return orderedTargetId;
+        foreach (var aim in boatAims)
+            if (aim.boatId == boatId) return aim.targetId;
+        return targetId;
+    }
     public DateTime since;
     public DateTime retryAt;
     public int committedShips;
@@ -81,6 +90,7 @@ public sealed partial class TorpedoManeuverState
         {
             since = now;
             turningOut.Clear();
+            boatAims.Clear();
             nextTurnCheck = default;
         }
         mode = next;
@@ -166,7 +176,7 @@ public sealed partial class TorpedoManeuverState
         {
             // One boat can turn out while the rest still have a firing opportunity.
             turningOut.Add(boatId);
-            if (salvoUntil == default) salvoUntil = now.AddSeconds(45);
+            if (salvoUntil == default) salvoUntil = now.AddSeconds(SalvoSeconds);
             needsPlan = true;
         }
     }
@@ -201,7 +211,6 @@ internal sealed partial class TorpedoBoatPlanner
     readonly List<ShipLog> enemies;
     readonly FirepowerProjection projection = new();
     readonly Dictionary<ShipLog, FirepowerProjection.Ship> snapshots = new();
-    readonly Dictionary<string, int> attacks = new();
     readonly double horizon;
     static double YardsPerSecond(double knots) => knots * MeasureUtils.navalMileToYard / 3600;
     static Vec Direction(double degrees)
@@ -225,17 +234,7 @@ internal sealed partial class TorpedoBoatPlanner
     internal TorpedoBoatPlanner(IEnumerable<ShipLog> contacts, IEnumerable<ShipLog> leaders, double seconds)
     {
         enemies = contacts.Where(Active).ToList();
-        void CountAttack(TorpedoManeuverState orders)
-        {
-            if (orders is { mode: TorpedoManeuver.TorpedoAttack, targetId: string id })
-                attacks[id] = attacks.GetValueOrDefault(id) + 1;
-        }
-        foreach (var ship in leaders)
-        {
-            if (ship.torpedoManeuver?.waves is { } waves)
-                foreach (var wave in waves) CountAttack(wave.orders);
-            else CountAttack(ship.torpedoManeuver);
-        }
+        CountCommitments(leaders);
         horizon = Math.Clamp(seconds, 120, 600);
     }
 
@@ -544,7 +543,7 @@ internal sealed partial class TorpedoBoatPlanner
             // Persist a sighting, never the live position of an unseen ship.
             if (contacts.Count > 0 && state.mode is not (TorpedoManeuver.BreakAway or TorpedoManeuver.Regroup or TorpedoManeuver.Rally))
             {
-                var sighting = contacts.FirstOrDefault(c => !c.ship.IsLandBattery());
+                var sighting = contacts.FirstOrDefault(c => !c.ship.IsLandBattery() && !BypassPicket(state, c.ship));
                 if (sighting.ship != null)
                 {
                     state.lastContactPosition = sighting.ship.position.Clone();
@@ -612,12 +611,13 @@ internal sealed partial class TorpedoBoatPlanner
             if (group.Count > 1)
             {
                 var boats = OrderedBoats(controller, group, lead.objectId);
-                SteerAttack(boats, knots, 1, run.Value, state);
+                SteerAttack(boats, knots, 1, run.Value, state, contacts);
             }
             else
             {
                 lead.desiredHeadingDeg = run.Value.course;
                 lead.desiredSpeedKnots = knots;
+                AssignBoatTargets(group, knots, run.Value, state, contacts);
             }
             if (!cruiser) return;
         }
@@ -650,12 +650,10 @@ internal sealed partial class TorpedoBoatPlanner
         bool forced = order == TorpedoManeuverOrder.TorpedoAttack;
         bool preparing = order == TorpedoManeuverOrder.PrepareAttack;
         bool attacking = state.mode == TorpedoManeuver.TorpedoAttack;
-        if (attacking && state.targetId != null) attacks[state.targetId] = Math.Max(0, attacks.GetValueOrDefault(state.targetId) - 1);
+        if (attacking) TrackAims(state, -1);
         double durability = group.Sum(s => Math.Max(0, s.shipClass.damagePoint - s.damagePoint));
         double strength = durability / Math.Max(1, group.Sum(s => s.shipClass.damagePoint));
-        var ready = group.Where(s => !state.turningOut.Contains(s.objectId) &&
-            s.torpedoSectorStatus.CanLaunch() && !s.IsSurpriseRestricted() &&
-            s.torpedoSectorStatus.mountStatus.Any(t => t.IsOperational() && t.currentLoad > 0 && t.MountRecord != null))
+        var ready = group.Where(s => !state.turningOut.Contains(s.objectId) && ReadyShots(s) > 0)
             .Select(s => (boat: s, origin: s == lead ? default : Offset(lead, s))).ToList();
         bool committedRun = false;
         run = null;
@@ -668,27 +666,8 @@ internal sealed partial class TorpedoBoatPlanner
             bool night = light == DayNightLevel.Night;
             bool haze = scenario.visibility <= VisibilityDescription.Haze;
             double visibility = (night ? 0.3 : light == DayNightLevel.Twilight ? 0.65 : 1) * (haze ? 0.6 : 1);
-            // Rank feasible launches first. Only the best run needs the costly
-            // incoming fire calculation. Never select an unobserved target.
-            double best = double.NegativeInfinity;
-            foreach (var target in contacts)
-            {
-                if (target.distance > 12000 && !forced && !preparing) break;
-                if (state.orderedTargetId != null && target.ship.objectId != state.orderedTargetId) continue;
-                if (target.ship.IsLandBattery() || (attacking && target.ship.objectId != state.targetId)) continue;
-                foreach (var (boat, origin) in ready)
-                {
-                    if (!NavalGameState.Instance.CanSee(boat, target.ship)) continue;
-                    var option = FindApproach(boat, origin, target, speed, forced || preparing ? 1800 : state.independent ? Math.Max(900, horizon) : horizon);
-                    if (option == null) continue;
-                    double priority = option.Value.quality - option.Value.seconds / (2 * horizon)
-                        + (target.ship.IsTorpedoCraft() ? -0.5 : 0)
-                        + (target.ship.objectId == state.targetId ? 0.2 : 0);
-                    if (priority <= best) continue;
-                    run = option;
-                    best = priority;
-                }
-            }
+            double lookahead = forced || preparing ? 1800 : state.independent ? Math.Max(900, horizon) : horizon;
+            run = ChooseRun(lead, ready, contacts, state, speed, lookahead, durability, visibility);
 
             if (run is Approach attack)
             {
@@ -704,12 +683,11 @@ internal sealed partial class TorpedoBoatPlanner
                 bool busy = target.ship.GetFiringToTargets().Any(t => !t.IsTorpedoCraft());
                 bool supported = support != null && supportPosition.LengthSquared() < SupportRangeYards * SupportRangeYards;
                 bool vulnerable = target.ship.speedKnots < 6 || target.ship.damagePoint > target.ship.shipClass.damagePoint * 0.5;
-                double risk = Exposure(lead, contacts, attack, speed, durability, visibility);
-                state.expectedDamageFraction = risk;
+                double risk = state.expectedDamageFraction;
                 // Existing runs keep their orders. A fresh formation weighs
                 // the diminishing benefit of following others into daylight.
-                int committed = attacks.GetValueOrDefault(target.ship.objectId);
-                double crowding = attacking ? 0 : Math.Min(40, committed * (night ? 8 : 20));
+                var committed = pressure.GetValueOrDefault(target.ship.objectId).boats;
+                double crowding = attacking ? 0 : Math.Min(40, committed * (night ? 2 : 20));
                 state.attackScore = 20 + (night ? 35 : light == DayNightLevel.Twilight ? 15 : 0)
                     + (haze ? 20 : 0) + (isolated ? 20 : 0) + (busy ? 20 : 0)
                     + (vulnerable ? 20 : 0) + (speed > YardsPerSecond(target.ship.speedKnots + 5) ? 10 : 0)
@@ -723,7 +701,6 @@ internal sealed partial class TorpedoBoatPlanner
                 {
                     if (!attacking) state.committedShips = group.Count;
                     state.Set(TorpedoManeuver.TorpedoAttack, now, target.ship.objectId);
-                    attacks[target.ship.objectId] = committed + 1;
                     committedRun = true;
                 }
             }

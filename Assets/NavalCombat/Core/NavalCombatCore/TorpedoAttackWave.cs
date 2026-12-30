@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Xml.Serialization;
+using CoreUtils;
 using Vec = NavalCombatCore.DoubleVector2;
 
 namespace NavalCombatCore;
@@ -111,7 +112,7 @@ internal sealed partial class TorpedoBoatPlanner
             advance = Offset(lead, controller) + Velocity(controller) * 120 + station;
         }
         var spread = preparing ? Math.Clamp((now - state.since).TotalSeconds / 120, .25, 1) : .25;
-        SteerWave(boats, knots, advance, 1, null, spread);
+        SteerWave(boats, knots, advance, 1, spread);
     }
 
     bool InDanger(List<ShipLog> boats)
@@ -143,9 +144,10 @@ internal sealed partial class TorpedoBoatPlanner
         }
     }
 
-    void SteerAttack(List<ShipLog> boats, double knots, int flank, Approach run, TorpedoManeuverState orders)
+    void SteerAttack(List<ShipLog> boats, double knots, int flank, Approach run, TorpedoManeuverState orders, List<Contact> contacts)
     {
-        SteerWave(boats, knots, Direction(run.course) * YardsPerSecond(knots) * 120, flank, run);
+        SteerWave(boats, knots, Direction(run.course) * YardsPerSecond(knots) * 120, flank);
+        AssignBoatTargets(boats, knots, run, orders, contacts);
         orders.nextTurnCheck = default;
         if (orders.salvoUntil == default) return;
         var now = NavalGameState.Instance.scenarioState.dateTime;
@@ -155,7 +157,9 @@ internal sealed partial class TorpedoBoatPlanner
             {
                 // The remaining boats may stay on the run until the latest
                 // safe turn, even when no further tubes actually fire.
+                var target = EntityManager.Instance.GetOnMapShipLog(orders.DirectedTorpedoTargetFor(boat.objectId));
                 var seconds = TurnDeadline(boat, run.target.ship);
+                if (target != null && target != run.target.ship) seconds = Math.Min(seconds, TurnDeadline(boat, target));
                 if (seconds > 1)
                 {
                     if (seconds < (orders.salvoUntil - now).TotalSeconds)
@@ -196,25 +200,29 @@ internal sealed partial class TorpedoBoatPlanner
         return (ahead - Math.Sqrt(clearance * (clearance + 2 * radius))) / speed;
     }
 
-    // A straight ray to the exit can be clear while the turn itself hits
-    // another ship. Only compare the other rudder when the intended arc is blocked.
-    double ClearTurn(ShipLog boat, double course)
+    // A straight ray can be clear while the turn itself hits another ship.
+    // On approach, the planned release and turn-out handle the intended target.
+    double ClearTurn(ShipLog boat, double course, ShipLog approachTarget = null)
     {
         if (boat.speedKnots < 4) return course;
         double speed = YardsPerSecond(boat.speedKnots);
         double turn = boat.GetTurnCap(false) / 8;
+        // On the way in, leave 30 s beyond the next course decision for
+        // the rudder to take effect before an intervening hull is reached.
+        int steps = approachTarget == null ? 8 : 10;
         double Margin(double desired)
         {
             double margin = double.PositiveInfinity;
             foreach (var ship in enemies)
             {
-                double reach = 120 * (speed + Math.Abs(YardsPerSecond(ship.speedKnots))) + 200;
+                if (ship == approachTarget) continue;
+                double reach = steps * 15 * (speed + Math.Abs(YardsPerSecond(ship.speedKnots))) + 200;
                 if (MeasureUtils.ApproximateDistanceSquaredYards(boat.position, ship.position) > reach * reach) continue;
                 var p = Offset(boat, ship);
                 var v = Velocity(ship);
                 var heading = boat.headingDeg;
                 var clearance = Clearance(boat, ship);
-                for (int i = 0; i < 8; i++)
+                for (int i = 0; i < steps; i++)
                 {
                     var mid = MeasureUtils.MoveAngleTowards(heading, desired, turn / 2);
                     var delta = (v - Direction(mid) * speed) * 15;
@@ -228,6 +236,23 @@ internal sealed partial class TorpedoBoatPlanner
         }
         double intended = Margin(course);
         if (intended >= 0) return course;
+        if (approachTarget != null)
+        {
+            // Pass a screening hull on the nearest clear course. A full
+            // reversal here would abandon the run before the salvo.
+            double best = course;
+            for (int delta = 5; delta <= 45; delta += 10)
+            {
+                double left = MeasureUtils.NormalizeAngle(course - delta);
+                double right = MeasureUtils.NormalizeAngle(course + delta);
+                double port = Margin(left), starboard = Margin(right);
+                if (Math.Max(port, starboard) <= intended) continue;
+                best = port > starboard ? left : right;
+                intended = Math.Max(port, starboard);
+                if (intended >= 0) break;
+            }
+            return best;
+        }
         double other = MeasureUtils.NormalizeAngle(boat.headingDeg +
             (MeasureUtils.NormalizeAngle(course - boat.headingDeg) < 180 ? -150 : 150));
         return Margin(other) > intended + 5 ? other : course;
@@ -235,7 +260,7 @@ internal sealed partial class TorpedoBoatPlanner
 
     // Stagger boats across the course instead of making every tube pass the
     // same point in a long line. Close to release, solve each boat's own arc.
-    void SteerWave(List<ShipLog> boats, double knots, Vec advance, int flank, Approach? run, double spread = 1)
+    void SteerWave(List<ShipLog> boats, double knots, Vec advance, int flank, double spread = 1)
     {
         var forward = Vec.Normalize(advance);
         var lateral = new Vec(forward.Y, -forward.X);
@@ -249,14 +274,6 @@ internal sealed partial class TorpedoBoatPlanner
             boat.desiredHeadingDeg = Bearing(goal);
             boat.desiredSpeedKnots = Math.Min(boat.GetMaxSpeedKnots(),
                 Math.Min(knots + 2, Math.Sqrt(goal.LengthSquared()) / YardsPerSecond(120)));
-            if (run is not Approach attack || (attack.target.position - offset).LengthSquared() > 2500 * 2500 ||
-                !NavalGameState.Instance.CanSee(boat, attack.target.ship) || !boat.torpedoSectorStatus.CanLaunch()) continue;
-            var ownRun = FindApproach(boat, offset, attack.target, YardsPerSecond(knots), horizon);
-            if (ownRun.HasValue)
-            {
-                boat.desiredHeadingDeg = ownRun.Value.course;
-                boat.desiredSpeedKnots = knots;
-            }
         }
     }
 
@@ -328,7 +345,7 @@ internal sealed partial class TorpedoBoatPlanner
                 var home = Rally(lead, controller, support, state);
                 if (home.LengthSquared() > 1200 * 1200)
                 {
-                    SteerWave(boats, knots, home, flank, null);
+                    SteerWave(boats, knots, home, flank);
                     continue;
                 }
                 wave.recovered = true;
@@ -368,7 +385,7 @@ internal sealed partial class TorpedoBoatPlanner
                         state.nextWaveAt = now.AddSeconds(night ? 60 : 120);
                         active++;
                     }
-                    SteerAttack(boats, knots, flank, run.Value, orders);
+                    SteerAttack(boats, knots, flank, run.Value, orders, contacts);
                     continue;
                 }
                 if (orders.mode == TorpedoManeuver.PrepareAttack) preparation ??= run;
@@ -404,7 +421,7 @@ internal sealed partial class TorpedoBoatPlanner
                 // form up behind a boat already on its run.
                 double depth = state.waves[index].orders.mode == TorpedoManeuver.PrepareAttack ? 600 : 1050 + 450 * index;
                 var station = home - Direction(controller.headingDeg) * depth;
-                SteerWave(boats, Math.Max(1, boats.Min(s => s.GetMaxSpeedKnots()) - 2), station, 1, null);
+                SteerWave(boats, Math.Max(1, boats.Min(s => s.GetMaxSpeedKnots()) - 2), station, 1);
             }
             if (controller.IsTorpedoCraft()) return;
         }
