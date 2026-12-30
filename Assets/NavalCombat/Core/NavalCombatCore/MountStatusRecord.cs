@@ -363,11 +363,22 @@ namespace NavalCombatCore
             // Only redirect automatic torpedoes, never a manual tube or a gun.
             var tgt = GetFiringTarget();
             if (platform.IsTorpedoCraft() && platform.doctrine.GetFireAutomaticType() == AutomaticType.Automatic &&
-                platform.GetControlRoot().torpedoManeuver is { playerDirected: true } orders)
+                platform.GetControlRoot().torpedoManeuver is { } division)
             {
-                if (orders.order != TorpedoManeuverOrder.Automatic && orders.mode != TorpedoManeuver.TorpedoAttack) return;
-                if (orders.DirectedTorpedoTarget is string id)
-                    tgt = EntityManager.Instance.GetOnMapShipLog(id);
+                var wave = division.WaveFor(platform.objectId);
+                var orders = wave?.orders ?? division;
+                if (division.independent && orders.mode != TorpedoManeuver.TorpedoAttack) return;
+                if (wave != null && division.sortieLeaderId != null)
+                {
+                    if (!wave.Detached || orders.mode != TorpedoManeuver.TorpedoAttack) return;
+                    tgt = EntityManager.Instance.GetOnMapShipLog(orders.targetId);
+                }
+                else if (division.playerDirected || division.independent)
+                {
+                    if (division.order != TorpedoManeuverOrder.Automatic && division.mode != TorpedoManeuver.TorpedoAttack) return;
+                    if (division.DirectedTorpedoTarget is string id)
+                        tgt = EntityManager.Instance.GetOnMapShipLog(id);
+                }
             }
 
             if (tgt == null || !IsOperational() || currentLoad <= 0 || !platform.torpedoSectorStatus.CanLaunch())
@@ -406,7 +417,7 @@ namespace NavalCombatCore
             currentLoad -= 1;
             platform.torpedoSectorStatus.RecordLaunch();
             if (platform.IsTorpedoCraft())
-                platform.GetControlRoot().torpedoManeuver?.RecordLaunch(NavalGameState.Instance.scenarioState.dateTime);
+                platform.GetTorpedoOrders()?.RecordLaunch(NavalGameState.Instance.scenarioState.dateTime, platform.objectId);
 
             platform.firingTorpedos += 1;
             NavalGameState.Instance.PublishTorpedoLaunched(new TorpedoLaunchedEvent(

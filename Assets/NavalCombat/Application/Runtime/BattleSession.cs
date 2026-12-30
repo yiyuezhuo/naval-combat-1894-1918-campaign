@@ -515,6 +515,67 @@ public sealed class BattleSession
         return leader.CanLeadTorpedoDivision(members) && members.All(s => IsPlayerShip(s));
     }
 
+    public void SetTorpedoMission(string shipId, TorpedoMission mission, LatLon objectivePosition = null,
+        LatLon rallyPosition = null, IEnumerable<LatLon> route = null, bool repeatAttack = true,
+        LatLon withdrawalPoint = null, double? withdrawalCourseDeg = null)
+    {
+        var leader = RequireCommandableShip(shipId);
+        if (!Enum.IsDefined(typeof(TorpedoMission), mission) || !leader.IsManeuverLeader() ||
+            !CanOrderTorpedoDivision(leader) || leader.IsSurpriseRestricted())
+            throw new InvalidOperationException("Select a mobile destroyer or torpedo boat division leader.");
+        static LatLon CopyPoint(LatLon p)
+        {
+            if (p == null || !double.IsFinite(p.LatDeg) || Math.Abs(p.LatDeg) > 90 ||
+                !double.IsFinite(p.LonDeg) || Math.Abs(p.LonDeg) > 180)
+                throw new ArgumentException("Choose a valid map position.");
+            return p.Clone();
+        }
+        var objective = objectivePosition == null ? null : CopyPoint(objectivePosition);
+        var rally = rallyPosition == null ? null : CopyPoint(rallyPosition);
+        var exit = withdrawalPoint == null ? null : CopyPoint(withdrawalPoint);
+        if (withdrawalCourseDeg is double course && !double.IsFinite(course))
+            throw new ArgumentException("Choose a valid withdrawal course.");
+        var bearing = withdrawalCourseDeg.HasValue ? MeasureUtils.NormalizeAngle(withdrawalCourseDeg.Value) : -1;
+        var waypoints = route?.Select(CopyPoint).ToList() ?? new List<LatLon>();
+        var state = leader.torpedoManeuver ??= new();
+        bool redirect = state.mode == TorpedoManeuver.Withdraw && mission == TorpedoMission.IndependentAttack &&
+            (state.withdrawalPoint?.LatDeg != exit?.LatDeg || state.withdrawalPoint?.LonDeg != exit?.LonDeg ||
+             state.withdrawalCourseDeg != bearing);
+        bool restart = !redirect && (state.mission != mission || state.mode == TorpedoManeuver.Withdraw || !state.playerDirected);
+        if (mission == TorpedoMission.IndependentAttack) leader.ClearScreen();
+        leader.ClearAutomaticOperationalRouteState();
+        leader.ClearManualRoute();
+        state.mission = mission;
+        state.repeatAttack = repeatAttack;
+        if (restart || state.objectivePosition?.LatDeg != objective?.LatDeg ||
+            state.objectivePosition?.LonDeg != objective?.LonDeg)
+        {
+            state.searchLeg = state.routeIndex = 0;
+            state.lastContactPosition = null;
+        }
+        else
+        {
+            int keep = 0;
+            while (keep < state.routeIndex && keep < waypoints.Count && keep < state.missionRoute.Count &&
+                state.missionRoute[keep].LatDeg == waypoints[keep].LatDeg &&
+                state.missionRoute[keep].LonDeg == waypoints[keep].LonDeg) keep++;
+            state.routeIndex = keep;
+        }
+        state.missionRoute = waypoints;
+        state.objectivePosition = objective;
+        state.rallyPosition = rally;
+        state.withdrawalPoint = exit;
+        state.withdrawalCourseDeg = bearing;
+        if (redirect) state.Issue(TorpedoManeuverOrder.Withdraw, null, GameState.scenarioState.dateTime);
+        if (restart)
+        {
+            state.independent = mission == TorpedoMission.IndependentAttack;
+            state.Issue(TorpedoManeuverOrder.Automatic, null, GameState.scenarioState.dateTime);
+        }
+        GameState.ReplanTorpedoDivision(leader);
+        NotifyChanged();
+    }
+
     public void SetTorpedoManeuverOrder(string shipId, TorpedoManeuverOrder order, string targetShipId = null)
     {
         var leader = RequireCommandableShip(shipId);
@@ -542,6 +603,7 @@ public sealed class BattleSession
         leader.ClearManualRoute();
         leader.ClearAutomaticOperationalRouteState();
         var state = leader.torpedoManeuver ??= new();
+        if (order == TorpedoManeuverOrder.Withdraw) leader.ClearScreen();
         state.Issue(order, targetShipId, GameState.scenarioState.dateTime);
         GameState.ReplanTorpedoDivision(leader);
         NotifyChanged();
@@ -555,6 +617,12 @@ public sealed class BattleSession
         if (!CanOrderTorpedoDivision(ship) || !target.CanBeScreened())
             throw new InvalidOperationException("Screening requires a mobile destroyer division and a mobile friendly ship.");
         if (!ship.IsManeuverLeader()) CancelTorpedoManeuver(ship);
+        if (ship.torpedoManeuver is { } raid &&
+            (raid.EffectiveMission == TorpedoMission.IndependentAttack || raid.mode == TorpedoManeuver.Withdraw))
+        {
+            raid.mission = TorpedoMission.Screen;
+            raid.Issue(TorpedoManeuverOrder.Automatic, null, GameState.scenarioState.dateTime);
+        }
         ship.AssignScreen(target, automatic: false);
         SetManualManeuverDoctrine(ship);
         if (ship.torpedoManeuver != null) GameState.ReplanTorpedoDivision(ship);

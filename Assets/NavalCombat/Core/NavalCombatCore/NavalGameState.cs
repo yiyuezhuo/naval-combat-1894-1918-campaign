@@ -640,7 +640,7 @@ namespace NavalCombatCore
             new TorpedoBoatPlanner(enemies, new[] { leader }, CoreParameter.Instance.extrapolateSeconds)
                 .Plan(leader, members);
             var state = leader.torpedoManeuver;
-            if (state != null) leader.desiredSpeedKnots = Math.Min(state.speedLimit,
+            if (state != null && !(leader.IsTorpedoCraft() && state.HasDetachedWaves)) leader.desiredSpeedKnots = Math.Min(state.speedLimit,
                 Math.Max(0, members.Min(s => s.GetMaxSpeedKnots()) - 2));
         }
 
@@ -653,14 +653,33 @@ namespace NavalCombatCore
                 if (state == null || (!state.needsPlan && state.sortieLeaderId == null && state.mode != TorpedoManeuver.TorpedoAttack) ||
                     !lead.UsesAutomaticManeuver() || !lead.IsManeuverLeader() ||
                     !lead.CanBeScreened() || lead.IsSurpriseRestricted()) continue;
-                if (state.mode == TorpedoManeuver.TorpedoAttack)
+                void CheckTarget(TorpedoManeuverState orders)
                 {
-                    var victim = EntityManager.Instance.GetOnMapShipLog(state.targetId);
-                    if ((state.salvoUntil != default && now >= state.salvoUntil) ||
+                    if (orders.mode != TorpedoManeuver.TorpedoAttack) return;
+                    var victim = EntityManager.Instance.GetOnMapShipLog(orders.targetId);
+                    if ((orders.salvoUntil != default && now >= orders.salvoUntil) ||
                         victim == null || victim.operationalState != ShipOperationalState.Operational ||
                         !SideHasContact(FindRoot(lead).objectId, victim))
-                        state.BreakAway(now);
+                        orders.BreakAway(now);
+                    else if (orders.nextTurnCheck != default && now >= orders.nextTurnCheck)
+                    {
+                        orders.nextTurnCheck = default;
+                        orders.needsPlan = true;
+                    }
                 }
+                if (state.waves != null)
+                {
+                    if (state.nextWaveAt != default && now >= state.nextWaveAt) state.needsPlan = true;
+                    foreach (var wave in state.waves)
+                    {
+                        if (!wave.Detached) continue;
+                        CheckTarget(wave.orders);
+                        var head = EntityManager.Instance.GetOnMapShipLog(wave.shipIds[0]);
+                        if (wave.orders.needsPlan || head == null || !head.CanBeScreened() || head.GetControlRoot() != lead)
+                            state.needsPlan = true;
+                    }
+                }
+                else CheckTarget(state);
                 if (state.sortieLeaderId != null)
                 {
                     var boat = EntityManager.Instance.GetOnMapShipLog(state.sortieLeaderId);
@@ -699,8 +718,10 @@ namespace NavalCombatCore
                     continue;
                 }
 
-                if (screen && shipLog.torpedoManeuver is { } pending &&
-                    (pending.sortieLeaderId != null || pending.order == TorpedoManeuverOrder.TorpedoAttack))
+                // No contact is normal on the inbound leg. Let the mission
+                // keep its own navigation outside tactical range as well.
+                if (screen && (support == null || shipLog.torpedoManeuver is
+                    { sortieLeaderId: not null } or { order: TorpedoManeuverOrder.TorpedoAttack }))
                 {
                     ReplanTorpedoDivision(shipLog);
                     continue;
@@ -1051,7 +1072,16 @@ namespace NavalCombatCore
                         .Where(Eligible).OrderBy(s => MeasureStats.Approximation.HaversineDistanceYards(old, s)).FirstOrDefault();
                 }
                 if (next != null) lead.screenTargetObjectId = next.objectId;
-                else lead.ClearScreen();
+                else
+                {
+                    lead.ClearScreen();
+                    var state = lead.torpedoManeuver ??= new();
+                    if (state.sortieLeaderId == null && state.mode is TorpedoManeuver.Screen or TorpedoManeuver.PrepareAttack)
+                    {
+                        state.Set(TorpedoManeuver.Regroup, scenarioState.dateTime);
+                        state.retryAt = scenarioState.dateTime.AddMinutes(2);
+                    }
+                }
             }
         }
 
@@ -1269,6 +1299,7 @@ namespace NavalCombatCore
                 foreach(var g in shipLogsOnMapList.GroupBy(s => s.GetControlRoot()))
                 {
                     var leadShipLog = g.Key;
+                    if (leadShipLog.IsTorpedoCraft() && leadShipLog.torpedoManeuver?.HasDetachedWaves == true) continue;
                     if(leadShipLog.UsesAutomaticManeuver())
                     {
                         var leadMaxSpeed = leadShipLog.GetMaxSpeedKnots();
@@ -1710,6 +1741,14 @@ namespace NavalCombatCore
             }
 
             return (edges, childrenMap, BuildOobOrderIndex(anchorShip));
+        }
+
+        internal List<ShipLog> FormationInFollowOrder(ShipLog anchor)
+        {
+            var (_, children, index) = BuildFormationControlTree(anchor);
+            var result = FlattenFormationTreeForFollow(anchor, children, index);
+            result.Insert(0, anchor);
+            return result;
         }
 
         Dictionary<string, int> BuildOobOrderIndex(ShipLog anchorShip)

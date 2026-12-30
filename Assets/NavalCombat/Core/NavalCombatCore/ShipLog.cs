@@ -579,6 +579,12 @@ namespace NavalCombatCore
         public TorpedoSectorStatus torpedoSectorStatus = new();
         // Only an independent light-force leader owns maneuver orders.
         public TorpedoManeuverState torpedoManeuver;
+        public TorpedoManeuverState GetTorpedoOrders()
+        {
+            var state = GetControlRoot().torpedoManeuver;
+            return state?.WaveFor(objectId)?.orders ?? state;
+        }
+
         public bool CanLeadTorpedoDivision(IEnumerable<ShipLog> members)
         {
             bool boats = IsTorpedoCraft();
@@ -1612,6 +1618,12 @@ namespace NavalCombatCore
             var decelerationKnotsCapPer2Min = maxSpeedKnots * (assistedDeceleration ? 0.6d : 0.2d);
             var decelerationKnotsCapPerSec = decelerationKnotsCapPer2Min / 120d;
 
+            // A wave has individual temporary helm orders. A waiting column
+            // must not chase a predecessor that just left on a different run.
+            var division = IsTorpedoCraft() ? GetControlRoot().torpedoManeuver : null;
+            if (division?.OwnsHelm(objectId) == true) return;
+            var previousCourse = desiredHeadingDeg;
+            var previousSpeed = desiredSpeedKnots;
             var effectiveControlMode = GetEffectiveControlMode();
             // Only the first edge from the cruiser changes during a sortie.
             // Preserve the original follow distances and relative stations for return.
@@ -1752,6 +1764,15 @@ namespace NavalCombatCore
                 && HasManualRoute())
             {
                 ApplyManualRouteGuidance();
+            }
+
+            // Ease back onto the original Follow / Relative station over one
+            // planning interval, without snapping across a neighbour's wake.
+            if (parent != null && division != null && division.rejoinUntil > NavalGameState.Instance.scenarioState.dateTime)
+            {
+                double change = maxSpeedKnots * deltaSeconds / 120;
+                desiredHeadingDeg = MeasureUtils.MoveAngleTowards(previousCourse, desiredHeadingDeg, 1.5 * deltaSeconds);
+                desiredSpeedKnots = previousSpeed + Math.Clamp(desiredSpeedKnots - previousSpeed, -change, change);
             }
         }
 

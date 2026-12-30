@@ -7,12 +7,12 @@ using Vec = NavalCombatCore.DoubleVector2;
 
 namespace NavalCombatCore;
 
-public enum TorpedoManeuverOrder { Automatic, Screen, PrepareAttack, TorpedoAttack, BreakAway, Regroup }
-public enum TorpedoManeuver { Screen, PrepareAttack, TorpedoAttack, BreakAway, Regroup }
+public enum TorpedoManeuverOrder { Automatic, Screen, PrepareAttack, TorpedoAttack, BreakAway, Regroup, Withdraw }
+public enum TorpedoManeuver { Screen, PrepareAttack, TorpedoAttack, BreakAway, Regroup, Search, Withdraw, Rally }
 
 // Orders belong to the formation leader. Saving mid-run must not reset a
 // withdrawal, even if the tubes have already reloaded by the next decision.
-public sealed class TorpedoManeuverState
+public sealed partial class TorpedoManeuverState
 {
     // A standing order survives a single sortie, including its withdrawal.
     public TorpedoManeuverOrder order;
@@ -21,12 +21,51 @@ public sealed class TorpedoManeuverState
     public string orderedTargetId;
     public string standingTargetId;
     public string sortieLeaderId;
+    [XmlIgnore] public List<TorpedoAttackWave> waves;
+    // XmlSerializer initializes missing List fields on older saves. An absent
+    // wave plan must stay absent for single-division orders.
+    [XmlArray("waves")]
+    public TorpedoAttackWave[] SavedWaves
+    {
+        get => waves?.ToArray();
+        set => waves = value is { Length: > 0 } ? value.ToList() : null;
+    }
+    public DateTime nextWaveAt;
+    public LatLon rallyPoint;
+
+    public TorpedoAttackWave WaveFor(string id)
+    {
+        if (waves != null)
+            foreach (var wave in waves)
+                if (wave.shipIds.Contains(id)) return wave;
+        return null;
+    }
+
+    [XmlIgnore] public bool HasDetachedWaves => waves != null && waves.Any(w => w.departed && !w.recovered);
     public DateTime salvoUntil;
-    [XmlIgnore] internal bool needsPlan;
+    // Persist the temporary helm independently of the permanent control tree.
+    public bool formationHelm;
+    public DateTime rejoinUntil;
+    public List<string> turningOut = new();
+    public DateTime nextTurnCheck;
+
+    internal bool OwnsHelm(string id) => waves != null
+        ? sortieLeaderId != null && WaveFor(id) != null
+        : formationHelm || mode == TorpedoManeuver.TorpedoAttack;
+
+    internal void SetFormationHelm(bool active, DateTime now)
+    {
+        if (active) rejoinUntil = default;
+        else if (formationHelm) rejoinUntil = now.AddSeconds(120);
+        formationHelm = active;
+    }
+
+    // A save can fall between a launch and the next movement pulse.
+    public bool needsPlan;
     public TorpedoManeuver mode;
     public string targetId;
     [XmlIgnore] public string DirectedTorpedoTarget =>
-        playerDirected && mode == TorpedoManeuver.TorpedoAttack ? targetId : null;
+        (playerDirected || independent) && mode == TorpedoManeuver.TorpedoAttack ? targetId : null;
     public DateTime since;
     public DateTime retryAt;
     public int committedShips;
@@ -38,13 +77,55 @@ public sealed class TorpedoManeuverState
 
     internal void Set(TorpedoManeuver next, DateTime now, string target = null)
     {
-        if (mode != next || targetId != target) since = now;
+        if (mode != next || targetId != target)
+        {
+            since = now;
+            turningOut.Clear();
+            nextTurnCheck = default;
+        }
         mode = next;
         targetId = target;
     }
 
     public void Issue(TorpedoManeuverOrder requested, string target, DateTime now)
     {
+        if (requested == TorpedoManeuverOrder.Withdraw)
+        {
+            playerDirected = true;
+            order = requested;
+            orderedTargetId = null;
+            ResetExit();
+            StartWithdrawal(now);
+            return;
+        }
+        if (waves != null)
+        {
+            // A recall also cancels boats still queued for this sortie.
+            if (!HasDetachedWaves || requested == TorpedoManeuverOrder.TorpedoAttack)
+            {
+                waves = null;
+                rallyPoint = null;
+                sortieLeaderId = null;
+            }
+            else
+                foreach (var wave in waves)
+                {
+                    if (!wave.departed)
+                    {
+                        wave.recovered = true;
+                        wave.orders.Set(TorpedoManeuver.Screen, now);
+                    }
+                    else if (!wave.recovered)
+                        wave.orders.Issue(requested == TorpedoManeuverOrder.Regroup ? requested : TorpedoManeuverOrder.BreakAway, null, now);
+                }
+            nextWaveAt = default;
+        }
+        if (mode == TorpedoManeuver.Withdraw)
+        {
+            routeIndex = searchLeg = 0;
+            lastContactPosition = sortieOrigin = null;
+            retryAt = default;
+        }
         playerDirected = true;
         if (requested is TorpedoManeuverOrder.Automatic or TorpedoManeuverOrder.Screen or TorpedoManeuverOrder.PrepareAttack)
         {
@@ -72,7 +153,7 @@ public sealed class TorpedoManeuverState
             Set(TorpedoManeuver.Screen, now);
     }
 
-    internal void RecordLaunch(DateTime now)
+    internal void RecordLaunch(DateTime now, string boatId)
     {
         if (mode != TorpedoManeuver.TorpedoAttack)
         {
@@ -81,7 +162,13 @@ public sealed class TorpedoManeuverState
             return;
         }
         if (committedShips <= 1) BreakAway(now);
-        else if (salvoUntil == default) salvoUntil = now.AddSeconds(45);
+        else if (!turningOut.Contains(boatId))
+        {
+            // One boat can turn out while the rest still have a firing opportunity.
+            turningOut.Add(boatId);
+            if (salvoUntil == default) salvoUntil = now.AddSeconds(45);
+            needsPlan = true;
+        }
     }
 
     internal void Recover(DateTime now)
@@ -107,7 +194,7 @@ public sealed class TorpedoManeuverState
 
 // One planner per side and maneuver tick. The permanent control root owns
 // the order even when the destroyers are on a detached attack run.
-internal sealed class TorpedoBoatPlanner
+internal sealed partial class TorpedoBoatPlanner
 {
     const double StationDepthYards = 2000;
     const double SupportRangeYards = 10000;
@@ -138,10 +225,17 @@ internal sealed class TorpedoBoatPlanner
     internal TorpedoBoatPlanner(IEnumerable<ShipLog> contacts, IEnumerable<ShipLog> leaders, double seconds)
     {
         enemies = contacts.Where(Active).ToList();
-        foreach (var ship in leaders)
-            if (ship.torpedoManeuver is
-                { mode: TorpedoManeuver.TorpedoAttack, targetId: string id })
+        void CountAttack(TorpedoManeuverState orders)
+        {
+            if (orders is { mode: TorpedoManeuver.TorpedoAttack, targetId: string id })
                 attacks[id] = attacks.GetValueOrDefault(id) + 1;
+        }
+        foreach (var ship in leaders)
+        {
+            if (ship.torpedoManeuver?.waves is { } waves)
+                foreach (var wave in waves) CountAttack(wave.orders);
+            else CountAttack(ship.torpedoManeuver);
+        }
         horizon = Math.Clamp(seconds, 120, 600);
     }
 
@@ -154,6 +248,9 @@ internal sealed class TorpedoBoatPlanner
 
     internal static ShipLog FindSupport(ShipLog lead)
     {
+        // A raid may pass friendly heavy ships without acquiring an escort duty.
+        if (lead.torpedoManeuver is { mission: TorpedoMission.IndependentAttack } or
+            { independent: true, mode: TorpedoManeuver.Withdraw }) return null;
         // A human order stays pinned even when a nearer ship becomes available.
         // Formation adjustment normally handles loss of the protected ship first.
         if (lead.controlMode == ControlMode.ScreenTarget)
@@ -215,6 +312,7 @@ internal sealed class TorpedoBoatPlanner
         if (support == null && lead.torpedoManeuver == null) return false;
         var state = lead.torpedoManeuver ??= new();
         if (state.mode == TorpedoManeuver.TorpedoAttack) state.BreakAway(now);
+        state.SetFormationHelm(false, now);
         bool regroup = now < state.retryAt;
         if (regroup) state.Set(TorpedoManeuver.Regroup, now);
         else state.Recover(now);
@@ -234,7 +332,7 @@ internal sealed class TorpedoBoatPlanner
     }
 
     readonly record struct Contact(ShipLog ship, Vec position, Vec velocity, double distance);
-    readonly record struct Approach(ShipLog boat, Contact target, double course, double seconds, double quality);
+    readonly record struct Approach(ShipLog boat, Contact target, double course, double seconds, double quality, double launchDistance);
 
     // Use only the side's contacts. Sum bearings with inverse-range weighting,
     // so a remote squadron has less influence than the local battle line.
@@ -346,7 +444,7 @@ internal sealed class TorpedoBoatPlanner
                         ? right : MeasureUtils.NormalizeAngle(course - turn - 1);
                 }
                 quality *= 1 - turn / 360;
-                if (best == null || quality > best.Value.quality) best = new Approach(boat, target, heading, seconds, quality);
+                if (best == null || quality > best.Value.quality) best = new Approach(boat, target, heading, seconds, quality, distance * ratio);
                 break;
             }
         }
@@ -411,7 +509,17 @@ internal sealed class TorpedoBoatPlanner
         state.speedLimit = double.PositiveInfinity;
         state.attackScore = state.expectedDamageFraction = 0;
         var group = formation.Where(s => Active(s) && s.IsTorpedoCraft()).ToList();
-        if (group.Count == 0) return;
+        if (group.Count == 0)
+        {
+            state.SetFormationHelm(false, now);
+            return;
+        }
+        PlanDivision(controller, group, state, now);
+        UpdateFormationHelm(controller, group, state, now);
+    }
+
+    void PlanDivision(ShipLog controller, List<ShipLog> group, TorpedoManeuverState state, DateTime now)
+    {
         bool cruiser = !controller.IsTorpedoCraft();
         var lead = cruiser ? group.FirstOrDefault(s => s.GetControlPredecessorOnMap() == controller) : controller;
         if (lead == null) return;
@@ -423,21 +531,121 @@ internal sealed class TorpedoBoatPlanner
         double knots = Math.Max(0, group.Min(s => s.GetMaxSpeedKnots()) - 2);
         double speed = YardsPerSecond(knots);
         var support = FindSupport(controller);
+        state.independent = state.mode == TorpedoManeuver.Withdraw ||
+            (support == null && state.mission != TorpedoMission.Screen && state.order != TorpedoManeuverOrder.Screen);
         var contacts = ContactsFrom(lead);
+        if (state.independent)
+        {
+            if (state.mode == TorpedoManeuver.Withdraw)
+            {
+                Withdraw(controller, state, ContactsFrom(controller));
+                return;
+            }
+            // Persist a sighting, never the live position of an unseen ship.
+            if (contacts.Count > 0 && state.mode is not (TorpedoManeuver.BreakAway or TorpedoManeuver.Regroup or TorpedoManeuver.Rally))
+            {
+                var sighting = contacts.FirstOrDefault(c => !c.ship.IsLandBattery());
+                if (sighting.ship != null)
+                {
+                    state.lastContactPosition = sighting.ship.position.Clone();
+                    state.lastContactAt = now;
+                }
+            }
+            if (!state.surpriseLost && group.Any(s => s.lastAttackedMinuteKey != long.MinValue))
+                state.surpriseLost = true;
+        }
         var supportPosition = support == null ? default : Offset(lead, support);
         if (contacts.Count > 0)
             state.threatBearingDeg = Bearing(ThreatDirection(contacts, supportPosition));
+
+        if (state.waves != null)
+        {
+            PlanWaves(controller, group, support, state, now);
+            return;
+        }
 
         if (state.mode == TorpedoManeuver.BreakAway &&
             (now >= state.retryAt || ((now - state.since).TotalMinutes >= 2 &&
                 (contacts.Count == 0 || contacts[0].distance > 3500))))
             state.Set(TorpedoManeuver.Regroup, now);
-        if (state.mode == TorpedoManeuver.Regroup && state.sortieLeaderId != null &&
-            MeasureStats.Approximation.HaversineDistanceYards(lead, controller) <= 1200)
-            state.sortieLeaderId = null;
-        if (state.mode == TorpedoManeuver.Regroup && state.sortieLeaderId == null && now >= state.retryAt)
-            state.Recover(now);
+        if (state.mode is TorpedoManeuver.Regroup or TorpedoManeuver.Rally)
+        {
+            // A terminal run never requires a return to the launch point.
+            // Restore the original formation links and regroup on the way out.
+            if (state.MustWithdraw(group))
+            {
+                state.FinishSortie(now, group);
+                Withdraw(controller, state, ContactsFrom(controller));
+                return;
+            }
+            if (state.sortieLeaderId != null && MeasureStats.Approximation.HaversineDistanceYards(lead, controller) <= 1200)
+                state.sortieLeaderId = null;
+            if (state.independent && state.sortieStarted && state.rallyPosition != null)
+                state.Set(TorpedoManeuver.Rally, now);
+            if (state.sortieLeaderId == null && now >= state.retryAt)
+            {
+                if (state.independent && state.sortieStarted && (state.rallyPosition ?? state.sortieOrigin) is LatLon rally &&
+                    Offset(controller, rally).LengthSquared() > 1200 * 1200)
+                {
+                    ReturnToRally(controller, state, ContactsFrom(controller));
+                    return;
+                }
+                state.FinishSortie(now, group);
+            }
+        }
 
+        // Test the size after recovery too. The first tick off cooldown can
+        // already have a firing solution for the next sortie.
+        if (group.Count >= 8 && now >= state.retryAt &&
+            (state.mode is TorpedoManeuver.Screen or TorpedoManeuver.PrepareAttack or TorpedoManeuver.Search) &&
+            state.order != TorpedoManeuverOrder.Screen)
+        {
+            PlanWaves(controller, group, support, state, now);
+            return;
+        }
+
+        bool committedRun = DecideRun(lead, group, support, supportPosition, contacts, state, speed, now, out var run);
+        if (committedRun && cruiser) state.sortieLeaderId = lead.objectId;
+        if (committedRun)
+        {
+            state.BeginSortie(controller, group.Count);
+            if (group.Count > 1)
+            {
+                var boats = OrderedBoats(controller, group, lead.objectId);
+                SteerAttack(boats, knots, 1, run.Value, state);
+            }
+            else
+            {
+                lead.desiredHeadingDeg = run.Value.course;
+                lead.desiredSpeedKnots = knots;
+            }
+            if (!cruiser) return;
+        }
+
+        // The cruiser covers the sortie from its own station, never from
+        // the destroyer's computed launch point.
+        if (state.sortieLeaderId != null && !committedRun)
+        {
+            lead.desiredSpeedKnots = knots;
+            var home = state.independent && state.rallyPosition != null
+                ? Offset(lead, state.rallyPosition) : Offset(lead, controller) + Velocity(controller) * 120;
+            lead.desiredHeadingDeg = state.mode == TorpedoManeuver.BreakAway && contacts.Count > 0
+                ? Bearing(-contacts[0].position) : Bearing(home);
+        }
+        var station = support == null ? default : Offset(controller, support);
+        var local = cruiser ? ContactsFrom(controller) : contacts;
+        if (!MissionHelm(controller, state, local, now))
+            Screen(controller, support, station, local, state, run,
+                cruiser ? YardsPerSecond(Math.Max(0, controller.GetMaxSpeedKnots() - 2)) : speed);
+        if (cruiser && state.mode == TorpedoManeuver.Regroup)
+            state.speedLimit = Math.Min(state.speedLimit, Math.Min(12, knots * 0.65));
+        state.needsPlan = false;
+    }
+
+    bool DecideRun(ShipLog lead, List<ShipLog> group, ShipLog support, Vec supportPosition,
+        List<Contact> contacts, TorpedoManeuverState state, double speed, DateTime now,
+        out Approach? run)
+    {
         var order = state.order;
         bool forced = order == TorpedoManeuverOrder.TorpedoAttack;
         bool preparing = order == TorpedoManeuverOrder.PrepareAttack;
@@ -445,13 +653,14 @@ internal sealed class TorpedoBoatPlanner
         if (attacking && state.targetId != null) attacks[state.targetId] = Math.Max(0, attacks.GetValueOrDefault(state.targetId) - 1);
         double durability = group.Sum(s => Math.Max(0, s.shipClass.damagePoint - s.damagePoint));
         double strength = durability / Math.Max(1, group.Sum(s => s.shipClass.damagePoint));
-        var ready = group.Where(s => s.torpedoSectorStatus.CanLaunch() && !s.IsSurpriseRestricted() &&
+        var ready = group.Where(s => !state.turningOut.Contains(s.objectId) &&
+            s.torpedoSectorStatus.CanLaunch() && !s.IsSurpriseRestricted() &&
             s.torpedoSectorStatus.mountStatus.Any(t => t.IsOperational() && t.currentLoad > 0 && t.MountRecord != null))
             .Select(s => (boat: s, origin: s == lead ? default : Offset(lead, s))).ToList();
         bool committedRun = false;
-        Approach? run = null;
+        run = null;
         if ((forced || preparing || order == TorpedoManeuverOrder.Automatic) &&
-            state.mode is not (TorpedoManeuver.Regroup or TorpedoManeuver.BreakAway) &&
+            state.mode is not (TorpedoManeuver.Regroup or TorpedoManeuver.Rally or TorpedoManeuver.BreakAway) &&
             now >= state.retryAt && ready.Count > 0 && speed > 0 && (forced || preparing || strength >= 0.6))
         {
             var scenario = NavalGameState.Instance.scenarioState;
@@ -470,7 +679,7 @@ internal sealed class TorpedoBoatPlanner
                 foreach (var (boat, origin) in ready)
                 {
                     if (!NavalGameState.Instance.CanSee(boat, target.ship)) continue;
-                    var option = FindApproach(boat, origin, target, speed, forced || preparing ? 1800 : horizon);
+                    var option = FindApproach(boat, origin, target, speed, forced || preparing ? 1800 : state.independent ? Math.Max(900, horizon) : horizon);
                     if (option == null) continue;
                     double priority = option.Value.quality - option.Value.seconds / (2 * horizon)
                         + (target.ship.IsTorpedoCraft() ? -0.5 : 0)
@@ -504,7 +713,8 @@ internal sealed class TorpedoBoatPlanner
                 state.attackScore = 20 + (night ? 35 : light == DayNightLevel.Twilight ? 15 : 0)
                     + (haze ? 20 : 0) + (isolated ? 20 : 0) + (busy ? 20 : 0)
                     + (vulnerable ? 20 : 0) + (speed > YardsPerSecond(target.ship.speedKnots + 5) ? 10 : 0)
-                    + 20 * attack.quality - (screened ? 25 : 0) - (supported ? 0 : 15)
+                    + 20 * attack.quality - (screened ? 25 : 0)
+                    + (state.independent ? 10 : supported ? 0 : -15)
                     - (strength < 0.8 ? 25 : 0) - Math.Min(60, risk * 120) - crowding;
 
                 // Hysteresis avoids reversing the order every two minutes.
@@ -515,60 +725,39 @@ internal sealed class TorpedoBoatPlanner
                     state.Set(TorpedoManeuver.TorpedoAttack, now, target.ship.objectId);
                     attacks[target.ship.objectId] = committed + 1;
                     committedRun = true;
-                    if (cruiser) state.sortieLeaderId = lead.objectId;
                 }
             }
         }
 
         if (!committedRun && (attacking || forced))
             state.BreakAway(now);
-        else if (!committedRun && state.mode is not (TorpedoManeuver.BreakAway or TorpedoManeuver.Regroup))
+        else if (!committedRun && state.mode is not (TorpedoManeuver.BreakAway or TorpedoManeuver.Regroup or TorpedoManeuver.Rally))
         {
             if (preparing || (run.HasValue && state.attackScore >= 40 && state.expectedDamageFraction < 0.4))
                 state.Set(TorpedoManeuver.PrepareAttack, now, run?.target.ship.objectId);
+            else if (state.independent && run == null && (contacts.Count == 0 || contacts[0].distance > 6000 ||
+                state.objectivePosition != null || state.routeIndex < state.missionRoute.Count))
+                state.Set(TorpedoManeuver.Search, now);
             else state.Set(TorpedoManeuver.Screen, now);
         }
 
-        if (committedRun)
-        {
-            lead.desiredHeadingDeg = run.Value.course;
-            lead.desiredSpeedKnots = knots;
-            if (!cruiser) return;
-        }
-
-        // The cruiser covers the sortie from its own station, never from
-        // the destroyer's computed launch point.
-        if (state.sortieLeaderId != null && !committedRun)
-        {
-            lead.desiredSpeedKnots = knots;
-            lead.desiredHeadingDeg = state.mode == TorpedoManeuver.BreakAway && contacts.Count > 0
-                ? Bearing(-contacts[0].position) : Bearing(Offset(lead, controller) + Velocity(controller) * 120);
-        }
-        var station = support == null ? default : Offset(controller, support);
-        if (contacts.Count == 0)
-        {
-            if (support != null)
-                controller.desiredHeadingDeg = Bearing(Station(station + Velocity(support) * 120, state, cruiser ? 3000 : StationDepthYards));
-        }
-        else
-        {
-            Screen(controller, support, station, cruiser ? ContactsFrom(controller) : contacts, state, run,
-                cruiser ? YardsPerSecond(Math.Max(0, controller.GetMaxSpeedKnots() - 2)) : speed);
-        }
-        if (cruiser && state.mode == TorpedoManeuver.Regroup)
-            state.speedLimit = Math.Min(state.speedLimit, Math.Min(12, knots * 0.65));
-        state.needsPlan = false;
+        return committedRun;
     }
 
     // Keep the screen on the disengaged side unless intercepting or attacking.
     static void Screen(ShipLog lead, ShipLog support, Vec supportPosition, List<Contact> contacts, TorpedoManeuverState state,
         Approach? run, double speed)
     {
-        if (contacts.Count == 0) return;
         bool leaving = state.mode == TorpedoManeuver.BreakAway;
         bool preparing = state.mode == TorpedoManeuver.PrepareAttack;
         var supportVelocity = support == null ? default : Velocity(support);
         var anchor = supportPosition + supportVelocity * 120;
+        if (contacts.Count == 0)
+        {
+            if (support != null)
+                lead.desiredHeadingDeg = Bearing(Station(anchor, state, lead.IsTorpedoCraft() ? StationDepthYards : 3000));
+            return;
+        }
         var nearest = contacts[0];
         Vec goal;
         if (leaving)
@@ -582,6 +771,17 @@ internal sealed class TorpedoBoatPlanner
             goal = nearest.position - Vec.Normalize(nearest.position) * 5500;
         else
             goal = Station(anchor, state, lead.IsTorpedoCraft() ? StationDepthYards : 3000);
+        double stagingDistance = 4000;
+        if (preparing && state.independent && run is Approach stagingRun)
+        {
+            var scenario = NavalGameState.Instance.scenarioState;
+            var light = scenario.GetSunPosition(lead.position).GetDayNightLevel();
+            // Use the scenario's surprise order until the boats come under fire.
+            // Do not consult the defenders' hidden alarm countdown.
+            double margin = light == DayNightLevel.Night ? (scenario.surpriseAttack && !state.surpriseLost ? 200 : 500)
+                : light == DayNightLevel.Twilight || scenario.visibility <= VisibilityDescription.Haze ? 1000 : 2000;
+            stagingDistance = stagingRun.launchDistance + margin;
+        }
         // Compare the next decision interval, including the closest point
         // along it. A formation cannot jump across a danger zone in one tick.
         double best = double.PositiveInfinity;
@@ -601,7 +801,7 @@ internal sealed class TorpedoBoatPlanner
                 double closest = Math.Clamp(-Vec.Dot(enemy.position, delta) / Math.Max(1, delta.LengthSquared()), 0, 1);
                 double approach = Math.Sqrt((enemy.position + delta * closest).LengthSquared());
                 double end = Math.Sqrt((enemy.position + delta).LengthSquared());
-                double keepOut = enemy.ship.IsTorpedoCraft() ? 1800 : preparing ? 4000 : 6000;
+                double keepOut = enemy.ship.IsTorpedoCraft() ? 1800 : preparing ? stagingDistance : 6000;
                 double shortfall = keepOut - (approach + end) * 0.5;
                 danger = Math.Max(danger, shortfall);
             }

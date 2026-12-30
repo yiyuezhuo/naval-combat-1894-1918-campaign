@@ -58,6 +58,9 @@ public sealed partial class NavalGame
 
     static string DynamicControlText(ShipLog ship)
     {
+        var division=ship.GetControlRoot().torpedoManeuver;
+        if(division?.WaveFor(ship.objectId) is {} wave)
+            return L("AttackWave",division.waves.IndexOf(wave)+1)+" · "+U("Core.TorpedoManeuver."+wave.orders.mode);
         static string Distance(double yards)=>U("Core.{0} yards",yards.ToString("0.#"));
         var status=ship.torpedoManeuver is {} state
             ? $" · {U("Core.TorpedoManeuverOrder."+state.order)} / {U("Core.TorpedoManeuver."+state.mode)}" : "";

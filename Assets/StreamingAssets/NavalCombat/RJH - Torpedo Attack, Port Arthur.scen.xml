@@ -1339,6 +1339,16 @@
     <disableDamageInReset>false</disableDamageInReset>
     <emergencyRudder>false</emergencyRudder>
     <assistedDeceleration>true</assistedDeceleration>
+    <torpedoManeuver>
+     <mission>IndependentAttack</mission>
+     <missionRoute>
+      <LatLon><LatDeg>38.73</LatDeg><LonDeg>121.305</LonDeg></LatLon>
+     </missionRoute>
+     <objectivePosition><LatDeg>38.761</LatDeg><LonDeg>121.289</LonDeg></objectivePosition>
+     <withdrawalPoint><LatDeg>38.7</LatDeg><LonDeg>121.316</LonDeg></withdrawalPoint>
+     <withdrawalCourseDeg>164</withdrawalCourseDeg>
+     <repeatAttack>false</repeatAttack>
+    </torpedoManeuver>
     <controlMode>Independent</controlMode>
     <manualRoute />
     <followDistanceYards>500</followDistanceYards>
@@ -2086,6 +2096,16 @@
     <disableDamageInReset>false</disableDamageInReset>
     <emergencyRudder>false</emergencyRudder>
     <assistedDeceleration>true</assistedDeceleration>
+    <torpedoManeuver>
+     <mission>IndependentAttack</mission>
+     <missionRoute>
+      <LatLon><LatDeg>38.729</LatDeg><LonDeg>121.292</LonDeg></LatLon>
+     </missionRoute>
+     <objectivePosition><LatDeg>38.758</LatDeg><LonDeg>121.276</LonDeg></objectivePosition>
+     <withdrawalPoint><LatDeg>38.697</LatDeg><LonDeg>121.291</LonDeg></withdrawalPoint>
+     <withdrawalCourseDeg>173</withdrawalCourseDeg>
+     <repeatAttack>false</repeatAttack>
+    </torpedoManeuver>
     <controlMode>Independent</controlMode>
     <manualRoute />
     <followDistanceYards>500</followDistanceYards>
@@ -3020,6 +3040,16 @@
     <disableDamageInReset>false</disableDamageInReset>
     <emergencyRudder>false</emergencyRudder>
     <assistedDeceleration>true</assistedDeceleration>
+    <torpedoManeuver>
+     <mission>IndependentAttack</mission>
+     <missionRoute>
+      <LatLon><LatDeg>38.728</LatDeg><LonDeg>121.261</LonDeg></LatLon>
+     </missionRoute>
+     <objectivePosition><LatDeg>38.754</LatDeg><LonDeg>121.266</LonDeg></objectivePosition>
+     <withdrawalPoint><LatDeg>38.698</LatDeg><LonDeg>121.263</LonDeg></withdrawalPoint>
+     <withdrawalCourseDeg>181</withdrawalCourseDeg>
+     <repeatAttack>false</repeatAttack>
+    </torpedoManeuver>
     <controlMode>Independent</controlMode>
     <manualRoute />
     <followedTargetObjectId>a98ecc90-a64b-4b96-a53f-597ff883c464</followedTargetObjectId>

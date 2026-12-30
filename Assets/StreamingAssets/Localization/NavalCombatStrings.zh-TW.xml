@@ -7191,6 +7191,69 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo</value>
   <data name="Ui.Shell.Follow" xml:space="preserve">
     <value>跟隨</value>
   </data>
+  <data name="Core.TorpedoMission.Automatic" xml:space="preserve">
+    <value>自動</value>
+  </data>
+  <data name="Core.TorpedoMission.Screen" xml:space="preserve">
+    <value>屏衛</value>
+  </data>
+  <data name="Core.TorpedoMission.IndependentAttack" xml:space="preserve">
+    <value>獨立攻擊</value>
+  </data>
+  <data name="Core.TorpedoManeuver.Search" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="Core.TorpedoManeuver.Withdraw" xml:space="preserve">
+    <value>撤出戰鬥</value>
+  </data>
+  <data name="Ui.Shell.DivisionMission" xml:space="preserve">
+    <value>分隊任務</value>
+  </data>
+  <data name="Ui.Shell.RepeatAttack" xml:space="preserve">
+    <value>重複攻擊</value>
+  </data>
+  <data name="Ui.Shell.ClearRaidPoints" xml:space="preserve">
+    <value>清除任務航路和地點</value>
+  </data>
+  <data name="Ui.Shell.RaidPointHint" xml:space="preserve">
+    <value>按住 Ctrl 並右鍵點擊地圖，設定攻擊航路、目標區域、集合點和撤退通過點。</value>
+  </data>
+  <data name="Ui.Shell.RaidObjective" xml:space="preserve">
+    <value>設定攻擊區域</value>
+  </data>
+  <data name="Ui.Shell.RaidWaypoint" xml:space="preserve">
+    <value>新增攻擊航路點</value>
+  </data>
+  <data name="Core.TorpedoManeuverOrder.Withdraw" xml:space="preserve">
+    <value>撤退</value>
+  </data>
+  <data name="Core.TorpedoManeuver.Rally" xml:space="preserve">
+    <value>前往集合點</value>
+  </data>
+  <data name="Ui.Shell.RaidExit" xml:space="preserve">
+    <value>設定撤退通過點</value>
+  </data>
+  <data name="Ui.Shell.RaidExitPoint" xml:space="preserve">
+    <value>撤退通過點</value>
+  </data>
+  <data name="Ui.Shell.RaidExitCourse" xml:space="preserve">
+    <value>撤退航向</value>
+  </data>
+  <data name="Ui.Shell.RaidRally" xml:space="preserve">
+    <value>設定集合點</value>
+  </data>
+  <data name="Ui.Shell.RaidArea" xml:space="preserve">
+    <value>攻擊區域</value>
+  </data>
+  <data name="Ui.Shell.RallyPoint" xml:space="preserve">
+    <value>集合點</value>
+  </data>
+  <data name="Ui.Shell.NextRaidWaypoint" xml:space="preserve">
+    <value>下一攻擊航路點</value>
+  </data>
+  <data name="Ui.Shell.AttackWave" xml:space="preserve">
+    <value>第 {0} 批</value>
+  </data>
   <data name="Ui.Shell.DestroyerOrders" xml:space="preserve">
     <value>驅逐隊命令</value>
   </data>

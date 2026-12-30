@@ -96,6 +96,16 @@
     <disableDamageInReset>false</disableDamageInReset>
     <emergencyRudder>false</emergencyRudder>
     <assistedDeceleration>true</assistedDeceleration>
+    <torpedoManeuver>
+     <mission>IndependentAttack</mission>
+     <missionRoute>
+      <LatLon><LatDeg>37.47</LatDeg><LonDeg>122.184</LonDeg></LatLon>
+     </missionRoute>
+     <objectivePosition><LatDeg>37.491</LatDeg><LonDeg>122.18</LonDeg></objectivePosition>
+     <withdrawalPoint><LatDeg>37.476</LatDeg><LonDeg>122.213</LonDeg></withdrawalPoint>
+     <withdrawalCourseDeg>86</withdrawalCourseDeg>
+     <repeatAttack>false</repeatAttack>
+    </torpedoManeuver>
     <controlMode>Independent</controlMode>
     <manualRoute />
     <followedTargetObjectId>b2b501b2-11ce-4392-8149-55da629fda31</followedTargetObjectId>
@@ -1174,6 +1184,16 @@
     <disableDamageInReset>false</disableDamageInReset>
     <emergencyRudder>false</emergencyRudder>
     <assistedDeceleration>true</assistedDeceleration>
+    <torpedoManeuver>
+     <mission>IndependentAttack</mission>
+     <missionRoute>
+      <LatLon><LatDeg>37.469</LatDeg><LonDeg>122.166</LonDeg></LatLon>
+     </missionRoute>
+     <objectivePosition><LatDeg>37.491</LatDeg><LonDeg>122.169</LonDeg></objectivePosition>
+     <withdrawalPoint><LatDeg>37.469</LatDeg><LonDeg>122.207</LonDeg></withdrawalPoint>
+     <withdrawalCourseDeg>85</withdrawalCourseDeg>
+     <repeatAttack>false</repeatAttack>
+    </torpedoManeuver>
     <controlMode>Independent</controlMode>
     <manualRoute />
     <followDistanceYards>500</followDistanceYards>

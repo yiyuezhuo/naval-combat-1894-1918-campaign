@@ -133,6 +133,19 @@ public sealed partial class NavalGame
         var leader=SelectedShip;
         if(!Session.CanOrderTorpedoDivision(leader))return;
         var menu=new GenericDropdownMenu();
+        var state=leader.torpedoManeuver;
+        foreach(TorpedoMission mission in Enum.GetValues(typeof(TorpedoMission)))
+            menu.AddItem(L("DivisionMission")+" · "+NavalCombatStrings.EnumLabel(mission),
+                (state?.mission??TorpedoMission.Automatic)==mission,
+                ()=>Tactical(()=>ChangeDivisionMission(leader,mission)));
+        if(state?.mission==TorpedoMission.IndependentAttack)
+        {
+            menu.AddItem(L("RepeatAttack"),state.repeatAttack,
+                ()=>Tactical(()=>ChangeDivisionMission(leader,state.mission,repeat:!state.repeatAttack)));
+            menu.AddItem(L("ClearRaidPoints"),false,
+                ()=>Tactical(()=>ChangeDivisionMission(leader,state.mission,clear:true)));
+        }
+        menu.AddSeparator("");
         foreach(TorpedoManeuverOrder order in Enum.GetValues(typeof(TorpedoManeuverOrder)))
             menu.AddItem(NavalCombatStrings.EnumLabel(order),leader.torpedoManeuver?.order==order,
                 ()=>Tactical(()=>IssueDivisionOrder(leader,order)));
@@ -169,7 +182,8 @@ public sealed partial class NavalGame
                 var state=SelectedShip.torpedoManeuver;
                 divisionOrderButton.text=state==null ? L("DestroyerOrders")+" ▾" :
                     $"{NavalCombatStrings.EnumLabel(state.order)} · {NavalCombatStrings.EnumLabel(state.mode)} ▾";
-                divisionOrderButton.tooltip=L("DestroyerOrders");
+                divisionOrderButton.tooltip=state==null ? L("DestroyerOrders") :
+                    L("DivisionMission")+" · "+NavalCombatStrings.EnumLabel(state.EffectiveMission)+"\n"+L("RaidPointHint");
             }
         }
         damageBar.value=showShip?(float)DamagePercent:0;

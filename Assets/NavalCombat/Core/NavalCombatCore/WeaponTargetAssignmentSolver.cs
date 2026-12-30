@@ -359,7 +359,7 @@ namespace NavalCombatCore
                     ? projection.Capture(ship, shooter.batteries.Select(b => b.original).ToList()) : null;
                 var manualFireTarget = shooter.original.GetManualFireTarget();
                 var torpedoTarget = source?.log.IsTorpedoCraft() == true
-                    ? source.log.GetControlRoot().torpedoManeuver?.DirectedTorpedoTarget : null;
+                    ? source.log.GetTorpedoOrders()?.DirectedTorpedoTarget : null;
                 if (manualFireTarget != null)
                 {
                     shooter.manualFireTarget = oriToTarget.GetValueOrDefault(manualFireTarget);

@@ -217,6 +217,18 @@ public sealed partial class NavalGame
         root.RegisterCallback<GeometryChangedEvent>(Position);
         menu.RegisterCallback<DetachFromPanelEvent>(_=>root.UnregisterCallback<GeometryChangedEvent>(Position));
     }
+    void ChangeDivisionMission(ShipLog leader,TorpedoMission mission,LatLon objective=null,
+        LatLon rally=null,LatLon waypoint=null,bool? repeat=null,bool clear=false,LatLon exit=null)
+    {
+        var state=leader.torpedoManeuver;
+        var route=state?.missionRoute?.ToList()??new List<LatLon>();
+        if(waypoint!=null)route.Add(waypoint);
+        Session.SetTorpedoMission(leader.objectId,mission,clear?null:objective??state?.objectivePosition,
+            clear?null:rally??state?.rallyPosition,clear?null:route,repeat??state?.repeatAttack??false,
+            clear?null:exit??state?.withdrawalPoint,
+            clear || exit!=null || state?.withdrawalCourseDeg is not >=0 ? null : state.withdrawalCourseDeg);
+    }
+
     void IssueDivisionOrder(ShipLog leader,TorpedoManeuverOrder order,ShipLog target=null)
     {
         Session.SetTorpedoManeuverOrder(leader.objectId,order,target?.objectId);
@@ -298,6 +310,20 @@ public sealed partial class NavalGame
             {
                 if(division)
                 {
+                    var missions=Group("contextMission",L("DivisionMission"));
+                    var plan=actor.torpedoManeuver;
+                    foreach(TorpedoMission option in Enum.GetValues(typeof(TorpedoMission)))
+                    {
+                        bool active=(plan?.mission??TorpedoMission.Automatic)==option;
+                        Item((active?"✓ ":"")+NavalCombatStrings.EnumLabel(option),
+                            ()=>ChangeDivisionMission(actor,option),parent:missions).name="mission"+option;
+                    }
+                    if(plan?.mission==TorpedoMission.IndependentAttack)
+                    {
+                        Item((plan.repeatAttack?"✓ ":"")+L("RepeatAttack"),
+                            ()=>ChangeDivisionMission(actor,plan.mission,repeat:!plan.repeatAttack),parent:missions);
+                        Item(L("ClearRaidPoints"),()=>ChangeDivisionMission(actor,plan.mission,clear:true),parent:missions);
+                    }
                     var orders=Group("contextDivision",L("DestroyerOrders"));
                     foreach(TorpedoManeuverOrder order in Enum.GetValues(typeof(TorpedoManeuverOrder)))
                     {

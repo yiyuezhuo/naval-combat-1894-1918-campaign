@@ -185,6 +185,13 @@ public sealed class FlotillaOrderTests
         cruiser.torpedoManeuver = state = (TorpedoManeuverState)xml.Deserialize(new StringReader(buffer.ToString()));
         Assert.Equal(Order.Screen, state.standingOrder);
         Assert.NotNull(state.sortieLeaderId);
+        var shooter = game.shipLogsOnMap.First(s => state.turningOut.Contains(s.objectId));
+        var attackCourse = shooter.desiredHeadingDeg;
+        var deadline = state.salvoUntil;
+        game.Step(1);
+        Assert.Equal(TorpedoManeuver.TorpedoAttack, state.mode);
+        Assert.Equal(deadline, state.salvoUntil);
+        Assert.True(MeasureUtils.GetPositiveAngleDifference(attackCourse, shooter.desiredHeadingDeg) > 45);
         game.scenarioState.dateTime = state.salvoUntil;
         game.Step(1);
         Assert.Equal(TorpedoManeuver.BreakAway, state.mode);
@@ -211,6 +218,43 @@ public sealed class FlotillaOrderTests
         Assert.Null(dd.torpedoManeuver);
         Assert.Equal(ControlMode.Independent, dd.controlMode);
         Assert.Equal(100, dd.desiredHeadingDeg);
+    }
+
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public void ScreenBoatsSteerIndividuallyFromPreparationThroughBreakAway(bool cruiser, bool relative)
+    {
+        var session = Start();
+        var head = Get(session, "Harusame");
+        var controller = cruiser ? Get(session, "Otowa") : head;
+        var member = Get(session, "Fubuki");
+        var enemy = Get(session, "Kniaz Suvarov");
+        session.SetScreenTarget(controller.objectId, Get(session, "Mikasa").objectId);
+        if (relative) session.SetRelativeTarget(member.objectId, head.objectId, (600, 225, false));
+        Move(member, head, 180, 700);
+        var link = (member.controlMode, member.GetControlPredecessorOnMap(), member.relativeToTargetAzimuth);
+        foreach (var order in new[] { Order.PrepareAttack, Order.TorpedoAttack, Order.BreakAway })
+        {
+            session.SetTorpedoManeuverOrder(controller.objectId, order, order == Order.BreakAway ? null : enemy.objectId);
+            var state = controller.torpedoManeuver;
+            Assert.False(state.independent);
+            Assert.Null(state.waves);
+            Assert.True(state.formationHelm);
+            Assert.Equal(order.ToString(), state.mode.ToString());
+            var helm = (member.desiredHeadingDeg, member.desiredSpeedKnots);
+            Assert.True(helm.desiredSpeedKnots > 0);
+            member.StepProcessControl(1);
+            Assert.Equal(helm, (member.desiredHeadingDeg, member.desiredSpeedKnots));
+            Assert.Equal(link, (member.controlMode, member.GetControlPredecessorOnMap(), member.relativeToTargetAzimuth));
+        }
+        session.IssueIndependentOrder(controller.objectId, 250, 9);
+        Assert.Null(controller.torpedoManeuver);
+        member.desiredHeadingDeg = 90;
+        member.StepProcessControl(1);
+        Assert.NotEqual(90, member.desiredHeadingDeg);
     }
 
     [Fact]

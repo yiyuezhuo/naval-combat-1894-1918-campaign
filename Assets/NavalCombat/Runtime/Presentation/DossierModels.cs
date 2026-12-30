@@ -420,12 +420,39 @@ public static class DossierSnapshotFactory
         var commandRows = new List<DossierRowSnapshot>();
         if (ship.GetControlRoot().torpedoManeuver is { } division)
         {
+            commandFacts.Add(Fact(NavalCombatStrings.Text("Ui.Shell.DivisionMission"), Friendly(division.EffectiveMission)));
+            if (division.independent || division.mission == TorpedoMission.IndependentAttack)
+            {
+                static string Coordinates(LatLon point) => $"{point.LatDeg:F4}°, {point.LonDeg:F4}°";
+                if (division.objectivePosition != null)
+                    commandFacts.Add(Fact(NavalCombatStrings.Text("Ui.Shell.RaidArea"), Coordinates(division.objectivePosition)));
+                if (division.rallyPosition != null)
+                    commandFacts.Add(Fact(NavalCombatStrings.Text("Ui.Shell.RallyPoint"), Coordinates(division.rallyPosition)));
+                if (division.withdrawalPoint != null)
+                    commandFacts.Add(Fact(NavalCombatStrings.Text("Ui.Shell.RaidExitPoint"), Coordinates(division.withdrawalPoint)));
+                double outbound = division.outboundCourseDeg >= 0 ? division.outboundCourseDeg : division.withdrawalCourseDeg;
+                if (outbound >= 0)
+                    commandFacts.Add(Fact(NavalCombatStrings.Text("Ui.Shell.RaidExitCourse"), $"{outbound:000}°"));
+                if (division.routeIndex < division.missionRoute.Count)
+                    commandFacts.Add(Fact(NavalCombatStrings.Text("Ui.Shell.NextRaidWaypoint"),
+                        Coordinates(division.missionRoute[division.routeIndex])));
+            }
             commandFacts.Add(Fact(NavalCombatStrings.Text("Ui.Shell.DestroyerOrders"), Friendly(division.order)));
-            commandFacts.Add(Fact(NavalCombatStrings.Text("Ui.Shell.DivisionManeuver"), Friendly(division.mode)));
-            var remaining = division.retryAt - session.GameState.scenarioState.dateTime;
+            var orders = division.WaveFor(ship.objectId)?.orders ?? division;
+            commandFacts.Add(Fact(NavalCombatStrings.Text("Ui.Shell.DivisionManeuver"), Friendly(orders.mode)));
+            if (division.waves != null)
+                foreach (var wave in division.waves)
+                {
+                    if (wave.shipIds.Count == 0) continue;
+                    var waveLeader = EntityManager.Instance.GetOnMapShipLog(wave.shipIds[0]);
+                    if (waveLeader == null) continue;
+                    var label = NavalCombatStrings.Text("Ui.Shell.AttackWave", division.waves.IndexOf(wave) + 1);
+                    commandRows.Add(ShipReferenceRow(label, waveLeader, $"{wave.shipIds.Count} · {Friendly(wave.orders.mode)}"));
+                }
+            var remaining = orders.retryAt - session.GameState.scenarioState.dateTime;
             if (remaining > TimeSpan.Zero)
                 commandFacts.Add(Fact(NavalCombatStrings.Text("Ui.Shell.DivisionCooldown"), remaining.ToString(@"mm\:ss")));
-            var objective = EntityManager.Instance.GetOnMapShipLog(division.targetId ?? division.orderedTargetId);
+            var objective = EntityManager.Instance.GetOnMapShipLog(orders.targetId ?? orders.orderedTargetId);
             if (objective != null && session.CanDisplay(objective))
                 commandRows.Add(ShipReferenceRow(NavalCombatStrings.Text("Ui.Shell.DivisionTarget"), objective, null));
             if (EntityManager.Instance.GetOnMapShipLog(division.sortieLeaderId) is { } sortie)

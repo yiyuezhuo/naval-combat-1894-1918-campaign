@@ -2039,6 +2039,16 @@
     <disableDamageInReset>false</disableDamageInReset>
     <emergencyRudder>false</emergencyRudder>
     <assistedDeceleration>true</assistedDeceleration>
+    <torpedoManeuver>
+     <mission>IndependentAttack</mission>
+     <missionRoute>
+      <LatLon><LatDeg>37.47</LatDeg><LonDeg>122.165</LonDeg></LatLon>
+     </missionRoute>
+     <objectivePosition><LatDeg>37.493</LatDeg><LonDeg>122.164</LonDeg></objectivePosition>
+     <withdrawalPoint><LatDeg>37.472</LatDeg><LonDeg>122.211</LonDeg></withdrawalPoint>
+     <withdrawalCourseDeg>86</withdrawalCourseDeg>
+     <repeatAttack>false</repeatAttack>
+    </torpedoManeuver>
     <controlMode>Independent</controlMode>
     <manualRoute />
     <followDistanceYards>500</followDistanceYards>
