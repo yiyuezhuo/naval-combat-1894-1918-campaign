@@ -4,6 +4,36 @@ namespace NavalCombat.Tests;
 
 public sealed class TorpedoFirePolicyTests
 {
+    [Theory]
+    [InlineData(59, 0, false, false)]
+    [InlineData(60, 0, true, false)]
+    [InlineData(61, 180, true, true)]
+    [InlineData(75, 90, true, true)]
+    [InlineData(75, 270, true, true)]
+    [InlineData(75, 0, true, false)]
+    public void RelaxedArcCoversTheFullCircleWithoutChangingLaunchLimits(
+        double margin, double bearing, bool assigned, bool inFiringArc)
+    {
+        var (_, ship, target) = Setup(500);
+        ship.headingDeg = (360 - bearing) % 360; // The target is due north.
+        ship.shipClass.emergencyTurnDegPer2Min = 2 * margin;
+        var mounts = ship.torpedoSectorStatus.mountStatus;
+        foreach (var mount in mounts)
+        {
+            mount.MountRecord.arcOverride = [new() { startDeg = 60, CoverageDeg = 240 }];
+            mount.SetFiringTarget(null);
+        }
+
+        Assert.Equal(assigned, ship.EvaluateTorpedoThreatScore(500, bearing) > 0);
+        new TorpedoBattery { original = ship }.SetFiringTargetAutomatic(target);
+        Assert.All(mounts, m => Assert.Same(assigned ? target : null, m.GetFiringTarget()));
+
+        using var context = TorpedoAttackContext.Begin();
+        var solution = Assert.Single(TorpedoFireEvaluation.Evaluate(ship, target, mounts[0], context));
+        Assert.True(solution.HasSolution);
+        Assert.Equal(inFiringArc, !solution.Blocks.HasFlag(TorpedoFireBlock.Arc));
+    }
+
     [Fact]
     public void ReadOnlyEvaluationMatchesTheLaunchedSettingAndReportsAllBlocks()
     {

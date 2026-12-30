@@ -380,7 +380,9 @@ namespace NavalCombatCore
 
         public static bool IsAngleInArcRelaxed(double angle, double startAngle, double sweepAngle, double relaxAngle)
         {
-            return IsAngleInArc(angle, startAngle - relaxAngle, sweepAngle + 2 * relaxAngle);
+            // Normalizing the endpoints of a 390° arc would leave only 30°.
+            var relaxedSweep = sweepAngle + 2 * relaxAngle;
+            return relaxedSweep >= 360 || IsAngleInArc(angle, startAngle - relaxAngle, relaxedSweep);
         }
 
         public static double AngleDifferenceFromArc(double angle, double startAngle, double sweepAngle)
