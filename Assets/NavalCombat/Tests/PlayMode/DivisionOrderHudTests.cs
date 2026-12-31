@@ -1,27 +1,21 @@
 #if UNITY_EDITOR
 using System.Collections;
-using System.IO;
 using System.Linq;
-using System.Reflection;
 using NavalCombat.Application;
 using NavalCombat.Avalonia.Resources;
 using NavalCombat.Unity;
 using NavalCombatCore;
 using NUnit.Framework;
-using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
-using UnityEngine.UIElements.TestFramework;
 
 namespace NavalCombat.Tests
 {
 
-public class DivisionOrderHudTests : RuntimeUITestFixture
+public class DivisionOrderHudTests : NavalHudTestFixture
 {
     const string Preview = "AgentPreview/CompactDivision";
-    NavalGame game;
 
     IEnumerator Capture(string state)
     {
@@ -31,36 +25,43 @@ public class DivisionOrderHudTests : RuntimeUITestFixture
         foreach (var button in section.Query<Button>().ToList())
             if (button.worldBound.width > 0)
                 Assert.That(button.worldBound.xMax, Is.LessThanOrEqualTo(section.worldBound.xMax + 1), button.name);
-        if (!Directory.Exists(Preview) || UnityEngine.Application.isBatchMode) yield break;
-        yield return new WaitForEndOfFrame();
-        var image = ScreenCapture.CaptureScreenshotAsTexture();
-        File.WriteAllBytes($"{Preview}/{state}.png", image.EncodeToPNG());
-        Object.Destroy(image);
+        yield return SavePreview(Preview, state);
     }
 
-    IEnumerator OpenFleet(string scenario, string flagship, BattleParticipationMode participation = BattleParticipationMode.FleetCommand)
+    [UnityTest]
+    public IEnumerator RaidPinNearCameraKeepsRouteWithoutOffscreenImageLayout()
     {
-        yield return EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/NavalCombat/Scenes/NavalCombat.unity",
-            new LoadSceneParameters(LoadSceneMode.Single));
-        game = Object.FindAnyObjectByType<NavalGame>();
-        yield return new WaitUntil(() => game.Ready);
-        SetUIContent(game.GetComponent<UIDocument>());
-        const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Instance;
-        void CloseDialogs() => typeof(NavalGame).GetMethod("ClearDialogs", flags).Invoke(game, new object[] { false });
-        CloseDialogs();
-        var loading = game.OpenScenarioAsync(scenario);
-        yield return new WaitUntil(() => loading.IsCompleted);
-        loading.GetAwaiter().GetResult();
-        var session = game.Session;
-        var lead = session.GameState.shipLogsOnMap.Single(s => s.namedShip.name.english == flagship);
-        typeof(NavalGame).GetField("selectedPost", flags).SetValue(game,
-            session.RootGroups.Single(g => g.objectId == session.GetSideId(lead)));
-        typeof(NavalGame).GetField("fogOfWar", flags).SetValue(game, false);
-        game.StartParticipation(participation);
-        session.SetSimulationSpeed(SimulationSpeed.Paused);
-        CloseDialogs();
-        game.Select(lead);
+        yield return OpenFleet("SJH - Torpedo Attack Day 1, Weihaiwei.scen.xml", "TB 21");
+        var plan = game.Session.GameState.shipLogsOnMap.Single(s => s.namedShip.name.english == "TB 21").torpedoManeuver;
+        var world = game.World;
+        world.Follow = false;
+        world.ResetView();
+        world.Orbit(new Vector2(0, 420)); // 5 degree pitch
         yield return null;
+        Assert.That(world.SeaPoint(new Vector2(Screen.width * .35f, Screen.height * .35f), out var visible));
+        plan.withdrawalPoint = visible;
+        yield return null;
+        yield return null;
+        var pin = rootVisualElement.Q<Image>("pinExit");
+        Assert.That(pin.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+        var centre = pin.worldBound.center;
+
+        // At 18 m forward depth this pin projects over 170,000 pixels to the right at 1080p.
+        var camera = world.ViewCamera.transform;
+        var point = camera.TransformPoint(new Vector3(3000, 0, 18));
+        point -= camera.up * (point.y / camera.up.y);
+        plan.withdrawalPoint = world.Unproject(point);
+        yield return null;
+        yield return null;
+        Assert.That(pin.resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+        Assert.That(((Vector2)pin.userData).x, Is.GreaterThan(rootVisualElement.worldBound.width));
+        Assert.That(pin.style.left.value.value, Is.EqualTo(centre.x).Within(1));
+
+        plan.withdrawalPoint = visible;
+        yield return null;
+        yield return null;
+        Assert.That(pin.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+        Assert.That(Vector2.Distance(pin.worldBound.center, centre), Is.LessThan(1));
     }
 
     [UnityTest]
@@ -266,6 +267,14 @@ public class DivisionOrderHudTests : RuntimeUITestFixture
         yield return null;
         Assert.That(state.rallyPosition, Is.Not.Null);
         Assert.That(state.withdrawalPoint, Is.Not.Null);
+        foreach (var name in new[] { "pinObjective", "pinRally", "pinExit" })
+        {
+            var icon = root.Q<Image>(name);
+            Assert.That(icon?.vectorImage, Is.Not.Null, name);
+            Assert.That(icon.worldBound.width, Is.InRange(22f, 30f), name);
+            Assert.That(icon.resolvedStyle.opacity, Is.InRange(.5f, .95f), name);
+        }
+        Assert.That(root.Q<Label>("pinWaypoint1").text, Is.EqualTo("1"));
         var old = state.missionRoute[0].Clone();
         var pin = root.Q("pinWaypoint1");
         simulate.Click(pin.worldBound.center + Vector2.right * 5);

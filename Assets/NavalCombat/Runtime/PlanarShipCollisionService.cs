@@ -15,7 +15,7 @@ public sealed class PlanarShipCollisionService : IMaskCheckService
     const double DegreesToRadians = Math.PI / 180d;
     const double RadiansToDegrees = 180d / Math.PI;
     const double ParallelEpsilon = 1e-12d;
-    const double TorpedoThreatLengthYards = 400d;
+    const double TorpedoLaneMarginYards = 5d;
     const double NearTargetMaskDistanceYards = 2_000d;
 
     readonly Dictionary<ShipLog, Orientation> orientationCache = new();
@@ -122,47 +122,53 @@ public sealed class PlanarShipCollisionService : IMaskCheckService
             };
     }
 
-    public bool IsSafeToFireTorpedoAt(ShipLog shooter, LatLon target)
+    public TorpedoLaneConflict CheckTorpedoLane(ShipLog shooter, double azimuthDeg, double speedKnots, double distanceYards)
     {
-        if (shooter == null
-            || target == null
-            || !TryBuildSegment(shooter.position, target, out var segment))
-        {
-            return true;
-        }
+        if (!IsValidShipGeometry(shooter) || !double.IsFinite(azimuthDeg)
+            || !double.IsFinite(speedKnots) || speedKnots <= 0
+            || !double.IsFinite(distanceYards) || distanceYards <= 0)
+            return null;
 
         EnsureOrientationCacheState();
         var shooterRoot = ((IShipGroupMember)shooter).GetRootParent();
-        foreach (var potentialFriendly in NavalGameState.Instance.shipLogsOnMap)
+        var projection = new MeasureUtils.LocalProjection(shooter.position.LatDeg, shooter.position.LonDeg);
+        var knotsToYardsPerSecond = MeasureUtils.navalMileToYard / 3600d;
+        var speed = speedKnots * knotsToYardsPerSecond;
+        var eastVelocity = speed * Math.Sin(azimuthDeg * DegreesToRadians);
+        var northVelocity = speed * Math.Cos(azimuthDeg * DegreesToRadians);
+        var until = distanceYards / speed;
+        TorpedoLaneConflict first = null;
+        foreach (var ship in NavalGameState.Instance.shipLogsOnMap)
         {
-            if (ReferenceEquals(potentialFriendly, shooter)
-                || potentialFriendly?.shipClass == null
-                || ((IShipGroupMember)potentialFriendly).GetRootParent() != shooterRoot)
-            {
-                continue;
-            }
-
-            // Preserve Unity's deliberately generous torpedo-threat collider:
-            // 400 yards long, with the ship beam's numeric foot value treated as yards.
-            var halfLengthMeters = TorpedoThreatLengthYards * YardsToMeters / 2d;
-            var halfBeamMeters = potentialFriendly.GetBeamFoot() * YardsToMeters / 2d;
-            if (halfBeamMeters <= 0d)
+            if (ReferenceEquals(ship, shooter)
+                || !TryGetPhysicalHalfExtents(ship, out var lengthMeters, out var beamMeters))
                 continue;
 
-            if (TryIntersectSegmentWithShip(
-                segment,
-                potentialFriendly,
-                halfLengthMeters,
-                halfBeamMeters,
-                out _,
-                out _,
-                out _))
-            {
-                return false;
-            }
+            var east = projection.LongitudeToX(ship.position.LonDeg);
+            var north = projection.LatitudeToY(ship.position.LatDeg);
+            var forwardSpeed = double.IsFinite(ship.speedKnots) ? ship.speedKnots * knotsToYardsPerSecond : 0;
+            var halfLength = lengthMeters / YardsToMeters + TorpedoLaneMarginYards;
+            var halfBeam = beamMeters / YardsToMeters + TorpedoLaneMarginYards;
+            var reach = (speed + Math.Abs(forwardSpeed)) * until + halfLength + halfBeam;
+            if (east * east + north * north > reach * reach || ((IShipGroupMember)ship).GetRootParent() != shooterRoot)
+                continue;
+
+            // In the friendly's frame its hull is stationary. Clip the relative velocity
+            // in yards/second, so the slab intersection interval is in seconds.
+            var o = GetOrientation(ship);
+            if (!TryIntersectRayWithBox(
+                    -east * o.ForwardEast - north * o.ForwardNorth,
+                    -east * o.RightEast - north * o.RightNorth,
+                    eastVelocity * o.ForwardEast + northVelocity * o.ForwardNorth - forwardSpeed,
+                    eastVelocity * o.RightEast + northVelocity * o.RightNorth,
+                    halfLength, halfBeam, until, out var seconds, out _, out _))
+                continue;
+
+            until = seconds;
+            first = new TorpedoLaneConflict(ship.objectId, seconds, speed * seconds, east, north,
+                east + o.ForwardEast * forwardSpeed * seconds, north + o.ForwardNorth * forwardSpeed * seconds);
         }
-
-        return true;
+        return first;
     }
 
     public CollideCheckResult CollideCheck(IObjectIdLabeled observer, double testDistanceYards)

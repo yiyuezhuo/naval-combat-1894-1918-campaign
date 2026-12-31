@@ -16,7 +16,8 @@ public enum TorpedoFireBlock
 public sealed record TorpedoFireEvaluation(
     double SpeedKnots, double RangeYards, double CurrentDistanceYards,
     bool HasSolution, double Azimuth, double InterceptionYards, double ArrivalSeconds,
-    double TimeFactor, double RangeFactor, double Score, double Threshold, TorpedoFireBlock Blocks)
+    double TimeFactor, double RangeFactor, double Score, double Threshold, TorpedoFireBlock Blocks,
+    TorpedoLaneConflict Conflict = null)
 {
     public bool CanFire => Blocks == TorpedoFireBlock.None;
     // A player can overrule the AI's range policy and opportunity thresholds only.
@@ -54,11 +55,13 @@ public sealed record TorpedoFireEvaluation(
         var results = new List<TorpedoFireEvaluation>();
         foreach (var setting in shooter.shipClass.torpedoSector.torpedoSettings)
         {
-            var supplementary = context.GetOrCalculateFireComplexSupplementary(shooter, target, setting.speedKnots);
-            var solution = supplementary.interceptionPointSolverResult;
+            var (solution, conflict) = context.GetSolution(shooter, target, setting);
             var blocks = common;
-            if (!supplementary.isSafeToFire) blocks |= TorpedoFireBlock.Unsafe;
-            else if (!solution.success) blocks |= TorpedoFireBlock.NoSolution;
+            if (!double.IsFinite(setting.speedKnots) || setting.speedKnots <= 0
+                || !double.IsFinite(setting.rangeYards) || setting.rangeYards <= 0)
+                blocks |= TorpedoFireBlock.NoSetting;
+            if (!solution.success) blocks |= TorpedoFireBlock.NoSolution;
+            if (conflict != null) blocks |= TorpedoFireBlock.Unsafe;
             var score = 0d;
             var timeFactor = 0d;
             var rangeFactor = 0d;
@@ -74,7 +77,7 @@ public sealed record TorpedoFireEvaluation(
             }
             results.Add(new(setting.speedKnots, setting.rangeYards, distance, solution.success,
                 solution.azimuth, solution.distanceYards, solution.arrivalSeconds,
-                timeFactor, rangeFactor, score, TorpedoFirePolicy.Threshold(remaining), blocks));
+                timeFactor, rangeFactor, score, TorpedoFirePolicy.Threshold(remaining), blocks, conflict));
         }
         return results;
     }
@@ -84,19 +87,7 @@ public sealed record TorpedoFireEvaluation(
 
     public static IReadOnlyList<TorpedoFireEvaluation> EvaluateManual(
         ShipLog shooter, ShipLog target, TorpedoMountStatusRecord mount, TorpedoAttackContext context)
-    {
-        return Evaluate(shooter, target, mount, context).Select(e =>
-        {
-            if (!double.IsFinite(e.SpeedKnots) || e.SpeedKnots <= 0 || !double.IsFinite(e.RangeYards) || e.RangeYards <= 0)
-                return e with { Blocks = e.Blocks | TorpedoFireBlock.NoSetting };
-            if (!e.CanFireManually || target.speedKnots == 0) return e;
-            // The shared AI check covers the current bearing. Also check the actual lead angle.
-            var (lat, lon) = MeasureStats.Approximation.CalculateNewPosition(
-                shooter.position.LatDeg, shooter.position.LonDeg, e.Azimuth, e.InterceptionYards / MeasureUtils.meterToYard);
-            return NavalCombatServices.GetMaskCheckService().IsSafeToFireTorpedoAt(shooter, new LatLon(lat, lon))
-                ? e : e with { Blocks = e.Blocks | TorpedoFireBlock.Unsafe };
-        }).ToList();
-    }
+        => Evaluate(shooter, target, mount, context);
 
     public static void LaunchManual(ShipLog shooter, ShipLog target, string mountId, double speedKnots, double rangeYards)
     {
@@ -120,7 +111,7 @@ public sealed record BearingOnlyTube(int MountIndex, int TubeIndex, TorpedoFireB
 
 // The point defines a bearing, not a tracked target. No interception or AI opportunity test.
 public sealed record BearingOnlySolution(double DistanceYards, double BearingDeg, TorpedoSetting Setting,
-    IReadOnlyList<BearingOnlyTube> Tubes)
+    IReadOnlyList<BearingOnlyTube> Tubes, TorpedoLaneConflict Conflict = null)
 {
     public static BearingOnlySolution Evaluate(ShipLog shooter, LatLon point)
     {
@@ -131,10 +122,14 @@ public sealed record BearingOnlySolution(double DistanceYards, double BearingDeg
         var setting = settings.FirstOrDefault(s => distance < s.rangeYards);
         var common = TorpedoFireBlock.None;
         if (setting == null) common |= settings.Count == 0 ? TorpedoFireBlock.NoSetting : TorpedoFireBlock.Range;
+        TorpedoLaneConflict conflict = null;
         if (!double.IsFinite(distance) || !double.IsFinite(bearing) || distance <= 0)
             common |= TorpedoFireBlock.NoSolution;
-        else if (!NavalCombatServices.GetMaskCheckService().IsSafeToFireTorpedoAt(shooter, point))
-            common |= TorpedoFireBlock.Unsafe;
+        else if (setting != null)
+        {
+            conflict = NavalCombatServices.GetMaskCheckService().CheckTorpedoLane(shooter, bearing, setting.speedKnots, distance);
+            if (conflict != null) common |= TorpedoFireBlock.Unsafe;
+        }
 
         var tubes = new List<BearingOnlyTube>();
         var mounts = shooter.torpedoSectorStatus.mountStatus;
@@ -148,7 +143,7 @@ public sealed record BearingOnlySolution(double DistanceYards, double BearingDeg
             for (int j = 0; j < mount.barrels; j++)
                 tubes.Add(new(i, j, j < mount.barrels - mount.currentLoad ? blocks | TorpedoFireBlock.Empty : blocks));
         }
-        return new(distance, bearing, setting, tubes.OrderByDescending(t => t.CanFire).ToArray());
+        return new(distance, bearing, setting, tubes.OrderByDescending(t => t.CanFire).ToArray(), conflict);
     }
 
     public static void Launch(ShipLog shooter, LatLon point, int mountIndex, int tubeIndex)

@@ -16,7 +16,7 @@ Shader "Naval/ShipVertexColor"
             #include "Searchlights.hlsl"
             #include "Firelight.hlsl"
             #include "DeckPlanks.hlsl"
-            float _Style;
+            float _Style, _NavalNightFill;
             struct Attributes { float4 positionOS:POSITION; float3 normalOS:NORMAL; float4 color:COLOR; float3 bary:TEXCOORD0; };
             float _ShadeCount,_Freeboard;
             float4 _ShadeBase[24],_ShadeExtent[24];
@@ -138,7 +138,10 @@ Shader "Naval/ShipVertexColor"
                 float3 direct=_NavalSunColor.rgb*saturate(dot(n,_NavalSunDirection))*.85*lerp(.06,1,shade.y);
                 direct+=_NavalMoonColor.rgb*saturate(dot(n,_NavalMoonDirection))*.85;
                 direct+=SearchlightIrradiance(i.world,n,0,false)+FireIrradiance(i.world,n,0,false);
-                return paint*(ambient+direct)*lerp(.68,1,shade.x);
+                // A faint sky reflection separates dark hulls from the sea without lifting the horizon.
+                float skyView=saturate(.55+.45*n.y)*shade.x;
+                float3 reflected=min(paint,float3(.008,.013,.021))*skyView*_NavalNightFill;
+                return (paint*(ambient+direct)+reflected)*lerp(.68,1,shade.x);
             }
             half4 frag(Varyings i):SV_Target
             {

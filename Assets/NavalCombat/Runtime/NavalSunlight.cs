@@ -7,10 +7,12 @@ namespace NavalCombat.Unity
 {
 public sealed partial class NavalWorld
 {
+    internal bool EnhanceNightLighting { get; set; }
     Material skyMaterial;
     static readonly int SunDirectionId=Shader.PropertyToID("_NavalSunDirection");
     static readonly int SunColorId=Shader.PropertyToID("_NavalSunColor");
     static readonly int AmbientId=Shader.PropertyToID("_NavalAmbient");
+    static readonly int NightFillId=Shader.PropertyToID("_NavalNightFill");
     static readonly int DaylightId=Shader.PropertyToID("_NavalDaylight");
     static readonly int MoonDirectionId=Shader.PropertyToID("_NavalMoonDirection");
     static readonly int MoonColorId=Shader.PropertyToID("_NavalMoonColor");
@@ -34,6 +36,7 @@ public sealed partial class NavalWorld
 
     void OnEnable()
     {
+        EnhanceNightLighting=NightLightingPreference.Enabled;
         RenderPipelineManager.beginCameraRendering+=ApplySunlight;
         RenderPipelineManager.endCameraRendering+=EndCameraRendering;
     }
@@ -101,16 +104,24 @@ public sealed partial class NavalWorld
         float disk=showMoon && moon.AltitudeDeg>0 ? (float)moon.Transmission*Mathf.Lerp(1,.18f,day) : 0;
         var moonDisk=new Vector4((float)moon.LitFraction,disk,0,0);
 
-        void Apply(Material material)
+        // Fade a cool fill through twilight, leaving the sky, fog and astronomical lights alone.
+        float boost=EnhanceNightLighting && !camera.orthographic
+            ? Mathf.SmoothStep(0,1,Mathf.InverseLerp((float)SunState.SunriseSunsetAltitudeDeg,(float)SunState.NightfallAltitudeDeg,altitude))
+            : 0;
+        var shipFill=new Color(.10f,.14f,.20f,0)*boost;
+        var waterFill=new Color(.018f,.027f,.046f,0)*boost;
+
+        void Apply(Material material,Color fill=default)
         {
             if(material==null)return;
-            SetSun(material,direction,sunlight,ambient,day,scenario.visibility);
+            SetSun(material,direction,sunlight,ambient+fill,day,scenario.visibility);
             material.SetVector(MoonDirectionId,moonDirection);
             material.SetColor(MoonColorId,moonColor);
             material.SetVector(MoonDiskId,moonDisk);
         }
-        Apply(skyMaterial);Apply(shipMaterial);Apply(seaMaterial);
-        Apply(wakeMaterial);Apply(bowMaterial);Apply(particleMaterial);Apply(funnelMaterial);
+        Apply(skyMaterial);Apply(shipMaterial,shipFill);Apply(seaMaterial,waterFill);
+        if(shipMaterial!=null)shipMaterial.SetFloat(NightFillId,boost);
+        Apply(wakeMaterial,waterFill);Apply(bowMaterial,waterFill);Apply(particleMaterial);Apply(funnelMaterial);
         Apply(beamMaterial);
         Apply(flameMaterial);
         ApplySearchlights(camera);

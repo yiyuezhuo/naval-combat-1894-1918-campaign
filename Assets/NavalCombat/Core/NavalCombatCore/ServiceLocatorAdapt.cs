@@ -19,6 +19,10 @@ namespace NavalCombatCore
         public double impactAngleDeg;
     }
 
+    /// <summary>First entry into a friendly hull's safety margin. Positions are relative to the shooter at launch.</summary>
+    public sealed record TorpedoLaneConflict(string ShipId, double Seconds, double DistanceYards,
+        double StartEastYards, double StartNorthYards, double PredictedEastYards, double PredictedNorthYards);
+
     // IMaskProvider should look at NavalGameState's data, such as location of ships and size, to determine if LOS is masked.
     // The object which is at src location would not block LOS.
     public interface IMaskCheckService
@@ -26,7 +30,7 @@ namespace NavalCombatCore
         MaskCheckResult Check(LatLon src, LatLon dst);
         MaskCheckResult Check(ShipLog observer, ShipLog target);
         CollideCheckResult CollideCheck(IObjectIdLabeled observer, double testDistanceYards);
-        bool IsSafeToFireTorpedoAt(ShipLog shooter, LatLon target);
+        TorpedoLaneConflict CheckTorpedoLane(ShipLog shooter, double azimuthDeg, double speedKnots, double distanceYards);
     }
 
 
@@ -37,7 +41,7 @@ namespace NavalCombatCore
         public MaskCheckResult Check(LatLon src, LatLon dst) => new();
         public MaskCheckResult Check(ShipLog observer, ShipLog target) => new();
         public CollideCheckResult CollideCheck(IObjectIdLabeled observer, double testDistanceYards) => null;
-        public bool IsSafeToFireTorpedoAt(ShipLog shooter, LatLon target) => true;
+        public TorpedoLaneConflict CheckTorpedoLane(ShipLog shooter, double azimuthDeg, double speedKnots, double distanceYards) => null;
     }
 
     public static class NavalCombatServices

@@ -8540,6 +8540,8 @@ I | [14" Whitehead](https://en.wikipedia.org/wiki/Whitehead_torpedo) | {4} / TB 
   <data name="Ui.Bridge.Target" xml:space="preserve"><value>Target {0} · {1:0.00} nmi · Relative bearing {2:000}°</value></data>
   <data name="Ui.RightDragAsMiddle" xml:space="preserve"><value>Right drag as middle drag on maps</value></data>
   <data name="Ui.RightDragAsMiddle.Hint" xml:space="preserve"><value>In tactical battles and on the campaign map, right drag works like middle drag. Right-click orders take effect on release.</value></data>
+  <data name="Ui.EnhanceNightLighting" xml:space="preserve"><value>Enhance night lighting (3D)</value></data>
+  <data name="Ui.EnhanceNightLighting.Hint" xml:space="preserve"><value>Brighten ships and the sea at night without changing spotting or combat.</value></data>
   <data name="Ui.ShipPaint.Title" xml:space="preserve"><value>Ship paint</value></data>
   <data name="Ui.ShipPaint.Realistic" xml:space="preserve"><value>Realistic</value></data>
   <data name="Ui.ShipPaint.Early" xml:space="preserve"><value>Early</value></data>
@@ -8633,6 +8635,12 @@ Threshold {3:0.00}</value>
   </data>
   <data name="Ui.TorpedoAnalysis.Doctrine" xml:space="preserve">
     <value>Beyond doctrine range limit</value>
+  </data>
+  <data name="Ui.TorpedoAnalysis.FriendlyLine" xml:space="preserve">
+    <value>Predicted friendly path</value>
+  </data>
+  <data name="Ui.TorpedoAnalysis.Conflict" xml:space="preserve">
+    <value>First conflict with {0} · {1:0.0} s · {2:0} yd</value>
   </data>
   <data name="Ui.TorpedoAnalysis.Unsafe" xml:space="preserve">
     <value>Unsafe firing lane</value>

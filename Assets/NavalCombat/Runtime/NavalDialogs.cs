@@ -553,12 +553,24 @@ public sealed partial class NavalGame
     static bool HasTorpedoMounts(ShipLog ship) =>
         ship.shipClass.torpedoSector.torpedoSettings.Count>0 && ship.torpedoSectorStatus.mountStatus.Count>0;
 
-    static IEnumerable<string> TorpedoBlockReasons(TorpedoFireBlock blocks) =>
-        Enum.GetValues(typeof(TorpedoFireBlock)).Cast<TorpedoFireBlock>()
-            .Where(b=>b!=0 && blocks.HasFlag(b)).Select(b=>U("Ui.TorpedoAnalysis."+b));
+    static string BlockingShip(TorpedoLaneConflict conflict) =>
+        conflict != null && EntityManager.Instance.GetOnMapShipLog(conflict.ShipId) is { } ship
+            ? NavalDisplayNames.Ship(ship) : "";
 
-    static string TorpedoReadiness(TorpedoFireBlock blocks) =>
-        blocks==TorpedoFireBlock.None?U("Ui.TorpedoAnalysis.Ready"):string.Join(" · ",TorpedoBlockReasons(blocks));
+    static IEnumerable<string> TorpedoBlockReasons(TorpedoFireBlock blocks, TorpedoLaneConflict conflict)
+    {
+        foreach (TorpedoFireBlock reason in Enum.GetValues(typeof(TorpedoFireBlock)))
+        {
+            if (reason == 0 || !blocks.HasFlag(reason)) continue;
+            var text = U("Ui.TorpedoAnalysis." + reason);
+            if (reason == TorpedoFireBlock.Unsafe && BlockingShip(conflict) is { Length: > 0 } name)
+                text += " · " + name;
+            yield return text;
+        }
+    }
+
+    static string TorpedoReadiness(TorpedoFireBlock blocks, TorpedoLaneConflict conflict = null) =>
+        blocks==TorpedoFireBlock.None?U("Ui.TorpedoAnalysis.Ready"):string.Join(" · ",TorpedoBlockReasons(blocks,conflict));
     public void OpenTorpedoAnalysis(ShipLog ship,ShipLog initialTarget=null)
     {
         if(!Session.CanInspect(ship))return;
@@ -593,7 +605,7 @@ public sealed partial class NavalGame
                     ready=$"<color=#{ColorUtility.ToHtmlStringRGB(color)}>{ready}</color>";
                 Append(ready);
             }
-            foreach(var reason in TorpedoBlockReasons(o.Evaluation.ManualBlocks))Append(reason);
+            foreach(var reason in TorpedoBlockReasons(o.Evaluation.ManualBlocks,o.Evaluation.Conflict))Append(reason);
             return row;
         }
         options.formatSelectedValueCallback=SettingLabel;
@@ -619,7 +631,7 @@ public sealed partial class NavalGame
             if(evaluation==null)return title+T("NoWeapon");
             if(evaluation.Blocks.HasFlag(TorpedoFireBlock.NoVisualContact))return title+T("NoVisualContact");
             return title+T("Row",evaluation.CurrentDistanceYards,evaluation.SpeedKnots,evaluation.RangeYards,
-                evaluation.Score,evaluation.Threshold)+"\n"+TorpedoReadiness(CanOrder()?evaluation.ManualBlocks:evaluation.Blocks);
+                evaluation.Score,evaluation.Threshold)+"\n"+TorpedoReadiness(CanOrder()?evaluation.ManualBlocks:evaluation.Blocks,evaluation.Conflict);
         }
         void ChooseOption()
         {
@@ -630,7 +642,7 @@ public sealed partial class NavalGame
             bool canOrder=CanOrder();
             fire.SetEnabled(canOrder && e.CanFireManually);
             fire.EnableInClassList("primary",fire.enabledSelf);
-            manual.text=canOrder?T("Manual",TorpedoReadiness(e.ManualBlocks)):T("ReadOnly");
+            manual.text=canOrder?T("Manual",TorpedoReadiness(e.ManualBlocks,e.Conflict)):T("ReadOnly");
             manual.EnableInClassList("analysis-ready",canOrder && e.CanFireManually);
             manual.EnableInClassList("analysis-blocked",canOrder && !e.CanFireManually);
             var reasons=e.Blocks & ~e.ManualBlocks;
@@ -638,9 +650,11 @@ public sealed partial class NavalGame
             advice.EnableInClassList("analysis-warning",reasons!=0);
             details.text=e.HasSolution?T("Factors",e.TimeFactor,e.RangeFactor,e.Score,e.Threshold)+"\n"+
                 T("Geometry",e.CurrentDistanceYards,e.InterceptionYards,e.ArrivalSeconds):"";
+            if(e.Conflict is { } conflict)
+                details.text+="\n"+T("Conflict",BlockingShip(conflict),conflict.Seconds,conflict.DistanceYards);
             details.style.display=e.HasSolution?DisplayStyle.Flex:DisplayStyle.None;
             if(e.Blocks.HasFlag(TorpedoFireBlock.NoVisualContact))diagram.style.visibility=Visibility.Hidden;
-            else diagram.SetSelection(snapshot.Heading,selected,option);
+            else diagram.SetSelection(snapshot.Heading,selected,option,BlockingShip(e.Conflict));
         }
         void Choose(TorpedoTargetSnapshot target,Button button,TorpedoMountOption previous=null)
         {
@@ -738,6 +752,7 @@ public sealed partial class NavalGame
         var noPenetrationDamage=new Slider(U("Ui.No Penetration Damage Coef"),0,1){name="settingsNoPenetrationDamage",showInputField=true,value=(float)CoreParameter.Instance.noPenetrationDamageCoef};body.Add(noPenetrationDamage);
         var projectiles=new DropdownField(L("GunneryProjectileVisuals"),new(){NavalText.Instance.Get("None"),Message("Projectiles","砲弾","弹丸","彈丸"),Message("Projectiles and trails","砲弾と曳跡","弹丸与轨迹","彈丸與軌跡")},(int)World.ProjectileMode);body.Add(projectiles);
         var style=new DropdownField(U("Ui.Scene.Style"),new(){U("Ui.Scene.Color"),U("Ui.Scene.Wireframe"),U("Ui.Scene.Sketch"),U("Ui.Scene.LineArt")},World.SceneStyle);body.Add(style);
+        var nightLighting=NightLightingPreference.CreateField(applyImmediately:false);body.Add(nightLighting);
         var shipPaint=NavalPaintPreferences.CreateField(applyImmediately:false);body.Add(shipPaint);
         body.Add(Portraits.CreateField("officerCardMode"));
         var hidePortrait=new Toggle(U("Ui.Portrait.HideHud")){name="hideHudLeaderPortrait",value=hideHudLeaderPortrait};
@@ -828,6 +843,7 @@ public sealed partial class NavalGame
             GameMusic.Tactical.Volume=musicVolume.value;audioPlayer.EffectsVolume=soundVolume.value;
             if(float.IsFinite(noPenetrationDamage.value))CoreParameter.Instance.noPenetrationDamageCoef=Mathf.Clamp01(noPenetrationDamage.value);
             World.ProjectileMode=(NavalCombat.Avalonia.Services.GunneryVisualMode)projectiles.index;World.SceneStyle=style.index;
+            World.EnhanceNightLighting=NightLightingPreference.Enabled=nightLighting.value;
             NavalPaintPreferences.Mode=(NavalPaintMode)shipPaint.index;
             hideHudLeaderPortrait=hidePortrait.value;
             cardPortraits.SetBattleQuality(quality.value==1);

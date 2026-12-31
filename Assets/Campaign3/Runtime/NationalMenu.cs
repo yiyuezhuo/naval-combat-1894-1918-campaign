@@ -111,6 +111,7 @@ namespace Campaign3
             Button(settings, L("Next track"), GameMusic.Strategy.Skip).name = "campaignNextTrack";
             settings.Add(RightDragPreference.CreateField());
             settings.Add(NavalPaintPreferences.CreateField());
+            settings.Add(NightLightingPreference.CreateField());
             var rules = NavalGame.LeaderRulesField(L("Naval leader rules"), NavalGame.PreferredLeaderRules(true));
             settings.Add(rules);
             var immobileShips = NavalGame.ImmobileShipRuleField(NavalGame.PreferredImmobileShipRule(true));

@@ -8461,6 +8461,8 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo</value>
   <data name="Ui.Bridge.Target" xml:space="preserve"><value>目標 {0} · 距離 {1:0.00}海里 · 相對方位 {2:000}°</value></data>
   <data name="Ui.RightDragAsMiddle" xml:space="preserve"><value>地圖右鍵拖曳模擬中鍵</value></data>
   <data name="Ui.RightDragAsMiddle.Hint" xml:space="preserve"><value>開啟後，在戰術海戰和戰役地圖上，右鍵拖曳與中鍵拖曳相同，右鍵命令在放開時執行。</value></data>
+  <data name="Ui.EnhanceNightLighting" xml:space="preserve"><value>增強夜間光照（3D）</value></data>
+  <data name="Ui.EnhanceNightLighting.Hint" xml:space="preserve"><value>提高夜間艦船與海面的亮度，不影響偵察或戰鬥判定。</value></data>
   <data name="Ui.ShipPaint.Title" xml:space="preserve"><value>艦船塗裝</value></data>
   <data name="Ui.ShipPaint.Realistic" xml:space="preserve"><value>真實</value></data>
   <data name="Ui.ShipPaint.Early" xml:space="preserve"><value>早期</value></data>
@@ -8554,6 +8556,12 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo</value>
   </data>
   <data name="Ui.TorpedoAnalysis.Doctrine" xml:space="preserve">
     <value>超出戰術條令規定的發射距離</value>
+  </data>
+  <data name="Ui.TorpedoAnalysis.FriendlyLine" xml:space="preserve">
+    <value>友艦預計航跡</value>
+  </data>
+  <data name="Ui.TorpedoAnalysis.Conflict" xml:space="preserve">
+    <value>預計進入 {0} 安全區 · {1:0.0} 秒 · {2:0} 碼</value>
   </data>
   <data name="Ui.TorpedoAnalysis.Unsafe" xml:space="preserve">
     <value>發射航道不安全</value>

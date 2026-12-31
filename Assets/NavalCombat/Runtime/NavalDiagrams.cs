@@ -20,9 +20,11 @@ public abstract class NavalDiagram : VisualElement
 }
 public sealed class NavalTorpedoDiagram : NavalDiagram
 {
-    enum Track { Bearing, Torpedo, Target }
+    enum Track { Bearing, Torpedo, Target, Friendly }
     readonly VisualElement plot=new();
-    readonly Label shooter,enemy,intercept,distance,travel;
+    readonly Label shooter,enemy,intercept,distance,travel,friendly;
+    readonly VisualElement friendlyKey;
+    Vector2 friendlyStart,friendlyEnd,risk;
     Vector2 a,b,hit;
     TorpedoTargetSnapshot target;TorpedoMountOption option;double heading;float zoom=1;Vector2 pan;bool dragging;
     public NavalTorpedoDiagram()
@@ -43,18 +45,21 @@ public sealed class NavalTorpedoDiagram : NavalDiagram
         intercept=Caption(T("Intercept"),"intercept");
         distance=Caption("","bearing");
         travel=Caption("","travel");
+        friendly=Caption("","lane-blocker");
 
         var legend=new VisualElement();legend.AddToClassList("torpedo-legend");Add(legend);
-        void Key(Track track,string text)
+        VisualElement Key(Track track,string text)
         {
             var item=new VisualElement();item.AddToClassList("torpedo-key");legend.Add(item);
             var sample=new VisualElement();sample.AddToClassList("torpedo-sample");item.Add(sample);
             sample.generateVisualContent+=c=>DrawTrack(c.painter2D,track,new(0,5),new(sample.contentRect.width,5));
             item.Add(new Label(text));
+            return item;
         }
         Key(Track.Bearing,T("SightLine"));
         Key(Track.Torpedo,T("TorpedoLine"));
         Key(Track.Target,T("TargetLine"));
+        friendlyKey=Key(Track.Friendly,T("FriendlyLine"));
         RegisterCallback<WheelEvent>(e=>{Zoom(e.delta.y<0?1.15f:1/1.15f);e.StopPropagation();});
         RegisterCallback<PointerDownEvent>(e=>{if(e.button==0){dragging=true;this.CapturePointer(e.pointerId);e.StopPropagation();}});
         RegisterCallback<PointerMoveEvent>(e=>{if(dragging){pan+=new Vector2(e.deltaPosition.x,e.deltaPosition.y);UpdatePlot();}});
@@ -62,11 +67,13 @@ public sealed class NavalTorpedoDiagram : NavalDiagram
         RegisterCallback<PointerCaptureOutEvent>(_=>dragging=false);
     }
     static string T(string key,params object[] args)=>NavalCombatStrings.Text("Ui.TorpedoAnalysis."+key,args);
-    public void SetSelection(double heading,TorpedoTargetSnapshot target,TorpedoMountOption option)
+    public void SetSelection(double heading,TorpedoTargetSnapshot target,TorpedoMountOption option,string blockingShipName)
     {
         this.heading=heading;this.target=target;this.option=option;style.visibility=Visibility.Visible;
         var e=option.Evaluation;
         enemy.text=target.Name;
+        friendly.text=blockingShipName;
+        friendly.style.display=friendlyKey.style.display=e.Conflict!=null?DisplayStyle.Flex:DisplayStyle.None;
         distance.text=T("PlotDistance",e.CurrentDistanceYards);
         travel.text=e.HasSolution?T("PlotTravel",e.InterceptionYards,e.ArrivalSeconds):"";
         travel.style.display=intercept.style.display=e.HasSolution?DisplayStyle.Flex:DisplayStyle.None;
@@ -83,6 +90,14 @@ public sealed class NavalTorpedoDiagram : NavalDiagram
         var aim=Direction(e.Azimuth)*(float)e.InterceptionYards;
         var min=Vector2.Min(Vector2.zero,current);var max=Vector2.Max(Vector2.zero,current);
         if(e.HasSolution){min=Vector2.Min(min,aim);max=Vector2.Max(max,aim);}
+        Vector2 start=default,end=default;
+        if(e.Conflict is { } conflict)
+        {
+            start=new Vector2((float)conflict.StartEastYards,-(float)conflict.StartNorthYards);
+            end=new Vector2((float)conflict.PredictedEastYards,-(float)conflict.PredictedNorthYards);
+            min=Vector2.Min(min,Vector2.Min(start,end));
+            max=Vector2.Max(max,Vector2.Max(start,end));
+        }
         var center=(min+max)/2;
         float scale=Mathf.Min(Mathf.Max(1,rect.width-160)/Mathf.Max(200,max.x-min.x),
             Mathf.Max(1,rect.height-104)/Mathf.Max(200,max.y-min.y))*zoom;
@@ -96,13 +111,36 @@ public sealed class NavalTorpedoDiagram : NavalDiagram
         float side=e.HasSolution && hit.y<b.y ? 1 : -1;
         Place(enemy,b+new Vector2(0,side*24));
         Place(intercept,hit-new Vector2(0,side*24));
+        if(e.Conflict is { } danger)
+        {
+            friendlyStart=Project(start);
+            friendlyEnd=Project(end);
+            risk=Project(Direction(e.Azimuth)*(float)danger.DistanceYards);
+            // Keep the ship name on the start side of the crossing.
+            float offset=friendlyStart.y<risk.y?-22:22;
+            Place(friendly,friendlyStart+new Vector2(0,offset));
+        }
         // Keep both measurements outside the firing triangle, including on near-vertical tracks.
         void TrackLabel(Label label,Vector2 end,float outward)
         {
             var normal=Vector2.Perpendicular(end-a).normalized*outward;
             var size=label.MeasureTextSize(label.text,0,MeasureMode.Undefined,0,MeasureMode.Undefined);
             float offset=(Mathf.Abs(normal.x)*size.x+Mathf.Abs(normal.y)*size.y)/2+9;
-            Place(label,(a+end)/2+normal*offset);
+            var position=(a+end)/2+normal*offset;
+            if(e.Conflict!=null)
+            {
+                // The opaque range labels can cover a whole crossing track on a short shot.
+                // Shift along the line first. The same readings remain in the details if space runs out.
+                var min=Vector2.Min(friendlyStart,Vector2.Min(friendlyEnd,risk));
+                var max=Vector2.Max(friendlyStart,Vector2.Max(friendlyEnd,risk));
+                var lane=Rect.MinMaxRect(min.x-9,min.y-9,max.x+9,max.y+9);
+                bool CoversLane(Vector2 at)=>lane.Overlaps(new Rect(at-size/2,size));
+                if(CoversLane(position))position-=.2f*(end-a);
+                if(CoversLane(position))position+=.4f*(end-a);
+                label.style.visibility=CoversLane(position)?Visibility.Hidden:StyleKeyword.Null;
+            }
+            else label.style.visibility=StyleKeyword.Null;
+            Place(label,position);
         }
         float turn=Vector2.Dot(Vector2.Perpendicular(b-a),hit-a)<0 ? -1 : 1;
         TrackLabel(distance,b,-turn);
@@ -113,8 +151,9 @@ public sealed class NavalTorpedoDiagram : NavalDiagram
     {
         if(track==Track.Torpedo){Line(p,start,end,Theme("--ui-link"),2);return;}
         bool bearing=track==Track.Bearing;
-        p.SetDashPattern(bearing?8:2,bearing?5:4);
-        Line(p,start,end,Theme(bearing?"--ui-muted":"--ui-warning"),bearing?1.5f:2);
+        bool ally=track==Track.Friendly;
+        p.SetDashPattern(bearing?8:ally?6:2,bearing?5:4);
+        Line(p,start,end,Theme(bearing?"--ui-muted":ally?"--ui-danger":"--ui-warning"),bearing?1.5f:2);
         p.SetDashPattern(ReadOnlySpan<float>.Empty);
     }
     void Draw(MeshGenerationContext c)
@@ -136,6 +175,20 @@ public sealed class NavalTorpedoDiagram : NavalDiagram
             }
             Line(p,hit-Vector2.one*5,hit+Vector2.one*5,blue,2);
             Line(p,hit+new Vector2(-5,5),hit+new Vector2(5,-5),blue,2);
+        }
+        if(option.Evaluation.Conflict!=null)
+        {
+            var danger=Theme("--ui-danger");
+            DrawTrack(p,Track.Friendly,friendlyStart,friendlyEnd);
+            Dot(p,friendlyStart,danger,4);
+            if((friendlyEnd-friendlyStart).magnitude>30)
+            {
+                var direction=(friendlyEnd-friendlyStart).normalized;
+                var tip=friendlyEnd-direction*12;
+                Arrow(p,tip-direction*10,tip,danger);
+            }
+            Line(p,risk-Vector2.one*6,risk+Vector2.one*6,danger,3);
+            Line(p,risk+new Vector2(-6,6),risk+new Vector2(6,-6),danger,3);
         }
         Dot(p,a,green,5);Dot(p,b,orange,5);
         Arrow(p,a,a+Direction(heading)*25,green);

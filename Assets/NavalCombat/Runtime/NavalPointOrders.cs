@@ -121,7 +121,7 @@ public sealed partial class NavalGame
             caption.tooltip = mount.MountRecord.SummaryArcs();
             row.Add(caption);
             var status = Text(tube.Blocks.HasFlag(TorpedoFireBlock.NoSolution) ? L("BolChoosePoint") :
-                TorpedoReadiness(tube.Blocks), "point-value");
+                TorpedoReadiness(tube.Blocks, solution.Conflict), "point-value");
             status.EnableInClassList("bol-ready", tube.CanFire);
             row.Add(status);
             var fire = ActionButton(row, L("BolFire"), () =>

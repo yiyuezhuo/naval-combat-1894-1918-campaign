@@ -85,8 +85,8 @@ public sealed partial class NavalGame
     LatLon raidPreview;
     int raidPointer = -1;
     VisualElement raidNotice, raidLayer;
-    Label raidPrompt;
-    readonly Dictionary<RaidPoint, Label> raidPins = new();
+    Label raidPrompt, raidHint;
+    readonly Dictionary<RaidPoint, VisualElement> raidPins = new();
     readonly List<RaidPoint> stalePins = new();
     Vector2 raidStart, pinOffset;
     Vector2? pinDragOrigin;
@@ -101,6 +101,9 @@ public sealed partial class NavalGame
         raidLayer = new VisualElement { name = "raidLayer", pickingMode = PickingMode.Ignore };
         raidLayer.generateVisualContent += DrawRaid;
         AddBelowHud(raidLayer);
+        raidHint = new Label { name = "raidHint", pickingMode = PickingMode.Ignore };
+        raidHint.AddToClassList("battle-icon-tooltip");
+        raidLayer.Add(raidHint);
         raidNotice = new VisualElement { name = "raidNotice" };
         raidNotice.AddToClassList("hud-overlay");
         raidNotice.AddToClassList("hidden");
@@ -193,9 +196,12 @@ public sealed partial class NavalGame
 
     bool RaidProjection(Vector3 position, out Vector2 local)
     {
-        var p = World.ViewCamera.WorldToScreenPoint(position);
+        var camera = World.ViewCamera;
+        var p = camera.WorldToScreenPoint(position);
+        local = default;
+        if (!(p.z >= camera.nearClipPlane) || !float.IsFinite(p.x) || !float.IsFinite(p.y)) return false;
         local = mapInput.WorldToLocal(RuntimePanelUtils.ScreenToPanel(root.panel, new(p.x, Screen.height - p.y)));
-        return p.z > 0;
+        return float.IsFinite(local.x) && float.IsFinite(local.y);
     }
 
     void UpdateRaidOverlay()
@@ -223,33 +229,48 @@ public sealed partial class NavalGame
             changed = true;
         }
         stalePins.Clear();
+        // Include partially visible 26 px pins. Coordinates far outside the viewport
+        // lose the subpixel precision UI Toolkit needs to lay out an Image.
+        const float pinRadius = 13;
+        var rect = mapInput.contentRect;
+        var pinBounds = Rect.MinMaxRect(rect.xMin - pinRadius, rect.yMin - pinRadius,
+            rect.xMax + pinRadius, rect.yMax + pinRadius);
         void UpdatePin(RaidPoint point)
         {
             var pos = raidEdit == point && raidPreview != null ? raidPreview : point.Get(state);
-            raidPins.TryGetValue(point, out var label);
+            raidPins.TryGetValue(point, out var pin);
             if (pos == null)
             {
-                if (label != null) { label.RemoveFromHierarchy(); raidPins.Remove(point); changed = true; }
+                if (pin != null) { pin.RemoveFromHierarchy(); raidPins.Remove(point); changed = true; }
                 return;
             }
             var world = World.Project(pos.LatDeg, pos.LonDeg);
-            bool visible = RaidProjection(world, out var p);
-            if (label == null)
+            bool projected = RaidProjection(world, out var p);
+            bool visible = projected && pinBounds.Contains(p);
+            if (pin == null)
             {
-                label = new Label(point.Kind == RaidMark.Waypoint ? (point.Index + 1).ToString() : point.Title)
-                    { name = "pin" + point.Id, pickingMode = PickingMode.Ignore };
-                label.AddToClassList("raid-pin");
-                label.AddToClassList("raid-" + point.Kind);
-                raidPins[point] = label;
-                raidLayer.Add(label);
+                pin = point.Kind == RaidMark.Waypoint
+                    ? new Label((point.Index + 1).ToString())
+                    : new Image { vectorImage = Resources.Load<VectorImage>("Naval/HudIcons/raid-" + point.Kind.ToString().ToLowerInvariant()) };
+                pin.name = "pin" + point.Id;
+                pin.pickingMode = PickingMode.Ignore;
+                pin.AddToClassList("raid-pin");
+                pin.AddToClassList("raid-" + point.Kind);
+                raidPins[point] = pin;
+                raidLayer.Add(pin);
             }
-            label.EnableInClassList("raid-drag", raidEdit == point);
-            if (label.userData is not Vector2 old || old != p || label.ClassListContains("hidden") == visible)
+            pin.EnableInClassList("raid-drag", raidEdit == point);
+            // The route can still cross the map when its endpoint is off screen.
+            Vector2? endpoint = projected ? p : null;
+            if ((pin.userData as Vector2?) != endpoint || pin.ClassListContains("hidden") == visible)
             {
-                label.userData = p;
-                label.style.left = p.x;
-                label.style.top = p.y;
-                label.EnableInClassList("hidden", !visible);
+                pin.userData = endpoint;
+                if (visible)
+                {
+                    pin.style.left = p.x;
+                    pin.style.top = p.y;
+                }
+                pin.EnableInClassList("hidden", !visible);
                 changed = true;
             }
             if (point.Kind != RaidMark.Objective) return;
@@ -261,7 +282,7 @@ public sealed partial class NavalGame
             areaView = view;
             areaViewport = mapInput.worldBound;
             bool wasVisible = areaVisible;
-            areaVisible = visible;
+            areaVisible = projected;
             for (int i = 0; i < raidArea.Length && areaVisible; i++)
             {
                 float a = i * 2 * Mathf.PI / raidArea.Length;
@@ -274,6 +295,7 @@ public sealed partial class NavalGame
         }
         foreach (var point in raidButtons.Keys) UpdatePin(point);
         if (raidEdit.HasValue && !raidButtons.ContainsKey(raidEdit.Value)) UpdatePin(raidEdit.Value);
+        UpdateRaidHint();
         if (!RaidProjection(World.DisplayPosition(leader), out var start)) start = new(float.NaN, 0);
         if (changed || start != raidStart || lastLeg != state.routeIndex)
         {
@@ -287,6 +309,26 @@ public sealed partial class NavalGame
         }
     }
 
+    // Keep pins transparent to map input. Use the same hit area as dragging.
+    void UpdateRaidHint()
+    {
+        if (!modal && !raidEdit.HasValue && mapHover is Vector2 cursor)
+        {
+            foreach (var (point, pin) in raidPins)
+            {
+                if (pin.ClassListContains("hidden") || !pin.worldBound.Contains(cursor)) continue;
+                var p = (Vector2)pin.userData;
+                raidHint.text = point.Title;
+                raidHint.style.display = DisplayStyle.Flex;
+                float half = Mathf.Min(raidLayer.contentRect.width / 2, 90);
+                raidHint.style.left = Mathf.Clamp(p.x, half, raidLayer.contentRect.width - half);
+                raidHint.style.top = p.y > 50 ? p.y - 34 : p.y + 34;
+                return;
+            }
+        }
+        raidHint.style.display = DisplayStyle.None;
+    }
+
     int lastLeg;
     TorpedoManeuver lastMode;
     bool lastPaused, lastRepeat, lastPassedExit;
@@ -295,14 +337,19 @@ public sealed partial class NavalGame
         if (divisionLeader?.TorpedoPlan is not { } state) return;
         var painter = context.painter2D;
         var cyan = new Color(.38f,.92f,1f);
-        var amber = new Color(1f,.79f,.32f);
-        Vector2? At(RaidPoint key) => raidPins.TryGetValue(key, out var pin) && !pin.ClassListContains("hidden")
-            ? (Vector2)pin.userData : null;
+        var amber = new Color(1f,.79f,.32f,.58f);
+        Vector2? At(RaidPoint key) => raidPins.TryGetValue(key, out var pin) ? pin.userData as Vector2? : null;
         void Leg(Vector2? from, Vector2? to, Color color)
         {
             if (from is not Vector2 a || to is not Vector2 b || !float.IsFinite(a.x)) return;
             var delta = b - a;
-            if (delta.sqrMagnitude < 4) return;
+            // Keep the route from showing through the centre of a translucent pin.
+            var direction = delta.normalized;
+            if (a != raidStart) a += direction * 12;
+            b -= direction * 12;
+            delta = b - a;
+            if (Vector2.Dot(delta, direction) < 2) return;
+            color.a = .68f;
             painter.strokeColor = color;
             painter.lineWidth = 2;
             painter.BeginPath();
@@ -339,8 +386,6 @@ public sealed partial class NavalGame
             painter.MoveTo(raidArea[0]);
             for (int i = 1; i < raidArea.Length; i++) painter.LineTo(raidArea[i]);
             painter.ClosePath();
-            painter.fillColor = new Color(1f,.75f,.22f,.07f);
-            painter.Fill();
             painter.lineWidth = 1.5f;
             painter.strokeColor = amber;
             painter.Stroke();

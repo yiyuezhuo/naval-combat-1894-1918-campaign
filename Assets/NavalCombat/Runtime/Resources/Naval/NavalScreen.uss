@@ -181,13 +181,13 @@ Button.division-button { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 
 #raidNotice { position: absolute; top: 84px; left: 42%; translate: -50% 0; max-width: 54%; padding: 7px 9px; background-color: var(--ui-surface); border-radius: 6px; border-width: 1px; border-color: var(--ui-link); flex-direction: row; align-items: center; }
 #raidNotice Label { flex-shrink: 1; white-space: normal; font-size: 14px; margin-right: 10px; }
 #raidNotice Button { flex-basis: auto; flex-shrink: 0; }
-.raid-pin { position: absolute; translate: -50% -50%; padding: 3px 8px; margin: 0; background-color: rgba(9,21,34,.95); border-width: 1px; border-radius: 5px; font-size: 13px; -unity-font-style: bold; -unity-text-align: middle-center; }
-.raid-Objective { color: #ffce63; border-color: #ffce63; }
-.raid-Exit { color: #ffa590; border-color: #ffa590; }
-.raid-Rally { color: #87eaba; border-color: #87eaba; }
-.raid-Waypoint { color: #7ae6f7; border-color: #7ae6f7; }
-.raid-pin.raid-Waypoint { min-width: 25px; height: 25px; border-radius: 13px; padding: 0 5px; }
-.raid-drag { border-color: white; border-width: 2px; }
+#raidHint { translate: -50% -50%; opacity: .9; }
+.raid-pin { position: absolute; translate: -50% -50%; width: 26px; height: 26px; margin: 0; padding: 1px; border-radius: 13px; background-color: rgba(6,16,28,.52); opacity: .82; }
+.raid-Objective { --unity-image-tint-color: #ffce63; }
+.raid-Exit { --unity-image-tint-color: #ffa590; }
+.raid-Rally { --unity-image-tint-color: #87eaba; }
+.raid-pin.raid-Waypoint { color: #7ae6f7; border-color: #7ae6f7; border-width: 1px; font-size: 13px; -unity-font-style: bold; -unity-text-align: middle-center; }
+.raid-pin.raid-drag { border-color: white; border-width: 1px; opacity: .95; }
 
 /* Battle inspector. */
 .inspector-column { position: absolute; right: 8px; top: 8px; bottom: 8px; width: var(--naval-sidebar-width); align-items: stretch; }
@@ -352,6 +352,7 @@ Button.context-expanded { background-color: var(--command-selected); color: var(
 .torpedo-caption { position: absolute; translate: -50% -50%; margin: 0; padding: 0 3px; white-space: nowrap; font-size: 13px; background-color: var(--ui-elevated); }
 .torpedo-caption.north { top: 10px; left: 10px; translate: 0 0; color: var(--ui-secondary); }
 .torpedo-caption.shooter { color: var(--ui-accent-hover); }
+.torpedo-caption.lane-blocker { color: var(--ui-danger); }
 .torpedo-caption.target { color: var(--ui-warning); }
 .torpedo-caption.intercept, .torpedo-caption.travel { color: var(--ui-link); }
 .torpedo-caption.bearing { color: var(--ui-secondary); }

@@ -6,13 +6,6 @@ using YYZ;
 
 namespace NavalCombatCore
 {
-    public enum TorpedoInterceptFailureReason
-    {
-        None,
-        Unsafe,
-        NoSolution
-    }
-
     public class AbstractPrecalculationContext<T> : IDisposable where T : class, new()
     {
         static Stack<T> stack = new();
@@ -207,72 +200,23 @@ namespace NavalCombatCore
 
     public class TorpedoAttackContext : AbstractPrecalculationContext<TorpedoAttackContext>
     {
-        public class ShipLogPairSafetySupplementary
+        readonly Dictionary<(ShipLog, ShipLog, double, double),
+            (InterceptionPointSolver.Result Solution, TorpedoLaneConflict Conflict)> solutions = new();
+
+        // Mounts share the lead and safety result, but different speeds can cross a friendly at different times.
+        public (InterceptionPointSolver.Result Solution, TorpedoLaneConflict Conflict) GetSolution(
+            ShipLog shooter, ShipLog target, TorpedoSetting setting)
         {
-            public ShipLog shooter;
-            public ShipLog target;
-            public bool isSafeToFire;
-        }
+            var key = (shooter, target, setting.speedKnots, setting.rangeYards);
+            if (solutions.TryGetValue(key, out var cached))
+                return cached;
 
-        public class ShipLogPairSupplementary
-        {
-            public ShipLog shooter;
-            public ShipLog target;
-            public bool isSafeToFire;
-            public TorpedoInterceptFailureReason failureReason;
-            public InterceptionPointSolver.Result interceptionPointSolverResult;
-        }
-
-        public Dictionary<(ShipLog, ShipLog), ShipLogPairSafetySupplementary> fireSafetySupplementaryMap = new();
-        public Dictionary<(ShipLog, ShipLog, double), ShipLogPairSupplementary> fireComplexSupplementaryMap = new();
-
-        public ShipLogPairSafetySupplementary GetOrCalculateFireSafetySupplementary(ShipLog shooter, ShipLog target)
-        {
-            var key = (shooter, target);
-            if (!fireSafetySupplementaryMap.TryGetValue(key, out var supplementary))
-            {
-                var maskCheckService = NavalCombatServices.GetMaskCheckService();
-                supplementary = fireSafetySupplementaryMap[key] = new ShipLogPairSafetySupplementary()
-                {
-                    shooter = shooter,
-                    target = target,
-                    isSafeToFire = maskCheckService.IsSafeToFireTorpedoAt(shooter, target.position)
-                };
-            }
-            return supplementary;
-        }
-
-        public ShipLogPairSupplementary GetOrCalculateFireComplexSupplementary(ShipLog shooter, ShipLog target, double speedKnots)
-        {
-            var key = (shooter, target, speedKnots);
-            if (!fireComplexSupplementaryMap.TryGetValue(key, out var supplementary))
-            {
-                supplementary = fireComplexSupplementaryMap[key] = CalculateFireComplexSupplementary(shooter, target, speedKnots);
-            }
-            return supplementary;
-        }
-
-        static ShipLogPairSupplementary CalculateFireComplexSupplementary(ShipLog shooter, ShipLog target, double speedKnots)
-        {
-            var safetySupplementary = GetCurrentOrCreateTemp().GetOrCalculateFireSafetySupplementary(shooter, target);
-            var isSafe = safetySupplementary.isSafeToFire; // TODO: Using bigger threat volume compared to true collision volume.
-            var interceptionPointSolverResult = isSafe
-                ? InterceptionPointSolver.Calcualte(shooter, target, speedKnots)
-                : new InterceptionPointSolver.Result() { success = false };
-            var failureReason = !isSafe
-                ? TorpedoInterceptFailureReason.Unsafe
-                : interceptionPointSolverResult.success
-                    ? TorpedoInterceptFailureReason.None
-                    : TorpedoInterceptFailureReason.NoSolution;
-
-            return new ShipLogPairSupplementary()
-            {
-                shooter = shooter,
-                target = target,
-                isSafeToFire = isSafe,
-                failureReason = failureReason,
-                interceptionPointSolverResult = interceptionPointSolverResult
-            };
+            var solution = InterceptionPointSolver.Calcualte(shooter, target, setting.speedKnots);
+            var conflict = solution.success && solution.distanceYards < setting.rangeYards
+                ? NavalCombatServices.GetMaskCheckService().CheckTorpedoLane(
+                    shooter, solution.azimuth, setting.speedKnots, solution.distanceYards)
+                : null;
+            return solutions[key] = (solution, conflict);
         }
     }
 }
