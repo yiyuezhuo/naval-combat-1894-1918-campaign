@@ -46,7 +46,14 @@ The source targets .NET 10; Unity uses .NET Standard 2.1. Consequently, a small 
 - **Naval Combat > Build Windows** creates `Builds/NavalCombat/NavalCombat.exe`. Distribute the entire output folder. This build command explicitly includes only the naval scene and does not replace the project's configured build scene list. Other existing Resources assets may still be included by Unity.
 - After Unity compiles, run `dotnet test Tools/NavalCombat/Tests/NavalCombat.Tests.csproj`. These imported tests reference the actual Unity-built core/application assemblies. Three source test files requiring the excluded content-editing API were not imported.
 - `NavalCombat.Unity.Editor.NavalValidation.Smoke()` checks tutorial, Ulsan and the 244-ship Jutland scenario, advancing each simulation and verifying pause/finite coordinates.
+- In the naval scene in Play Mode, run `await NavalCombat.Unity.Editor.NavalUiValidation.RunFormationTutorial()` to play the 16-step Medium Naval Battle Tutorial through the first destroyer salvo. The check loads its own exercise and leaves it paused at the completion panel.
 - Launch the Windows executable with `--naval-smoke <absolute-output-directory>` in a visible window to load those scenarios in the actual player, check observer controls, advance simulation, render all three camera modes, write screenshots and `player-smoke.txt`, then exit. Hidden windows cannot capture a backbuffer and their update-loop rate is not a rendering benchmark. Frame rates from visible runs are local observations, not performance guarantees.
+
+## Guided naval tutorials
+
+The main menu's **Tutorials** dialog opens Basic Naval Battle, Medium Naval Battle or the campaign tutorial. Both naval exercises share the prompt panel, map markers and navigation in `Runtime/NavalTutorial.cs`.
+
+`TT - Naval Formations.scen.xml` starts with Tutorial 4's time, positions and first four battleships. The 2nd Destroyer Division and Sevastopol come from the Yellow Sea scenario and start undeployed. Keep the ships within each division in sailing order. `Runtime/NavalFormationTutorial.cs` places the reinforcements relative to the player's ships when each exercise begins. Space resumes at 60× by default. The camera faces north and stays still during maneuvers. It frames the exercise at the start and when each reinforcement appears. After the control chain reverses, Shikishima turns left to 070° and leads the new column. The destroyers take station relative to Shikishima, respond to her turn to 120° and screen her. The battleships hold fire for the torpedo run. The lesson ends eight simulation seconds after the first destroyer launch, or after ten simulation minutes if the run stalls.
 
 ## Provenance
 

@@ -402,10 +402,22 @@
       "startUtc": "1894-07-25T02:00:00Z",
       "recommendation": "neutral",
       "names": {
-        "english": "Naval Battle Tutorial",
-        "japanese": "海戦チュートリアル",
-        "chineseSimplified": "海战教程",
-        "chineseTraditional": "海戰教學"
+        "english": "Basic Naval Battle Tutorial",
+        "japanese": "海戦チュートリアル（初級）",
+        "chineseSimplified": "基础战术海战教程",
+        "chineseTraditional": "基礎戰術海戰教學"
+      }
+    },
+    {
+      "file": "TT - Naval Formations.scen.xml",
+      "historical": false,
+      "startUtc": "1904-08-10T04:53:00Z",
+      "recommendation": "neutral",
+      "names": {
+        "english": "Medium Naval Battle Tutorial",
+        "japanese": "海戦チュートリアル（中級）",
+        "chineseSimplified": "中级战术海战教程",
+        "chineseTraditional": "中級戰術海戰教學"
       }
     },
     {

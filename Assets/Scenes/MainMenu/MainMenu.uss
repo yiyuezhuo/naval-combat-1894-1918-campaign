@@ -11,7 +11,7 @@
     justify-content: center;
     color: var(--ui-text);
 }
-#shade, #settingsBackdrop { position:absolute; left:0; right:0; top:0; bottom:0; }
+#shade, .menu-backdrop { position:absolute; left:0; right:0; top:0; bottom:0; }
 #commands { width:456px; margin-right:7%; flex-shrink:0; transform-origin:right center; }
 #cover Label { margin:0; padding:0; -unity-text-align:middle-center; }
 #title { font-size:62px; color:var(--ui-text); }
@@ -25,17 +25,6 @@
     margin: 4px 20px;
     background-color: var(--ui-overlay);
     border-color: var(--ui-border-strong);
-}
-.tutorials { flex-direction:row; align-items:center; margin:0 20px 16px; }
-#cover #Tutorials { font-size:16px; color:var(--ui-secondary); margin-right:8px; }
-#commands .tutorials Button {
-    flex-grow:1;
-    flex-basis:0;
-    height:34px;
-    min-height:34px;
-    margin:0 0 0 8px;
-    font-size:16px;
-    background-color:var(--ui-caption);
 }
 #commands Button:hover, #commands Button:focus {
     background-color: var(--ui-hover);
@@ -65,8 +54,11 @@
 #GitHub .link-icon { background-image:url("github.svg"); }
 #Discord .link-icon { background-image:url("discord.svg"); }
 .external-link:hover .link-icon, .external-link:focus .link-icon { -unity-background-image-tint-color:var(--ui-text); }
-#settingsBackdrop { display:none; background-color:var(--ui-backdrop); align-items:center; justify-content:center; }
-#settingsPanel { width:420px; max-width:96%; max-height:94%; padding:22px; }
+.menu-backdrop { display:none; background-color:var(--ui-backdrop); align-items:center; justify-content:center; }
+#settingsPanel, #tutorialPanel { width:420px; max-width:96%; max-height:94%; padding:22px; }
+#cover #tutorialTitle { margin-bottom:16px; }
+#tutorialPanel Button { height:48px; margin:4px 0; font-size:18px; }
+#tutorialPanel #tutorialBack { height:38px; margin-top:18px; font-size:16px; color:var(--ui-secondary); }
 #settingsFields { flex-shrink:1; min-height:0; }
 #settingsPanel .music-row { flex-direction:row; align-items:center; margin:9px 20px 0; }
 #settingsPanel .music-row Toggle { width:164px; flex-shrink:0; min-height:26px; }
@@ -75,7 +67,7 @@
 #settingsPanel #rightDragAsMiddle, #settingsPanel #enhanceNightLighting { margin:9px 20px 0; flex-direction:row-reverse; align-items:center; }
 #settingsPanel #rightDragAsMiddle .unity-toggle__input, #settingsPanel #enhanceNightLighting .unity-toggle__input { flex-grow:0; min-width:17px; margin-left:4px; }
 #cover #settingsPanel #rightDragAsMiddle .unity-base-field__label, #cover #settingsPanel #enhanceNightLighting .unity-base-field__label { width:auto; flex-grow:1; margin-left:7px; color:var(--ui-text); white-space:normal; }
-#cover #settingsTitle { font-size:24px; -unity-font-style:bold; color:var(--ui-text); }
+#cover #settingsTitle, #cover #tutorialTitle { font-size:24px; -unity-font-style:bold; color:var(--ui-text); }
 #cover #languageTitle { margin:15px 0 10px; font-size:16px; color:var(--ui-secondary); }
 #cover #portraitTitle { margin:18px 20px 0; border-top-width:1px; border-top-color:var(--ui-border); padding-top:10px; font-size:16px; color:var(--ui-secondary); }
 #settingsPanel #campaignPortraitPreference, #settingsPanel #scenarioPortraitPreference { margin-top:8px; }

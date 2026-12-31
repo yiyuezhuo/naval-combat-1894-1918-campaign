@@ -9,11 +9,7 @@
                 <ui:Label text="1894-1918" />
                 <ui:VisualElement class="rule" />
             </ui:VisualElement>
-            <ui:VisualElement class="tutorials">
-                <ui:Label name="Tutorials" text="Tutorials" />
-                <ui:Button name="Tutorial" text="Naval Battle" />
-                <ui:Button name="CampaignTutorial" text="Campaign" />
-            </ui:VisualElement>
+            <ui:Button name="Tutorials" text="Tutorials" />
             <ui:Button name="Scenarios" text="Historical Scenarios" />
             <ui:Button name="Continue" text="Continue Campaign" />
             <ui:Button name="New" text="New Campaign" />
@@ -30,7 +26,16 @@
                 </ui:Button>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="settingsBackdrop">
+        <ui:VisualElement name="tutorialBackdrop" class="menu-backdrop">
+            <ui:VisualElement name="tutorialPanel" class="ui-panel">
+                <ui:Label name="tutorialTitle" />
+                <ui:Button name="Tutorial" />
+                <ui:Button name="MediumTutorial" />
+                <ui:Button name="CampaignTutorial" />
+                <ui:Button name="tutorialBack" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="settingsBackdrop" class="menu-backdrop">
             <ui:VisualElement name="settingsPanel" class="ui-panel">
                 <ui:Label name="settingsTitle" />
                 <ui:ScrollView name="settingsFields">

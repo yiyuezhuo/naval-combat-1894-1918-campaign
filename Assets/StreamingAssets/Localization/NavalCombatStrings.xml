@@ -7456,9 +7456,6 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.KeepCurrentPosition" xml:space="preserve">
     <value>Keep current position</value>
   </data>
-  <data name="Ui.Shell.KeepCurrentPositionRecordsEachShipSPresentBearingAndDistanceOtherPatte7b22c0e4" xml:space="preserve">
-    <value>Keep current position records each ship's present bearing and distance. Other patterns follow the current dynamic control tree in pre-battle OOB order.</value>
-  </data>
   <data name="Ui.Shell.LandAndElevationChecksRemainDisabledInBothModesShipCollisionQueryCallsc3d6bea4" xml:space="preserve">
     <value>Land and elevation checks remain disabled in both modes. Ship-collision query calls remain enabled so performance comparisons use the same core call path.</value>
   </data>
@@ -10193,8 +10190,9 @@ Threshold {3:0.00}</value>
   <data name="Ui.Errors.CopyAll" xml:space="preserve"><value>Copy all</value></data>
   <data name="Ui.Errors.Copied" xml:space="preserve"><value>Copied</value></data>
   <data name="Ui.Main.Tutorials" xml:space="preserve"><value>Tutorials</value></data>
-  <data name="Ui.Main.Tutorial" xml:space="preserve"><value>Naval Battle</value></data>
-  <data name="Ui.Main.CampaignTutorial" xml:space="preserve"><value>Campaign</value></data>
+  <data name="Ui.Main.Tutorial" xml:space="preserve"><value>Basic Naval Battle Tutorial</value></data>
+  <data name="Ui.Main.MediumTutorial" xml:space="preserve"><value>Medium Naval Battle Tutorial</value></data>
+  <data name="Ui.Main.CampaignTutorial" xml:space="preserve"><value>Campaign Tutorial</value></data>
   <data name="Ui.Help.MiddleButton" xml:space="preserve"><value>middle mouse button</value></data>
   <data name="Ui.Help.MiddleOrRightButton" xml:space="preserve"><value>middle or right mouse button</value></data>
   <data name="Ui.Help.View" xml:space="preserve"><value>**View**: Drag with the {0} to pan. Hold Shift while dragging to rotate. Scroll to zoom. (WASD to pan, Q/E to turn, T/G to tilt in 3D, R/F to zoom.)</value></data>
@@ -10203,7 +10201,7 @@ Threshold {3:0.00}</value>
   <data name="Ui.Help.Details.Touch" xml:space="preserve"><value>**Details**: press and hold the selected ship to view more information, adjust the formation, or set doctrine.</value></data>
   <data name="Ui.Help.ShooterTarget" xml:space="preserve"><value>**Shooter - Target**: Select your ship and right-click an enemy ship. Choose Torpedo Attack to fire manually at the predicted intercept point or Attack Details to view gunnery hit chances.</value></data>
   <data name="Ui.Help.ShooterTarget.Touch" xml:space="preserve"><value>**Shooter - Target**: Select your ship and hold on an enemy ship. Choose Torpedo Attack to fire manually at the predicted intercept point or Attack Details to view gunnery hit chances.</value></data>
-  <data name="Ui.Tutorial.Title" xml:space="preserve"><value>Naval Battle Tutorial</value></data>
+  <data name="Ui.Tutorial.Title" xml:space="preserve"><value>Basic Naval Battle</value></data>
   <data name="Ui.Tutorial.Back" xml:space="preserve"><value>Back</value></data>
   <data name="Ui.Tutorial.Skip" xml:space="preserve"><value>Skip</value></data>
   <data name="Ui.Tutorial.Dismiss" xml:space="preserve"><value>Hide tutorial and keep playing</value></data>
@@ -10232,6 +10230,38 @@ Threshold {3:0.00}</value>
   <data name="Ui.Tutorial.Gunnery" xml:space="preserve"><value>Press Space to resume. Guns will fire automatically.</value></data>
   <data name="Ui.Tutorial.Pause" xml:space="preserve"><value>Press Space again to pause.</value></data>
   <data name="Ui.Tutorial.Done" xml:space="preserve"><value>You have command. Continue the battle or return to the menu.</value></data>
+  <data name="Ui.Tutorial.MediumTitle" xml:space="preserve"><value>Medium Naval Battle</value></data>
+  <data name="Ui.Tutorial.Medium.Sail" xml:space="preserve"><value>Press Space to watch Mikasa lead four battleships in column for two minutes.</value></data>
+  <data name="Ui.Tutorial.Medium.Sail.Playing" xml:space="preserve"><value>Each ship follows the one ahead. The exercise will pause after two minutes.</value></data>
+  <data name="Ui.Tutorial.Medium.SelectMikasa" xml:space="preserve"><value>Left-click Mikasa.</value></data>
+  <data name="Ui.Tutorial.Medium.Absolute" xml:space="preserve"><value>Right-click Mikasa and choose Arrange the formation in relative bearing.</value></data>
+  <data name="Ui.Tutorial.Medium.Absolute.Dialog" xml:space="preserve"><value>Leave Keep Current Position selected. Check Absolute bearing from true north and click Apply. Each ship will hold its bearing even as the lead ship turns.</value></data>
+  <data name="Ui.Tutorial.Medium.Port" xml:space="preserve"><value>Right-click the marked water to port of Mikasa. Change her course from 250° to 160°.</value></data>
+  <data name="Ui.Tutorial.Medium.Turn" xml:space="preserve"><value>Press Space to watch all four battleships turn together.</value></data>
+  <data name="Ui.Tutorial.Medium.Turn.Playing" xml:space="preserve"><value>All four ships are turning together. The column is becoming a line abreast.</value></data>
+  <data name="Ui.Tutorial.Medium.Reverse" xml:space="preserve"><value>Right-click Mikasa and choose Reverse Control Chain.</value></data>
+  <data name="Ui.Tutorial.Medium.SelectTail" xml:space="preserve"><value>All links have reversed. Left-click Shikishima, the former rear ship and now the leader.</value></data>
+  <data name="Ui.Tutorial.Medium.ReturnCourse" xml:space="preserve"><value>Right-click the marker off Shikishima’s port side to turn 90° left to 070°, opposite the starting course.</value></data>
+  <data name="Ui.Tutorial.Medium.SelectShikishima" xml:space="preserve"><value>Left-click Shikishima, the new leader.</value></data>
+  <data name="Ui.Tutorial.Medium.Follow" xml:space="preserve"><value>Right-click Shikishima and choose Arrange formation in follow chain.</value></data>
+  <data name="Ui.Tutorial.Medium.Follow.Dialog" xml:space="preserve"><value>Keep the 500-yard spacing and click Apply. The other ships will fall in behind Shikishima.</value></data>
+  <data name="Ui.Tutorial.Medium.Column" xml:space="preserve"><value>Press Space and watch the four ships reform their column.</value></data>
+  <data name="Ui.Tutorial.Medium.Column.Playing" xml:space="preserve"><value>Shikishima now leads. Fuji, Asahi and Mikasa are falling in astern.</value></data>
+  <data name="Ui.Tutorial.Medium.Destroyers" xml:space="preserve"><value>The 2nd Destroyer Division has arrived. Press Space to let both divisions sail independently for two minutes.</value></data>
+  <data name="Ui.Tutorial.Medium.Destroyers.Playing" xml:space="preserve"><value>Ikazuchi leads the destroyers. Their course is still independent of Shikishima’s.</value></data>
+  <data name="Ui.Tutorial.Medium.SelectLeader" xml:space="preserve"><value>Left-click Ikazuchi, leader of the 2nd Destroyer Division.</value></data>
+  <data name="Ui.Tutorial.Medium.Station" xml:space="preserve"><value>With Ikazuchi selected, right-click Shikishima and choose Advanced → Advanced relative position.</value></data>
+  <data name="Ui.Tutorial.Medium.Station.Dialog" xml:space="preserve"><value>Leave absolute bearing off. Click Use current distance and bearing, then Apply. Ikazuchi’s station will rotate with Shikishima.</value></data>
+  <data name="Ui.Tutorial.Medium.ChangeCourse" xml:space="preserve"><value>Right-click the marked water to have Shikishima lead the column in a right turn to 120°.</value></data>
+  <data name="Ui.Tutorial.Medium.Observe" xml:space="preserve"><value>Press Space and watch how the destroyers respond to Shikishima’s turn.</value></data>
+  <data name="Ui.Tutorial.Medium.Observe.Playing" xml:space="preserve"><value>Ikazuchi is turning to regain her bearing relative to Shikishima. The other destroyers follow her.</value></data>
+  <data name="Ui.Tutorial.Medium.Screen" xml:space="preserve"><value>With Ikazuchi selected, right-click Shikishima and choose Screen.</value></data>
+  <data name="Ui.Tutorial.Medium.Escort" xml:space="preserve"><value>Screen keeps destroyers on the side away from the enemy. They intercept torpedo attacks and sortie when an opportunity arises. Press Space to advance two minutes.</value></data>
+  <data name="Ui.Tutorial.Medium.Escort.Playing" xml:space="preserve"><value>The destroyers now choose their own screening position around Shikishima.</value></data>
+  <data name="Ui.Tutorial.Medium.Attack" xml:space="preserve"><value>Sevastopol has appeared. With Ikazuchi selected, right-click Sevastopol and choose Order Torpedo Attack.</value></data>
+  <data name="Ui.Tutorial.Medium.Run" xml:space="preserve"><value>Press Space to watch the 2nd Destroyer Division close on Sevastopol for a torpedo attack.</value></data>
+  <data name="Ui.Tutorial.Medium.Run.Playing" xml:space="preserve"><value>Watch the destroyers break away from the screen and close to torpedo range.</value></data>
+  <data name="Ui.Tutorial.Medium.Done" xml:space="preserve"><value>You’ve practiced a turn together, reversing a column, screening and ordering a torpedo attack. Continue the battle or return to the menu.</value></data>
   <data name="Ui.Shell.AdvancedOrders" xml:space="preserve"><value>Advanced</value></data>
   <data name="Ui.Shell.AdvancedFollow" xml:space="preserve"><value>Advanced follow</value></data>
   <data name="Ui.Shell.AdvancedRelative" xml:space="preserve"><value>Advanced relative position</value></data>

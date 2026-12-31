@@ -499,7 +499,7 @@
     <value>相对目标</value>
   </data>
   <data name="Core.ControlMode.ScreenTarget" xml:space="preserve">
-    <value>掩护目标</value>
+    <value>屏卫目标</value>
   </data>
   <data name="Core.ControlSystemDisabledModifier({0}) ({1})" xml:space="preserve">
     <value>控制系统失效修正({0}) ({1})</value>
@@ -7306,10 +7306,10 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
     <value>自动</value>
   </data>
   <data name="Core.TorpedoManeuverOrder.Screen" xml:space="preserve">
-    <value>掩护</value>
+    <value>屏卫</value>
   </data>
   <data name="Core.TorpedoManeuver.Screen" xml:space="preserve">
-    <value>掩护</value>
+    <value>屏卫</value>
   </data>
   <data name="Core.TorpedoManeuverOrder.PrepareAttack" xml:space="preserve">
     <value>准备雷击</value>
@@ -7336,7 +7336,7 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
     <value>集结</value>
   </data>
   <data name="Ui.Shell.Screen" xml:space="preserve">
-    <value>掩护</value>
+    <value>屏卫</value>
   </data>
   <data name="Ui.Shell.Following" xml:space="preserve">
     <value>跟随</value>
@@ -7388,9 +7388,6 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   </data>
   <data name="Ui.Shell.KeepCurrentPosition" xml:space="preserve">
     <value>保持当前位置</value>
-  </data>
-  <data name="Ui.Shell.KeepCurrentPositionRecordsEachShipSPresentBearingAndDistanceOtherPatte7b22c0e4" xml:space="preserve">
-    <value>“保持当前位置”记录各舰当前方位和距离。其他队形按战前战斗序列顺序遵循当前动态指挥结构。</value>
   </data>
   <data name="Ui.Shell.LandAndElevationChecksRemainDisabledInBothModesShipCollisionQueryCallsc3d6bea4" xml:space="preserve">
     <value>两种模式均禁用陆地与高程检测。舰船碰撞查询保持启用，使性能比较使用相同的核心调用路径。</value>
@@ -10115,8 +10112,9 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Errors.CopyAll" xml:space="preserve"><value>复制全部</value></data>
   <data name="Ui.Errors.Copied" xml:space="preserve"><value>已复制</value></data>
   <data name="Ui.Main.Tutorials" xml:space="preserve"><value>教程</value></data>
-  <data name="Ui.Main.Tutorial" xml:space="preserve"><value>海战</value></data>
-  <data name="Ui.Main.CampaignTutorial" xml:space="preserve"><value>战役</value></data>
+  <data name="Ui.Main.Tutorial" xml:space="preserve"><value>基础战术海战教程</value></data>
+  <data name="Ui.Main.MediumTutorial" xml:space="preserve"><value>中级战术海战教程</value></data>
+  <data name="Ui.Main.CampaignTutorial" xml:space="preserve"><value>战役教程</value></data>
   <data name="Ui.Help.MiddleButton" xml:space="preserve"><value>中键</value></data>
   <data name="Ui.Help.MiddleOrRightButton" xml:space="preserve"><value>中键或右键</value></data>
   <data name="Ui.Help.View" xml:space="preserve"><value>**视角**：按住{0}拖动平移视角，拖动时按住 Shift 可旋转，滚动滚轮可缩放。（也可用 WASD 平移、Q/E 旋转、R/F 缩放，3D 下用 T/G 调整俯仰。）</value></data>
@@ -10125,7 +10123,7 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Help.Details.Touch" xml:space="preserve"><value>**详情**：长按已选舰船，可查看更多信息、调整队形或设置条令。</value></data>
   <data name="Ui.Help.ShooterTarget" xml:space="preserve"><value>**射击舰 - 目标**：选中己舰后右键点击敌舰。选择“鱼雷攻击”可手动向预计拦截点发射鱼雷，选择“攻击明细”可查看炮击命中率。</value></data>
   <data name="Ui.Help.ShooterTarget.Touch" xml:space="preserve"><value>**射击舰 - 目标**：选中己舰后长按敌舰。选择“鱼雷攻击”可手动向预计拦截点发射鱼雷，选择“攻击明细”可查看炮击命中率。</value></data>
-  <data name="Ui.Tutorial.Title" xml:space="preserve"><value>海战教程</value></data>
+  <data name="Ui.Tutorial.Title" xml:space="preserve"><value>基础战术海战教程</value></data>
   <data name="Ui.Tutorial.Back" xml:space="preserve"><value>上一步</value></data>
   <data name="Ui.Tutorial.Skip" xml:space="preserve"><value>跳过</value></data>
   <data name="Ui.Tutorial.Dismiss" xml:space="preserve"><value>结束引导，继续战斗</value></data>
@@ -10154,6 +10152,38 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Tutorial.Gunnery" xml:space="preserve"><value>按空格继续，舰炮会自动开火。</value></data>
   <data name="Ui.Tutorial.Pause" xml:space="preserve"><value>再按一次空格暂停。</value></data>
   <data name="Ui.Tutorial.Done" xml:space="preserve"><value>接下来由你指挥。</value></data>
+  <data name="Ui.Tutorial.MediumTitle" xml:space="preserve"><value>中级战术海战教程</value></data>
+  <data name="Ui.Tutorial.Medium.Sail" xml:space="preserve"><value>按空格键，观察三笠率领的四艘战列舰以纵队航行 2 分钟。</value></data>
+  <data name="Ui.Tutorial.Medium.Sail.Playing" xml:space="preserve"><value>每艘舰都跟随前一艘舰。航行 2 分钟后会自动暂停。</value></data>
+  <data name="Ui.Tutorial.Medium.SelectMikasa" xml:space="preserve"><value>左键点击三笠。</value></data>
+  <data name="Ui.Tutorial.Medium.Absolute" xml:space="preserve"><value>右键点击三笠，选择“按相对方位排列队形”。</value></data>
+  <data name="Ui.Tutorial.Medium.Absolute.Dialog" xml:space="preserve"><value>保留“保持当前位置”，勾选“相对真北的绝对方位”，点击“应用”。这样领舰转向时，各舰的相对位置不会跟着旋转。</value></data>
+  <data name="Ui.Tutorial.Medium.Port" xml:space="preserve"><value>右键点击三笠左舷外的标记海面，将航向从 250° 改为 160°。</value></data>
+  <data name="Ui.Tutorial.Medium.Turn" xml:space="preserve"><value>按空格键，观察四舰同时转向（Turn Together）。</value></data>
+  <data name="Ui.Tutorial.Medium.Turn.Playing" xml:space="preserve"><value>四舰正同时转向，纵队逐渐变成横队。</value></data>
+  <data name="Ui.Tutorial.Medium.Reverse" xml:space="preserve"><value>右键点击三笠，选择“反转控制链”。</value></data>
+  <data name="Ui.Tutorial.Medium.SelectTail" xml:space="preserve"><value>跟随关系已全部反转。左键点击原尾舰敷岛，它现在是领舰。</value></data>
+  <data name="Ui.Tutorial.Medium.ReturnCourse" xml:space="preserve"><value>右键点击敷岛左舷外的标记海面，让它左转 90° 至 070°，与最初的航向相反。</value></data>
+  <data name="Ui.Tutorial.Medium.SelectShikishima" xml:space="preserve"><value>左键选中领舰敷岛。</value></data>
+  <data name="Ui.Tutorial.Medium.Follow" xml:space="preserve"><value>右键点击敷岛，选择“按跟随链排列队形”。</value></data>
+  <data name="Ui.Tutorial.Medium.Follow.Dialog" xml:space="preserve"><value>保留 500 码间距并点击“应用”，让其余三舰依次跟随敷岛。</value></data>
+  <data name="Ui.Tutorial.Medium.Column" xml:space="preserve"><value>按空格键，观察四舰重新排成纵队。</value></data>
+  <data name="Ui.Tutorial.Medium.Column.Playing" xml:space="preserve"><value>敷岛领航，富士、朝日和三笠正依次驶入纵队。</value></data>
+  <data name="Ui.Tutorial.Medium.Destroyers" xml:space="preserve"><value>第 2 驱逐队已到达。按空格键，让两个分队各自航行 2 分钟。</value></data>
+  <data name="Ui.Tutorial.Medium.Destroyers.Playing" xml:space="preserve"><value>雷号率领驱逐队独立航行，尚未跟随敷岛。</value></data>
+  <data name="Ui.Tutorial.Medium.SelectLeader" xml:space="preserve"><value>左键选中第 2 驱逐队领舰雷号。</value></data>
+  <data name="Ui.Tutorial.Medium.Station" xml:space="preserve"><value>选中雷号后，右键点击敷岛，选择“高级 → 高级相对”。</value></data>
+  <data name="Ui.Tutorial.Medium.Station.Dialog" xml:space="preserve"><value>不要勾选绝对方位。点击“填入当前距离和方位”，再点击“应用”。雷号的阵位将随敷岛的航向一起旋转。</value></data>
+  <data name="Ui.Tutorial.Medium.ChangeCourse" xml:space="preserve"><value>右键点击标记海面，让敷岛率领纵队右转至 120°。</value></data>
+  <data name="Ui.Tutorial.Medium.Observe" xml:space="preserve"><value>按空格键，观察驱逐队如何随敷岛改变航向。</value></data>
+  <data name="Ui.Tutorial.Medium.Observe.Playing" xml:space="preserve"><value>雷号正调整航向，恢复相对敷岛的阵位。其余驱逐舰跟随雷号转向。</value></data>
+  <data name="Ui.Tutorial.Medium.Screen" xml:space="preserve"><value>选中雷号后，右键点击敷岛，选择“屏卫”。</value></data>
+  <data name="Ui.Tutorial.Medium.Escort" xml:space="preserve"><value>屏卫时，驱逐队会留在远离敌军的一侧，迎击来袭的雷击部队，并在时机合适时出击。按空格键推进 2 分钟。</value></data>
+  <data name="Ui.Tutorial.Medium.Escort.Playing" xml:space="preserve"><value>驱逐队现在会自行选择阵位，屏卫敷岛。</value></data>
+  <data name="Ui.Tutorial.Medium.Attack" xml:space="preserve"><value>塞瓦斯托波尔号出现了。保持选中雷号，右键点击塞瓦斯托波尔号，选择“命令分队雷击”。</value></data>
+  <data name="Ui.Tutorial.Medium.Run" xml:space="preserve"><value>按空格键，观察第 2 驱逐队接近塞瓦斯托波尔号，实施雷击。</value></data>
+  <data name="Ui.Tutorial.Medium.Run.Playing" xml:space="preserve"><value>观察驱逐队脱离屏卫阵位，向敌舰接近，准备进入鱼雷射程。</value></data>
+  <data name="Ui.Tutorial.Medium.Done" xml:space="preserve"><value>你已练习同时转向、反转纵队、屏卫和指挥分队雷击。可以继续战斗或返回主菜单。</value></data>
   <data name="Ui.Shell.AdvancedOrders" xml:space="preserve"><value>高级</value></data>
   <data name="Ui.Shell.AdvancedFollow" xml:space="preserve"><value>高级跟随</value></data>
   <data name="Ui.Shell.AdvancedRelative" xml:space="preserve"><value>高级相对</value></data>

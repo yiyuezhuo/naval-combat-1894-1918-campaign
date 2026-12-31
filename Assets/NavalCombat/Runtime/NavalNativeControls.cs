@@ -138,13 +138,13 @@ public sealed partial class NavalGame
 
     TreeViewItemData<IShipGroupMember> StaticNode(IShipGroupMember member)
     {
-        var children=member is ShipGroup g?g.childrenObjectIds.Select(id=>EntityManager.Instance.Get<IShipGroupMember>(id)).Where(m=>m!=null).Select(StaticNode).ToList():new();
+        var children=member is ShipGroup g?g.childrenObjectIds.Select(id=>EntityManager.Instance.Get<IShipGroupMember>(id)).Where(m=>m!=null && InTutorialRoster(m)).Select(StaticNode).ToList():new();
         return new(TreeId(member),member,children);
     }
 
     List<TreeViewItemData<IShipGroupMember>> DynamicNodes()
     {
-        var ships=Session.GameState.shipLogs.Where(Session.CanInspect).ToList();
+        var ships=Session.GameState.shipLogs.Where(Session.CanInspect).Where(InTutorialRoster).ToList();
         var children=ships.ToLookup(ship=>ship.screenTarget ?? ship.GetControlPredecessor());
         var visited=new HashSet<ShipLog>();
         TreeViewItemData<IShipGroupMember> Node(ShipLog ship)
@@ -163,7 +163,7 @@ public sealed partial class NavalGame
         var tree=new TreeView{name=dynamic?"dynamicUnits":"units"};
         tree.AddToClassList("grow");
         ConfigureFleetTree(tree,dynamic);
-        tree.SetRootItems(dynamic?DynamicNodes():Session.RootGroups.Where(Session.CanInspect).Select(StaticNode).ToList());
+        tree.SetRootItems(dynamic?DynamicNodes():Session.RootGroups.Where(Session.CanInspect).Where(InTutorialRoster).Select(StaticNode).ToList());
         openFleetTree=tree;
         var page=PushDialog(dynamic?L("DynamicControl"):U("Ui.Order of Battle"),tree,()=>openFleetTree=null,"medium");
         Button doctrine=null,shipState=null;

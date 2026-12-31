@@ -100,6 +100,7 @@ public sealed partial class NavalGame
         var posts=new List<(Leader leader,ShipGroup group,int depth,int order)>();
         void Visit(ShipGroup group,int depth)
         {
+            if(!InTutorialRoster(group))return;
             var leader=CommandLeader(group);
             if(leader!=null)posts.Add((leader,group,depth,posts.Count));
             foreach(var child in group.GetChildren().OfType<ShipGroup>())Visit(child,depth+1);

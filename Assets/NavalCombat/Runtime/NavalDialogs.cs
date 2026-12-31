@@ -335,9 +335,9 @@ public sealed partial class NavalGame
                     }
                 }
                 Item(L("Detach"),()=>Session.DetachShip(actor.objectId));
-                Item(U("Ui.Reverse Control Chain"),()=>Session.ReverseControlChain(actor.objectId));
-                Item(U("Ui.Arrange formation in relative bearing"),()=>OpenFormation(actor,"RelativeFormation"));
-                Item(U("Ui.Arrange formation in follow chain"),()=>OpenFormation(actor,"FollowFormation"));
+                Item(U("Ui.Reverse Control Chain"),()=>Session.ReverseControlChain(actor.objectId)).name="contextReverse";
+                Item(U("Ui.Arrange formation in relative bearing"),()=>OpenFormation(actor,"RelativeFormation")).name="contextRelativeFormation";
+                Item(U("Ui.Arrange formation in follow chain"),()=>OpenFormation(actor,"FollowFormation")).name="contextFollowFormation";
             }
         }
         else if(can && Session.GetSideId(actor)==Session.GetSideId(hit)&&!actor.IsLandBattery())
@@ -426,7 +426,7 @@ public sealed partial class NavalGame
         if(relative&&formation)
         {
             void EnablePattern(){bool editable=modes[mode.index]!=RelativeFormationMode.KeepCurrentPosition;distance.SetEnabled(editable);bearing.SetEnabled(editable);symmetric.SetEnabled(editable);}
-            mode.RegisterValueChangedCallback(_=>EnablePattern());EnablePattern();body.Add(Text(L("KeepCurrentPositionRecordsEachShipSPresentBearingAndDistanceOtherPatte7b22c0e4")));
+            mode.RegisterValueChangedCallback(_=>EnablePattern());EnablePattern();
         }
         else if(relative)body.Add(Text(L("ClearTheOptionToMeasureTheBearingFromTheReferenceShipSHeading")));
         body.Add(error);
@@ -450,6 +450,7 @@ public sealed partial class NavalGame
             }
             catch(Exception e) when(e is ArgumentException or InvalidOperationException){error.text=e.Message;}
         });
+        if(tutorial is FormationTutorial lesson)lesson.GuideDialog(ship,kind,reference,body,apply);
         if(reference!=null||formation)apply.Focus();
     }
     void OpenShipState(ShipLog ship)

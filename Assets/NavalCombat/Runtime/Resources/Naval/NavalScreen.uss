@@ -327,7 +327,8 @@ Button.division-button { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 
 .tactical-context { position: absolute; left: 0; top: 0; min-width: 230px; max-width: 420px; padding: 5px; background-color: var(--command-dialog); border-width: 1px; border-color: var(--ui-border-strong); border-radius: var(--ui-radius-panel); overflow: visible; }
 .context-submenu { min-width: 180px; }
 .context-item { margin: 0; background-color: transparent; border-color: transparent; min-height: 32px; -unity-text-align: middle-left; }
-#tacticalContextMenu .tutorial-command { background-color:var(--ui-accent-soft); border-color:var(--ui-accent-hover); color:var(--ui-text); }
+#tacticalContextMenu .tutorial-command, #modal .tutorial-command { background-color:var(--ui-accent-soft); border-color:var(--ui-accent-hover); color:var(--ui-text); }
+#modal #tutorialOrderHint { white-space:normal; margin-bottom:10px; padding:10px; font-size:16px; color:var(--ui-text); background-color:var(--ui-accent-soft); border-left-width:3px; border-left-color:var(--ui-accent-hover); }
 #tacticalContextMenu .tutorial-command:hover { background-color:var(--ui-accent); color:var(--command-selected-text); }
 .context-group { padding-right: 30px; }
 .context-arrow { position: absolute; right: 12px; top: 50%; margin-top: -4px; width: 8px; height: 8px; border-right-width: 2px; border-bottom-width: 2px; border-color: var(--ui-secondary); rotate: -45deg; }

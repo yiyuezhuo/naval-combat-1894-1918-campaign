@@ -386,7 +386,7 @@ public sealed partial class NavalGame : MonoBehaviour
             var loaded=await Session.LoadScenarioAsync(chosen.Id,lifetime.Token);if(this==null)return;
             if(!loaded)throw new InvalidOperationException(Session.ErrorMessage+"\n"+Session.ErrorDetails);
             AttachBattlePresentation();
-            if (chosen.Id == TutorialScenario)
+            if (chosen.Id is TutorialScenario or MediumTutorialScenario)
             {
                 StartParticipation(BattleParticipationMode.FleetCommand);
                 return;
@@ -443,7 +443,8 @@ public sealed partial class NavalGame : MonoBehaviour
         var initialShip=Session.GetInitialSelectedShip(selectedPost?.objectId);
         ShowScreen("battle");Select(initialShip);
         World.FrameBattleStart(host != null, initialShip);
-        if(host==null && Session.CurrentScenarioId==TutorialScenario) tutorial=new BattleTutorial(this);
+        if(host==null && Session.CurrentScenarioId==TutorialScenario) tutorial=new BasicBattleTutorial(this);
+        else if(host==null && Session.CurrentScenarioId==MediumTutorialScenario) tutorial=new FormationTutorial(this);
         else if(!PlayerPrefs.HasKey(HelpSeenKey))OpenHelp(true);
         lastPhase=Session.Phase;
     }
@@ -614,7 +615,8 @@ public sealed partial class NavalGame : MonoBehaviour
             }
         }
         var beforeAdvance=Session.GameState.scenarioState.dateTime;
-        if(!modal)Session.AdvanceWallClock(Time.unscaledDeltaTime);
+        if(!modal)Session.AdvanceWallClock(tutorial is FormationTutorial lesson
+            ? lesson.LimitAdvance(Time.unscaledDeltaTime) : Time.unscaledDeltaTime);
         if(Session.AwaitingEndDecision && !modal) OpenEndDecision();
         if(Session.HasPlayerFog)
         {

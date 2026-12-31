@@ -7388,9 +7388,6 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.KeepCurrentPosition" xml:space="preserve">
     <value>現在位置を維持</value>
   </data>
-  <data name="Ui.Shell.KeepCurrentPositionRecordsEachShipSPresentBearingAndDistanceOtherPatte7b22c0e4" xml:space="preserve">
-    <value>「現在位置を維持」は各艦の現方位・距離を記録します。他の隊形は、戦闘前序列の順に現在の動的指揮系統に従います。</value>
-  </data>
   <data name="Ui.Shell.LandAndElevationChecksRemainDisabledInBothModesShipCollisionQueryCallsc3d6bea4" xml:space="preserve">
     <value>どちらのモードでも陸地・標高判定は無効です。性能比較で同じコア処理を通るよう、艦艇衝突の照会は有効のままです。</value>
   </data>
@@ -10114,8 +10111,9 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Errors.CopyAll" xml:space="preserve"><value>すべてコピー</value></data>
   <data name="Ui.Errors.Copied" xml:space="preserve"><value>コピーしました</value></data>
   <data name="Ui.Main.Tutorials" xml:space="preserve"><value>チュートリアル</value></data>
-  <data name="Ui.Main.Tutorial" xml:space="preserve"><value>海戦</value></data>
-  <data name="Ui.Main.CampaignTutorial" xml:space="preserve"><value>キャンペーン</value></data>
+  <data name="Ui.Main.Tutorial" xml:space="preserve"><value>海戦チュートリアル（初級）</value></data>
+  <data name="Ui.Main.MediumTutorial" xml:space="preserve"><value>海戦チュートリアル（中級）</value></data>
+  <data name="Ui.Main.CampaignTutorial" xml:space="preserve"><value>キャンペーンチュートリアル</value></data>
   <data name="Ui.Help.MiddleButton" xml:space="preserve"><value>中ボタン</value></data>
   <data name="Ui.Help.MiddleOrRightButton" xml:space="preserve"><value>中ボタンか右ボタン</value></data>
   <data name="Ui.Help.View" xml:space="preserve"><value>**視点**：{0}でドラッグして移動し、Shift を押しながらドラッグして回転します。ホイールで拡大・縮小します。（WASD で移動、Q/E で左右回転、R/F で拡大・縮小、3D では T/G で上下回転。）</value></data>
@@ -10124,7 +10122,7 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Help.Details.Touch" xml:space="preserve"><value>**詳細**：選択中の艦を長押しすると、詳細情報の確認、陣形の変更、ドクトリンの設定ができます。</value></data>
   <data name="Ui.Help.ShooterTarget" xml:space="preserve"><value>**射撃艦 - 目標**：自艦を選んで敵艦を右クリックします。「魚雷攻撃」で予測迎撃点に向けて手動で魚雷を発射し、「攻撃の詳細」で砲撃の命中率を確認できます。</value></data>
   <data name="Ui.Help.ShooterTarget.Touch" xml:space="preserve"><value>**射撃艦 - 目標**：自艦を選んで敵艦を長押しします。「魚雷攻撃」で予測迎撃点に向けて手動で魚雷を発射し、「攻撃の詳細」で砲撃の命中率を確認できます。</value></data>
-  <data name="Ui.Tutorial.Title" xml:space="preserve"><value>海戦チュートリアル</value></data>
+  <data name="Ui.Tutorial.Title" xml:space="preserve"><value>海戦チュートリアル（初級）</value></data>
   <data name="Ui.Tutorial.Back" xml:space="preserve"><value>戻る</value></data>
   <data name="Ui.Tutorial.Skip" xml:space="preserve"><value>スキップ</value></data>
   <data name="Ui.Tutorial.Dismiss" xml:space="preserve"><value>ガイドを閉じて戦闘を続ける</value></data>
@@ -10153,6 +10151,38 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Tutorial.Gunnery" xml:space="preserve"><value>スペースキーで再開すると、自動で砲撃します。</value></data>
   <data name="Ui.Tutorial.Pause" xml:space="preserve"><value>もう一度スペースキーを押して一時停止します。</value></data>
   <data name="Ui.Tutorial.Done" xml:space="preserve"><value>ここからは自由に指揮できます。</value></data>
+  <data name="Ui.Tutorial.MediumTitle" xml:space="preserve"><value>海戦チュートリアル（中級）</value></data>
+  <data name="Ui.Tutorial.Medium.Sail" xml:space="preserve"><value>スペースキーを押し、三笠を先頭に戦艦4隻が単縦陣で進む様子を2分間観察します。</value></data>
+  <data name="Ui.Tutorial.Medium.Sail.Playing" xml:space="preserve"><value>各艦は直前の艦に追従します。2分後に自動で一時停止します。</value></data>
+  <data name="Ui.Tutorial.Medium.SelectMikasa" xml:space="preserve"><value>三笠を左クリックします。</value></data>
+  <data name="Ui.Tutorial.Medium.Absolute" xml:space="preserve"><value>三笠を右クリックし、「相対方位で隊形を組む」を選びます。</value></data>
+  <data name="Ui.Tutorial.Medium.Absolute.Dialog" xml:space="preserve"><value>「現在位置を維持」のまま「真北からの絶対方位」にチェックを入れて適用します。先頭艦が転舵しても、各艦の位置関係は回転しません。</value></data>
+  <data name="Ui.Tutorial.Medium.Port" xml:space="preserve"><value>三笠の左舷側の印を右クリックし、針路を250°から160°に変更します。</value></data>
+  <data name="Ui.Tutorial.Medium.Turn" xml:space="preserve"><value>スペースキーを押し、戦艦4隻の一斉回頭を観察します。</value></data>
+  <data name="Ui.Tutorial.Medium.Turn.Playing" xml:space="preserve"><value>4隻が一斉に回頭し、単縦陣から単横陣に変わります。</value></data>
+  <data name="Ui.Tutorial.Medium.Reverse" xml:space="preserve"><value>三笠を右クリックし、「指揮連鎖を反転」を選びます。</value></data>
+  <data name="Ui.Tutorial.Medium.SelectTail" xml:space="preserve"><value>全艦の追従関係が逆になりました。最後尾から先頭になった敷島を左クリックします。</value></data>
+  <data name="Ui.Tutorial.Medium.ReturnCourse" xml:space="preserve"><value>敷島の左舷側にある海面の印を右クリックし、左に90°転舵します。針路は出発時と正反対の070°になります。</value></data>
+  <data name="Ui.Tutorial.Medium.SelectShikishima" xml:space="preserve"><value>新たな先頭艦の敷島を左クリックします。</value></data>
+  <data name="Ui.Tutorial.Medium.Follow" xml:space="preserve"><value>敷島を右クリックし、「追従列で隊形を組む」を選びます。</value></data>
+  <data name="Ui.Tutorial.Medium.Follow.Dialog" xml:space="preserve"><value>艦間距離を500ヤードのまま適用し、残りの3隻を敷島に続かせます。</value></data>
+  <data name="Ui.Tutorial.Medium.Column" xml:space="preserve"><value>スペースキーを押し、4隻が再び単縦陣を組む様子を観察します。</value></data>
+  <data name="Ui.Tutorial.Medium.Column.Playing" xml:space="preserve"><value>敷島を先頭に、富士、朝日、三笠が順に後ろに続きます。</value></data>
+  <data name="Ui.Tutorial.Medium.Destroyers" xml:space="preserve"><value>第2駆逐隊が到着しました。スペースキーを押し、両隊を別々に2分間航行させます。</value></data>
+  <data name="Ui.Tutorial.Medium.Destroyers.Playing" xml:space="preserve"><value>雷を先頭に、駆逐隊は敷島とは独立して航行しています。</value></data>
+  <data name="Ui.Tutorial.Medium.SelectLeader" xml:space="preserve"><value>第2駆逐隊の先頭艦、雷を左クリックします。</value></data>
+  <data name="Ui.Tutorial.Medium.Station" xml:space="preserve"><value>雷を選択したまま敷島を右クリックし、「詳細命令 → 相対位置の詳細設定」を選びます。</value></data>
+  <data name="Ui.Tutorial.Medium.Station.Dialog" xml:space="preserve"><value>絶対方位はオフにします。「現在の距離と方位を入力」を押して適用します。雷の占位点は敷島の針路に合わせて回転します。</value></data>
+  <data name="Ui.Tutorial.Medium.ChangeCourse" xml:space="preserve"><value>海面の印を右クリックし、敷島を先頭に縦隊を右に転舵させ、針路を120°にします。</value></data>
+  <data name="Ui.Tutorial.Medium.Observe" xml:space="preserve"><value>スペースキーを押し、敷島の転舵に駆逐隊がどう応じるか観察します。</value></data>
+  <data name="Ui.Tutorial.Medium.Observe.Playing" xml:space="preserve"><value>雷は敷島に対する相対位置を保つために転舵します。後続の駆逐艦も雷に続きます。</value></data>
+  <data name="Ui.Tutorial.Medium.Screen" xml:space="preserve"><value>雷を選択したまま敷島を右クリックし、「護衛」を選びます。</value></data>
+  <data name="Ui.Tutorial.Medium.Escort" xml:space="preserve"><value>護衛中の駆逐隊は敵と反対側に控え、雷撃に来る敵艦を迎撃し、好機に出撃します。スペースキーで2分進めます。</value></data>
+  <data name="Ui.Tutorial.Medium.Escort.Playing" xml:space="preserve"><value>駆逐隊は自ら護衛位置を選んで敷島を守ります。</value></data>
+  <data name="Ui.Tutorial.Medium.Attack" xml:space="preserve"><value>セヴァストーポリが出現しました。雷を選択したまま敵艦を右クリックし、「駆逐隊に雷撃命令」を選びます。</value></data>
+  <data name="Ui.Tutorial.Medium.Run" xml:space="preserve"><value>スペースキーを押し、第2駆逐隊が雷撃のためにセヴァストーポリへ接近する様子を観察します。</value></data>
+  <data name="Ui.Tutorial.Medium.Run.Playing" xml:space="preserve"><value>護衛位置を離れた駆逐隊が魚雷の射程内まで接近します。</value></data>
+  <data name="Ui.Tutorial.Medium.Done" xml:space="preserve"><value>一斉回頭、隊列の反転、護衛、駆逐隊への雷撃命令を練習しました。戦闘を続けるか、メニューに戻れます。</value></data>
   <data name="Ui.Shell.AdvancedOrders" xml:space="preserve"><value>詳細命令</value></data>
   <data name="Ui.Shell.AdvancedFollow" xml:space="preserve"><value>追従の詳細設定</value></data>
   <data name="Ui.Shell.AdvancedRelative" xml:space="preserve"><value>相対位置の詳細設定</value></data>

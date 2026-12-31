@@ -15,6 +15,109 @@ namespace NavalCombat.Unity.Editor
 {
 public static class NavalUiValidation
 {
+    public static async Task<string> RunFormationTutorial()
+    {
+        var game=UnityEngine.Object.FindAnyObjectByType<NavalGame>();
+        if(game==null || !game.Ready)throw new InvalidOperationException("Open the naval scene in Play mode first.");
+        var root=game.GetComponent<UIDocument>().rootVisualElement;
+        await game.OpenScenarioAsync(NavalGame.MediumTutorialScenario);
+        var session=game.Session;
+        var state=session.GameState;
+        var ships=state.shipLogs;
+        var mikasa=ships[0];var tail=ships[3];var leader=ships[4];var enemy=ships[8];
+        void Check(bool ok,string message)
+        {
+            if(!ok)throw new Exception(message+" | "+root.Q<Label>("tutorialPrompt")?.text+" "+game.LastError);
+        }
+        void Submit(Button b)
+        {
+            Check(b?.enabledInHierarchy==true,"Missing or disabled tutorial control "+b?.name);
+            b.Focus();using var evt=NavigationSubmitEvent.GetPooled();b.SendEvent(evt);
+        }
+        void Click(string id)=>Submit(root.Q<Button>(id));
+        async Task Step(int index)
+        {
+            var count=root.Q<Label>("tutorialCount");
+            for(int i=0;i<40 && !count.text.EndsWith($" {index} / 16");i++)await Task.Delay(25);
+            Check(count.text.EndsWith($" {index} / 16"),"Expected step "+index+", got "+count.text);
+            await Task.Delay(75);
+        }
+        async Task Sail(int index,bool twoMinutes=false)
+        {
+            var start=state.scenarioState.dateTime;
+            Check(session.Speed==SimulationSpeed.Paused,"Expected automatic pause at step "+index);
+            var camera=game.World.ViewCamera.transform;
+            var origin=camera.position;
+            session.TogglePause();
+            Check(session.Speed==SimulationSpeed.Maximum,"Expected 60x on resume");
+            for(int i=0;i<1000 && session.Speed!=SimulationSpeed.Paused;i++)
+            {
+                Check(!game.World.Follow && Mathf.Abs(Mathf.DeltaAngle(camera.eulerAngles.y,0))<.1f &&
+                    Vector3.Distance(camera.position,origin)<.01f,"Camera moved during step "+index);
+                await Task.Delay(25);
+            }
+            Check(session.Speed==SimulationSpeed.Paused && session.Phase==BattlePhase.Running &&
+                !session.AwaitingEndDecision,"Maneuver timed out at step "+index);
+            if(twoMinutes)Check((state.scenarioState.dateTime-start).TotalSeconds==120,"Expected two minutes");
+            if(index<16)await Step(index+1);
+        }
+        void Menu(ShipLog ship)=>game.ShowTacticalMenu(ship,new Vector2(450,220));
+        void Apply()
+        {
+            Check(root.Q("tutorialOrderHint")!=null,"Missing formation instructions");
+            Submit(root.Q("modalActions").Query<Button>().ToList().Last());
+        }
+        void SetMarkedCourse()
+        {
+            var viewport=root.Q("viewport");
+            var marker=root.Q("tutorialTarget");
+            Check(marker.resolvedStyle.display==DisplayStyle.Flex,"Course marker hidden");
+            var mouse=new Event{type=EventType.MouseDown,button=1,mousePosition=marker.worldBound.center,clickCount=1};
+            using(var down=PointerDownEvent.GetPooled(mouse)){down.target=viewport;viewport.SendEvent(down);}
+            mouse.type=EventType.MouseUp;
+            using(var up=PointerUpEvent.GetPooled(mouse)){up.target=viewport;viewport.SendEvent(up);}
+        }
+
+        await Step(1);
+        Check(state.shipLogsOnMap.Count()==4 && state.shipLogsOnMap.Last()==tail,"Expected only four battleships");
+        await Sail(1,true);
+        Menu(mikasa);Click("contextRelativeFormation");
+        root.Q<Toggle>("orderAbsolute").value=true;Apply();
+        await Step(3);SetMarkedCourse();await Step(4);await Sail(4);
+        Check(ships.Take(4).All(s=>MeasureUtils.GetPositiveAngleDifference(s.headingDeg,160)<5),"Incomplete turn together");
+        Menu(mikasa);Click("contextReverse");await Step(6);
+        Check(tail.GetControlRoot()==tail && mikasa.GetControlRoot()==tail,"Control chain did not reverse");
+        game.Select(tail);await Task.Delay(100);SetMarkedCourse();await Step(7);
+        Check(MeasureUtils.GetPositiveAngleDifference(tail.desiredHeadingDeg,70)<3,"Expected Shikishima to turn left to 070");
+        Menu(tail);Click("contextFollowFormation");Apply();
+        await Step(8);await Sail(8);
+        Check(ships.Take(4).All(s=>s.GetControlRoot()==tail) &&
+            MeasureUtils.GetPositiveAngleDifference(tail.headingDeg,70)<5,"Shikishima did not lead the reversed column");
+        Check(state.shipLogsOnMap.Count()==8 && leader.IsManeuverLeader() && !enemy.IsOnMap(),"Destroyer deployment");
+        await Sail(9,true);
+        game.Select(leader);Menu(tail);Click("contextAdvanced");Click("contextAdvancedRelative");
+        Click("orderUseCurrent");Apply();await Step(11);
+        Check(leader.relativeToTarget==tail && !leader.relativeToAbsolute,"Relative station missing");
+        game.Select(tail);await Task.Delay(100);SetMarkedCourse();await Step(12);await Sail(12);
+        Check(ships.Take(4).All(s=>s.GetControlRoot()==tail) &&
+            MeasureUtils.GetPositiveAngleDifference(tail.desiredHeadingDeg,120)<3,"Column did not turn with Shikishima");
+        game.Select(leader);Menu(tail);Click("contextScreen");await Step(14);
+        Check(leader.screenTarget==tail && !enemy.IsOnMap(),"Screening order missing");
+        await Sail(14,true);
+        Check(state.shipLogsOnMap.Count()==9 && session.CanDisplay(enemy),"Enemy did not appear");
+        Check(!state.scenarioState.disableFirstRemainOneOperationalFleetPrompt,"Battle conclusion still disabled after Sevastopol arrived");
+        Menu(enemy);Click("contextOrderDivisionAttack");await Step(16);
+        Check(leader.TorpedoPlan?.orderedTargetId==enemy.objectId,"Attack has the wrong target");
+        int launches=0;
+        void CountShots(IReadOnlyList<TorpedoLaunchedEvent> shots,SimulationSpeed speed) =>
+            launches+=shots.Count(shot=>ships.Skip(4).Take(4).Any(s=>s.objectId==shot.ShooterId));
+        session.TorpedoesLaunched+=CountShots;
+        try { await Sail(16); }
+        finally { session.TorpedoesLaunched-=CountShots; }
+        Check(launches>0 && root.Q("tutorialFinish").resolvedStyle.display==DisplayStyle.Flex,"No destroyer salvo or completion panel");
+        return $"PASS: all 16 steps at 60x, north-up camera, {launches} torpedoes launched";
+    }
+
     public static async Task<string> RunNative()
     {
         var game=UnityEngine.Object.FindAnyObjectByType<NavalGame>();

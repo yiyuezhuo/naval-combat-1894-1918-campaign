@@ -19,7 +19,6 @@ public sealed class NavalMainMenu : MonoBehaviour
         cover = GetComponent<UIDocument>().rootVisualElement.Q("cover");
         GameUiTheme.AttachDropdowns(cover);
         commands = cover.Q("commands");
-        backdrop = cover.Q("settingsBackdrop");
         cover.Q("shade").generateVisualContent += DrawShade;
         cover.RegisterCallback<GeometryChangedEvent>(e =>
         {
@@ -30,19 +29,23 @@ public sealed class NavalMainMenu : MonoBehaviour
         if (titleFont) cover.Q("title").style.unityFontDefinition = FontDefinition.FromFont(titleFont);
         cover.Q<Label>("credits").text = $"v{Application.version}   ·   by January Desk";
         void Bind(string id, Action action) => cover.Q<Button>(id).clicked += action;
+        Bind("Tutorials", () => ShowPanel("tutorialBackdrop", "Tutorial"));
         Bind("Tutorial", () => MenuNavigation.Open(MenuNavigation.Scenarios, scenario: NavalGame.TutorialScenario));
+        Bind("MediumTutorial", () => MenuNavigation.Open(MenuNavigation.Scenarios, scenario: NavalGame.MediumTutorialScenario));
+        Bind("tutorialBack", ClosePanel);
         Bind("Scenarios", () => MenuNavigation.Open(MenuNavigation.Scenarios));
         Bind("CampaignTutorial", () => MenuNavigation.Open(MenuNavigation.Campaign, scenario: NationalCampaign.TutorialScenario));
         Bind("New", () => MenuNavigation.Open(MenuNavigation.Campaign));
         Bind("Continue", () => MenuNavigation.Open(MenuNavigation.Campaign, resume: true));
         cover.Q<Button>("Continue").SetEnabled(NationalCampaign.HasSave);
         Bind("Editor", () => MenuNavigation.Open(MenuNavigation.Shipyard));
-        Bind("Settings", () => ShowSettings(true));
-        Bind("Done", () => ShowSettings(false));
+        Bind("Settings", () => ShowPanel("settingsBackdrop", NavalText.Instance.Culture));
+        Bind("Done", ClosePanel);
         Bind("Exit", Exit);
         Bind("GitHub", () => Application.OpenURL("https://github.com/yiyuezhuo/naval-combat-1894-1918-campaign"));
         Bind("Discord", () => Application.OpenURL("https://discord.gg/7ucGnrBFwz"));
-        backdrop.RegisterCallback<PointerDownEvent>(e => { if (e.target == backdrop) ShowSettings(false); });
+        foreach (var panel in cover.Query(className: "menu-backdrop").ToList())
+            panel.RegisterCallback<PointerDownEvent>(e => { if (e.target == panel) ClosePanel(); });
         for (int i = 0; i < NavalText.LanguageNames.Length; i++)
         {
             string culture = NavalText.Cultures[i];
@@ -91,7 +94,9 @@ public sealed class NavalMainMenu : MonoBehaviour
         var strings = NavalText.Instance;
         string Text(string key) => strings.Text("Ui.Main." + key);
         SetFont(cover, Array.IndexOf(NavalText.Cultures, strings.Culture));
-        commands.Q<Label>("Tutorials").text = Text("Tutorials");
+        cover.Q<Label>("tutorialTitle").text = Text("Tutorials");
+        foreach (var button in cover.Q("tutorialPanel").Query<Button>().ToList())
+            button.text = button.name == "tutorialBack" ? strings.Text("Ui.Close") : Text(button.name);
         foreach (var b in commands.Query<Button>().ToList())
             if (!b.ClassListContains("external-link")) b.text = Text(b.name);
         cover.Q<Label>("settingsTitle").text = Text("Settings");
@@ -105,17 +110,26 @@ public sealed class NavalMainMenu : MonoBehaviour
             b.EnableInClassList("chosen", b.name == strings.Culture);
     }
 
-    void ShowSettings(bool show)
+    void ShowPanel(string name, string focus)
     {
-        commands.SetEnabled(!show);
-        backdrop.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
-        cover.Q<Button>(show ? NavalText.Instance.Culture : "Settings").Focus();
+        commands.SetEnabled(false);
+        backdrop = cover.Q(name);
+        backdrop.style.display = DisplayStyle.Flex;
+        backdrop.Q<Button>(focus).Focus();
+    }
+
+    void ClosePanel()
+    {
+        if (backdrop == null) return;
+        backdrop.style.display = DisplayStyle.None;
+        commands.SetEnabled(true);
+        commands.Q<Button>(backdrop.name == "settingsBackdrop" ? "Settings" : "Tutorials").Focus();
+        backdrop = null;
     }
 
     void Update()
     {
-        if (Keyboard.current?.escapeKey.wasPressedThisFrame == true && !commands.enabledSelf)
-            ShowSettings(false);
+        if (Keyboard.current?.escapeKey.wasPressedThisFrame == true) ClosePanel();
     }
 
     static void DrawShade(MeshGenerationContext ctx)
