@@ -23,6 +23,108 @@ public sealed class PointOrderTests
     }
 
     [Fact]
+    public void WaypointsTakeTheHelmAndAreFollowedInOrder()
+    {
+        var (session, lead, ship, _) = Setup();
+        session.SetFollowTarget(ship.objectId, lead.objectId);
+        var first = Point(ship, 45, 3000);
+        var second = Point(ship, 90, 5000);
+        var speed = ship.desiredSpeedKnots;
+        session.AppendWaypoint(ship.objectId, first);
+        Assert.Equal(ControlMode.Independent, ship.controlMode);
+        Assert.Null(ship.followedTargetObjectId);
+        Assert.False(ship.UsesAutomaticManeuver());
+        Assert.Equal(speed, ship.desiredSpeedKnots);
+        Assert.Equal(MeasureUtils.MeasurePoint(ship.position, first).BearingDeg, ship.desiredHeadingDeg, 5);
+        var heading = ship.desiredHeadingDeg;
+        session.AppendWaypoint(ship.objectId, second);
+        session.AppendWaypoint(ship.objectId, second.Clone());
+        Assert.Equal(heading, ship.desiredHeadingDeg);
+        Assert.Equal(2, ship.manualRoute.Count);
+        Assert.NotSame(first, ship.manualRoute[0]);
+        session.SetDesiredSpeed(ship.objectId, 8);
+        ship.StepProcessControl(1);
+        Assert.Equal(2, ship.manualRoute.Count);
+        ship.position = first.Clone();
+        ship.StepProcessControl(1);
+        Assert.Equal(second.LatDeg, Assert.Single(ship.manualRoute).LatDeg);
+        Assert.InRange(MeasureUtils.GetPositiveAngleDifference(ship.desiredHeadingDeg,
+            MeasureUtils.MeasurePoint(first, second).BearingDeg), 0, 1);
+        ship.position = second.Clone();
+        ship.StepProcessControl(1);
+        Assert.Empty(ship.manualRoute);
+    }
+
+    [Theory]
+    [InlineData("WWH - Battle of Coronel.scen.xml", "Good Hope", 15, 0)]
+    [InlineData("WWH - Battle of Coronel.scen.xml", "Good Hope", 15, 4000)]
+    [InlineData("RJH - Torpedo Attack, Port Arthur.scen.xml", "Usugumo", 26, 4000)]
+    public void AShipSailsTheOutboundLegBeforeTurningOrReturning(string scenario, string name, double speed, double eastYards)
+    {
+        var session = ScenarioFixture.LoadSession(scenario);
+        var ship = session.GameState.shipLogsOnMap.Single(s => s.namedShip.name.english == name);
+        session.StartBattle(session.GetSideId(ship));
+        ship.headingDeg = 0;
+        ship.speedKnots = ship.desiredSpeedKnots = speed;
+        ship.position = new LatLon(-36, -76);
+        var outbound = Point(ship, 0, 4000);
+        var destination = eastYards == 0 ? ship.position.Clone() : Point(ship, 45, eastYards * Math.Sqrt(2));
+        session.AppendWaypoint(ship.objectId, outbound);
+        session.AppendWaypoint(ship.objectId, destination);
+        ship.StepProcessControl(1);
+        Assert.Equal(2, ship.manualRoute.Count);
+        double closest = double.MaxValue, totalTurn = 0;
+        for (int i = 0; i < 1800 && ship.HasManualRoute(); i++)
+        {
+            var heading = ship.headingDeg;
+            ship.StepProcessTurn(1);
+            totalTurn += MeasureUtils.GetPositiveAngleDifference(heading, ship.headingDeg);
+            ship.StepProcessControl(1);
+            ship.StepProcessSpeed(1);
+            ship.StepTryMoveToNewPosition(1);
+            closest = Math.Min(closest, MeasureUtils.ApproximateDistanceYards(ship.position, outbound));
+        }
+        Assert.True(closest < 165, $"Closest approach to outbound waypoint: {closest:0} yd");
+        Assert.True(totalTurn < 270, $"Ship circled back, turning {totalTurn:0} degrees");
+        Assert.Empty(ship.manualRoute);
+        Assert.InRange(MeasureUtils.ApproximateDistanceYards(ship.position, destination), 0, 65);
+    }
+
+    [Fact]
+    public void WaypointsReplaceAiPursuitAndYieldToDirectCourseOrders()
+    {
+        var (session, ship, _, _) = Setup();
+        var enemy = session.GameState.shipLogsOnMap.First(s => !session.IsPlayerSideMember(s));
+        ship.ReplaceRouteFromPath(new[] { enemy.position });
+        ship.SetAutomaticOperationalRouteState(enemy, enemy.position);
+        var point = Point(ship, 70, 2000);
+        session.AppendWaypoint(ship.objectId, point);
+        Assert.Null(ship.automaticOperationalRouteTargetObjectId);
+        Assert.Equal(point.LonDeg, Assert.Single(ship.manualRoute).LonDeg);
+        session.SetDesiredHeading(ship.objectId, 135);
+        Assert.Empty(ship.manualRoute);
+        session.AppendWaypoint(ship.objectId, point);
+        session.IssueIndependentCourseOrder(ship.objectId, point.LatDeg, point.LonDeg);
+        Assert.Empty(ship.manualRoute);
+    }
+
+    [Fact]
+    public void InvalidWaypointsAndUnauthorizedOrdersLeaveTheHelmAlone()
+    {
+        var (session, lead, ship, _) = Setup();
+        var point = Point(ship, 40, 2500);
+        session.SetFollowTarget(ship.objectId, lead.objectId);
+        Assert.Throws<ArgumentException>(() => session.AppendWaypoint(ship.objectId, new LatLon(91, 0)));
+        Assert.Throws<ArgumentException>(() => session.AppendWaypoint(ship.objectId, new LatLon(0, double.NaN)));
+        Assert.Equal(lead.objectId, ship.followedTargetObjectId);
+        var enemy = session.GameState.shipLogsOnMap.First(s => !session.IsPlayerSideMember(s));
+        Assert.Throws<InvalidOperationException>(() => session.AppendWaypoint(enemy.objectId, point));
+        session.StartObserverBattle();
+        Assert.Throws<InvalidOperationException>(() => session.AppendWaypoint(ship.objectId, point));
+        Assert.Empty(ship.manualRoute);
+    }
+
+    [Fact]
     public void ManualTorpedoUsesTheSelectedSettingAndLeadWithoutChangingAutomaticOrders()
     {
         var (session, ship, _, _) = Setup();

@@ -329,7 +329,20 @@ public sealed partial class NavalWorld : MonoBehaviour
                 var radius=SelectionRadius(selected);
                 for(int i=0;i<32;i++){float a=i*Mathf.PI/16,b=(i+1)*Mathf.PI/16;Line(p+new Vector3(Mathf.Sin(a),0,Mathf.Cos(a))*radius,p+new Vector3(Mathf.Sin(b),0,Mathf.Cos(b))*radius,OverlayColor(SelectionColor),lineWidth,ChartOverlayLayer);}
             }
-            if(Session.CanInspect(selected))foreach(var waypoint in selected.manualRoute){var q=Project(waypoint.LatDeg,waypoint.LonDeg)+Vector3.up*OverlayHeight(3);Line(p,q,OverlayColor(Color.white),lineWidth,ChartOverlayLayer);p=q;}
+            if(Session.CanInspect(selected) && selected.HasManualRoute())
+            {
+                var color=OverlayColor(Color.white);
+                foreach(var waypoint in selected.manualRoute)
+                {
+                    var q=Project(waypoint.LatDeg,waypoint.LonDeg)+Vector3.up*OverlayHeight(3);
+                    Line(p,q,color,lineWidth,ChartOverlayLayer);
+                    // Keep waypoints visible even when successive legs are collinear.
+                    float size=5*OverlayMetersPerPixel(q);
+                    var half=ViewCamera.transform.right*(size*.5f);
+                    Line(q-half,q+half,color,size,ChartOverlayLayer);
+                    p=q;
+                }
+            }
         }
 
         UpdateGunneryEffects();

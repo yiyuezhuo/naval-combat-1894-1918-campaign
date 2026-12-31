@@ -123,11 +123,13 @@ public sealed partial class NavalGame
         else Tip("**Select**: left-click a unit.","**選択**：左クリック。","**选择**：左键点击单位。","**選擇**：左鍵點擊單位。");
         if(touch)Tip("**Course**: hold on empty sea.","**針路**：何もない海面を長押し。","**航向**：长按空海面设置航向。","**航向**：長按空海面設定航向。");
         else Tip("**Course**: right-click on empty sea.","**針路**：何もない海面を右クリック。","**航向**：右键点击空海面设置航向。","**航向**：右鍵點擊空海面設定航向。");
+        if(!touch)tips.Add("- "+U("Ui.Help.MapPoint"));
         Tip("**Orders**: adjust speed and course in the right sidebar.","**命令**：右側パネルで速力と針路を調整。","**下令**：在右侧栏调整速度与航向。","**下令**：在右側欄調整速度與航向。");
         if(touch)Tip("**Details**: hold on the selected ship for more information.","**詳細**：選択艦を長押しして情報を表示。","**详情**：长按已选舰船，查看更多信息。","**詳情**：長按已選艦船，查看更多資訊。");
         else Tip("**Details**: right-click on the selected ship for more information.","**詳細**：選択艦を右クリックして情報を表示。","**详情**：右键点击已选舰船，查看更多信息。","**詳情**：右鍵點擊已選艦船，查看更多資訊。");
         if(touch)Tip("**Follow**: select your ship, then hold on another friendly ship to set follow and other relationships.","**追従**：自艦を選び、別の友軍艦を長押しして追従などの関係を設定。","**跟随**：选中己方舰船后，长按其他友舰，设置跟随等关系。","**跟隨**：選中己方艦船後，長按其他友艦，設定跟隨等關係。");
         else Tip("**Follow**: select your ship, then right-click on another friendly ship to set follow and other relationships.","**追従**：自艦を選び、別の友軍艦を右クリックして追従などの関係を設定。","**跟随**：选中己方舰船后，右键点击其他友舰，设置跟随等关系。","**跟隨**：選中己方艦船後，右鍵點擊其他友艦，設定跟隨等關係。");
+        tips.Add("- "+U(touch?"Ui.Help.ShooterTarget.Touch":"Ui.Help.ShooterTarget"));
         body.Add(new MarkdownRenderer{name="helpMarkdown",value=string.Join("\n",tips)});
         PushDialog(HelpTitle(),body,firstVisit?()=>{PlayerPrefs.SetInt(HelpSeenKey,1);PlayerPrefs.Save();}:null,"medium");
     }

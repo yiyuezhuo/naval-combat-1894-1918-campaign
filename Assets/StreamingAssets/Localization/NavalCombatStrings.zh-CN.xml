@@ -10120,6 +10120,9 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Help.MiddleButton" xml:space="preserve"><value>中键</value></data>
   <data name="Ui.Help.MiddleOrRightButton" xml:space="preserve"><value>中键或右键</value></data>
   <data name="Ui.Help.View" xml:space="preserve"><value>**视角**：按住{0}拖动平移视角，拖动时按住 Shift 可旋转，滚动滚轮可缩放。（也可用 WASD 平移、Q/E 旋转、R/F 缩放，3D 下用 T/G 调整俯仰。）</value></data>
+  <data name="Ui.Help.MapPoint" xml:space="preserve"><value>**地图点**：按住 Ctrl 右键点击地图，可按方位发射鱼雷（BOL）或追加航路点。</value></data>
+  <data name="Ui.Help.ShooterTarget" xml:space="preserve"><value>**射击舰 - 目标**：选中己舰后右键点击敌舰。选择“鱼雷攻击”可手动向预计拦截点发射鱼雷，选择“攻击明细”可查看炮击命中率。</value></data>
+  <data name="Ui.Help.ShooterTarget.Touch" xml:space="preserve"><value>**射击舰 - 目标**：选中己舰后长按敌舰。选择“鱼雷攻击”可手动向预计拦截点发射鱼雷，选择“攻击明细”可查看炮击命中率。</value></data>
   <data name="Ui.Tutorial.Title" xml:space="preserve"><value>海战教程</value></data>
   <data name="Ui.Tutorial.Back" xml:space="preserve"><value>上一步</value></data>
   <data name="Ui.Tutorial.Skip" xml:space="preserve"><value>跳过</value></data>
@@ -10155,7 +10158,8 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.UseCurrentDistance" xml:space="preserve"><value>填入当前距离</value></data>
   <data name="Ui.Shell.UseCurrentDistanceAndBearing" xml:space="preserve"><value>填入当前距离和方位</value></data>
   <data name="Ui.Shell.PointMenu" xml:space="preserve"><value>地点菜单</value></data>
-  <data name="Ui.Shell.PointMenuHint" xml:space="preserve"><value>按住 Ctrl 右键点击地图，查看地点细节或按方位发射鱼雷。</value></data>
+  <data name="Ui.Shell.AppendWaypoint" xml:space="preserve"><value>追加航路点</value></data>
+  <data name="Ui.Shell.PointMenuHint" xml:space="preserve"><value>按住 Ctrl 右键点击地图，可查看地点详情、按方位发射鱼雷或追加航路点。</value></data>
   <data name="Ui.Shell.PointDetails" xml:space="preserve"><value>细节</value></data>
   <data name="Ui.Shell.PointPosition" xml:space="preserve"><value>经纬度</value></data>
   <data name="Ui.Shell.PointLocalTime" xml:space="preserve"><value>当地时间</value></data>

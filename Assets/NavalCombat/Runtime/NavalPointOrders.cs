@@ -26,6 +26,13 @@ public sealed partial class NavalGame
         launch.name = "contextBolLaunch";
         launch.AddToClassList("context-item");
         if (!canLaunch) launch.tooltip = L("BolSelectShip");
+        var waypoint = ActionButton(menu, L("AppendWaypoint"), () =>
+        {
+            CloseContext();
+            Tactical(() => Session.AppendWaypoint(ship.objectId, location));
+        }, CanManeuver(ship) && !ship.IsSurpriseCommandChangeBlocked());
+        waypoint.name = "contextAppendWaypoint";
+        waypoint.AddToClassList("context-item");
         if (canLaunch && ship.IsManeuverLeader() && Session.CanOrderTorpedoDivision(ship))
         {
             const TorpedoMission raid = TorpedoMission.IndependentAttack;

@@ -438,7 +438,7 @@ public sealed class BattleSession
         var ship = RequireCommandableShip(shipId);
         if (!double.IsFinite(headingDeg))
             throw new ArgumentOutOfRangeException(nameof(headingDeg), "Course must be a finite value.");
-        if (HasDivisionHelm(ship)) TakeDirectHelm(ship);
+        if (HasDivisionHelm(ship) || HasPlayerRoute(ship)) TakeDirectHelm(ship);
         ship.desiredHeadingDeg = MeasureUtils.NormalizeAngle(headingDeg);
         NotifyChanged();
     }
@@ -479,6 +479,29 @@ public sealed class BattleSession
         NotifyChanged();
     }
 
+    // Automatic pursuit also uses manualRoute. Never put a player's first waypoint behind an AI target.
+    static bool HasPlayerRoute(ShipLog ship) => ship.HasManualRoute() && ship.controlMode == ControlMode.Independent
+        && ship.automaticOperationalRouteTargetObjectId == null && !ship.UsesAutomaticManeuver();
+
+    public void AppendWaypoint(string shipId, LatLon point)
+    {
+        if (Phase != BattlePhase.Running)
+            throw new InvalidOperationException("No battle is running.");
+        var ship = RequireCommandableShip(shipId);
+        if (ship.IsSurpriseCommandChangeBlocked())
+            throw new InvalidOperationException("This ship cannot currently accept orders.");
+        ValidateMapPoint(point);
+
+        if (!HasPlayerRoute(ship))
+        {
+            TakeDirectHelm(ship);
+            // Show the first leg immediately, even while the simulation is paused.
+            ship.desiredHeadingDeg = MeasureUtils.MeasurePoint(ship.position, point).BearingDeg;
+        }
+        ship.AppendRouteSegment(new[] { point });
+        NotifyChanged();
+    }
+
     public void DetachShip(string shipId)
     {
         var ship = RequireCommandableShip(shipId);
@@ -486,14 +509,19 @@ public sealed class BattleSession
         NotifyChanged();
     }
 
+    static void ValidateMapPoint(LatLon point)
+    {
+        if (point == null || !double.IsFinite(point.LatDeg) || Math.Abs(point.LatDeg) > 90 ||
+            !double.IsFinite(point.LonDeg) || Math.Abs(point.LonDeg) > 180)
+            throw new ArgumentException("Invalid map point.", nameof(point));
+    }
+
     public void LaunchBearingOnlyTorpedo(string shipId, LatLon point, int mountIndex, int tubeIndex)
     {
         if (Phase != BattlePhase.Running)
             throw new InvalidOperationException("No battle is running.");
         var ship = RequireDeployedPlayerShip(shipId);
-        if (point == null || !double.IsFinite(point.LatDeg) || Math.Abs(point.LatDeg) > 90 ||
-            !double.IsFinite(point.LonDeg) || Math.Abs(point.LonDeg) > 180)
-            throw new ArgumentException("Invalid map point.", nameof(point));
+        ValidateMapPoint(point);
         BearingOnlySolution.Launch(ship, point, mountIndex, tubeIndex);
         NotifyChanged();
     }
@@ -574,9 +602,7 @@ public sealed class BattleSession
             throw new InvalidOperationException("Select a mobile destroyer or torpedo boat division leader.");
         static LatLon CopyPoint(LatLon p)
         {
-            if (p == null || !double.IsFinite(p.LatDeg) || Math.Abs(p.LatDeg) > 90 ||
-                !double.IsFinite(p.LonDeg) || Math.Abs(p.LonDeg) > 180)
-                throw new ArgumentException("Choose a valid map position.");
+            ValidateMapPoint(p);
             return p.Clone();
         }
         var objective = objectivePosition == null ? null : CopyPoint(objectivePosition);

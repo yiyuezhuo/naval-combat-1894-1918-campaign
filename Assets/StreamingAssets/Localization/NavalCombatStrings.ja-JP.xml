@@ -10119,6 +10119,9 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Help.MiddleButton" xml:space="preserve"><value>中ボタン</value></data>
   <data name="Ui.Help.MiddleOrRightButton" xml:space="preserve"><value>中ボタンか右ボタン</value></data>
   <data name="Ui.Help.View" xml:space="preserve"><value>**視点**：{0}でドラッグして移動し、Shift を押しながらドラッグして回転します。ホイールで拡大・縮小します。（WASD で移動、Q/E で左右回転、R/F で拡大・縮小、3D では T/G で上下回転。）</value></data>
+  <data name="Ui.Help.MapPoint" xml:space="preserve"><value>**地図上の地点**：地図上で Ctrl＋右クリックすると、方位指定での魚雷発射（BOL）や航路点の追加ができます。</value></data>
+  <data name="Ui.Help.ShooterTarget" xml:space="preserve"><value>**射撃艦 - 目標**：自艦を選んで敵艦を右クリックします。「魚雷攻撃」で予測迎撃点に向けて手動で魚雷を発射し、「攻撃の詳細」で砲撃の命中率を確認できます。</value></data>
+  <data name="Ui.Help.ShooterTarget.Touch" xml:space="preserve"><value>**射撃艦 - 目標**：自艦を選んで敵艦を長押しします。「魚雷攻撃」で予測迎撃点に向けて手動で魚雷を発射し、「攻撃の詳細」で砲撃の命中率を確認できます。</value></data>
   <data name="Ui.Tutorial.Title" xml:space="preserve"><value>海戦チュートリアル</value></data>
   <data name="Ui.Tutorial.Back" xml:space="preserve"><value>戻る</value></data>
   <data name="Ui.Tutorial.Skip" xml:space="preserve"><value>スキップ</value></data>
@@ -10154,7 +10157,8 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.UseCurrentDistance" xml:space="preserve"><value>現在の距離を入力</value></data>
   <data name="Ui.Shell.UseCurrentDistanceAndBearing" xml:space="preserve"><value>現在の距離と方位を入力</value></data>
   <data name="Ui.Shell.PointMenu" xml:space="preserve"><value>地点メニュー</value></data>
-  <data name="Ui.Shell.PointMenuHint" xml:space="preserve"><value>Ctrl＋右クリックで地点の詳細を表示するか、方位指定で魚雷を発射します。</value></data>
+  <data name="Ui.Shell.AppendWaypoint" xml:space="preserve"><value>航路点を追加</value></data>
+  <data name="Ui.Shell.PointMenuHint" xml:space="preserve"><value>地図上で Ctrl＋右クリックすると、地点の詳細表示、方位指定での魚雷発射、航路点の追加ができます。</value></data>
   <data name="Ui.Shell.PointDetails" xml:space="preserve"><value>地点の詳細</value></data>
   <data name="Ui.Shell.PointPosition" xml:space="preserve"><value>緯度・経度</value></data>
   <data name="Ui.Shell.PointLocalTime" xml:space="preserve"><value>現地時刻</value></data>

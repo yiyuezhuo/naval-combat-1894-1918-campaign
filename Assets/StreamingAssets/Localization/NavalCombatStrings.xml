@@ -10198,6 +10198,9 @@ Threshold {3:0.00}</value>
   <data name="Ui.Help.MiddleButton" xml:space="preserve"><value>middle mouse button</value></data>
   <data name="Ui.Help.MiddleOrRightButton" xml:space="preserve"><value>middle or right mouse button</value></data>
   <data name="Ui.Help.View" xml:space="preserve"><value>**View**: Drag with the {0} to pan. Hold Shift while dragging to rotate. Scroll to zoom. (WASD to pan, Q/E to turn, T/G to tilt in 3D, R/F to zoom.)</value></data>
+  <data name="Ui.Help.MapPoint" xml:space="preserve"><value>**Map Point**: Ctrl + right-click the map to launch a torpedo by bearing (BOL) or append a waypoint.</value></data>
+  <data name="Ui.Help.ShooterTarget" xml:space="preserve"><value>**Shooter - Target**: Select your ship and right-click an enemy ship. Choose Torpedo Attack to fire manually at the predicted intercept point or Attack Details to view gunnery hit chances.</value></data>
+  <data name="Ui.Help.ShooterTarget.Touch" xml:space="preserve"><value>**Shooter - Target**: Select your ship and hold on an enemy ship. Choose Torpedo Attack to fire manually at the predicted intercept point or Attack Details to view gunnery hit chances.</value></data>
   <data name="Ui.Tutorial.Title" xml:space="preserve"><value>Naval Battle Tutorial</value></data>
   <data name="Ui.Tutorial.Back" xml:space="preserve"><value>Back</value></data>
   <data name="Ui.Tutorial.Skip" xml:space="preserve"><value>Skip</value></data>
@@ -10233,7 +10236,8 @@ Threshold {3:0.00}</value>
   <data name="Ui.Shell.UseCurrentDistance" xml:space="preserve"><value>Use current distance</value></data>
   <data name="Ui.Shell.UseCurrentDistanceAndBearing" xml:space="preserve"><value>Use current distance and bearing</value></data>
   <data name="Ui.Shell.PointMenu" xml:space="preserve"><value>Point menu</value></data>
-  <data name="Ui.Shell.PointMenuHint" xml:space="preserve"><value>Ctrl + right-click the map for point details or a bearing-only torpedo launch.</value></data>
+  <data name="Ui.Shell.AppendWaypoint" xml:space="preserve"><value>Append waypoint</value></data>
+  <data name="Ui.Shell.PointMenuHint" xml:space="preserve"><value>Ctrl + right-click the map to view point details, launch a torpedo by bearing, or append a waypoint.</value></data>
   <data name="Ui.Shell.PointDetails" xml:space="preserve"><value>Point details</value></data>
   <data name="Ui.Shell.PointPosition" xml:space="preserve"><value>Coordinates</value></data>
   <data name="Ui.Shell.PointLocalTime" xml:space="preserve"><value>Local time</value></data>

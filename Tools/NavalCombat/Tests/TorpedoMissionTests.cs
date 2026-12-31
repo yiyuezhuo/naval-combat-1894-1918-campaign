@@ -136,6 +136,26 @@ public sealed class TorpedoMissionTests
     }
 
     [Fact]
+    public void HelmWaypointsLeaveThePausedAttackRouteIntact()
+    {
+        var session = ScenarioFixture.LoadSession(PortArthur);
+        var lead = Ship(session, "Usugumo");
+        session.StartBattle(session.GetSideId(lead));
+        var plan = lead.torpedoManeuver;
+        var attackPoint = plan.missionRoute.Single();
+        session.AppendWaypoint(lead.objectId, Point(lead, 0, 2000));
+        session.AppendWaypoint(lead.objectId, Point(lead, 90, 3000));
+        Assert.Equal(2, lead.manualRoute.Count);
+        Assert.Same(plan, lead.pausedTorpedoManeuver);
+        Assert.Null(lead.torpedoManeuver);
+        Assert.Same(attackPoint, Assert.Single(plan.missionRoute));
+        session.SetTorpedoDivisionAi(lead.objectId, true);
+        Assert.Empty(lead.manualRoute);
+        Assert.Same(plan, lead.torpedoManeuver);
+        Assert.Same(attackPoint, Assert.Single(plan.missionRoute));
+    }
+
+    [Fact]
     public void DirectHelmParksTheRouteAcrossTicksAndResumesWithoutRestarting()
     {
         var session = ScenarioFixture.LoadSession(PortArthur);

@@ -777,7 +777,9 @@ namespace NavalCombatCore
         const double ManualRouteArrivalRadiusYards = 50d;
         const double ManualRoutePassedCornerCaptureRadiusYards = 150d;
         const double ManualRouteLookaheadMinYards = 100d;
-        const double ManualRouteLookaheadMaxYards = 600d;
+        // Looking farther than the capture diameter lets fast ships cut outside
+        // the corner and circle back for a waypoint they just sailed past.
+        const double ManualRouteLookaheadMaxYards = 2d * ManualRoutePassedCornerCaptureRadiusYards;
         const double ManualRouteLookaheadSpeedCoefYards = 34d;
 
         public bool HasManualRoute() => manualRoute != null && manualRoute.Count > 0;
@@ -1923,27 +1925,15 @@ namespace NavalCombatCore
 
             var leadingX = projection.LongitudeToX(leadingWaypoint.LonDeg);
             var leadingY = projection.LatitudeToY(leadingWaypoint.LatDeg);
-            var nextX = projection.LongitudeToX(nextWaypoint.LonDeg);
-            var nextY = projection.LatitudeToY(nextWaypoint.LatDeg);
-            var legX = nextX - leadingX;
-            var legY = nextY - leadingY;
-            var legLengthSq = legX * legX + legY * legY;
-            if (legLengthSq <= 1e-4d)
+            // A return leg can cross the ship's starting position. Only capture a
+            // corner near the waypoint itself, once projected onto the outgoing leg.
+            if (leadingX * leadingX + leadingY * leadingY >
+                ManualRoutePassedCornerCaptureRadiusYards * ManualRoutePassedCornerCaptureRadiusYards)
                 return false;
 
-            var progressAlongLeg = (-(leadingX * legX + leadingY * legY)) / legLengthSq;
-            if (progressAlongLeg <= 0d)
-                return false;
-
-            var closestPointOnLegX = leadingX + legX * progressAlongLeg;
-            var closestPointOnLegY = leadingY + legY * progressAlongLeg;
-            var distanceToLegYards = (double)Math.Sqrt(closestPointOnLegX * closestPointOnLegX + closestPointOnLegY * closestPointOnLegY);
-            if (distanceToLegYards <= ManualRoutePassedCornerCaptureRadiusYards)
-                return true;
-
-            var distanceToLeadingWaypointYards = (double)Math.Sqrt(leadingX * leadingX + leadingY * leadingY);
-            var distanceToNextWaypointYards = (double)Math.Sqrt(nextX * nextX + nextY * nextY);
-            return distanceToNextWaypointYards + ManualRouteArrivalRadiusYards < distanceToLeadingWaypointYards;
+            var legX = projection.LongitudeToX(nextWaypoint.LonDeg) - leadingX;
+            var legY = projection.LatitudeToY(nextWaypoint.LatDeg) - leadingY;
+            return -leadingX * legX - leadingY * legY > 0;
         }
 
         LatLon ResolveProjectedRoutePointAtDistance(List<(LatLon latLon, double xYards, double yYards)> projectedRoute, double distanceAlongRouteYards)
