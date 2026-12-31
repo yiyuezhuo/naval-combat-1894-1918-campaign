@@ -5594,7 +5594,7 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
     <value>作動状態</value>
   </data>
   <data name="Ui.Order of Battle" xml:space="preserve">
-    <value>戦闘序列</value>
+    <value>戦闘序列とドクトリン</value>
   </data>
   <data name="Ui.Other Over Self Ratio" xml:space="preserve">
     <value>敵軍対自軍比率</value>
@@ -10120,6 +10120,8 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Help.MiddleOrRightButton" xml:space="preserve"><value>中ボタンか右ボタン</value></data>
   <data name="Ui.Help.View" xml:space="preserve"><value>**視点**：{0}でドラッグして移動し、Shift を押しながらドラッグして回転します。ホイールで拡大・縮小します。（WASD で移動、Q/E で左右回転、R/F で拡大・縮小、3D では T/G で上下回転。）</value></data>
   <data name="Ui.Help.MapPoint" xml:space="preserve"><value>**地図上の地点**：地図上で Ctrl＋右クリックすると、方位指定での魚雷発射（BOL）や航路点の追加ができます。</value></data>
+  <data name="Ui.Help.Details" xml:space="preserve"><value>**詳細**：選択中の艦を右クリックすると、詳細情報の確認、陣形の変更、ドクトリンの設定ができます。</value></data>
+  <data name="Ui.Help.Details.Touch" xml:space="preserve"><value>**詳細**：選択中の艦を長押しすると、詳細情報の確認、陣形の変更、ドクトリンの設定ができます。</value></data>
   <data name="Ui.Help.ShooterTarget" xml:space="preserve"><value>**射撃艦 - 目標**：自艦を選んで敵艦を右クリックします。「魚雷攻撃」で予測迎撃点に向けて手動で魚雷を発射し、「攻撃の詳細」で砲撃の命中率を確認できます。</value></data>
   <data name="Ui.Help.ShooterTarget.Touch" xml:space="preserve"><value>**射撃艦 - 目標**：自艦を選んで敵艦を長押しします。「魚雷攻撃」で予測迎撃点に向けて手動で魚雷を発射し、「攻撃の詳細」で砲撃の命中率を確認できます。</value></data>
   <data name="Ui.Tutorial.Title" xml:space="preserve"><value>海戦チュートリアル</value></data>

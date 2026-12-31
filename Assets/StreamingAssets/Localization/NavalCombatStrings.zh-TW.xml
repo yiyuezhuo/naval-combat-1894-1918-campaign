@@ -5594,7 +5594,7 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo</value>
     <value>運行狀態</value>
   </data>
   <data name="Ui.Order of Battle" xml:space="preserve">
-    <value>戰鬥序列</value>
+    <value>戰鬥序列與條令</value>
   </data>
   <data name="Ui.Other Over Self Ratio" xml:space="preserve">
     <value>敵我比例</value>
@@ -10120,6 +10120,8 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo</value>
   <data name="Ui.Help.MiddleOrRightButton" xml:space="preserve"><value>中鍵或右鍵</value></data>
   <data name="Ui.Help.View" xml:space="preserve"><value>**視角**：按住{0}拖曳平移視角，拖曳時按住 Shift 可旋轉，滾動滾輪可縮放。（也可用 WASD 平移、Q/E 旋轉、R/F 縮放，3D 下用 T/G 調整俯仰。）</value></data>
   <data name="Ui.Help.MapPoint" xml:space="preserve"><value>**地圖點**：按住 Ctrl 右鍵點擊地圖，可按方位發射魚雷（BOL）或追加航路點。</value></data>
+  <data name="Ui.Help.Details" xml:space="preserve"><value>**詳情**：右鍵點擊已選艦船，可查看更多資訊、調整隊形或設定條令。</value></data>
+  <data name="Ui.Help.Details.Touch" xml:space="preserve"><value>**詳情**：長按已選艦船，可查看更多資訊、調整隊形或設定條令。</value></data>
   <data name="Ui.Help.ShooterTarget" xml:space="preserve"><value>**射擊艦 - 目標**：選中己艦後右鍵點擊敵艦。選擇「魚雷攻擊」可手動向預計攔截點發射魚雷，選擇「攻擊明細」可查看砲擊命中率。</value></data>
   <data name="Ui.Help.ShooterTarget.Touch" xml:space="preserve"><value>**射擊艦 - 目標**：選中己艦後長按敵艦。選擇「魚雷攻擊」可手動向預計攔截點發射魚雷，選擇「攻擊明細」可查看砲擊命中率。</value></data>
   <data name="Ui.Tutorial.Title" xml:space="preserve"><value>海戰教學</value></data>

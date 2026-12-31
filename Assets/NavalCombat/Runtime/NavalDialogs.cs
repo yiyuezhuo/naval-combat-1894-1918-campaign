@@ -376,24 +376,18 @@ public sealed partial class NavalGame
         }
         if(Session.IsObserverMode || (Session.PlayerRootGroupId!=null && !Session.IsPlayerSideMember(hit)))
             Item(L("AttackDetails"),()=>OpenAttackDetails(hit)).name="contextAttackDetails";
-        bool selected=hit==actor&&!contact;
-        bool inspect=Session.CanInspect(hit);
-        if(selected||inspect)
+        if(Session.CanInspect(hit))
+            Item(U("Ui.Order of Battle"),()=>OpenFleetDialog(false,hit)).name="contextOrderOfBattle";
+        if(hit==actor&&!contact)
         {
             var show=Group("contextShow",Message("Show","表示","查看","查看"));
-            if(selected)
-            {
-                Item(U("Ui.Ship Class"),()=>OpenDossier(new(DossierKind.ShipClass,hit.shipClass.objectId,"")),parent:show);
-                Item(U("Ui.Named Ship"),()=>OpenDossier(new(DossierKind.NamedShip,hit.namedShip.objectId,"")),hit.namedShip!=null,show);
-                Item(U("Ui.Ship State"),()=>OpenShipState(hit),parent:show);
-                var aboard=LeadersAboard(hit);
-                var leader=aboard.FirstOrDefault(person=>person.objectId==previewLeaderId)??aboard.FirstOrDefault()??hit.leader;
-                Item(U("Ui.Leader"),()=>OpenDossier(new(DossierKind.Leader,leader.objectId,"")),leader!=null,show);
-            }
-            if(inspect)Item(U("Ui.Order of Battle"),()=>OpenFleetDialog(false,hit),parent:show);
-        }
-        if(selected)
-        {
+            Item(U("Ui.Ship Class"),()=>OpenDossier(new(DossierKind.ShipClass,hit.shipClass.objectId,"")),parent:show);
+            Item(U("Ui.Named Ship"),()=>OpenDossier(new(DossierKind.NamedShip,hit.namedShip.objectId,"")),hit.namedShip!=null,show);
+            Item(U("Ui.Ship State"),()=>OpenShipState(hit),parent:show);
+            var aboard=LeadersAboard(hit);
+            var leader=aboard.FirstOrDefault(person=>person.objectId==previewLeaderId)??aboard.FirstOrDefault()??hit.leader;
+            Item(U("Ui.Leader"),()=>OpenDossier(new(DossierKind.Leader,leader.objectId,"")),leader!=null,show);
+
             var misc=Group("contextMisc",U("Ui.Misc"));
             Item(U("Ui.TorpedoAnalysis.Title"),()=>OpenTorpedoAnalysis(hit),HasTorpedoMounts(hit),misc);
         }

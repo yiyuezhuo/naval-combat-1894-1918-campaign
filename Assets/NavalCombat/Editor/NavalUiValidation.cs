@@ -59,10 +59,11 @@ public static class NavalUiValidation
         // Check before LateUpdate so a per-frame reorder cannot hide a bad insertion order.
         var map=root.Q("viewport");
         var inspector=map.Q(className:"inspector-column");
-        var hud=new[]{inspector,map.Q("touchActions"),map.Q("touchToggle"),map.Q("leaderPreview")};
-        Check(map.Children().TakeLast(hud.Length).SequenceEqual(hud) &&
+        var hud=new[]{inspector,map.Q("touchActions"),map.Q("touchToggle"),map.Q("leaderPreview"),map.Q("raidNotice")};
+        // Rebuilding the division controls can move the raid prompt above the portrait.
+        Check(map.Children().Skip(map.IndexOf(inspector)).ToHashSet().SetEquals(hud) &&
             map.Query<Label>(className:"ship-label").ToList().All(label=>map.IndexOf(label)<map.IndexOf(inspector)),
-            "Map labels start below the inspector, touch controls and leader portrait");
+            "Map labels start below the inspector, touch controls, leader portrait and raid prompt");
         Click(root.Q<Button>("report"));
         var reportPage=root.Q("victoryReport");
         Check(reportPage!=null,"Action report opens in the battle dialog");
@@ -98,9 +99,12 @@ public static class NavalUiValidation
         Check(item is ShipGroup && root.Q<Button>("applyDoctrine")!=null,"Fleet command can edit a formation's doctrine");
         Invoke("CloseDialog");Invoke("CloseDialog");
         var target=game.Session.GameState.shipLogs.Last(s=>!game.Session.IsPlayerShip(s));
+        game.Select(selectedShip);
         game.ShowTacticalMenu(target,new Vector2(200,200));
-        Click(root.Q<Button>("contextShow"));
-        Click(root.Q<VisualElement>("contextShowMenu").Query<Button>().ToList().Single(b=>b.text==NavalText.Instance.Text("Ui.Order of Battle")));
+        var orderOfBattle=root.Q<Button>("contextOrderOfBattle");
+        Check(orderOfBattle!=null && orderOfBattle.parent==root.Q("tacticalContextMenu") && root.Q("contextShow")==null,
+            "An inspected target offers Order of Battle & Doctrine directly without an empty Show submenu");
+        Click(orderOfBattle);
         await Task.Delay(100);
         tree=root.Q<TreeView>("units");
         var row=tree.GetRootElementForIndex(tree.selectedIndex);
@@ -424,11 +428,14 @@ public static class NavalUiValidation
                 $"Menu opens away from the edges at {point}");
             var show=menu.Q<VisualElement>("contextShowMenu");
             var misc=menu.Q<VisualElement>("contextMiscMenu");
+            var orderOfBattle=menu.Q<Button>("contextOrderOfBattle");
+            Check(orderOfBattle?.parent==menu && orderOfBattle.text==NavalCombatStrings.Text("Ui.Order of Battle"),
+                "Order of Battle & Doctrine is on the main ship menu");
             Check(!show.visible && !misc.visible,"Both submenus start closed");
             Click(menu.Q<Button>("contextShow"));await Task.Delay(60);
             Check(show.visible && !misc.visible && show.Query<Button>().ToList().Select(b=>b.text).SequenceEqual(
-                new[]{"Ship Class","Named Ship","Ship State","Leader","Order of Battle"}.Select(k=>NavalCombatStrings.Text("Ui."+k))),
-                "Show contains the five inspection entries in order");
+                new[]{"Ship Class","Named Ship","Ship State","Leader"}.Select(k=>NavalCombatStrings.Text("Ui."+k))),
+                "Show contains the four inspection entries in order");
             Click(menu.Q<Button>("contextMisc"));await Task.Delay(60);
             Check(!show.visible && misc.visible && misc.Query<Button>().ToList().Single().text==NavalCombatStrings.Text("Ui.TorpedoAnalysis.Title"),
                 "Misc replaces Show and contains the analysis entry");
