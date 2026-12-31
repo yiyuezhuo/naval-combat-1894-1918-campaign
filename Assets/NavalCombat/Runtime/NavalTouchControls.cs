@@ -117,7 +117,8 @@ public sealed partial class NavalGame
         else
         {
             var pan=U(RightDragPreference.Enabled?"Ui.Tutorial.Pan":"Ui.Tutorial.Pan.Middle");
-            Tip($"**View**: {pan} Hold Shift to orbit. Use the wheel or press R to zoom in and F to zoom out.",$"**視点**：{pan}Shiftを押しながら回転。ホイールでズーム。Rで拡大、Fで縮小。",$"**视角**：{pan}按住 Shift 拖动旋转。滚轮缩放，R 放大，F 缩小。",$"**視角**：{pan}按住 Shift 拖動旋轉。滾輪縮放，R 放大，F 縮小。");
+            var orbit=U(RightDragPreference.Enabled?"Ui.Tutorial.Orbit":"Ui.Tutorial.Orbit.Middle");
+            Tip($"**View**: {pan} {orbit} Use the wheel or press R to zoom in and F to zoom out.",$"**視点**：{pan}{orbit}ホイールでズーム。Rで拡大、Fで縮小。",$"**视角**：{pan}{orbit}滚轮缩放，R 放大，F 缩小。",$"**視角**：{pan}{orbit}滾輪縮放，R 放大，F 縮小。");
         }
         if(touch)Tip("**Select**: tap a unit.","**選択**：タップ。","**选择**：轻点单位。","**選擇**：輕點單位。");
         else Tip("**Select**: left-click a unit.","**選択**：左クリック。","**选择**：左键点击单位。","**選擇**：左鍵點擊單位。");

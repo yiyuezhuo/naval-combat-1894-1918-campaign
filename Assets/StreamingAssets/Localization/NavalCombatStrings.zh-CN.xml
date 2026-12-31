@@ -10125,10 +10125,10 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Tutorial.Continue" xml:space="preserve"><value>继续战斗</value></data>
   <data name="Ui.Tutorial.Complete" xml:space="preserve"><value>教程完成</value></data>
   <data name="Ui.Tutorial.Zoom" xml:space="preserve"><value>滚动滚轮或按 R / F 缩放视角。</value></data>
-  <data name="Ui.Tutorial.Pan.Middle" xml:space="preserve"><value>按住中键拖动，平移视角。</value></data>
-  <data name="Ui.Tutorial.Orbit.Middle" xml:space="preserve"><value>按住 Shift，用中键拖动，旋转视角。</value></data>
-  <data name="Ui.Tutorial.Pan" xml:space="preserve"><value>按住中键或右键拖动，平移视角。</value></data>
-  <data name="Ui.Tutorial.Orbit" xml:space="preserve"><value>按住 Shift，用中键或右键拖动，旋转视角。</value></data>
+  <data name="Ui.Tutorial.Pan.Middle" xml:space="preserve"><value>按 WASD 平移视角，也可用中键拖动。</value></data>
+  <data name="Ui.Tutorial.Orbit.Middle" xml:space="preserve"><value>按 Q/E 左右旋转，或按住 Shift 用中键拖动。3D 视图下按 T 抬头、G 低头。</value></data>
+  <data name="Ui.Tutorial.Pan" xml:space="preserve"><value>按 WASD 平移视角，也可用中键或右键拖动。</value></data>
+  <data name="Ui.Tutorial.Orbit" xml:space="preserve"><value>按 Q/E 左右旋转，或按住 Shift 用中键或右键拖动。3D 视图下按 T 抬头、G 低头。</value></data>
   <data name="Ui.Tutorial.Chart" xml:space="preserve"><value>点击顶部的 2D，切换到海图。</value></data>
   <data name="Ui.Tutorial.ThreeD" xml:space="preserve"><value>点击 3D，切回海面视角。</value></data>
   <data name="Ui.Tutorial.Return" xml:space="preserve"><value>切回 3D 继续教程。</value></data>

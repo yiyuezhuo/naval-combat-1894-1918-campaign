@@ -22,7 +22,7 @@ public sealed partial class NavalGame
     Label battleClock, battleClockTooltip;
     VisualElement viewHint;
     BattleToolbarIcons tooltips;
-    (string culture, bool touch, bool bridge, bool deck, bool rightDrag) hintState;
+    (string culture, bool touch, string viewMode, bool deck, bool rightDrag) hintState;
     Label mapConditions;
     (VisibilityDescription visibility, int beaufort, string culture) displayedConditions;
     VisualElement previewSquare;
@@ -326,7 +326,7 @@ public sealed partial class NavalGame
     {
         bool touch=root.ClassListContains("touch-input"),bridge=World.ViewMode=="Bridge";
         bool rightDrag=RightDragEnabled;
-        var state=(NavalText.Instance.Culture,touch,bridge,World.OnDeck,rightDrag);
+        var state=(NavalText.Instance.Culture,touch,World.ViewMode,World.OnDeck,rightDrag);
         if(hintState==state)return;
         hintState=state;
         viewHint.Clear();
@@ -391,9 +391,9 @@ public sealed partial class NavalGame
         else
         {
             CourseHint();
-            Hint("middle",Message("Pan","移動","拖动平移","拖動平移"),
+            Hint("middle",Message("Pan","移動","平移","平移")+" (WASD)",
                 U(rightDrag?"Ui.Tutorial.Pan":"Ui.Tutorial.Pan.Middle"));
-            Hint("middle",Message("Orbit","回転","拖动旋转","拖動旋轉"),
+            Hint("middle",Message("Orbit","回転","旋转","旋轉")+(World.ViewMode=="3D"?" (Q/E · T/G)":" (Q/E)"),
                 U(rightDrag?"Ui.Tutorial.Orbit":"Ui.Tutorial.Orbit.Middle"),"Shift");
         }
         PointHint();

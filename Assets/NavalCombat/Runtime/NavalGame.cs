@@ -590,6 +590,7 @@ public sealed partial class NavalGame : MonoBehaviour
         if(World.OnDeck)ReadDeckInput(!modal && contextMenu==null && !editing,keyboard);
         if(!modal && contextMenu==null && !editing && keyboard!=null)
         {
+            ReadMapNavigation(keyboard);
             if(keyboardZoom.TryRead(mapInput,out var deltaY))ZoomMap(deltaY);
             if(keyboard.spaceKey.wasPressedThisFrame)Session.TogglePause();
             else if(keyboard.ctrlKey.isPressed || World.OnDeck)

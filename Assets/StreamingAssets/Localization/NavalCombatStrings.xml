@@ -10203,10 +10203,10 @@ Threshold {3:0.00}</value>
   <data name="Ui.Tutorial.Continue" xml:space="preserve"><value>Continue battle</value></data>
   <data name="Ui.Tutorial.Complete" xml:space="preserve"><value>Tutorial complete</value></data>
   <data name="Ui.Tutorial.Zoom" xml:space="preserve"><value>Scroll or press R / F to zoom.</value></data>
-  <data name="Ui.Tutorial.Pan.Middle" xml:space="preserve"><value>Drag with the middle button to pan.</value></data>
-  <data name="Ui.Tutorial.Orbit.Middle" xml:space="preserve"><value>Hold Shift and drag with the middle button to rotate.</value></data>
-  <data name="Ui.Tutorial.Pan" xml:space="preserve"><value>Drag with the middle or right button to pan.</value></data>
-  <data name="Ui.Tutorial.Orbit" xml:space="preserve"><value>Hold Shift and drag with the middle or right button to rotate.</value></data>
+  <data name="Ui.Tutorial.Pan.Middle" xml:space="preserve"><value>Use WASD or drag with the middle button to pan.</value></data>
+  <data name="Ui.Tutorial.Orbit.Middle" xml:space="preserve"><value>Use Q/E to rotate or hold Shift and drag with the middle button. In 3D, use T/G to tilt up/down.</value></data>
+  <data name="Ui.Tutorial.Pan" xml:space="preserve"><value>Use WASD or drag with the middle or right button to pan.</value></data>
+  <data name="Ui.Tutorial.Orbit" xml:space="preserve"><value>Use Q/E to rotate or hold Shift and drag with the middle or right button. In 3D, use T/G to tilt up/down.</value></data>
   <data name="Ui.Tutorial.Chart" xml:space="preserve"><value>Click 2D at the top to view the chart.</value></data>
   <data name="Ui.Tutorial.ThreeD" xml:space="preserve"><value>Click 3D to return to the sea view.</value></data>
   <data name="Ui.Tutorial.Return" xml:space="preserve"><value>Return to 3D to continue.</value></data>

@@ -168,10 +168,23 @@ public sealed partial class NavalWorld : MonoBehaviour
             return;
         }
         if(ViewMode=="Bridge") {bridgeYaw+=delta.x*.2f; bridgePitch=Mathf.Clamp(bridgePitch-delta.y*.15f,-75,75);return;}
-        var right=ViewCamera.transform.right; var forward=Vector3.ProjectOnPlane(ViewCamera.transform.up,Vector3.up).normalized;
-        focus-= (right*delta.x + forward*delta.y)*distance/Math.Max(100,Screen.height); Follow=false;
+        PanMap(-delta / Math.Max(100,Screen.height));
     }
-    public void Orbit(Vector2 delta) { yaw+=delta.x*.2f; pitch=Mathf.Clamp(pitch-delta.y*.2f,5,89); }
+    void PanMap(Vector2 offset)
+    {
+        var right=ViewCamera.transform.right; var forward=Vector3.ProjectOnPlane(ViewCamera.transform.up,Vector3.up).normalized;
+        focus+=(right*offset.x + forward*offset.y)*distance;
+        Follow=false;
+    }
+    internal void NavigateMap(Vector2 direction,int turn,int tilt,float seconds)
+    {
+        const float panPerSecond=.6f, yawPerSecond=90f, pitchPerSecond=45f;
+        if(direction!=Vector2.zero)PanMap(direction.normalized*(panPerSecond*seconds));
+        yaw+=turn*yawPerSecond*seconds;
+        if(tilt!=0)Tilt(tilt*pitchPerSecond*seconds);
+    }
+    void Tilt(float degrees)=>pitch=Mathf.Clamp(pitch+degrees,5,89);
+    public void Orbit(Vector2 delta) { yaw+=delta.x*.2f; Tilt(-delta.y*.2f); }
     public void Zoom(float delta)
     {
         if(walker!=null)walker.Distance=Mathf.Clamp(walker.Distance*Mathf.Exp(-delta*.12f),1,7);

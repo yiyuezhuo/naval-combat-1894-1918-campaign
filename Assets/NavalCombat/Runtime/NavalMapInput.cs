@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 using UnityEngine.UIElements;
 using PointerType = UnityEngine.UIElements.PointerType;
 
@@ -78,6 +79,31 @@ public sealed partial class NavalGame
     bool RightDragEnabled=>World.OnDeck || RightDragPreference.Enabled;
     readonly KeyboardZoom keyboardZoom=new();
     void ZoomMap(float deltaY)=>World.Zoom(-deltaY*.2f);
+
+    static int Pressed(KeyControl key)=>key.isPressed || key.wasPressedThisFrame ? 1 : 0;
+    static Vector2 PanKeys(Keyboard keys)=>new(Pressed(keys.dKey)-Pressed(keys.aKey),Pressed(keys.wKey)-Pressed(keys.sKey));
+    bool CanNavigateMap(Keyboard keys)=>(World.ViewMode is "3D" or "Chart") && !World.OnDeck && ViewKeys.CanRead(mapInput,keys);
+
+    void ReadMapNavigation(Keyboard keys)
+    {
+        var direction=PanKeys(keys);
+        int turn=Pressed(keys.eKey)-Pressed(keys.qKey);
+        int tilt=World.ViewMode=="3D" ? Pressed(keys.gKey)-Pressed(keys.tKey) : 0;
+        if((direction==Vector2.zero && turn==0 && tilt==0) || !CanNavigateMap(keys))return;
+        World.NavigateMap(direction,turn,tilt,Mathf.Min(Time.unscaledDeltaTime,.1f));
+    }
+
+    void OnMapNavigation(NavigationMoveEvent e)
+    {
+        // UI/Navigate also binds WASD. Keep panning from moving focus or adjusting a ship's orders.
+        if(CurrentScreen!="battle" || busy || modal || contextMenu!=null ||
+           e.direction is NavigationMoveEvent.Direction.Next or NavigationMoveEvent.Direction.Previous)return;
+        var keys=Keyboard.current;
+        if(keys==null || PanKeys(keys)==Vector2.zero || !CanNavigateMap(keys))return;
+        root.focusController.IgnoreEvent(e);
+        e.StopPropagation();
+    }
+
     const float LongPressSeconds=.5f,DragThresholdPanelUnits=12,TouchPickRadiusPanelUnits=24;
     Vector2 PanelToScreen(Vector2 point)
     {
@@ -117,6 +143,10 @@ public sealed partial class NavalGame
     void SetupMapInput()
     {
         mapInput=Q<VisualElement>("viewport");
+        // Without a focused control, navigation targets the panel itself.
+        var panelRoot=root.panel.visualTree;
+        panelRoot.RegisterCallback<NavigationMoveEvent>(OnMapNavigation,TrickleDown.TrickleDown);
+        root.RegisterCallback<DetachFromPanelEvent>(_=>panelRoot.UnregisterCallback<NavigationMoveEvent>(OnMapNavigation,TrickleDown.TrickleDown));
         mapInput.RegisterCallback<PointerLeaveEvent>(_=>mapHover=null);
         root.RegisterCallback<PointerDownEvent>(e=>
         {

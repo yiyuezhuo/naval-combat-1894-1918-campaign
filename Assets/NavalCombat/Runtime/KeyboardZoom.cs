@@ -4,6 +4,19 @@ using UnityEngine.UIElements;
 
 namespace NavalCombat.Unity;
 
+internal static class ViewKeys
+{
+    public static bool CanRead(VisualElement view, Keyboard keys)
+    {
+        if (!UnityEngine.Application.isFocused || view?.panel == null ||
+            keys.ctrlKey.isPressed || keys.altKey.isPressed || keys.leftMetaKey.isPressed || keys.rightMetaKey.isPressed)
+            return false;
+        for (var el = view.focusController?.focusedElement as VisualElement; el != null; el = el.parent)
+            if (el.ClassListContains(TextInputBaseField<string>.ussClassName)) return false;
+        return true;
+    }
+}
+
 // Return UI Toolkit wheel units so each view keeps its own sensitivity and limits.
 public sealed class KeyboardZoom
 {
@@ -18,11 +31,7 @@ public sealed class KeyboardZoom
         if (keys == null) return false;
         bool zoomIn = keys.rKey.isPressed || keys.rKey.wasPressedThisFrame;
         bool zoomOut = keys.fKey.isPressed || keys.fKey.wasPressedThisFrame;
-        if (zoomIn == zoomOut || !UnityEngine.Application.isFocused || view?.panel == null ||
-            keys.ctrlKey.isPressed || keys.altKey.isPressed || keys.leftMetaKey.isPressed || keys.rightMetaKey.isPressed)
-            return false;
-        for (var el = view.focusController?.focusedElement as VisualElement; el != null; el = el.parent)
-            if (el.ClassListContains(TextInputBaseField<string>.ussClassName)) return false;
+        if (zoomIn == zoomOut || !ViewKeys.CanRead(view, keys)) return false;
 
         // Only a fresh press can start zooming after typing or closing a dialog.
         bool pressed = (zoomIn ? keys.rKey : keys.fKey).wasPressedThisFrame;
