@@ -6770,9 +6770,6 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.ArrangeRelativeFormation" xml:space="preserve">
     <value>相対隊形を編成</value>
   </data>
-  <data name="Ui.Shell.AssumeCommand" xml:space="preserve">
-    <value>指揮を執る</value>
-  </data>
   <data name="Ui.Shell.AssumeSelectedPost" xml:space="preserve">
     <value>選択した役職に就く  →</value>
   </data>

@@ -6771,9 +6771,6 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.ArrangeRelativeFormation" xml:space="preserve">
     <value>编排相对队形</value>
   </data>
-  <data name="Ui.Shell.AssumeCommand" xml:space="preserve">
-    <value>接掌指挥</value>
-  </data>
   <data name="Ui.Shell.AssumeSelectedPost" xml:space="preserve">
     <value>担任所选岗位  →</value>
   </data>

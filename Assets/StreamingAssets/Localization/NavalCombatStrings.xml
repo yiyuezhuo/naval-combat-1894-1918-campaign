@@ -6771,9 +6771,6 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.ArrangeRelativeFormation" xml:space="preserve">
     <value>Arrange relative formation</value>
   </data>
-  <data name="Ui.Shell.AssumeCommand" xml:space="preserve">
-    <value>ASSUME COMMAND</value>
-  </data>
   <data name="Ui.Shell.AssumeSelectedPost" xml:space="preserve">
     <value>ASSUME SELECTED POST  →</value>
   </data>

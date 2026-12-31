@@ -194,8 +194,8 @@ public sealed partial class NavalGame : MonoBehaviour
         Q<Label>("archiveTitle").parent.EnableInClassList("hidden", fromMenu);
         Q<Button>("archiveMainMenu").EnableInClassList("hidden", !fromMenu);
         Click("archiveMainMenu", MenuNavigation.Return);
-        Click("fleet",()=>StartParticipation(BattleParticipationMode.FleetCommand));
-        Click("role",()=>StartParticipation(BattleParticipationMode.RolePlaying));
+        Click("role",()=>StartParticipation(selectedPost.GetParentGroup()==null
+            ? BattleParticipationMode.FleetCommand : BattleParticipationMode.RolePlaying));
         Click("observer",()=>StartParticipation(BattleParticipationMode.Observer));
         Click("pause",()=>Session?.TogglePause());
         foreach(var speed in SpeedRates) {var value=speed;Click("speed"+speed,()=>Session?.SetSimulationSpeed((SimulationSpeed)value));}
