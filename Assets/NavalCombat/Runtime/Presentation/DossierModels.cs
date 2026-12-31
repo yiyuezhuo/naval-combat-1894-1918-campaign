@@ -433,9 +433,8 @@ public static class DossierSnapshotFactory
                 double outbound = division.outboundCourseDeg >= 0 ? division.outboundCourseDeg : division.withdrawalCourseDeg;
                 if (outbound >= 0)
                     commandFacts.Add(Fact(NavalCombatStrings.Text("Ui.Shell.RaidExitCourse"), $"{outbound:000}°"));
-                if (division.routeIndex < division.missionRoute.Count)
-                    commandFacts.Add(Fact(NavalCombatStrings.Text("Ui.Shell.NextRaidWaypoint"),
-                        Coordinates(division.missionRoute[division.routeIndex])));
+                if (division.NextAttackWaypoint is LatLon waypoint)
+                    commandFacts.Add(Fact(NavalCombatStrings.Text("Ui.Shell.NextRaidWaypoint"), Coordinates(waypoint)));
             }
             commandFacts.Add(Fact(NavalCombatStrings.Text("Ui.Shell.DestroyerOrders"), Friendly(division.order)));
             var orders = division.WaveFor(ship.objectId)?.orders ?? division;

@@ -250,7 +250,7 @@ public sealed partial class NavalGame : MonoBehaviour
         Q<Label>("archiveVersion").text=UnityEngine.Application.version;
         int lang=Array.IndexOf(NavalText.Cultures,NavalText.Instance.Culture);
         string T(string en,string ja,string cn,string tw)=>new[]{en,ja,cn,tw}[lang];
-        Q<Button>("menu").text=T("Menu","メニュー","菜单","選單");LocalizeHud();LocalizeCatalog();
+        Q<Button>("menu").text=T("Menu","メニュー","菜单","選單");LocalizeHud();LocalizeDivisionOrders();LocalizeCatalog();
         Q<TextField>("search").label=T("Search","検索","搜索","搜尋");
         headingSlider.label=T("Course °","針路 °","航向 °","航向 °");headingField.label="";
         speedSlider.label=T("Speed kn","速力 kn","航速 kn","航速 kn");speedField.label="";
@@ -415,7 +415,8 @@ public sealed partial class NavalGame : MonoBehaviour
         foreach(var ship in Session.GameState.shipLogs)
         {
             var label=new Label(ship.GetMemberName()){pickingMode=PickingMode.Ignore};label.AddToClassList("ship-label");
-            AddBelowHud(label);mapLabels.Add(ship,label);
+            mapInput.Insert(mapInput.IndexOf(raidLayer),label);
+            mapLabels.Add(ship,label);
         }
         coastline.Load(World,Q<DropdownField>("coastline").value);audioPlayer.Attach(Session,World);
     }
@@ -423,10 +424,12 @@ public sealed partial class NavalGame : MonoBehaviour
     void BuildPosts()=>BuildPostTree();
     public void StartParticipation(BattleParticipationMode mode)
     {
-        if(mode==BattleParticipationMode.Observer)Session.StartObserverBattle();
-        else if(mode==BattleParticipationMode.RolePlaying)Session.StartRolePlayingBattle(selectedPost.objectId);
-        else Session.StartBattle(selectedPost.GetRootParent().objectId, host?.Resuming != true);
+        // Initial raid planning must use the same contacts as the running battle.
         Session.GameState.SetFogOfWar(fogOfWar);
+        bool freshStart=host?.Resuming != true;
+        if(mode==BattleParticipationMode.Observer)Session.StartObserverBattle(freshStart);
+        else if(mode==BattleParticipationMode.RolePlaying)Session.StartRolePlayingBattle(selectedPost.objectId,freshStart);
+        else Session.StartBattle(selectedPost.GetRootParent().objectId,freshStart);
         var initialShip=Session.GetInitialSelectedShip(selectedPost?.objectId);
         ShowScreen("battle");Select(initialShip);
         World.FrameBattleStart(host != null, initialShip);
@@ -440,6 +443,7 @@ public sealed partial class NavalGame : MonoBehaviour
         if((member is ShipLog ship && !Session.CanDisplay(ship)) || (member is ShipGroup && !Session.CanInspect(member)))
             member=null;
         bool changed=selection!=member;
+        if(changed)CancelRaidEdit();
         FinishOrderEdit();
         selection=member;Session.SelectedObjectId=member?.objectId;
         World.SelectedRangeShip=member as ShipLog;
@@ -468,6 +472,7 @@ public sealed partial class NavalGame : MonoBehaviour
             reason=Message("Select an operational ship at sea to order a course.","航行可能な艦を選択してください。","请选择在图上可航行的舰船下达航向。","請選擇在圖上可航行的艦船下達航向。");
         if(reason!=null){NotifyUser(reason);return false;}
         Session.IssueIndependentCourseOrder(ship.objectId,latitude,longitude);
+        RefreshDivisionOrders(ship);
         tutorial?.CourseOrdered(ship);
         return true;
     }
@@ -564,6 +569,7 @@ public sealed partial class NavalGame : MonoBehaviour
         {
             if(contextMenu!=null)CloseContext();
             else if(modal)CloseModal();
+            else if(raidEdit.HasValue)CancelRaidEdit();
             else if(World.OnDeck)World.EndDeckWalk();
             else if(CurrentScreen=="archive" && MenuNavigation.Entry==MenuNavigation.Scenarios)
                 MenuNavigation.Return();
@@ -618,7 +624,7 @@ public sealed partial class NavalGame : MonoBehaviour
     void LateUpdate()
     {
         if(errors?.IsOpen == true)return;
-        if(root?.panel!=null && Session!=null && CurrentScreen=="battle"){UpdateMapLabels();UpdateHudPreview();tutorial?.Update();}
+        if(root?.panel!=null && Session!=null && CurrentScreen=="battle"){UpdateMapLabels();UpdateRaidOverlay();UpdateHudPreview();tutorial?.Update();}
     }
     readonly List<VisualElement> labelLeaders=new();
     void UpdateMapLabels()

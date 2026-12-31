@@ -22,7 +22,8 @@ internal sealed partial class TorpedoBoatPlanner
     static bool BypassPicket(TorpedoManeuverState state, ShipLog ship) =>
         state.independent && state.objectivePosition != null && state.order == TorpedoManeuverOrder.Automatic &&
         state.orderedTargetId == null && ship.IsTorpedoCraft() &&
-        MeasureUtils.ApproximateDistanceSquaredYards(state.objectivePosition, ship.position) > 2500 * 2500;
+        MeasureUtils.ApproximateDistanceSquaredYards(state.objectivePosition, ship.position) >
+        TorpedoManeuverState.ObjectiveRadiusYards * TorpedoManeuverState.ObjectiveRadiusYards;
 
     static double TargetValue(TorpedoManeuverState state, ShipLog ship)
     {
@@ -37,7 +38,7 @@ internal sealed partial class TorpedoBoatPlanner
         if (state.independent && state.objectivePosition != null)
         {
             double yards = MeasureUtils.ApproximateDistanceYards(state.objectivePosition, ship.position);
-            value += Math.Max(0, 1 - yards / 2500);
+            value += Math.Max(0, 1 - yards / TorpedoManeuverState.ObjectiveRadiusYards);
         }
         return value;
     }
@@ -161,9 +162,71 @@ internal sealed partial class TorpedoBoatPlanner
         return best;
     }
 
+    // Test the actual turn from this boat's bow, not an instantaneous change
+    // of course at the division's nominal speed. Sample both rudders up to
+    // one helm interval ahead, and stop at the first usable release position.
+    static double ReleaseCourse(ShipLog boat, Vec offset, Approach aim)
+    {
+        if (boat.speedKnots < 4) return aim.course;
+        bool emergency = boat.emergencyRudder && boat.speedKnots >= 12;
+        double rate = boat.TurnCapForStep(emergency, 1);
+        if (rate <= 0) return boat.headingDeg;
+        var relative = aim.target.position - offset;
+        var velocity = aim.target.velocity;
+        var sector = boat.torpedoSectorStatus;
+        var remaining = sector.GetAmmunitionMagazinePlusLoaded();
+        var limit = boat.doctrine.GetMaximumFiringDistanceYardsForTorpedo();
+        var tubes = sector.mountStatus.Where(m => m.currentLoad > 0 && m.MountRecord != null && m.IsOperational()).ToList();
+
+        // A prediction does not authorize a launch. The mount checks actual
+        // visibility, safe passage, doctrine and score again when it fires.
+        bool CanRelease(Vec p, double heading)
+        {
+            if (limit.isSpecified && p.LengthSquared() >= limit.value * limit.value) return false;
+            foreach (var setting in boat.shipClass.torpedoSector.torpedoSettings)
+            {
+                if (setting.speedKnots <= 0 || setting.rangeYards <= 0) continue;
+                double speed = YardsPerSecond(setting.speedKnots);
+                double flight = InterceptionPointSolver.SolveArrivalSeconds((p.X, p.Y), (velocity.X, velocity.Y), speed);
+                if (flight <= 0 || !TorpedoFirePolicy.ShouldFire(
+                    TorpedoFirePolicy.Score(flight * speed, setting.rangeYards, setting.speedKnots), remaining)) continue;
+                double bearing = MeasureUtils.NormalizeAngle(Bearing(p + velocity * flight) - heading);
+                foreach (var tube in tubes)
+                    if (tube.MountRecord.IsInArc(bearing)) return true;
+            }
+            return false;
+        }
+
+        if (CanRelease(relative, boat.headingDeg)) return boat.headingDeg;
+        var mods = boat.GetSubStates<IDynamicModifier>().ToList();
+        bool port = boat.CanTurnTo(boat.headingDeg - 90, mods);
+        bool starboard = boat.CanTurnTo(boat.headingDeg + 90, mods);
+        if (!port && !starboard) return boat.headingDeg;
+
+        const double step = 5;
+        double decay = Math.Pow(emergency ? .5 : .75, step / 120);
+        double advance = YardsPerSecond(boat.speedKnots) * step;
+        Vec right = relative, left = relative;
+        for (double t = step; t <= 120 && rate * t <= 120; t += step)
+        {
+            double mid = (t - step / 2) * rate;
+            right += velocity * step - Direction(boat.headingDeg + mid) * advance;
+            left += velocity * step - Direction(boat.headingDeg - mid) * advance;
+            advance *= decay;
+            double plus = MeasureUtils.NormalizeAngle(boat.headingDeg + rate * t);
+            double minus = MeasureUtils.NormalizeAngle(boat.headingDeg - rate * t);
+            if (starboard && CanRelease(right, plus)) return plus;
+            if (port && CanRelease(left, minus)) return minus;
+        }
+        return aim.course;
+    }
+
     void AssignBoatTargets(List<ShipLog> boats, double knots, Approach run, TorpedoManeuverState orders,
         List<Contact> contacts)
     {
+        var now = NavalGameState.Instance.scenarioState.dateTime;
+        orders.PlanRunCheck(now);
+        if (run.seconds <= 180) orders.CheckTurnBy(now.AddSeconds(30));
         var next = new List<TorpedoBoatAim>(boats.Count);
         foreach (var boat in boats)
         {
@@ -178,14 +241,28 @@ internal sealed partial class TorpedoBoatPlanner
             if (ReadyShots(boat) == 0) continue;
             var offset = boat == boats[0] ? default : Offset(boats[0], boat);
             var aim = run;
-            if ((run.target.position - offset).LengthSquared() <= 2500 * 2500 &&
-                CloseApproach(boat, offset, YardsPerSecond(knots), run, orders, contacts) is Approach own)
+            bool close = (run.target.position - offset).LengthSquared() <= 2500 * 2500;
+            if (close || run.seconds <= 120)
             {
-                aim = own;
-                boat.desiredHeadingDeg = own.course;
-                boat.desiredSpeedKnots = knots;
+                double speed = YardsPerSecond(knots);
+                // Long-range torpedoes can require a turn before the boat
+                // enters the zone in which it may select a local alternative.
+                var own = close ? CloseApproach(boat, offset, speed, run, orders, contacts)
+                    : FindApproach(boat, offset, run.target, speed, horizon);
+                if (own.HasValue)
+                {
+                    aim = own.Value;
+                    boat.desiredHeadingDeg = ReleaseCourse(boat, offset, aim);
+                    boat.desiredSpeedKnots = knots;
+                }
+                orders.CheckTurnBy(now.AddSeconds(10));
             }
-            boat.desiredHeadingDeg = ClearTurn(boat, boat.desiredHeadingDeg, aim.target.ship);
+            // A predicted shot can remain masked. Do not run into its target
+            // while waiting for a safe lane. After the first launch the salvo
+            // logic already schedules each boat's last safe turn.
+            bool passTarget = close && orders.salvoUntil == default && TurnDeadline(boat, aim.target.ship) <= 20;
+            boat.desiredHeadingDeg = passTarget ? ClearTurn(boat, boat.desiredHeadingDeg, onRoute: true)
+                : ClearTurn(boat, boat.desiredHeadingDeg, aim.target.ship);
             var assignment = new TorpedoBoatAim
                 { boatId = boat.objectId, targetId = aim.target.ship.objectId, quality = aim.quality };
             next.Add(assignment);

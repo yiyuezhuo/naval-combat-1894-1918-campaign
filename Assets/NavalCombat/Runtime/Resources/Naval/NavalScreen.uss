@@ -3,7 +3,7 @@
 
 /* Naval screen layout. */
 .unity-ui-document__root { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
-.naval-root { flex-grow: 1; min-height: 0; font-size: var(--ui-font); color: var(--ui-text); }
+.naval-root { --naval-sidebar-width: 392px; flex-grow: 1; min-height: 0; font-size: var(--ui-font); color: var(--ui-text); }
 .hidden { display: none; }
 .grow { flex-grow: 1; min-height: 0; }
 .columns { flex-direction: row; flex-grow: 1; min-height: 0; }
@@ -41,7 +41,7 @@
 #hudToolbarSurface { align-self: flex-start; max-width: 100%; flex-direction: column; flex-shrink: 0; min-width: 0; background-color: var(--command-toolbar-surface); }
 #hudLeftToolbar > .view-hint { align-self: flex-start; max-width: 100%; flex-shrink: 0; margin: 0; }
 #hudToolbarSurface, #hudTimePanel { padding: 4px; border-width: 1px; border-color: var(--ui-border); border-radius: var(--command-panel-radius); }
-#hudTimePanel { flex-direction: row; align-items: flex-start; width: 392px; min-width: 392px; max-width: 392px; flex-shrink: 0; background-color: var(--command-toolbar-surface); }
+#hudTimePanel { flex-direction: row; align-items: flex-start; width: var(--naval-sidebar-width); min-width: var(--naval-sidebar-width); max-width: var(--naval-sidebar-width); flex-shrink: 0; background-color: var(--command-toolbar-surface); }
 #hudTimeControls { flex-grow: 1; flex-basis: 0; min-width: 0; }
 #hudSpeedControls { flex-direction: row; flex-wrap: nowrap; border-radius: var(--ui-radius); background-color: var(--ui-bg); }
 #hudTimePanel #menu { margin-left: 4px; }
@@ -142,8 +142,55 @@
 }
 #tutorialTarget.tutorial-ring #tutorialArrow { display:flex; }
 
+/* Division orders and mission plot. */
+#divisionMain, #divisionDetails { flex-shrink: 0; }
+#divisionMain.manual-helm { flex-direction: row-reverse; align-items: center; justify-content: space-between; }
+#divisionMain.manual-helm #divisionReadout { flex-grow: 1; margin: 0 8px; justify-content: center; }
+#divisionDetails { margin-top: 5px; padding-top: 5px; border-top-width: 1px; border-top-color: var(--ui-border); }
+#divisionOrders { flex-grow: 0; flex-basis: 83px; white-space: nowrap; }
+#divisionAi { min-width: 90px; margin: 0 4px 0 8px; flex-shrink: 0; min-height: 25px; font-size: 12px; }
+#divisionAi .unity-toggle__text { margin-left: 5px; color: var(--ui-secondary); }
+#divisionAi:checked .unity-toggle__text { color: var(--ui-text); -unity-font-style: bold; }
+.division-row { flex-direction: row; align-items: center; flex-shrink: 0; margin: 2px 0; }
+.division-caption { width: 113px; margin: 0; font-size: 12px; white-space: normal; color: var(--ui-secondary); }
+Button.division-button { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 25px; font-size: 13px; padding: 2px 4px; margin: 0 2px; white-space: normal; }
+#divisionMission, #screenTarget, #standingOrder {
+    -unity-text-align: middle-left; padding-left: 8px; padding-right: 21px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.division-arrow { position: absolute; right: 7px; top: 0; bottom: 0; margin: 0; -unity-text-align: middle-center; color: var(--ui-secondary); }
+#divisionReadout { margin: 1px 3px; padding: 2px 6px; min-height: 22px; font-size: 13px; }
+#divisionSummary, #divisionAttackTarget { flex-grow: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#divisionSummary { margin-left: 9px; -unity-font-style: bold; font-size: 13px; }
+#divisionArrow { margin: 0 6px; color: var(--ui-secondary); }
+#divisionState, #divisionArrow { flex-shrink: 0; }
+#screenTarget { margin-right: 5px; -unity-font-style: bold; }
+.division-value { flex-grow: 1; min-width: 0; margin: 0; font-size: 13px; -unity-text-align: middle-right; white-space: normal; }
+#divisionState { color: var(--ui-text); -unity-font-style: bold; }
+#divisionScoreTrack { flex-grow: 1; height: 4px; border-radius: 2px; overflow: hidden; background-color: var(--ui-border); }
+#divisionScoreFill { height: 100%; background-color: var(--ui-accent); }
+#divisionScore { flex-grow: 0; min-width: 64px; }
+#raidRows { flex-shrink: 0; margin-top: 6px; padding-top: 5px; border-top-width: 1px; border-top-color: var(--ui-border); }
+#raidRows .division-caption { width: 113px; }
+#raidRows .division-button { font-size: 12px; }
+#raidRows .raid-remove { flex-grow: 0; flex-basis: 24px; font-size: 17px; }
+#repeatRaid { flex-basis: 48%; font-size: 12px; min-width: 0; }
+#repeatRaid .unity-toggle__input { min-width: 24px; flex-grow: 1; }
+#repeatRaid .unity-toggle__text { white-space: normal; margin-left: 5px; }
+#contextRaidTitle { color: var(--ui-link); font-size: 12px; padding: 7px 5px 3px; margin: 4px 0 0; border-top-width: 1px; border-top-color: var(--ui-border); white-space: normal; }
+#raidLayer { position: absolute; top: 0; bottom: 0; left: 0; right: 0; overflow: hidden; }
+#raidNotice { position: absolute; top: 84px; left: 42%; translate: -50% 0; max-width: 54%; padding: 7px 9px; background-color: var(--ui-surface); border-radius: 6px; border-width: 1px; border-color: var(--ui-link); flex-direction: row; align-items: center; }
+#raidNotice Label { flex-shrink: 1; white-space: normal; font-size: 14px; margin-right: 10px; }
+#raidNotice Button { flex-basis: auto; flex-shrink: 0; }
+.raid-pin { position: absolute; translate: -50% -50%; padding: 3px 8px; margin: 0; background-color: rgba(9,21,34,.95); border-width: 1px; border-radius: 5px; font-size: 13px; -unity-font-style: bold; -unity-text-align: middle-center; }
+.raid-Objective { color: #ffce63; border-color: #ffce63; }
+.raid-Exit { color: #ffa590; border-color: #ffa590; }
+.raid-Rally { color: #87eaba; border-color: #87eaba; }
+.raid-Waypoint { color: #7ae6f7; border-color: #7ae6f7; }
+.raid-pin.raid-Waypoint { min-width: 25px; height: 25px; border-radius: 13px; padding: 0 5px; }
+.raid-drag { border-color: white; border-width: 2px; }
+
 /* Battle inspector. */
-.inspector-column { position: absolute; right: 8px; top: 8px; bottom: 8px; width: 350px; align-items: stretch; }
+.inspector-column { position: absolute; right: 8px; top: 8px; bottom: 8px; width: var(--naval-sidebar-width); align-items: stretch; }
 #inspector { flex-grow: 1; flex-basis: 0; flex-shrink: 1; min-height: 0; padding: 0; font-size: 14px; }
 .hud-section { flex-shrink: 0; margin: 0 0 6px 0; padding: 5px 10px; border-width: 1px; border-color: var(--ui-border); background-color: var(--command-inspector-surface); border-radius: var(--command-panel-radius); }
 .hud-section > .unity-foldout__toggle { margin: 0; min-height: 25px; -unity-font-style: bold; font-size: 15px; }

@@ -28,13 +28,16 @@ public sealed partial class NavalGame
         if (!canLaunch) launch.tooltip = L("BolSelectShip");
         if (canLaunch && ship.IsManeuverLeader() && Session.CanOrderTorpedoDivision(ship))
         {
+            const TorpedoMission raid = TorpedoMission.IndependentAttack;
+            var title = ship.TorpedoPlan?.mission == raid ? NavalCombatStrings.EnumLabel(raid) : L("SwitchToRaid");
+            var heading = new Label(title) { name = "contextRaidTitle" };
+            menu.Add(heading);
             void Mark(string key, Action action)
             {
                 var button = ActionButton(menu, L(key), () => { CloseContext(); Tactical(action); });
                 button.name = "context" + key;
                 button.AddToClassList("context-item");
             }
-            const TorpedoMission raid = TorpedoMission.IndependentAttack;
             Mark("RaidObjective", () => ChangeDivisionMission(ship, raid, objective: location));
             Mark("RaidWaypoint", () => ChangeDivisionMission(ship, raid, waypoint: location));
             Mark("RaidRally", () => ChangeDivisionMission(ship, raid, rally: location));

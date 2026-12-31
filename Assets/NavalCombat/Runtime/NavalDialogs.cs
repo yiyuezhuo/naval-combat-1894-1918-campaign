@@ -175,7 +175,7 @@ public sealed partial class NavalGame
     void OpenCommandError(string message)=>PushDialog(L("TheRequestedTacticalOrderIsNotValid"),Text(message));
     void Tactical(Action action)
     {
-        try{action();RefreshSelection(true);}
+        try{action();RefreshSelection(true);RefreshDivisionOrders(SelectedShip);}
         catch(InvalidOperationException e){OpenCommandError(e.Message);}
         catch(ArgumentException e){OpenCommandError(e.Message);}
     }
@@ -220,13 +220,15 @@ public sealed partial class NavalGame
     void ChangeDivisionMission(ShipLog leader,TorpedoMission mission,LatLon objective=null,
         LatLon rally=null,LatLon waypoint=null,bool? repeat=null,bool clear=false,LatLon exit=null)
     {
-        var state=leader.torpedoManeuver;
+        var state=leader.TorpedoPlan;
         var route=state?.missionRoute?.ToList()??new List<LatLon>();
         if(waypoint!=null)route.Add(waypoint);
         Session.SetTorpedoMission(leader.objectId,mission,clear?null:objective??state?.objectivePosition,
             clear?null:rally??state?.rallyPosition,clear?null:route,repeat??state?.repeatAttack??false,
             clear?null:exit??state?.withdrawalPoint,
-            clear || exit!=null || state?.withdrawalCourseDeg is not >=0 ? null : state.withdrawalCourseDeg);
+            clear || exit!=null || state?.withdrawalCourseDeg is not >=0 ? null : state.withdrawalCourseDeg,
+            preservePause:clear || repeat.HasValue || objective!=null || waypoint!=null || rally!=null || exit!=null);
+        if (mission == TorpedoMission.IndependentAttack && leader == SelectedShip) divisionExpanded = true;
     }
 
     void IssueDivisionOrder(ShipLog leader,TorpedoManeuverOrder order,ShipLog target=null)
@@ -311,7 +313,7 @@ public sealed partial class NavalGame
                 if(division)
                 {
                     var missions=Group("contextMission",L("DivisionMission"));
-                    var plan=actor.torpedoManeuver;
+                    var plan=actor.TorpedoPlan;
                     foreach(TorpedoMission option in Enum.GetValues(typeof(TorpedoMission)))
                     {
                         bool active=(plan?.mission??TorpedoMission.Automatic)==option;

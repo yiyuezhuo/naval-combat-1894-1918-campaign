@@ -77,10 +77,14 @@ internal sealed partial class TorpedoBoatPlanner
 
         var mode = state.mode;
         bool preparing = mode == TorpedoManeuver.PrepareAttack && group.Count > 1;
+        // A sighted patrol can cross the column even when it is not a
+        // mission target. Keep the search course and give the tail room to turn.
+        bool approaching = state.NextAttackWaypoint != null && group.Count > 1 &&
+            (preparing || mode == TorpedoManeuver.Search && InDanger(group));
         bool checkingExit = mode == TorpedoManeuver.Withdraw || (mode == TorpedoManeuver.Regroup && state.formationHelm);
         bool leaving = mode == TorpedoManeuver.BreakAway || (checkingExit && InDanger(group));
         bool returning = mode == TorpedoManeuver.Regroup && state.sortieLeaderId != null;
-        state.SetFormationHelm(preparing || leaving || returning, now);
+        state.SetFormationHelm(approaching || preparing || leaving || returning, now);
         if (!state.formationHelm) return;
 
         var boats = OrderedBoats(controller, group, state.sortieLeaderId);
@@ -113,6 +117,11 @@ internal sealed partial class TorpedoBoatPlanner
         }
         var spread = preparing ? Math.Clamp((now - state.since).TotalSeconds / 120, .25, 1) : .25;
         SteerWave(boats, knots, advance, 1, spread);
+        // A crossing picket may clear the leader and still cut through a wing.
+        if (approaching)
+            foreach (var boat in boats)
+                if (boat != controller)
+                    boat.desiredHeadingDeg = ClearTurn(boat, boat.desiredHeadingDeg, onRoute: true);
     }
 
     bool InDanger(List<ShipLog> boats)
@@ -148,7 +157,6 @@ internal sealed partial class TorpedoBoatPlanner
     {
         SteerWave(boats, knots, Direction(run.course) * YardsPerSecond(knots) * 120, flank);
         AssignBoatTargets(boats, knots, run, orders, contacts);
-        orders.nextTurnCheck = default;
         if (orders.salvoUntil == default) return;
         var now = NavalGameState.Instance.scenarioState.dateTime;
         foreach (var boat in boats)
@@ -163,11 +171,7 @@ internal sealed partial class TorpedoBoatPlanner
                 if (seconds > 1)
                 {
                     if (seconds < (orders.salvoUntil - now).TotalSeconds)
-                    {
-                        var check = now.AddSeconds(Math.Floor(seconds));
-                        if (orders.nextTurnCheck == default || check < orders.nextTurnCheck)
-                            orders.nextTurnCheck = check;
-                    }
+                        orders.CheckTurnBy(now.AddSeconds(Math.Floor(seconds)));
                     continue;
                 }
                 orders.turningOut.Add(boat.objectId);
@@ -202,14 +206,15 @@ internal sealed partial class TorpedoBoatPlanner
 
     // A straight ray can be clear while the turn itself hits another ship.
     // On approach, the planned release and turn-out handle the intended target.
-    double ClearTurn(ShipLog boat, double course, ShipLog approachTarget = null)
+    double ClearTurn(ShipLog boat, double course, ShipLog approachTarget = null, bool onRoute = false)
     {
         if (boat.speedKnots < 4) return course;
         double speed = YardsPerSecond(boat.speedKnots);
         double turn = boat.GetTurnCap(false) / 8;
         // On the way in, leave 30 s beyond the next course decision for
         // the rudder to take effect before an intervening hull is reached.
-        int steps = approachTarget == null ? 8 : 10;
+        bool inbound = onRoute || approachTarget != null;
+        int steps = inbound ? 10 : 8;
         double Margin(double desired)
         {
             double margin = double.PositiveInfinity;
@@ -236,7 +241,7 @@ internal sealed partial class TorpedoBoatPlanner
         }
         double intended = Margin(course);
         if (intended >= 0) return course;
-        if (approachTarget != null)
+        if (inbound)
         {
             // Pass a screening hull on the nearest clear course. A full
             // reversal here would abandon the run before the salvo.
@@ -370,7 +375,7 @@ internal sealed partial class TorpedoBoatPlanner
                 orders.attackScore = orders.expectedDamageFraction = 0;
                 var position = support == null ? default : Offset(lead, support);
                 bool committed = DecideRun(lead, boats, support, position, contacts, orders,
-                    YardsPerSecond(knots), now, out var run);
+                    YardsPerSecond(knots), now, state.NextAttackWaypoint != null, out var run);
                 if (orders.attackScore >= state.attackScore)
                 {
                     state.attackScore = orders.attackScore;

@@ -7206,6 +7206,35 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo</value>
   <data name="Core.TorpedoManeuver.Withdraw" xml:space="preserve">
     <value>撤出戰鬥</value>
   </data>
+  <data name="Ui.Shell.SwitchToRaid" xml:space="preserve"><value>以下操作將切換為獨立攻擊</value></data>
+  <data name="Ui.Shell.ObjectiveHint" xml:space="preserve"><value>優先考慮圈內 {0} 碼範圍內的目標，圈外也可以攻擊。</value></data>
+  <data name="Ui.Shell.WaypointHint" xml:space="preserve"><value>分隊搜索時按編號依次經過這些航路點。</value></data>
+  <data name="Ui.Shell.RallyHint" xml:space="preserve"><value>分隊在再次出擊前到這裡集合。</value></data>
+  <data name="Ui.Shell.ExitHint" xml:space="preserve"><value>分隊撤退時經過這裡，並繼續駛離。</value></data>
+  <data name="Ui.Shell.WhenAiEnabled" xml:space="preserve"><value>啟用 AI 後</value></data>
+  <data name="Ui.Shell.DivisionOrders" xml:space="preserve"><value>命令</value></data>
+  <data name="Ui.Shell.AutoScreenTarget" xml:space="preserve"><value>{0}（自動）</value></data>
+  <data name="Ui.Shell.RaidProgress" xml:space="preserve"><value>{0} · 航點 {1}/{2}</value></data>
+  <data name="Ui.Shell.DivisionAi" xml:space="preserve"><value>AI 操舵</value></data>
+  <data name="Ui.Shell.DivisionAiHint" xml:space="preserve"><value>由分隊 AI 操舵。手動修改航向或航速會暫停 AI，保留分隊任務和航路。</value></data>
+  <data name="Ui.Shell.Duty" xml:space="preserve"><value>分隊任務</value></data>
+  <data name="Ui.Shell.GuardShip" xml:space="preserve"><value>屏衛對象</value></data>
+  <data name="Ui.Shell.StandingOrder" xml:space="preserve"><value>持續命令</value></data>
+  <data name="Ui.Shell.SortieScore" xml:space="preserve"><value>出擊評分</value></data>
+  <data name="Ui.Shell.SortieScoreHint" xml:space="preserve"><value>自動雷擊的出擊門檻為 {0} 分，持續攻擊門檻為 {1} 分。還需考慮接近時間和風險。</value></data>
+  <data name="Ui.Shell.LaunchHint" xml:space="preserve"><value>命令分隊發動一次雷擊。右鍵點擊可見敵艦可指定目標。</value></data>
+  <data name="Ui.Shell.StageHint" xml:space="preserve"><value>調整陣位，等待你下令雷擊。</value></data>
+  <data name="Ui.Shell.RaidLegs" xml:space="preserve"><value>攻擊航路</value></data>
+  <data name="Ui.Shell.AddRaidLeg" xml:space="preserve"><value>＋ 新增航路點</value></data>
+  <data name="Ui.Shell.RaidLeg" xml:space="preserve"><value>航路點 {0}</value></data>
+  <data name="Ui.Shell.AutoDecision" xml:space="preserve"><value>由 AI 決定</value></data>
+  <data name="Ui.Shell.HoldScreen" xml:space="preserve"><value>僅屏衛</value></data>
+  <data name="Ui.Shell.AutoGuard" xml:space="preserve"><value>自動選擇</value></data>
+  <data name="Ui.Shell.AutoGuardName" xml:space="preserve"><value>自動 · {0}</value></data>
+  <data name="Ui.Shell.RemoveRaidPoint" xml:space="preserve"><value>刪除{0}</value></data>
+  <data name="Ui.Shell.PlaceRaidPoint" xml:space="preserve"><value>在地圖上設定</value></data>
+  <data name="Ui.Shell.PlaceRaidHint" xml:space="preserve"><value>在地圖上選擇位置 · {0}</value></data>
+  <data name="Ui.Shell.DragRaidHint" xml:space="preserve"><value>點擊重新設定，或拖動地圖上的標記。</value></data>
   <data name="Ui.Shell.DivisionMission" xml:space="preserve">
     <value>分隊任務</value>
   </data>

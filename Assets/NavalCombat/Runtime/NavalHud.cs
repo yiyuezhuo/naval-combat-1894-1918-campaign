@@ -180,14 +180,13 @@ public sealed partial class NavalGame
         headingSlider=maneuverOrders.Q<Slider>("headingSlider");
         speedSlider=maneuverOrders.Q<Slider>("speedSlider");
         currentManeuver=maneuverOrders.Q<Label>("currentManeuver");
-        divisionOrderButton=new Button(OpenDivisionOrders){name="divisionOrderButton"};
-        maneuverOrders.Add(divisionOrderButton);
         damageBar=shipInspector.Q<ProgressBar>("damageBar");
         damageTable=shipInspector.Q<VisualElement>("damageTable");
         damageAlerts=shipInspector.Q<Label>("damageAlerts");
         weaponReadout=shipInspector.Q<VisualElement>("weaponReadout");
         foreach(var child in shipInspector.contentContainer.Children().ToList())parked.Add(child);
         shipSection.contentContainer.Add(shipStats);shipSection.Add(maneuverOrders);shipInspector.Add(shipSection);
+        SetupDivisionOrders();
         shipInspector.Add(damageSection);damageSection.Add(damageTable);damageSection.Add(damageAlerts);
         var damageHeader=new VisualElement{name="damageHeader"};
         damageSection.hierarchy.Insert(1,damageHeader);damageHeader.Add(damageBar);

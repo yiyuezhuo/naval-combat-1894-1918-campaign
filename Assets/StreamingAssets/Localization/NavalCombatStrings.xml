@@ -7274,6 +7274,35 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Core.TorpedoManeuver.Withdraw" xml:space="preserve">
     <value>Withdraw</value>
   </data>
+  <data name="Ui.Shell.SwitchToRaid" xml:space="preserve"><value>Switch to Independent Attack</value></data>
+  <data name="Ui.Shell.ObjectiveHint" xml:space="preserve"><value>Ships within {0} yd are favored. The circle is not a range limit.</value></data>
+  <data name="Ui.Shell.WaypointHint" xml:space="preserve"><value>The division follows these points in order while searching.</value></data>
+  <data name="Ui.Shell.RallyHint" xml:space="preserve"><value>The division regroups here before another attack.</value></data>
+  <data name="Ui.Shell.ExitHint" xml:space="preserve"><value>The division passes through this point and continues withdrawing.</value></data>
+  <data name="Ui.Shell.WhenAiEnabled" xml:space="preserve"><value>When AI is on</value></data>
+  <data name="Ui.Shell.DivisionOrders" xml:space="preserve"><value>Orders</value></data>
+  <data name="Ui.Shell.AutoScreenTarget" xml:space="preserve"><value>{0} (Auto)</value></data>
+  <data name="Ui.Shell.RaidProgress" xml:space="preserve"><value>{0} · WP {1}/{2}</value></data>
+  <data name="Ui.Shell.DivisionAi" xml:space="preserve"><value>AI Control</value></data>
+  <data name="Ui.Shell.DivisionAiHint" xml:space="preserve"><value>Let the division steer. Manual course or speed changes pause AI control and keep the mission.</value></data>
+  <data name="Ui.Shell.Duty" xml:space="preserve"><value>Mission</value></data>
+  <data name="Ui.Shell.GuardShip" xml:space="preserve"><value>Screen target</value></data>
+  <data name="Ui.Shell.StandingOrder" xml:space="preserve"><value>Standing order</value></data>
+  <data name="Ui.Shell.SortieScore" xml:space="preserve"><value>Attack score</value></data>
+  <data name="Ui.Shell.SortieScoreHint" xml:space="preserve"><value>Automatic attack requires a score of {0} to start and {1} to continue. Approach time and risk also matter.</value></data>
+  <data name="Ui.Shell.LaunchHint" xml:space="preserve"><value>Order one attack. Right-click a visible enemy to specify the target.</value></data>
+  <data name="Ui.Shell.StageHint" xml:space="preserve"><value>Approach and wait for your attack order.</value></data>
+  <data name="Ui.Shell.RaidLegs" xml:space="preserve"><value>Waypoints</value></data>
+  <data name="Ui.Shell.AddRaidLeg" xml:space="preserve"><value>+ Add waypoint</value></data>
+  <data name="Ui.Shell.RaidLeg" xml:space="preserve"><value>Waypoint {0}</value></data>
+  <data name="Ui.Shell.AutoDecision" xml:space="preserve"><value>AI decides</value></data>
+  <data name="Ui.Shell.HoldScreen" xml:space="preserve"><value>Screen only</value></data>
+  <data name="Ui.Shell.AutoGuard" xml:space="preserve"><value>Auto-select</value></data>
+  <data name="Ui.Shell.AutoGuardName" xml:space="preserve"><value>Auto · {0}</value></data>
+  <data name="Ui.Shell.RemoveRaidPoint" xml:space="preserve"><value>Remove {0}</value></data>
+  <data name="Ui.Shell.PlaceRaidPoint" xml:space="preserve"><value>Set on map</value></data>
+  <data name="Ui.Shell.PlaceRaidHint" xml:space="preserve"><value>Select a position on the map · {0}</value></data>
+  <data name="Ui.Shell.DragRaidHint" xml:space="preserve"><value>Click to reposition or drag the map marker.</value></data>
   <data name="Ui.Shell.DivisionMission" xml:space="preserve">
     <value>Division Mission</value>
   </data>

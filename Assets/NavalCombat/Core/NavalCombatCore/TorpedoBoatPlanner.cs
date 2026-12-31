@@ -43,6 +43,32 @@ public sealed partial class TorpedoManeuverState
 
     [XmlIgnore] public bool HasDetachedWaves => waves != null && waves.Any(w => w.departed && !w.recovered);
     internal const double SalvoSeconds = 45;
+    const int RunSeconds = 600;
+    const int ExtraClosingSeconds = 180;
+
+    internal void CheckTurnBy(DateTime when)
+    {
+        if (nextTurnCheck == default || when < nextTurnCheck) nextTurnCheck = when;
+    }
+
+    internal bool WithinRunTime(DateTime now, double secondsToRelease)
+    {
+        // A late first shot still gets its normal salvo window. Before that
+        // shot, allow a short, low-risk finish without resetting the run clock.
+        if (salvoUntil != default) return now < salvoUntil;
+        double elapsed = (now - since).TotalSeconds;
+        return elapsed < RunSeconds || (elapsed < RunSeconds + ExtraClosingSeconds &&
+            expectedDamageFraction < .2 && attackScore >= AttackStartScore && secondsToRelease <= 120);
+    }
+
+    internal void PlanRunCheck(DateTime now)
+    {
+        nextTurnCheck = default;
+        if (order != TorpedoManeuverOrder.Automatic || salvoUntil != default) return;
+        var deadline = since.AddSeconds(RunSeconds);
+        CheckTurnBy(now < deadline ? deadline : deadline.AddSeconds(ExtraClosingSeconds));
+    }
+
     public DateTime salvoUntil;
     // Persist the temporary helm independently of the permanent control tree.
     public bool formationHelm;
@@ -82,6 +108,7 @@ public sealed partial class TorpedoManeuverState
     public double threatBearingDeg = -1;
     [XmlIgnore] internal DateTime plannedAt;
     [XmlIgnore] internal double speedLimit;
+    [XmlIgnore] public bool hasAttackScore;
     [XmlIgnore] public double attackScore, expectedDamageFraction;
 
     internal void Set(TorpedoManeuver next, DateTime now, string target = null)
@@ -434,16 +461,10 @@ internal sealed partial class TorpedoBoatPlanner
                     if (tube.IsOperational() && tube.currentLoad > 0 && tube.MountRecord != null)
                         turn = Math.Min(turn, tube.MountRecord.AngleDifferenceFromArc(MeasureUtils.NormalizeAngle(azimuth - course)));
                 if (turn > 120) continue;
-                double heading = course;
-                if (turn > 0 && seconds < 120)
-                {
-                    double right = MeasureUtils.NormalizeAngle(course + turn + 1);
-                    heading = sector.mountStatus.Any(m => m.currentLoad > 0 && m.IsOperational() &&
-                        m.MountRecord?.IsInArc(MeasureUtils.NormalizeAngle(azimuth - right)) == true)
-                        ? right : MeasureUtils.NormalizeAngle(course - turn - 1);
-                }
+                // Rank the straight approach here. Only simulate rudder and tube
+                // bearings for the target actually assigned to each boat.
                 quality *= 1 - turn / 360;
-                if (best == null || quality > best.Value.quality) best = new Approach(boat, target, heading, seconds, quality, distance * ratio);
+                if (best == null || quality > best.Value.quality) best = new Approach(boat, target, course, seconds, quality, distance * ratio);
                 break;
             }
         }
@@ -506,6 +527,7 @@ internal sealed partial class TorpedoBoatPlanner
         state.plannedAt = now;
         state.needsPlan = false;
         state.speedLimit = double.PositiveInfinity;
+        state.hasAttackScore = false;
         state.attackScore = state.expectedDamageFraction = 0;
         var group = formation.Where(s => Active(s) && s.IsTorpedoCraft()).ToList();
         if (group.Count == 0)
@@ -514,6 +536,8 @@ internal sealed partial class TorpedoBoatPlanner
             return;
         }
         PlanDivision(controller, group, state, now);
+        if (state.NextAttackWaypoint != null && enemies.Count > 0)
+            controller.desiredHeadingDeg = ClearTurn(controller, controller.desiredHeadingDeg, onRoute: true);
         UpdateFormationHelm(controller, group, state, now);
     }
 
@@ -593,6 +617,10 @@ internal sealed partial class TorpedoBoatPlanner
             }
         }
 
+        // Check before evaluating a run so the last waypoint releases the
+        // attack on this very decision, even with continuous contact.
+        state.AdvanceWaypoints(controller);
+
         // Test the size after recovery too. The first tick off cooldown can
         // already have a firing solution for the next sortie.
         if (group.Count >= 8 && now >= state.retryAt &&
@@ -603,7 +631,8 @@ internal sealed partial class TorpedoBoatPlanner
             return;
         }
 
-        bool committedRun = DecideRun(lead, group, support, supportPosition, contacts, state, speed, now, out var run);
+        bool committedRun = DecideRun(lead, group, support, supportPosition, contacts, state, speed, now,
+            state.NextAttackWaypoint != null, out var run);
         if (committedRun && cruiser) state.sortieLeaderId = lead.objectId;
         if (committedRun)
         {
@@ -644,7 +673,7 @@ internal sealed partial class TorpedoBoatPlanner
 
     bool DecideRun(ShipLog lead, List<ShipLog> group, ShipLog support, Vec supportPosition,
         List<Contact> contacts, TorpedoManeuverState state, double speed, DateTime now,
-        out Approach? run)
+        bool onRoute, out Approach? run)
     {
         var order = state.order;
         bool forced = order == TorpedoManeuverOrder.TorpedoAttack;
@@ -688,6 +717,7 @@ internal sealed partial class TorpedoBoatPlanner
                 // the diminishing benefit of following others into daylight.
                 var committed = pressure.GetValueOrDefault(target.ship.objectId).boats;
                 double crowding = attacking ? 0 : Math.Min(40, committed * (night ? 2 : 20));
+                state.hasAttackScore = true;
                 state.attackScore = 20 + (night ? 35 : light == DayNightLevel.Twilight ? 15 : 0)
                     + (haze ? 20 : 0) + (isolated ? 20 : 0) + (busy ? 20 : 0)
                     + (vulnerable ? 20 : 0) + (speed > YardsPerSecond(target.ship.speedKnots + 5) ? 10 : 0)
@@ -696,8 +726,10 @@ internal sealed partial class TorpedoBoatPlanner
                     - (strength < 0.8 ? 25 : 0) - Math.Min(60, risk * 120) - crowding;
 
                 // Hysteresis avoids reversing the order every two minutes.
-                if (forced || (!preparing && attack.seconds <= horizon && risk < 0.4 && state.attackScore >= (attacking ? 45 : 70)
-                    && (!attacking || (group.Count * 3 > state.committedShips * 2 && (now - state.since).TotalMinutes < 10))))
+                if (forced || (!preparing && attack.seconds <= horizon && risk < 0.4 &&
+                    state.attackScore >= (attacking ? TorpedoManeuverState.AttackContinueScore : TorpedoManeuverState.AttackStartScore)
+                    && (!attacking || (group.Count * 3 > state.committedShips * 2 && state.WithinRunTime(now, attack.seconds)))
+                    && (!onRoute || HasImmediateShot(ready, target.ship))))
                 {
                     if (!attacking) state.committedShips = group.Count;
                     state.Set(TorpedoManeuver.TorpedoAttack, now, target.ship.objectId);
@@ -710,15 +742,33 @@ internal sealed partial class TorpedoBoatPlanner
             state.BreakAway(now);
         else if (!committedRun && state.mode is not (TorpedoManeuver.BreakAway or TorpedoManeuver.Regroup or TorpedoManeuver.Rally))
         {
-            if (preparing || (run.HasValue && state.attackScore >= 40 && state.expectedDamageFraction < 0.4))
+            if (preparing || (run.HasValue && (onRoute || state.attackScore >= 40 && state.expectedDamageFraction < 0.4)))
                 state.Set(TorpedoManeuver.PrepareAttack, now, run?.target.ship.objectId);
-            else if (state.independent && run == null && (contacts.Count == 0 || contacts[0].distance > 6000 ||
-                state.objectivePosition != null || state.routeIndex < state.missionRoute.Count))
+            else if (state.independent && run == null && (onRoute || contacts.Count == 0 ||
+                contacts[0].distance > 6000 || state.objectivePosition != null))
                 state.Set(TorpedoManeuver.Search, now);
             else state.Set(TorpedoManeuver.Screen, now);
         }
 
         return committedRun;
+    }
+
+    // Only a shot good enough to spend reserve torpedoes right now can
+    // interrupt a planned approach. Predicted quality after a turn is not enough.
+    static bool HasImmediateShot(List<(ShipLog boat, Vec origin)> ready, ShipLog target)
+    {
+        using var context = TorpedoAttackContext.Begin();
+        foreach (var (boat, _) in ready)
+        {
+            if (boat.doctrine.GetFireAutomaticType() != AutomaticType.Automatic) continue;
+            foreach (var tube in boat.torpedoSectorStatus.mountStatus)
+            {
+                if (tube.currentLoad <= 0 || !tube.IsOperational()) continue;
+                foreach (var shot in TorpedoFireEvaluation.Evaluate(boat, target, tube, context))
+                    if (shot.CanFire && shot.Score >= TorpedoFirePolicy.ReserveThreshold) return true;
+            }
+        }
+        return false;
     }
 
     // Keep the screen on the disengaged side unless intercepting or attacking.
@@ -729,15 +779,20 @@ internal sealed partial class TorpedoBoatPlanner
         bool preparing = state.mode == TorpedoManeuver.PrepareAttack;
         var supportVelocity = support == null ? default : Velocity(support);
         var anchor = supportPosition + supportVelocity * 120;
+        var waypoint = state.NextAttackWaypoint;
         if (contacts.Count == 0)
         {
-            if (support != null)
+            if (waypoint != null)
+                lead.desiredHeadingDeg = Bearing(Offset(lead, waypoint));
+            else if (support != null)
                 lead.desiredHeadingDeg = Bearing(Station(anchor, state, lead.IsTorpedoCraft() ? StationDepthYards : 3000));
             return;
         }
         var nearest = contacts[0];
         Vec goal;
-        if (leaving)
+        if (waypoint != null)
+            goal = Offset(lead, waypoint);
+        else if (leaving)
             goal = -Vec.Normalize(nearest.position) * 5000;
         else if (preparing && run.HasValue)
             goal = StageApproach(Direction(run.Value.course) * 4000, support, supportPosition, anchor, state);
@@ -763,10 +818,21 @@ internal sealed partial class TorpedoBoatPlanner
         // along it. A formation cannot jump across a danger zone in one tick.
         double best = double.PositiveInfinity;
         double course = lead.headingDeg;
-        double goalScale = Math.Max(1000, Math.Sqrt(goal.LengthSquared()));
-        for (double angle = 0; angle < 360; angle += CoreParameter.Instance.angleStepDeg)
+        double distance = Math.Sqrt(goal.LengthSquared());
+        double goalScale = Math.Max(1000, distance);
+        // On ingress, sample around the exact leg bearing. Avoid a picket
+        // locally, but keep making progress even if it guards the waypoint.
+        double axis = waypoint == null ? 0 : Bearing(goal);
+        // Shrink the tactical standoff as the ordered point draws near.
+        // A patrol crossing the leg must not force an orbit.
+        double standoff = waypoint == null ? double.PositiveInfinity :
+            Math.Max(TorpedoManeuverState.WaypointRadiusYards, distance / 2);
+        double seconds = waypoint == null ? 120 : Math.Min(120, distance / Math.Max(1, speed));
+        for (double offset = 0; offset < 360; offset += CoreParameter.Instance.angleStepDeg)
         {
-            var travel = Direction(angle) * speed * 120;
+            if (waypoint != null && offset > 45 && offset < 315) continue;
+            double angle = MeasureUtils.NormalizeAngle(axis + offset);
+            var travel = Direction(angle) * speed * seconds;
             double cost = (travel - goal).LengthSquared() / goalScale;
             cost += 3 * MeasureUtils.GetPositiveAngleDifference(lead.headingDeg, angle);
             double danger = 0;
@@ -774,12 +840,12 @@ internal sealed partial class TorpedoBoatPlanner
             {
                 if (enemy.distance > 12000) break;
                 if (!enemy.ship.shipClass.IsCombatShip()) continue;
-                var delta = enemy.velocity * 120 - travel;
+                var delta = enemy.velocity * seconds - travel;
                 double closest = Math.Clamp(-Vec.Dot(enemy.position, delta) / Math.Max(1, delta.LengthSquared()), 0, 1);
                 double approach = Math.Sqrt((enemy.position + delta * closest).LengthSquared());
                 double end = Math.Sqrt((enemy.position + delta).LengthSquared());
                 double keepOut = enemy.ship.IsTorpedoCraft() ? 1800 : preparing ? stagingDistance : 6000;
-                double shortfall = keepOut - (approach + end) * 0.5;
+                double shortfall = Math.Min(keepOut, standoff) - (approach + end) * 0.5;
                 danger = Math.Max(danger, shortfall);
             }
             cost += 5 * danger;

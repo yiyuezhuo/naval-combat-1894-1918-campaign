@@ -133,6 +133,7 @@ public sealed partial class NavalGame
         {
             if(modal||busy||CurrentScreen!="battle"||IsHudTarget(e.target as VisualElement)){return;}
             Vector2 point=e.position;
+            if(BeginRaidPointer(e))return;
             if(e.pointerType==PointerType.touch)
             {
                 // Captured pointers can deliver another down without ending the gesture.
@@ -156,6 +157,7 @@ public sealed partial class NavalGame
         {
             if(e.pointerType==PointerType.mouse)mapHover=IsHudTarget(e.target as VisualElement)?null:(Vector2)e.position;
             if(modal||busy){CancelMapGestures();return;}
+            if(MoveRaidPointer(e))return;
             if(e.pointerType==PointerType.touch)
             {
                 if(!mapTouches.TryGetValue(e.pointerId,out var touch))return;
@@ -191,6 +193,7 @@ public sealed partial class NavalGame
         });
         mapInput.RegisterCallback<PointerUpEvent>(e=>
         {
+            if(EndRaidPointer(e))return;
             // Captured up events do not always reach the root callback.
             // Remove here too; HashSet.Remove is safe if the root already handled it.
             if(e.pointerType==PointerType.touch)activeTouchPointers.Remove(e.pointerId);
@@ -211,7 +214,7 @@ public sealed partial class NavalGame
             mapInput.ReleasePointer(e.pointerId);
         });
         mapInput.RegisterCallback<PointerCancelEvent>(e=>{activeTouchPointers.Remove(e.pointerId);CancelMapGestures();});
-        mapInput.RegisterCallback<PointerCaptureOutEvent>(e=>{if(mapTouches.ContainsKey(e.pointerId))CancelMapGestures();else if(mapDrag.Tracks(e.pointerId))mapDrag.Cancel();});
+        mapInput.RegisterCallback<PointerCaptureOutEvent>(e=>{if(raidPointer==e.pointerId || mapTouches.ContainsKey(e.pointerId))CancelMapGestures();else if(mapDrag.Tracks(e.pointerId))mapDrag.Cancel();});
         mapInput.RegisterCallback<WheelEvent>(e=>{if(modal||IsHudTarget(e.target as VisualElement))return;ZoomMap(e.delta.y);e.StopPropagation();});
     }
     void UpdateMapTouch()
@@ -224,6 +227,7 @@ public sealed partial class NavalGame
     }
     void CancelMapGestures()
     {
+        CancelRaidEdit();
         mapDrag.Cancel();
         if(mapTouches.Count==0)return;
         var ids=mapTouches.Keys.ToArray();mapTouches.Clear();

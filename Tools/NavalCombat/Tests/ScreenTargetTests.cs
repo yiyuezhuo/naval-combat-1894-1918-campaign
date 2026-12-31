@@ -58,6 +58,24 @@ public sealed class ScreenTargetTests
     }
 
     [Fact]
+    public void ReleasingScreenTargetKeepsTheStandingOrderAndFireControl()
+    {
+        var session = Start();
+        var leader = Ship(session, "Harusame");
+        leader.doctrine.fireAutomaticType = new() { isInherited = false, value = AutomaticType.Manual };
+        session.SetScreenTarget(leader.objectId, Ship(session, "Mikasa").objectId);
+        session.SetTorpedoManeuverOrder(leader.objectId, TorpedoManeuverOrder.Screen);
+        session.UseAutomaticScreenTarget(leader.objectId);
+        Decide(session.GameState);
+        Assert.True(leader.UsesAutomaticManeuver());
+        Assert.NotNull(leader.screenTarget);
+        Assert.NotNull(leader.automaticScreenGroupId);
+        Assert.Equal(TorpedoManeuverOrder.Screen, leader.torpedoManeuver.standingOrder);
+        Assert.Equal(AutomaticType.Manual, leader.doctrine.GetFireAutomaticType());
+        Assert.Throws<InvalidOperationException>(() => session.UseAutomaticScreenTarget(Ship(session, "Mikasa").objectId));
+    }
+
+    [Fact]
     public void InvalidOrdersAndCyclesLeaveExistingScreenIntact()
     {
         var session = Start();

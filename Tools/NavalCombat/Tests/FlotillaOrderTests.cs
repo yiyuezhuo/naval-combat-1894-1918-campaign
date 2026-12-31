@@ -199,7 +199,7 @@ public sealed class FlotillaOrderTests
     }
 
     [Fact]
-    public void PureDestroyerOrdersRespectManualWeaponsAndDirectHelmCancels()
+    public void PureDestroyerOrdersRespectManualWeaponsAndDirectHelmPauses()
     {
         var session = Start();
         var dd = Get(session, "Harusame");
@@ -218,6 +218,13 @@ public sealed class FlotillaOrderTests
         Assert.Null(dd.torpedoManeuver);
         Assert.Equal(ControlMode.Independent, dd.controlMode);
         Assert.Equal(100, dd.desiredHeadingDeg);
+        Assert.False(dd.UsesAutomaticManeuver());
+        Assert.Null(dd.GetTorpedoOrders());
+        Assert.Equal(Order.Screen, dd.TorpedoPlan.standingOrder);
+        session.SetTorpedoDivisionAi(dd.objectId, true);
+        Assert.Same(Get(session, "Fuji"), dd.screenTarget);
+        Assert.Equal(Order.Screen, dd.torpedoManeuver.standingOrder);
+        Assert.Equal(AutomaticType.Manual, dd.doctrine.GetFireAutomaticType());
     }
 
     [Theory]

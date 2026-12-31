@@ -160,6 +160,85 @@ public sealed class TorpedoBoatPlannerTests
     }
 
     [Fact]
+    public void FinalTurnUsesCurrentSpeedAndRudderInsteadOfTheFormationMaximum()
+    {
+        var (game, boat, target) = Encounter(1850);
+        DisarmGuns(target);
+        var planner = new LowLevelCoursePlanner();
+        void Plan() => planner.Plan([boat], [target], 360);
+        double Turn() => MeasureUtils.GetPositiveAngleDifference(boat.headingDeg, boat.desiredHeadingDeg);
+        boat.shipClass.standardTurnDegPer2Min = 100;
+        boat.speedKnots = 8;
+        Plan();
+        var state = boat.torpedoManeuver;
+        Assert.Equal(TorpedoManeuver.TorpedoAttack, state.mode);
+        Assert.InRange(Turn(), 0, 1);
+        Assert.Equal(game.scenarioState.dateTime.AddSeconds(10), state.nextTurnCheck);
+
+        boat.speedKnots = 27;
+        Plan();
+        Assert.InRange(Turn(), 25, 100);
+        // A tighter turning circle covers less ground before the tubes bear.
+        boat.shipClass.standardTurnDegPer2Min = 240;
+        Plan();
+        Assert.InRange(Turn(), 0, 1);
+    }
+
+    [Fact]
+    public void UnfiredRunGetsABoundedFinishAndRechecksBetweenGlobalHelmTicks()
+    {
+        var (game, boat, target) = Encounter(1800);
+        DisarmGuns(target);
+        var planner = new LowLevelCoursePlanner();
+        void Plan() => planner.Plan([boat], [target], 360);
+        Plan();
+        var state = boat.torpedoManeuver;
+        var start = state.since;
+        game.scenarioState.dateTime = start.AddMinutes(10);
+        Plan();
+        Assert.Equal(TorpedoManeuver.TorpedoAttack, state.mode);
+        Assert.Equal(start, state.since);
+        game.scenarioState.dateTime = start.AddMinutes(13).AddSeconds(-2);
+        Plan();
+        Assert.Equal(start.AddMinutes(13), state.nextTurnCheck);
+        game.scenarioState.dateTime = state.nextTurnCheck;
+        game.Step(1);
+        Assert.Equal(TorpedoManeuver.BreakAway, state.mode);
+        Assert.Empty(game.launchedTorpedos);
+    }
+
+    [Fact]
+    public void DistantUnfiredRunStillExpiresAtTenMinutes()
+    {
+        var (game, boat, target) = Encounter(5000);
+        DisarmGuns(target);
+        var planner = new LowLevelCoursePlanner();
+        planner.Plan([boat], [target], 360);
+        var state = boat.torpedoManeuver;
+        Assert.Equal(TorpedoManeuver.TorpedoAttack, state.mode);
+        game.scenarioState.dateTime = state.since.AddMinutes(10);
+        planner.Plan([boat], [target], 360);
+        Assert.Equal(TorpedoManeuver.BreakAway, state.mode);
+    }
+
+    [Fact]
+    public void LateSalvoUsesItsOwnDeadlineEvenAcrossTheRunLimit()
+    {
+        var (game, boat, target) = Encounter(1800);
+        DisarmGuns(target);
+        var planner = new LowLevelCoursePlanner();
+        planner.Plan([boat], [target], 360);
+        var state = boat.torpedoManeuver;
+        game.scenarioState.dateTime = state.since.AddMinutes(10);
+        state.salvoUntil = game.scenarioState.dateTime.AddSeconds(22);
+        planner.Plan([boat], [target], 360);
+        Assert.Equal(TorpedoManeuver.TorpedoAttack, state.mode);
+        game.scenarioState.dateTime = state.salvoUntil;
+        game.Step(1);
+        Assert.Equal(TorpedoManeuver.BreakAway, state.mode);
+    }
+
+    [Fact]
     public void NightAttackAbortsWhenTubesEmptyAndCooldownSurvivesSerialization()
     {
         var (game, boat, target) = Encounter();

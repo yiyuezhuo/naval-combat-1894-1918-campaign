@@ -10,9 +10,14 @@ public enum TorpedoMission { Automatic, Screen, IndependentAttack }
 
 public sealed partial class TorpedoManeuverState
 {
+    public const int ObjectiveRadiusYards = 2500;
+    public const int AttackStartScore = 70;
+    public const int AttackContinueScore = 45;
+
     // The mission survives tactical orders, a change of leader, and a save.
     // Never use the ordinary helm route as the source of mission waypoints.
     public TorpedoMission mission;
+    public string pausedScreenTargetId;
     public List<LatLon> missionRoute = new();
     public LatLon objectivePosition, rallyPosition;
     public bool repeatAttack = true;
@@ -30,6 +35,34 @@ public sealed partial class TorpedoManeuverState
     public bool independent;
     [XmlIgnore] public TorpedoMission EffectiveMission => mission == TorpedoMission.Automatic
         ? (independent ? TorpedoMission.IndependentAttack : TorpedoMission.Screen) : mission;
+
+    // The controller owns the ingress route, including when boats sortie in waves.
+    // Keep the cursor intact on an early attack. A skipped leg was not visited.
+    [XmlIgnore] public LatLon NextAttackWaypoint =>
+        EffectiveMission == TorpedoMission.IndependentAttack && !sortieStarted && routeIndex < missionRoute.Count &&
+        (order is TorpedoManeuverOrder.Automatic or TorpedoManeuverOrder.PrepareAttack) &&
+        (mode is TorpedoManeuver.Search or TorpedoManeuver.PrepareAttack or TorpedoManeuver.Screen)
+            ? missionRoute[routeIndex] : null;
+
+    internal const int WaypointRadiusYards = 450;
+    const int WaypointRadiusSquared = WaypointRadiusYards * WaypointRadiusYards;
+
+    double WaypointRangeSquared(ShipLog controller) => NextAttackWaypoint is LatLon point
+        ? MeasureUtils.ApproximateDistanceSquaredYards(controller.position, point) : double.PositiveInfinity;
+
+    internal bool NeedsWaypointUpdate(ShipLog controller, DateTime now)
+    {
+        // A fast division can cross the entire circle between helm ticks.
+        // Correct the approach more often near a turn or a crossing patrol.
+        double rangeSquared = WaypointRangeSquared(controller);
+        return rangeSquared <= WaypointRadiusSquared ||
+            (rangeSquared < 2500 * 2500 && (now - plannedAt).TotalSeconds >= 30);
+    }
+
+    internal void AdvanceWaypoints(ShipLog controller)
+    {
+        while (WaypointRangeSquared(controller) <= WaypointRadiusSquared) routeIndex++;
+    }
 
     internal void BeginSortie(ShipLog controller, int strength)
     {
@@ -105,16 +138,11 @@ internal sealed partial class TorpedoBoatPlanner
 
     static void Search(ShipLog lead, TorpedoManeuverState state, DateTime now)
     {
-        const double radius = 450;
-        while (state.routeIndex < state.missionRoute.Count)
+        const double radius = TorpedoManeuverState.WaypointRadiusYards;
+        if (state.NextAttackWaypoint is LatLon waypoint)
         {
-            var waypoint = Offset(lead, state.missionRoute[state.routeIndex]);
-            if (waypoint.LengthSquared() > radius * radius)
-            {
-                Navigate(lead, state, waypoint, radius);
-                return;
-            }
-            state.routeIndex++;
+            lead.desiredHeadingDeg = Bearing(Offset(lead, waypoint));
+            return;
         }
         if (state.lastContactPosition != null)
         {

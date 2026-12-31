@@ -7206,6 +7206,35 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Core.TorpedoManeuver.Withdraw" xml:space="preserve">
     <value>撤収</value>
   </data>
+  <data name="Ui.Shell.SwitchToRaid" xml:space="preserve"><value>独立攻撃に切り替え</value></data>
+  <data name="Ui.Shell.ObjectiveHint" xml:space="preserve"><value>半径 {0} ヤード以内の目標を優先します。射程制限ではありません。</value></data>
+  <data name="Ui.Shell.WaypointHint" xml:space="preserve"><value>捜索中は設定した順に経由します。</value></data>
+  <data name="Ui.Shell.RallyHint" xml:space="preserve"><value>再攻撃前にここで集結します。</value></data>
+  <data name="Ui.Shell.ExitHint" xml:space="preserve"><value>この地点を通過して離脱を続けます。</value></data>
+  <data name="Ui.Shell.WhenAiEnabled" xml:space="preserve"><value>AI 操舵時</value></data>
+  <data name="Ui.Shell.DivisionOrders" xml:space="preserve"><value>命令</value></data>
+  <data name="Ui.Shell.AutoScreenTarget" xml:space="preserve"><value>{0}（自動）</value></data>
+  <data name="Ui.Shell.RaidProgress" xml:space="preserve"><value>{0} · 経由点 {1}/{2}</value></data>
+  <data name="Ui.Shell.DivisionAi" xml:space="preserve"><value>AI 操舵</value></data>
+  <data name="Ui.Shell.DivisionAiHint" xml:space="preserve"><value>AI に操舵を任せます。手動で針路や速力を変えると、任務と航路を保持したまま AI 操舵を一時停止します。</value></data>
+  <data name="Ui.Shell.Duty" xml:space="preserve"><value>任務</value></data>
+  <data name="Ui.Shell.GuardShip" xml:space="preserve"><value>護衛対象</value></data>
+  <data name="Ui.Shell.StandingOrder" xml:space="preserve"><value>常設命令</value></data>
+  <data name="Ui.Shell.SortieScore" xml:space="preserve"><value>攻撃評価</value></data>
+  <data name="Ui.Shell.SortieScoreHint" xml:space="preserve"><value>自動雷撃の開始には {0} 点、継続には {1} 点が必要です。接近時間と危険度も考慮します。</value></data>
+  <data name="Ui.Shell.LaunchHint" xml:space="preserve"><value>一度だけ雷撃します。敵艦を右クリックして目標を指定できます。</value></data>
+  <data name="Ui.Shell.StageHint" xml:space="preserve"><value>接近して雷撃命令を待ちます。</value></data>
+  <data name="Ui.Shell.RaidLegs" xml:space="preserve"><value>経由点</value></data>
+  <data name="Ui.Shell.AddRaidLeg" xml:space="preserve"><value>＋ 経由点を追加</value></data>
+  <data name="Ui.Shell.RaidLeg" xml:space="preserve"><value>経由点 {0}</value></data>
+  <data name="Ui.Shell.AutoDecision" xml:space="preserve"><value>AIに任せる</value></data>
+  <data name="Ui.Shell.HoldScreen" xml:space="preserve"><value>護衛に専念</value></data>
+  <data name="Ui.Shell.AutoGuard" xml:space="preserve"><value>自動選択</value></data>
+  <data name="Ui.Shell.AutoGuardName" xml:space="preserve"><value>自動 · {0}</value></data>
+  <data name="Ui.Shell.RemoveRaidPoint" xml:space="preserve"><value>{0}を削除</value></data>
+  <data name="Ui.Shell.PlaceRaidPoint" xml:space="preserve"><value>地図で指定</value></data>
+  <data name="Ui.Shell.PlaceRaidHint" xml:space="preserve"><value>地図上で位置を指定 · {0}</value></data>
+  <data name="Ui.Shell.DragRaidHint" xml:space="preserve"><value>クリックで再指定、または地図上のマーカーをドラッグ。</value></data>
   <data name="Ui.Shell.DivisionMission" xml:space="preserve">
     <value>隊の任務</value>
   </data>

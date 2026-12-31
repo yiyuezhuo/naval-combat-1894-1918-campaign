@@ -655,7 +655,9 @@ namespace NavalCombatCore
             foreach (var lead in ships)
             {
                 var state = lead.torpedoManeuver;
-                if (state == null || (!state.needsPlan && state.sortieLeaderId == null && state.mode != TorpedoManeuver.TorpedoAttack) ||
+                if (state == null) continue;
+                bool checkRoute = state.NeedsWaypointUpdate(lead, now);
+                if ((!checkRoute && !state.needsPlan && state.sortieLeaderId == null && state.mode != TorpedoManeuver.TorpedoAttack) ||
                     !lead.UsesAutomaticManeuver() || !lead.IsManeuverLeader() ||
                     !lead.CanBeScreened() || lead.IsSurpriseRestricted()) continue;
                 void CheckTarget(TorpedoManeuverState orders)
@@ -704,7 +706,7 @@ namespace NavalCombatCore
                     if (boat == null || !boat.CanBeScreened() || boat.GetControlRoot() != lead)
                         state.needsPlan = true;
                 }
-                if (state.needsPlan) ReplanTorpedoDivision(lead);
+                if (checkRoute || state.needsPlan) ReplanTorpedoDivision(lead);
             }
         }
 
@@ -1113,6 +1115,13 @@ namespace NavalCombatCore
                 next.relativeToTargetAzimuth = lost.relativeToTargetAzimuth;
                 next.relativeToTargetDistanceYards = lost.relativeToTargetDistanceYards;
                 next.relativeToAbsolute = lost.relativeToAbsolute;
+            }
+            if (lost.pausedTorpedoManeuver != null && next.IsTorpedoCraft())
+            {
+                next.pausedTorpedoManeuver = lost.pausedTorpedoManeuver;
+                lost.pausedTorpedoManeuver = null;
+                next.doctrine.maneuverAutomaticType.isInherited = false;
+                next.doctrine.maneuverAutomaticType.value = AutomaticType.Manual;
             }
             if (lost.controlMode != ControlMode.ScreenTarget && lost.torpedoManeuver == null) return;
             if (!next.IsTorpedoCraft())

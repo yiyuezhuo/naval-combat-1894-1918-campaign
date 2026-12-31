@@ -75,6 +75,25 @@ public sealed class TorpedoWaveTests
     }
 
     [Fact]
+    public void WavesWaitForTheCruisersWaypointBeforeDeparting()
+    {
+        var (session, lead, enemy, boats) = Start(night: true);
+        var point = boats[4].position.Clone();
+        session.SetTorpedoMission(lead.objectId, TorpedoMission.IndependentAttack,
+            enemy.position, route: new[] { point });
+        var state = lead.torpedoManeuver;
+        Assert.Equal(TorpedoManeuver.PrepareAttack, state.mode);
+        Assert.False(state.HasDetachedWaves);
+        Assert.Equal(0, state.routeIndex);
+        Assert.InRange(lead.desiredHeadingDeg, 179, 181);
+        lead.position = point.Clone();
+        session.GameState.ReplanTorpedoDivision(lead);
+        Assert.Equal(1, state.routeIndex);
+        Assert.Equal(TorpedoManeuver.TorpedoAttack, state.mode);
+        Assert.Single(state.waves, wave => wave.Detached);
+    }
+
+    [Fact]
     public void NightDelaySalvoAndRecoveryAreIndependentAfterSaving()
     {
         var (session, lead, enemy, ships) = Start(night: true);

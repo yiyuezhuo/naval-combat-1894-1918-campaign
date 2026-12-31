@@ -126,32 +126,6 @@ public sealed partial class NavalGame
         nextPanelRefresh=Time.unscaledTime+1;
         RefreshBattleTable();
     }
-    Button divisionOrderButton;
-
-    void OpenDivisionOrders()
-    {
-        var leader=SelectedShip;
-        if(!Session.CanOrderTorpedoDivision(leader))return;
-        var menu=new GenericDropdownMenu();
-        var state=leader.torpedoManeuver;
-        foreach(TorpedoMission mission in Enum.GetValues(typeof(TorpedoMission)))
-            menu.AddItem(L("DivisionMission")+" · "+NavalCombatStrings.EnumLabel(mission),
-                (state?.mission??TorpedoMission.Automatic)==mission,
-                ()=>Tactical(()=>ChangeDivisionMission(leader,mission)));
-        if(state?.mission==TorpedoMission.IndependentAttack)
-        {
-            menu.AddItem(L("RepeatAttack"),state.repeatAttack,
-                ()=>Tactical(()=>ChangeDivisionMission(leader,state.mission,repeat:!state.repeatAttack)));
-            menu.AddItem(L("ClearRaidPoints"),false,
-                ()=>Tactical(()=>ChangeDivisionMission(leader,state.mission,clear:true)));
-        }
-        menu.AddSeparator("");
-        foreach(TorpedoManeuverOrder order in Enum.GetValues(typeof(TorpedoManeuverOrder)))
-            menu.AddItem(NavalCombatStrings.EnumLabel(order),leader.torpedoManeuver?.order==order,
-                ()=>Tactical(()=>IssueDivisionOrder(leader,order)));
-        menu.DropDown(divisionOrderButton.worldBound,divisionOrderButton,true);
-    }
-
     // Selection changes bypass both timers without postponing the next battle log update.
     void RefreshInspector(bool details)
     {
@@ -174,18 +148,8 @@ public sealed partial class NavalGame
             }
             finally{refreshing=wasRefreshing;}
             currentManeuver.text=CurrentManeuverSummary;
-            bool showDivision=CanManeuver(SelectedShip) && SelectedShip.IsManeuverLeader() &&
-                Session.CanOrderTorpedoDivision(SelectedShip);
-            divisionOrderButton.EnableInClassList("hidden",!showDivision);
-            if(showDivision)
-            {
-                var state=SelectedShip.torpedoManeuver;
-                divisionOrderButton.text=state==null ? L("DestroyerOrders")+" ▾" :
-                    $"{NavalCombatStrings.EnumLabel(state.order)} · {NavalCombatStrings.EnumLabel(state.mode)} ▾";
-                divisionOrderButton.tooltip=state==null ? L("DestroyerOrders") :
-                    L("DivisionMission")+" · "+NavalCombatStrings.EnumLabel(state.EffectiveMission)+"\n"+L("RaidPointHint");
-            }
         }
+        RefreshDivisionOrders(showShip ? SelectedShip : null);
         damageBar.value=showShip?(float)DamagePercent:0;
         damageBar.title=showShip?$"{DamagePercent:0.0}%":"";
         if(!details)return;

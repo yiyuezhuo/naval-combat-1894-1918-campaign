@@ -217,16 +217,10 @@ public sealed class BattleSession
             SetDoctrineValue(root.doctrine.searchlightAutomaticType, DoctrineSetting.Automatic);
         }
 
-        SelectedObjectId = playerGroup.objectId;
-        Speed = SimulationSpeed.Paused;
-        LastNonPausedSpeed = null;
-        GameState.InitializeLeaderEmbarkation();
-        GameState.PrepareLeaderInfluence();
-        Phase = BattlePhase.Running;
-        NotifyChanged();
+        BeginBattle(playerGroup.objectId, initializeDoctrine);
     }
 
-    public void StartRolePlayingBattle(string commandObjectId)
+    public void StartRolePlayingBattle(string commandObjectId, bool initializeRaids = true)
     {
         if (commandObjectId == null) throw new ArgumentNullException(nameof(commandObjectId));
         if (string.IsNullOrWhiteSpace(commandObjectId)) throw new ArgumentException("Value cannot be empty or whitespace.", nameof(commandObjectId));
@@ -252,16 +246,10 @@ public sealed class BattleSession
         }
         SetDoctrineValue(command.doctrine.maneuverAutomaticType, DoctrineSetting.Manual);
 
-        SelectedObjectId = command.objectId;
-        Speed = SimulationSpeed.Paused;
-        LastNonPausedSpeed = null;
-        GameState.InitializeLeaderEmbarkation();
-        GameState.PrepareLeaderInfluence();
-        Phase = BattlePhase.Running;
-        NotifyChanged();
+        BeginBattle(command.objectId, initializeRaids);
     }
 
-    public void StartObserverBattle()
+    public void StartObserverBattle(bool initializeRaids = true)
     {
         if (RootGroups.Count == 0)
             throw new InvalidOperationException("The scenario has no fleet to observe.");
@@ -273,16 +261,40 @@ public sealed class BattleSession
         {
             SetAllAiDoctrine(root);
             foreach (var member in root.Walk<IShipGroupMember>())
+            {
                 SetAllAiDoctrine(member);
+                if (member is ShipLog { pausedTorpedoManeuver: not null } ship) RestoreTorpedoPlan(ship);
+            }
         }
 
-        SelectedObjectId = null;
+        BeginBattle(null, initializeRaids);
+    }
+
+    void BeginBattle(string selection, bool initializeRaids)
+    {
+        bool freshStart = initializeRaids && Phase == BattlePhase.Briefing;
+        SelectedObjectId = selection;
         Speed = SimulationSpeed.Paused;
         LastNonPausedSpeed = null;
         GameState.InitializeLeaderEmbarkation();
         GameState.PrepareLeaderInfluence();
         Phase = BattlePhase.Running;
+        if (freshStart) StartScenarioRaids();
         NotifyChanged();
+    }
+
+    // Plan scenario raids before the first movement step, regardless of the
+    // remaining time on the tactical clock. Only player commands override doctrine.
+    void StartScenarioRaids()
+    {
+        foreach (var leader in GameState.shipLogsOnMap)
+        {
+            if (leader.torpedoManeuver?.mission != TorpedoMission.IndependentAttack ||
+                !leader.IsManeuverLeader() || !leader.CanBeScreened()) continue;
+            bool player = IsPlayerShip(leader) && CanOrderTorpedoDivision(leader);
+            if (player || leader.UsesAutomaticManeuver())
+                ActivateTorpedoDivision(leader, player);
+        }
     }
 
     static void SetAllAiDoctrine(IShipGroupMember member)
@@ -308,6 +320,9 @@ public sealed class BattleSession
                     SetDoctrineValue(member.doctrine.searchlightAutomaticType, DoctrineSetting.Inherited);
                 }
         }
+        foreach (var ship in GameState.shipLogsOnMap)
+            if (ship.pausedTorpedoManeuver != null && IsPlayerShip(ship) && ship.IsManeuverLeader() && CanOrderTorpedoDivision(ship))
+                ActivateTorpedoDivision(ship);
         SetSimulationSpeed(SimulationSpeed.Accelerated);
     }
 
@@ -412,7 +427,7 @@ public sealed class BattleSession
         if (!double.IsFinite(headingDeg) || !double.IsFinite(speedKnots))
             throw new ArgumentOutOfRangeException(nameof(headingDeg), "Course and speed must be finite values.");
 
-        TakeManualManeuverControl(ship, ControlMode.Independent);
+        TakeDirectHelm(ship);
         ship.desiredHeadingDeg = MeasureUtils.NormalizeAngle(headingDeg);
         ship.desiredSpeedKnots = Math.Clamp(speedKnots, ship.GetMinSpeedKnots(), ship.GetMaxSpeedKnots());
         NotifyChanged();
@@ -423,7 +438,7 @@ public sealed class BattleSession
         var ship = RequireCommandableShip(shipId);
         if (!double.IsFinite(headingDeg))
             throw new ArgumentOutOfRangeException(nameof(headingDeg), "Course must be a finite value.");
-        if (ship.torpedoManeuver?.playerDirected == true) TakeManualManeuverControl(ship, ControlMode.Independent);
+        if (HasDivisionHelm(ship)) TakeDirectHelm(ship);
         ship.desiredHeadingDeg = MeasureUtils.NormalizeAngle(headingDeg);
         NotifyChanged();
     }
@@ -433,7 +448,7 @@ public sealed class BattleSession
         var ship = RequireCommandableShip(shipId);
         if (!double.IsFinite(speedKnots))
             throw new ArgumentOutOfRangeException(nameof(speedKnots), "Speed must be a finite value.");
-        if (ship.torpedoManeuver?.playerDirected == true) TakeManualManeuverControl(ship, ControlMode.Independent);
+        if (HasDivisionHelm(ship)) TakeDirectHelm(ship);
         ship.desiredSpeedKnots = Math.Clamp(speedKnots, ship.GetMinSpeedKnots(), ship.GetMaxSpeedKnots());
         NotifyChanged();
     }
@@ -455,7 +470,7 @@ public sealed class BattleSession
         if (!double.IsFinite(azimuthDeg))
             throw new InvalidOperationException("A course cannot be calculated for this map position.");
 
-        TakeManualManeuverControl(ship, ControlMode.Independent);
+        TakeDirectHelm(ship);
         ship.desiredHeadingDeg = MeasureUtils.NormalizeAngle(azimuthDeg);
         ship.desiredSpeedKnots = Math.Clamp(
             ship.desiredSpeedKnots,
@@ -515,9 +530,43 @@ public sealed class BattleSession
         return leader.CanLeadTorpedoDivision(members) && members.All(s => IsPlayerShip(s));
     }
 
+    public void SetTorpedoDivisionAi(string shipId, bool enabled)
+    {
+        var leader = RequireCommandableShip(shipId);
+        if (!leader.IsManeuverLeader() || !CanOrderTorpedoDivision(leader) || leader.IsSurpriseRestricted())
+            throw new InvalidOperationException("Select a mobile destroyer division leader.");
+        if (enabled) ActivateTorpedoDivision(leader);
+        else TakeDirectHelm(leader);
+        NotifyChanged();
+    }
+
+    void ActivateTorpedoDivision(ShipLog leader, bool playerDirected = true)
+    {
+        leader.ClearManualRoute();
+        leader.ClearAutomaticOperationalRouteState();
+        var plan = RestoreTorpedoPlan(leader);
+        plan.playerDirected = playerDirected;
+        if (leader.IsSurpriseRestricted()) plan.needsPlan = true;
+        else GameState.ReplanTorpedoDivision(leader);
+    }
+
+    static TorpedoManeuverState RestoreTorpedoPlan(ShipLog leader)
+    {
+        var plan = leader.torpedoManeuver ??= leader.pausedTorpedoManeuver ?? new();
+        leader.pausedTorpedoManeuver = null;
+        if (plan.pausedScreenTargetId != null)
+        {
+            var target = EntityManager.Instance.GetOnMapShipLog(plan.pausedScreenTargetId);
+            plan.pausedScreenTargetId = null;
+            if (target != null && target.CanBeScreened() && leader.CheckGiveControlTo(target) == ShipLog.CheckGiveControlToResult.Ok)
+                leader.AssignScreen(target, automatic: false);
+        }
+        return plan;
+    }
+
     public void SetTorpedoMission(string shipId, TorpedoMission mission, LatLon objectivePosition = null,
         LatLon rallyPosition = null, IEnumerable<LatLon> route = null, bool repeatAttack = true,
-        LatLon withdrawalPoint = null, double? withdrawalCourseDeg = null)
+        LatLon withdrawalPoint = null, double? withdrawalCourseDeg = null, bool preservePause = false)
     {
         var leader = RequireCommandableShip(shipId);
         if (!Enum.IsDefined(typeof(TorpedoMission), mission) || !leader.IsManeuverLeader() ||
@@ -537,14 +586,18 @@ public sealed class BattleSession
             throw new ArgumentException("Choose a valid withdrawal course.");
         var bearing = withdrawalCourseDeg.HasValue ? MeasureUtils.NormalizeAngle(withdrawalCourseDeg.Value) : -1;
         var waypoints = route?.Select(CopyPoint).ToList() ?? new List<LatLon>();
-        var state = leader.torpedoManeuver ??= new();
+        bool paused = preservePause && leader.pausedTorpedoManeuver?.mission == mission;
+        var state = paused ? leader.pausedTorpedoManeuver : RestoreTorpedoPlan(leader);
         bool redirect = state.mode == TorpedoManeuver.Withdraw && mission == TorpedoMission.IndependentAttack &&
             (state.withdrawalPoint?.LatDeg != exit?.LatDeg || state.withdrawalPoint?.LonDeg != exit?.LonDeg ||
              state.withdrawalCourseDeg != bearing);
-        bool restart = !redirect && (state.mission != mission || state.mode == TorpedoManeuver.Withdraw || !state.playerDirected);
-        if (mission == TorpedoMission.IndependentAttack) leader.ClearScreen();
-        leader.ClearAutomaticOperationalRouteState();
-        leader.ClearManualRoute();
+        bool restart = !paused && !redirect && (state.mission != mission || state.mode == TorpedoManeuver.Withdraw || !state.playerDirected);
+        if (!paused)
+        {
+            if (mission == TorpedoMission.IndependentAttack) leader.ClearScreen();
+            leader.ClearAutomaticOperationalRouteState();
+            leader.ClearManualRoute();
+        }
         state.mission = mission;
         state.repeatAttack = repeatAttack;
         if (restart || state.objectivePosition?.LatDeg != objective?.LatDeg ||
@@ -572,7 +625,7 @@ public sealed class BattleSession
             state.independent = mission == TorpedoMission.IndependentAttack;
             state.Issue(TorpedoManeuverOrder.Automatic, null, GameState.scenarioState.dateTime);
         }
-        GameState.ReplanTorpedoDivision(leader);
+        if (!paused) GameState.ReplanTorpedoDivision(leader);
         NotifyChanged();
     }
 
@@ -583,8 +636,8 @@ public sealed class BattleSession
             !CanOrderTorpedoDivision(leader) || leader.IsSurpriseRestricted())
             throw new InvalidOperationException("Select the leader of a destroyer or torpedo boat division.");
         if (order == TorpedoManeuverOrder.TorpedoAttack && targetShipId == null &&
-            leader.torpedoManeuver?.order == TorpedoManeuverOrder.PrepareAttack)
-            targetShipId = leader.torpedoManeuver.orderedTargetId;
+            leader.TorpedoPlan?.order == TorpedoManeuverOrder.PrepareAttack)
+            targetShipId = leader.TorpedoPlan.orderedTargetId;
         var boats = CollectFormationTree(leader).Where(s => s.IsTorpedoCraft() && s.CanBeScreened()).ToList();
         if (targetShipId != null)
         {
@@ -602,10 +655,21 @@ public sealed class BattleSession
 
         leader.ClearManualRoute();
         leader.ClearAutomaticOperationalRouteState();
-        var state = leader.torpedoManeuver ??= new();
+        var state = RestoreTorpedoPlan(leader);
         if (order == TorpedoManeuverOrder.Withdraw) leader.ClearScreen();
         state.Issue(order, targetShipId, GameState.scenarioState.dateTime);
         GameState.ReplanTorpedoDivision(leader);
+        NotifyChanged();
+    }
+
+    public void UseAutomaticScreenTarget(string shipId)
+    {
+        var leader = RequireCommandableShip(shipId);
+        if (!leader.IsManeuverLeader() || !CanOrderTorpedoDivision(leader) || leader.IsSurpriseRestricted())
+            throw new InvalidOperationException("Select a mobile destroyer division leader.");
+        if (leader.pausedTorpedoManeuver != null) leader.pausedTorpedoManeuver.pausedScreenTargetId = null;
+        leader.ClearScreen();
+        ActivateTorpedoDivision(leader);
         NotifyChanged();
     }
 
@@ -617,6 +681,7 @@ public sealed class BattleSession
         if (!CanOrderTorpedoDivision(ship) || !target.CanBeScreened())
             throw new InvalidOperationException("Screening requires a mobile destroyer division and a mobile friendly ship.");
         if (!ship.IsManeuverLeader()) CancelTorpedoManeuver(ship);
+        else if (ship.pausedTorpedoManeuver != null) RestoreTorpedoPlan(ship);
         if (ship.torpedoManeuver is { } raid &&
             (raid.EffectiveMission == TorpedoMission.IndependentAttack || raid.mode == TorpedoManeuver.Withdraw))
         {
@@ -798,6 +863,8 @@ public sealed class BattleSession
     {
         var ship = RequirePlayerShip(shipId);
         ship.doctrine.maneuverAutomaticType.isInherited = true;
+        if (ship.pausedTorpedoManeuver != null && ship.UsesAutomaticManeuver() &&
+            ship.IsManeuverLeader() && CanOrderTorpedoDivision(ship)) ActivateTorpedoDivision(ship);
         NotifyChanged();
     }
 
@@ -931,12 +998,25 @@ public sealed class BattleSession
         await LoadScenarioAsync(CurrentScenarioId, cancellationToken);
     }
 
+    bool HasDivisionHelm(ShipLog ship) =>
+        ship.IsManeuverLeader() && (ship.torpedoManeuver != null || ship.controlMode == ControlMode.ScreenTarget ||
+            (ship.UsesAutomaticManeuver() && CanOrderTorpedoDivision(ship)));
+
+    static void TakeDirectHelm(ShipLog ship)
+    {
+        var plan = ship.TorpedoPlan;
+        if (ship.controlMode == ControlMode.ScreenTarget && ship.automaticScreenGroupId == null)
+            (plan ??= new()).pausedScreenTargetId = ship.screenTargetObjectId;
+        TakeManualManeuverControl(ship, ControlMode.Independent);
+        ship.pausedTorpedoManeuver = plan;
+    }
+
     static void CancelTorpedoManeuver(ShipLog ship)
     {
         var root = ship.GetControlRoot();
         if (root != ship && root.torpedoManeuver?.sortieLeaderId == ship.objectId)
             root.torpedoManeuver = null;
-        ship.torpedoManeuver = null;
+        ship.torpedoManeuver = ship.pausedTorpedoManeuver = null;
     }
 
     static void TakeManualManeuverControl(ShipLog ship, ControlMode controlMode)

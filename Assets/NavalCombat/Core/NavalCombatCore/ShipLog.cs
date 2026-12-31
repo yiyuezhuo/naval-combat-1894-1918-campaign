@@ -579,6 +579,11 @@ namespace NavalCombatCore
         public TorpedoSectorStatus torpedoSectorStatus = new();
         // Only an independent light-force leader owns maneuver orders.
         public TorpedoManeuverState torpedoManeuver;
+        // Manual helm parks the whole plan, including waypoint progress. The
+        // formation, firing solver and attack waves only consume active orders.
+        public TorpedoManeuverState pausedTorpedoManeuver;
+        [XmlIgnore] public TorpedoManeuverState TorpedoPlan => torpedoManeuver ?? pausedTorpedoManeuver;
+
         public TorpedoManeuverState GetTorpedoOrders()
         {
             var state = GetControlRoot().torpedoManeuver;
@@ -1263,7 +1268,7 @@ namespace NavalCombatCore
 
             damagePoint = 0;
             loss = null;
-            torpedoManeuver = null;
+            torpedoManeuver = pausedTorpedoManeuver = null;
             subStates.Clear();
             ClearLogs();
             timeLocLogs.Clear();
@@ -1514,7 +1519,7 @@ namespace NavalCombatCore
 
         public void ResetTorpedoExpenditureState()
         {
-            torpedoManeuver = null;
+            torpedoManeuver = pausedTorpedoManeuver = null;
             foreach (var m in torpedoSectorStatus.mountStatus)
                 m.currentLoad = m.MountRecord.barrels;
             torpedoSectorStatus.ammunition = shipClass.torpedoSector.ammunitionCapacity - torpedoSectorStatus.mountStatus.Sum(m => m.reloadedLoad);
@@ -1544,6 +1549,17 @@ namespace NavalCombatCore
             }
         }
 
+        internal double TurnCapForStep(bool useEmergencyRudder, double deltaSeconds) =>
+            GetTurnCap(useEmergencyRudder) / 120 * deltaSeconds * GetIndependentResponseCoef();
+
+        internal bool CanTurnTo(double course, List<IDynamicModifier> mods)
+        {
+            if (mods.Any(m => m.IsCourseChangeBlocked())) return false;
+            var diffDeg = MeasureUtils.NormalizeAngle(course - headingDeg) - 180;
+            return !(diffDeg > 0 && mods.Any(m => m.IsTurnStarboardBlocked()) ||
+                     diffDeg < 0 && mods.Any(m => m.IsTurnPortBlocked()));
+        }
+
         public void StepProcessTurn(double deltaSeconds) // Turn and induced speed change
         {
             if (IsLandBattery())
@@ -1553,22 +1569,12 @@ namespace NavalCombatCore
             }
 
             var mods = GetSubStates<IDynamicModifier>().ToList();
-            if (mods.Any(m => m.IsCourseChangeBlocked()))
-                return;
-
-            var diffDeg = MeasureUtils.NormalizeAngle(desiredHeadingDeg - headingDeg) - 180;
-            if (diffDeg > 0 && mods.Any(m => m.IsTurnStarboardBlocked()))
-                return;
-            if (diffDeg < 0 && mods.Any(m => m.IsTurnPortBlocked()))
-                return;
+            if (!CanTurnTo(desiredHeadingDeg, mods)) return;
 
             if (speedKnots >= 4) // Turn requires at least 4 knots speed to do
             {
                 var useEmergencyRudder = emergencyRudder && speedKnots >= 12;
-                var turnCapPer2Min = GetTurnCap(useEmergencyRudder);
-                var responseCoef = GetIndependentResponseCoef();
-
-                var turnCapThisPulse = turnCapPer2Min / 120 * deltaSeconds * responseCoef;
+                var turnCapThisPulse = TurnCapForStep(useEmergencyRudder, deltaSeconds);
                 var absDeltaDeg = Math.Min(MeasureUtils.GetPositiveAngleDifference(headingDeg, desiredHeadingDeg), turnCapThisPulse);
                 var usePercent = absDeltaDeg / turnCapThisPulse;
 
