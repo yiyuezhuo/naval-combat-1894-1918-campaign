@@ -33,7 +33,7 @@ public sealed record ScenarioCatalogEntry(
     public ScenarioRecommendation Recommendation { get; init; }
     public string Prefix => FileName.Split(" - ", 2, StringSplitOptions.None)[0].ToUpperInvariant();
     public bool IsTutorial => Prefix == "TT";
-    public static IReadOnlyList<string> WarCodes { get; } = new[] { "SJ", "RJ", "BR", "FB", "WW" };
+    public static IReadOnlyList<string> WarCodes { get; } = new[] { "SJ", "SA", "RJ", "BR", "FB", "WW" };
     public string WarCode => Prefix.Length == 3 && WarCodes.Contains(Prefix[..2]) ? Prefix[..2] : "Other";
     public string HistoryCode => Historical.HasValue ? (Historical.Value ? "H" : "S") : Prefix.Length==3 && Prefix[2] is 'H' or 'S' ? Prefix[2].ToString() : "Other";
 }

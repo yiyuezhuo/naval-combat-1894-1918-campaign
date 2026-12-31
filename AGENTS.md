@@ -4,6 +4,8 @@ Work in this Unity project. If the Editor is in Play Mode when work begins, exit
 
 When UI text or other user-facing strings are hardcoded instead of localized, write them in English.
 
+Write all project documentation in English.
+
 Save review-only images (screenshots, comparison sheets and renders) under `AgentPreview/<task>/` at the project root and keep them out of Git. Keep thumbnails, icons and textures referenced by Unity in `Assets/`.
 
 For UMA presets, faces, clothing, uniform research or fitting, start with the [UMA handoff](ArtSource/UMA/README.md). Use the `uma-wardrobe` skill when available. Check [integration and release](ArtSource/UMA/WardrobePipeline.md#integration-and-release) for changes to built-in outfits. Keep reproduction steps and verification results with the editable source. Record decisions that affect other collections in the [decision log](ArtSource/UMA/DecisionLog.md).

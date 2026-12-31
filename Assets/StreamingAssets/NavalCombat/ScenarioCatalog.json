@@ -193,15 +193,15 @@
       }
     },
     {
-      "file": "FBH - The Battle of Cape Helles.scen.xml",
+      "file": "FBH - Battle of Elli.scen.xml",
       "historical": true,
       "startUtc": "1912-12-16T07:00:00Z",
       "recommendation": "neutral",
       "names": {
-        "english": "FBH - The Battle of Cape Helles",
-        "japanese": "FBH - ヘレス岬沖海戦",
-        "chineseSimplified": "FBH - 海勒斯角海战",
-        "chineseTraditional": "FBH - 海勒斯角海戰"
+        "english": "FBH - Battle of Elli",
+        "japanese": "FBH - エリ岬沖海戦",
+        "chineseSimplified": "FBH - 埃利海战",
+        "chineseTraditional": "FBH - 埃利海戰"
       }
     },
     {
@@ -568,7 +568,7 @@
       "file": "RJS - Tsushima Destroyer Test.scen.xml",
       "historical": false,
       "startUtc": "1905-05-27T04:39:00Z",
-      "recommendation": "neutral",
+      "recommendation": "discouraged",
       "names": {
         "english": "RJS - Tsushima Destroyer Test",
         "japanese": "RJS - 日本海海戦（駆逐艦テスト）",
@@ -580,7 +580,7 @@
       "file": "RJS - Tsushima Flotilla Test.scen.xml",
       "historical": false,
       "startUtc": "1905-05-27T04:39:00Z",
-      "recommendation": "neutral",
+      "recommendation": "discouraged",
       "names": {
         "english": "RJS - Tsushima Flotilla Test",
         "japanese": "RJS - 日本海海戦（軽巡指揮テスト）",

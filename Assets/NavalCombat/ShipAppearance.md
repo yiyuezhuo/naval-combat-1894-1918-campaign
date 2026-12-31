@@ -53,7 +53,7 @@ In Enhanced mode the scenario or campaign year takes priority over the design ye
 - **Ottoman Empire, 1909 onward.** The same guide dates the start of standardisation to 1909. The [two former German battleships](https://naval-encyclopedia.com/ww1/turkish-navy.php) received khaki on transfer in 1910. Use pale, muted khaki up to the narrow dark funnel rims, consistent with [Mal Wright's account of later practice](https://www.gwpda.org/naval/s1200000.htm). Later German-influenced grey repaints need ship-specific evidence.
 - **Destroyers and torpedo boats.** Keep the small craft dark across both periods. [Balkan Wars modelling notes](https://thomoshole.wordpress.com/tag/balkan-wars/) describe Greek black and Ottoman black or chocolate brown. Use charcoal and brown-black respectively. The Ottoman shade on each vessel and the dates of later khaki repaints remain uncertain. Deck material, red bottoms, auxiliary ships and shore batteries keep their existing treatment.
 
-For a check, compare Cape Helles (1912) and Lemnos (1913) with the shipyard set to the same navy and year. Both battles have four grey and four khaki ships and four neutral forts. Lemnos adds two dark destroyers on each side. The early colours on a later model in Early mode are illustrative.
+For a check, compare Elli (1912) and Lemnos (1913) with the shipyard set to the same navy and year. Both battles have four grey and four khaki ships and four neutral forts. Lemnos adds two dark destroyers on each side. The early colours on a later model in Early mode are illustrative.
 
 ## Automatic layout templates
 

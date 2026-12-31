@@ -1,58 +1,76 @@
-# 第一次巴尔干战争海战剧本任职核查
+# Officer appointments in the First Balkan War scenarios
 
-[海勒斯角（Elli）](../../Assets/StreamingAssets/NavalCombat/FBH%20-%20The%20Battle%20of%20Cape%20Helles.scen.xml) 采用公历 1912 年 12 月 16 日，[利姆诺斯（Lemnos）](../../Assets/StreamingAssets/NavalCombat/FBH%20-%20The%20Battle%20of%20Lemnos.scen.xml) 采用公历 1913 年 1 月 18 日。希腊资料中的旧历日期分别是 12 月 3 日和 1 月 5 日。核查覆盖剧本实际载入的 13 艘军舰、19 名军官，共 13 + 19 条任职记录，兼任分开计数。岸炮未设舰长，不计入。
+The scenarios use Gregorian dates. [Elli](../../Assets/StreamingAssets/NavalCombat/FBH%20-%20Battle%20of%20Elli.scen.xml) takes place on 16 December 1912 and [Lemnos](../../Assets/StreamingAssets/NavalCombat/FBH%20-%20The%20Battle%20of%20Lemnos.scen.xml) on 18 January 1913. Greek sources give the corresponding Old Style dates as 3 December 1912 and 5 January 1913.
 
-**结论**　两场的舰队司令和三条副舰长任命均有史料支持。利姆诺斯按战前巡逻记录分列 Leon 的舰长和海峡警戒队司令。Yarhisar 的换任日期在两份资料中相差近一年，暂保留原人选。表内“符合”只评价该日期的舰上职务，不代表完整还原编制、军衔、能力值或参战舰艇。
+The review covers the 13 warships and 19 officers that appear across the two scenarios. Counting each concurrent post separately gives 13 appointments at Elli and 19 at Lemnos. Coastal batteries have no captains and are excluded.
 
-## 希腊
+## Findings
 
-两场剧本的爱琴海舰队均下辖第一分队（Georgios Averof）和第二分队（Spetsai、Hydra、Psara）。开局四舰按此顺序排成单纵队，间距 500 码。利姆诺斯另保留海峡警戒队。
+Historical sources support the appointments of the fleet commanders in both battles and all three executive officer appointments. At Lemnos, Leon’s captain and the commander of the Straits Patrol are separate officers, as recorded in the pre-battle patrol account. Two sources disagree by nearly a year on when Yarhisar changed captains, so the scenario retains Tahir Osman for now.
 
-[埃利海战记载，第 17 页](https://www.fea.gr/gr/articles-PDF/Mavidis/%24-BALKANIKOI.pdf#page=4)列出了两分队的编成和第二分队司令。[利姆诺斯海战记载及注 27](https://averof.hellenicnavy.gr/i-navmachia-tis-limnou-savvato-5-ianouariou-1913/)确认 Ginis 率领旧式战列舰，[第二分队日志目录](https://greekarchivesinventory.gak.gr/index.php/u-u-2019)覆盖这两场海战。利姆诺斯沿用埃利的分队编号。**Dousmanis 兼任第一分队司令属于推定**。[希腊文年表](https://www.hellas20th.com/_files/ugd/d030d7_b1a6f15882214728b9a29dfeefc7c914.pdf#page=5)只明确记载了他在旧历 1912 年 10 月 18 日伊姆罗兹岛行动中担任此职，当时 Psara 也在第一分队。
+In the tables, “Confirmed” applies only to the officer’s post aboard the ship on the date of the battle. The review does not establish the accuracy of the full command structure, ranks, ability ratings or list of participating ships.
 
-| 舰名 | 剧本 | 人物与游戏职务 | 核查结果 |
+## Greece
+
+In both scenarios, the Greek Aegean Fleet consists of the 1st Division (Georgios Averof) and the 2nd Division (Spetsai, Hydra and Psara). The four ships start in line ahead in that order, 500 yards apart. Lemnos also includes the Straits Patrol.
+
+The [account of Elli, p. 17](https://www.fea.gr/gr/articles-PDF/Mavidis/%24-BALKANIKOI.pdf#page=4) lists the ships in each division and identifies the commander of the 2nd Division. The [account of Lemnos and note 27](https://averof.hellenicnavy.gr/i-navmachia-tis-limnou-savvato-5-ianouariou-1913/) confirm that Ginis led the older battleships. The [catalogue entry for the 2nd Division’s log](https://greekarchivesinventory.gak.gr/index.php/u-u-2019) covers both battles. The Lemnos scenario uses the same division numbers as Elli.
+
+**Dousmanis’s additional role as commander of the 1st Division is an inference.** The [Greek chronology](https://www.hellas20th.com/_files/ugd/d030d7_b1a6f15882214728b9a29dfeefc7c914.pdf#page=5) explicitly places him in that post only during the operation at Imbros on 18 October 1912 (Old Style). Psara was also in the 1st Division at the time.
+
+| Ship | Scenario | Officer and in-game post | Assessment |
 | --- | --- | --- | --- |
-| Georgios Averof | 两场 | Pavlos Kountouriotis · 爱琴海舰队司令 | 符合。[阿韦罗夫号博物馆履历](https://averof.hellenicnavy.gr/en/battleship-g-averof/history/biography-of-adminral-pavlos-kountouriotis/)明确记载其在两场海战中从该舰指挥舰队。 |
-| Georgios Averof | 两场 | Sofoklis Dousmanis · 舰长兼第一分队司令 | [希腊海军履历](https://hellenicnavy.gr/diatelesantes-archigoi-gen/yponayarchos-s-doysmanis-pn/)确认其为舰长兼舰队参谋长。剧本保留舰长，按上述推定兼任第一分队司令，未另设参谋长。 |
-| Spetsai | 两场 | Petros Ginis · 第二分队司令 | 人物与座舰符合。[舰史](https://www.balkanwars.gr/spetse.html)区分分队司令与本舰舰长。剧本以 `Commander` 任命于第二分队，指定座舰为 Spetsai。 |
-| Spetsai | 两场 | Andreas Vourekas · 舰长 | 符合。[舰史](https://www.balkanwars.gr/spetse.html)列 A. Vourekas，[1913 年文件介绍第 7 页](https://www.kouzas.com/images/istoria/elliniki_istoria/Dedeagats_Perdikis.pdf#page=7)给出全名。 |
-| Psara | 两场 | Andreas Miaoulis · 舰长 | 符合。[该舰及舰长履历](https://www.balkanwars.gr/psara.html)明确提及两战。 |
-| Hydra | 两场 | Pantaleon Kontostavlos · 舰长 | 符合。[埃利海战编制](https://www.protothema.gr/stories/article/977850/i-naumahia-tis-ellis-3-dekemvriou-1912-o-thriamvos-tou-ellinikou-stolou-epi-tou-tourkikou/)、[利姆诺斯战前记录][eve]和[巴尔干战争百年研讨会文集](https://www.academia.edu/45180175/%CE%92%CE%91%CE%9B%CE%9A%CE%91%CE%9D%CE%99%CE%9A%CE%9F%CE%99_%CE%A0%CE%9F%CE%9B%CE%95%CE%9C%CE%9F%CE%99_1912_1913_%CE%95%CF%80%CE%AD%CF%84%CE%B5%CE%B9%CE%BF%CF%82_100_%CF%87%CF%81%CF%8C%CE%BD%CF%89%CE%BD_%CE%A0%CE%A1%CE%91%CE%9A%CE%A4%CE%99%CE%9A%CE%91_%CE%97%CE%9C%CE%95%CE%A1%CE%99%CE%94%CE%91%CE%A3_E%CF%80%CE%B9%CE%BC%CE%AD%CE%BB%CE%B5%CE%B9%CE%B1_%CE%94%CE%AD%CF%83%CF%80%CE%BF%CE%B9%CE%BD%CE%B1_%CE%A3%CF%84%CE%B5%CF%86_%CE%9C%CE%B9%CF%87%CE%AC%CE%BB%CE%B1%CE%B3%CE%B1)相互印证。 |
-| Hydra | 两场 | Georgios Kakoulidis · 副舰长 | 符合。[希腊海军履历](https://hellenicnavy.gr/diatelesantes-archigoi-gen/ploiarchos-georgios-kakoylidis-pn/)明确职务为 Ύπαρχος，并列出两战。 |
-| Aspis | 利姆诺斯 | D. Dimopoulos · 舰长 | 符合。[驱逐舰编制][destroyers]及[战前巡逻记录][eve]支持 Δ. Δημόπουλος。保留名字首字母。 |
-| Aspis | 利姆诺斯 | Georgios Panas · 副舰长 | 符合。[希腊海军履历](https://hellenicnavy.gr/diatelesantes-archigoi-gen/yponayarchos-georgios-panas-pn/)明确其为该舰副舰长并参加利姆诺斯海战。 |
-| Leon | 利姆诺斯 | Dimitrios Papachristos · 海峡警戒队司令 | [战前巡逻记录][eve]记载他在 Leon 上指挥巡逻舰艇。剧本以 Leon 领航，Aspis 跟随。 |
-| Leon | 利姆诺斯 | I. Razikotsikas · 舰长 | [驱逐舰编制][destroyers]和[战前巡逻记录][eve]均列其为舰长。名字按希腊文 Ι. Ραζηκότσικας 保留首字母。 |
+| Georgios Averof | Both | Pavlos Kountouriotis · Commander, Greek Aegean Fleet | Confirmed. The [Averof museum biography](https://averof.hellenicnavy.gr/en/battleship-g-averof/history/biography-of-adminral-pavlos-kountouriotis/) states that he commanded the fleet from this ship in both battles. |
+| Georgios Averof | Both | Sofoklis Dousmanis · Captain and commander, 1st Division | The [Hellenic Navy biography](https://hellenicnavy.gr/diatelesantes-archigoi-gen/yponayarchos-s-doysmanis-pn/) confirms that he was captain and fleet chief of staff. The scenarios retain his captaincy and assign him command of the 1st Division on the evidence discussed above. They do not assign a separate chief of staff. |
+| Spetsai | Both | Petros Ginis · Commander, 2nd Division | Both the commander and his flagship are confirmed. The [ship’s history](https://www.balkanwars.gr/spetse.html) distinguishes the division commander from the ship’s captain. The scenarios assign Ginis the `Commander` post in the 2nd Division, with Spetsai as his flagship. |
+| Spetsai | Both | Andreas Vourekas · Captain | Confirmed. The [ship’s history](https://www.balkanwars.gr/spetse.html) lists A. Vourekas. The [introduction to a 1913 document, p. 7](https://www.kouzas.com/images/istoria/elliniki_istoria/Dedeagats_Perdikis.pdf#page=7) gives his full name. |
+| Psara | Both | Andreas Miaoulis · Captain | Confirmed. The [account of the ship and her captain](https://www.balkanwars.gr/psara.html) mentions both battles explicitly. |
+| Hydra | Both | Pantaleon Kontostavlos · Captain | Confirmed by the [order of battle at Elli](https://www.protothema.gr/stories/article/977850/i-naumahia-tis-ellis-3-dekemvriou-1912-o-thriamvos-tou-ellinikou-stolou-epi-tou-tourkikou/), the [account of the eve of Lemnos][eve] and the [proceedings of the Balkan Wars centenary symposium](https://www.academia.edu/45180175/%CE%92%CE%91%CE%9B%CE%9A%CE%91%CE%9D%CE%99%CE%9A%CE%9F%CE%99_%CE%A0%CE%9F%CE%9B%CE%95%CE%9C%CE%9F%CE%99_1912_1913_%CE%95%CF%80%CE%AD%CF%84%CE%B5%CE%B9%CE%BF%CF%82_100_%CF%87%CF%81%CF%8C%CE%BD%CF%89%CE%BD_%CE%A0%CE%A1%CE%91%CE%9A%CE%A4%CE%99%CE%9A%CE%91_%CE%97%CE%9C%CE%95%CE%A1%CE%99%CE%94%CE%91%CE%A3_E%CF%80%CE%B9%CE%BC%CE%AD%CE%BB%CE%B5%CE%B9%CE%B1_%CE%94%CE%AD%CF%83%CF%80%CE%BF%CE%B9%CE%BD%CE%B1_%CE%A3%CF%84%CE%B5%CF%86_%CE%9C%CE%B9%CF%87%CE%AC%CE%BB%CE%B1%CE%B3%CE%B1). |
+| Hydra | Both | Georgios Kakoulidis · Executive officer | Confirmed. The [Hellenic Navy biography](https://hellenicnavy.gr/diatelesantes-archigoi-gen/ploiarchos-georgios-kakoylidis-pn/) identifies his post as Ύπαρχος and lists both battles. |
+| Aspis | Lemnos | D. Dimopoulos · Captain | Confirmed. The [destroyer roster][destroyers] and [pre-battle patrol account][eve] both give Δ. Δημόπουλος. The scenario retains the first initial. |
+| Aspis | Lemnos | Georgios Panas · Executive officer | Confirmed. The [Hellenic Navy biography](https://hellenicnavy.gr/diatelesantes-archigoi-gen/yponayarchos-georgios-panas-pn/) identifies him as executive officer of Aspis and records his participation at Lemnos. |
+| Leon | Lemnos | Dimitrios Papachristos · Commander, Straits Patrol | The [pre-battle patrol account][eve] describes him commanding the patrol vessels from Leon. In the scenario, Leon leads and Aspis follows. |
+| Leon | Lemnos | I. Razikotsikas · Captain | The [destroyer roster][destroyers] and [pre-battle patrol account][eve] both name him as captain. The scenario retains the first initial from the Greek Ι. Ραζηκότσικας. |
 
-### Leon 的舰长与分队司令
+### Leon’s captain and the patrol commander
 
-[希腊海军护卫舰司令部沿革](https://hellenicnavy.gr/archigeio-stoloy-as/dioikisi-fregaton/)在介绍战前编制时把 Papachristos 同时称为分队长和 Leon 舰长。[本人履历](https://hellenicnavy.gr/diatelesantes-archigoi-gen/yponayarchos-d-papachristos-pn/)能确认他在舰上服役，没有明确写明兼任舰长。[驱逐舰编制][destroyers]把两职分开，[战前巡逻记录][eve]还具体描述了舰长 Razikotsikas 从 Leon 发报。剧本采用更贴近战斗日期的后一组材料。Razikotsikas 的能力值参照同队的 Dimopoulos，作战指挥设为 Unknown，战术设为 Average。
+The [Hellenic Navy’s history of Frigate Command](https://hellenicnavy.gr/archigeio-stoloy-as/dioikisi-fregaton/) describes the pre-battle organisation and names Papachristos as both division commander and captain of Leon. [His biography](https://hellenicnavy.gr/diatelesantes-archigoi-gen/yponayarchos-d-papachristos-pn/) confirms his service aboard Leon but leaves the captaincy unspecified. The [destroyer roster][destroyers] lists the posts separately, and the [patrol account][eve] describes Captain Razikotsikas sending a signal from Leon.
 
-[希腊海军的 Gonatas 履历](https://hellenicnavy.gr/diatelesantes-archigoi-gen/ploiarchos-anastasios-gonatas-pn/)还列出该舰副舰长 Anastasios Gonatas。剧本以舰长和编制司令为主，其他乘舰职务留给有代表性的人物，Leon 只列上述两人。该页把利姆诺斯年份写成了 1912，战役日期以博物馆记录为准。
+The scenario follows the roster and patrol account because they describe the command arrangements closer to the date of the battle. Razikotsikas’s ratings follow those of Dimopoulos, the other captain on patrol. **Naval operational** is set to `Unknown` and **Naval tactical** to `Average`.
 
-## 奥斯曼帝国
+The [Hellenic Navy biography of Anastasios Gonatas](https://hellenicnavy.gr/diatelesantes-archigoi-gen/ploiarchos-anastasios-gonatas-pn/) also identifies him as Leon’s executive officer. The scenarios focus on captains and formation commanders and include only selected officers in other posts. Leon therefore carries just Papachristos and Razikotsikas in the scenario. The biography dates Lemnos to 1912. The scenario follows the museum’s date of 1913.
 
-| 舰名 | 剧本 | 人物与游戏职务 | 核查结果 |
+## Ottoman Empire
+
+| Ship | Scenario | Officer and in-game post | Assessment |
 | --- | --- | --- | --- |
-| Barbaros Hayreddin | 两场 | Ramiz Numan Bey · 舰队司令 | 符合。实际为代理司令。[Öndeş 的任职表][ondes]记载 1912 年 12 月 7 日上任。[Akbaş 的战役记述][akbas]也确认其旗舰及两场战斗时的指挥身份。 |
-| Barbaros Hayreddin | 两场 | Süleyman Remzi Mehmet · 舰长 | 符合。[Öndeş][ondes]与 [Akbaş][akbas]对交接日期记述有差别，两场的在任者一致。 |
-| Turgut Reis | 两场 | İsmail Ahmet · 舰长 | 海勒斯角符合。利姆诺斯倾向保留。[Öndeş][ondes]记 Arif Ahmet 于 1913 年 2 月 8 日接任。[Akbaş][akbas]表 2.3 写 1 月 8 日，但同书第 126 页 1 月 27 日的交接事件仍称 İsmail Ahmet 为该舰舰长。 |
-| Asar-i Tevfik | 海勒斯角 | İsmail Hüseyin · 舰长 | 符合。[Öndeş][ondes]及 [Akbaş][akbas]均记 1912 年 10 月 26 日接任。 |
-| Mesudiye | 两场 | Şükrü Süleyman · 舰长 | 符合。[Öndeş][ondes]及 [Akbaş][akbas]均记 1912 年 10 月 28 日接任。 |
-| Mecidiye | 利姆诺斯 | Muzaffer Adil · 舰长 | 倾向保留。[Akbaş][akbas]表 2.4 作 Mustafa Adil。[Öndeş][ondes]及 [Uyanıker 的单舰研究][mec]第 451 页舰长表均作 Muzaffer Adil，任期覆盖战斗日。 |
-| Basra | 利姆诺斯 | Hüseyin Vasfi Hasan · 舰长 | 符合。[Öndeş][ondes]及 [Akbaş][akbas]均记 1912 年 12 月 18 日接任。 |
-| Yarhisar | 利姆诺斯 | Tahir Osman · 舰长 | **换任日期待核。** [Öndeş][ondes]记 Mehmet Nezir Abdullah 于 1913 年 12 月 6 日接任。[Akbaş][akbas]表 2.4 列 Mehmet Nezit 于 1912 年 12 月 18 日接任。两种读法在战斗日对应不同舰长。 |
+| Barbaros Hayreddin | Both | Ramiz Numan Bey · Fleet commander | Confirmed. He served as acting commander. [Öndeş’s list of appointments][ondes] gives 7 December 1912 as the date he took command. [Akbaş’s account of the battles][akbas] confirms his flagship and his command of the fleet in both actions. |
+| Barbaros Hayreddin | Both | Süleyman Remzi Mehmet · Captain | Confirmed. [Öndeş][ondes] and [Akbaş][akbas] disagree on the date of the handover but agree on who held command at both battles. |
+| Turgut Reis | Both | İsmail Ahmet · Captain | Confirmed for Elli. The evidence favours retaining him for Lemnos. [Öndeş][ondes] dates Arif Ahmet’s succession to 8 February 1913. Table 2.3 in [Akbaş][akbas] gives 8 January, but the account of a handover on 27 January in the same work (p. 126) still names İsmail Ahmet as captain of Turgut Reis. |
+| Asar-i Tevfik | Elli | İsmail Hüseyin · Captain | Confirmed. [Öndeş][ondes] and [Akbaş][akbas] both date his appointment to 26 October 1912. |
+| Mesudiye | Both | Şükrü Süleyman · Captain | Confirmed. [Öndeş][ondes] and [Akbaş][akbas] both date his appointment to 28 October 1912. |
+| Mecidiye | Lemnos | Muzaffer Adil · Captain | The evidence favours retaining Muzaffer Adil. Table 2.4 in [Akbaş][akbas] names Mustafa Adil. Both [Öndeş][ondes] and the list of captains in [Uyanıker’s study of Mecidiye][mec] (p. 451) name Muzaffer Adil and place him in command on the day of the battle. |
+| Basra | Lemnos | Hüseyin Vasfi Hasan · Captain | Confirmed. [Öndeş][ondes] and [Akbaş][akbas] both date his appointment to 18 December 1912. |
+| Yarhisar | Lemnos | Tahir Osman · Captain | **The handover date remains unresolved.** [Öndeş][ondes] records Mehmet Nezir Abdullah taking command on 6 December 1913. Table 2.4 in [Akbaş][akbas] lists Mehmet Nezit taking command on 18 December 1912. The two dates imply different captains at Lemnos. |
 
-两书均记 Musul 的 Mehmet Nezir 于 1912 年 12 月 18 日卸任。这与第二种交接时间相合，但不能仅凭日期和相似姓名确认调任。可进一步核对 [Mithat Işın 的 1946 年海战史](https://books.google.com/books/about/1912_1913_Balkan_Harbi_deniz_cephesi.html?id=9_SsGwAACAAJ)第 419–422 页原表或 Yarhisar 的任免令。此处仅核到 Akbaş 的转录。
+Both works record that Mehmet Nezir relinquished command of Musul on 18 December 1912. That date fits the handover in Akbaş’s account, but the timing and similarity of the names alone cannot establish a transfer. The review checked only Akbaş’s transcription of the table. To resolve the discrepancy, check the original table on pp. 419–422 of [Mithat Işın’s 1946 naval history](https://books.google.com/books/about/1912_1913_Balkan_Harbi_deniz_cephesi.html?id=9_SsGwAACAAJ) or Yarhisar’s appointment and relief orders.
 
-## 项目验证
+## Verification in the Unity Editor
 
-在 Unity 编辑器中加载两场剧本，分别以舰队指挥模式和角色扮演模式选择希腊舰队、第一分队和第二分队。舰队与第一分队均从 Georgios Averof 开始，头像先显示 Kountouriotis，切换后显示 Dousmanis 的分队司令和舰长两项职务。第二分队从 Spetsai 开始，显示 Ginis。增强规则下，第二分队司令影响三位舰长，Dousmanis 兼任舰长时不会给自己加成。利姆诺斯另有海峡警戒队，Papachristos 指挥 Leon 和 Aspis 两舰的舰长。
+For each scenario, load the battle and select the Greek Aegean Fleet, the 1st Division and the 2nd Division in turn. Check the starting ship and officer portraits in both Fleet Command and Role-Playing modes.
 
-从 [NamedShips.xml](../../Assets/StreamingAssets/NavalCombat/NamedShips.xml) 的默认舰长与两剧本的 `leaderAppointments` 出发，对照 [Leaders.xml](../../Assets/StreamingAssets/NavalCombat/Leaders.xml)，在 Unity 编辑器观察模式中核对载入后的 `embarkedLeaders`。两场 Hydra 和利姆诺斯的 Aspis 均实测了“舰长 → 下一位副舰长 → 上一位舰长”。[职务排序](../../Assets/NavalCombat/Core/NavalCombatCore/LeaderEmbarkation.cs)为舰长 40、副舰长 45、参谋 50，副司令仍为 20。[回归测试](Tests/LeaderEmbarkationTests.cs)覆盖三条副舰长任命。
+- Selecting the fleet or the 1st Division starts you aboard Georgios Averof. The first portrait shows Kountouriotis. Cycle through the officers to see Dousmanis as both division commander and captain.
+- Selecting the 2nd Division starts you aboard Spetsai with Ginis’s portrait displayed.
+- Lemnos also includes the Straits Patrol. Papachristos commands the captains of Leon and Aspis.
+
+Under the Enhanced leader rules, Ginis influences all three captains in the 2nd Division. In the 1st Division, Dousmanis receives no bonus as captain from his own role as division commander.
+
+To verify the officers aboard each ship, start with the default captains in [NamedShips.xml](../../Assets/StreamingAssets/NavalCombat/NamedShips.xml) and the `leaderAppointments` in each scenario. Match their IDs to the records in [Leaders.xml](../../Assets/StreamingAssets/NavalCombat/Leaders.xml), then load the scenario in observer mode and compare the results with each ship’s `embarkedLeaders`.
+
+The portrait controls were tested on Hydra in both battles and on Aspis at Lemnos. From the captain’s portrait, the next arrow showed the executive officer and the previous arrow returned to the captain. The [display priorities](../../Assets/NavalCombat/Core/NavalCombatCore/LeaderEmbarkation.cs) are 40 for captain, 45 for executive officer and 50 for staff officer. Deputy commander remains at 20. The [regression tests](Tests/LeaderEmbarkationTests.cs) cover all three executive officer appointments.
 
 [eve]: https://methormisakathektou.blog/ναυτικη-ιστορια/η-κατά-τις-παραμονές-της-ναυμαχίας-της/19/10/2025/
 [destroyers]: https://methormisakathektou.blog/ελληνικη-ιστορια/ο-τορπιλικός-μας-εν-όψει-των-βαλκανικώ/17/11/2024/
-[ondes]: https://www.academia.edu/90217354/Balkan_Harbinde_T%C3%BCrk_Deniz_Harek%C3%A2t%C4%B1_Ve_Korvet_Kapudan%C4%B1_Ali_R%C4%B1za_Beyin_hat%C4%B1rat%C4%B1_ELVEDA "Osman Öndeş, Balkan Harbi’nde Türk Deniz Harekâtı, 附录，224–226 页"
-[akbas]: https://www.academia.edu/38667249/BALKAN_SAVASLARINDA_DENIZ_CEPHESI "Murat Akbaş, Balkan Savaşlarında Deniz Cephesi (1912–1913), 2018，表 2.3、2.4 和第 126 页"
-[mec]: https://www.academia.edu/49046668/T%C3%BCrk_Donanmas%C4%B1nda_Mecidiye_Kruvaz%C3%B6r%C3%BC "Ferdi Uyanıker, Türk Donanmasında Mecidiye Kruvazörü, 2009，第 451 页"
+[ondes]: https://www.academia.edu/90217354/Balkan_Harbinde_T%C3%BCrk_Deniz_Harek%C3%A2t%C4%B1_Ve_Korvet_Kapudan%C4%B1_Ali_R%C4%B1za_Beyin_hat%C4%B1rat%C4%B1_ELVEDA "Osman Öndeş, Balkan Harbi’nde Türk Deniz Harekâtı, appendix, pp. 224–226"
+[akbas]: https://www.academia.edu/38667249/BALKAN_SAVASLARINDA_DENIZ_CEPHESI "Murat Akbaş, Balkan Savaşlarında Deniz Cephesi (1912–1913), 2018, tables 2.3 and 2.4 and p. 126"
+[mec]: https://www.academia.edu/49046668/T%C3%BCrk_Donanmas%C4%B1nda_Mecidiye_Kruvaz%C3%B6r%C3%BC "Ferdi Uyanıker, Türk Donanmasında Mecidiye Kruvazörü, 2009, p. 451"

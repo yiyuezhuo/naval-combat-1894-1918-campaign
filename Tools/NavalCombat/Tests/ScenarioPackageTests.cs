@@ -24,7 +24,7 @@ public sealed class ScenarioPackageTests
             }
         }
 
-        await Check("FBH - The Battle of Cape Helles", ("Greek Aegean Fleet", 4, 0), ("Ottoman Fleet", 4, 4));
+        await Check("FBH - Battle of Elli", ("Greek Aegean Fleet", 4, 0), ("Ottoman Fleet", 4, 4));
         await Check("FBH - The Battle of Lemnos", ("Greek Aegean Fleet", 6, 0), ("Ottoman Fleet", 6, 4));
         await Check("SJH - Diversionary Bombardment of Port Arthur", ("4th Flying Squadron", 4, 0), ("Port Arthur Coast Batteries", 0, 3));
         await Check("RJH - Battle of Ulsan", ("Vladivostok Squadron", 3, 0), ("2nd Fleet", 7, 0));

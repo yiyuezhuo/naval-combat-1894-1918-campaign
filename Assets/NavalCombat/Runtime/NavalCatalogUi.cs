@@ -11,6 +11,7 @@ public sealed partial class NavalGame
         foreach (var code in ScenarioCatalogEntry.WarCodes)
             choices.Add(code switch
             {
+                "SA" => Message("Spanish-American War","米西戦争","美西战争","美西戰爭"),
                 "FB" => Message("First Balkan War","第一次バルカン戦争","第一次巴尔干战争","第一次巴爾幹戰爭"),
                 "WW" => Message("First World War","第一次世界大戦","第一次世界大战","第一次世界大戰"),
                 _ => U("Ui.Archive." + code)

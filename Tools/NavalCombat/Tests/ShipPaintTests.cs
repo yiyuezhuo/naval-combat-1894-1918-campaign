@@ -6,7 +6,7 @@ namespace NavalCombat.Tests;
 public sealed class ShipPaintTests
 {
     [Theory]
-    [InlineData("FBH - The Battle of Cape Helles.scen.xml", 0)]
+    [InlineData("FBH - Battle of Elli.scen.xml", 0)]
     [InlineData("FBH - The Battle of Lemnos.scen.xml", 2)]
     public void AegeanBattleColours(string file, int destroyersPerSide)
     {

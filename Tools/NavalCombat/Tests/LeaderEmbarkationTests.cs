@@ -38,12 +38,12 @@ public sealed class LeaderEmbarkationTests
     }
 
     [Theory]
-    [InlineData("Cape Helles", "Hydra", "Pantaleon Kontostavlos", "Georgios Kakoulidis")]
-    [InlineData("Lemnos", "Hydra", "Pantaleon Kontostavlos", "Georgios Kakoulidis")]
-    [InlineData("Lemnos", "Aspis", "D. Dimopoulos", "Georgios Panas")]
-    public void BalkanWarExecutiveOfficersFollowTheirCaptains(string battle, string shipName, string captain, string executive)
+    [InlineData("FBH - Battle of Elli.scen.xml", "Hydra", "Pantaleon Kontostavlos", "Georgios Kakoulidis")]
+    [InlineData("FBH - The Battle of Lemnos.scen.xml", "Hydra", "Pantaleon Kontostavlos", "Georgios Kakoulidis")]
+    [InlineData("FBH - The Battle of Lemnos.scen.xml", "Aspis", "D. Dimopoulos", "Georgios Panas")]
+    public void BalkanWarExecutiveOfficersFollowTheirCaptains(string scenario, string shipName, string captain, string executive)
     {
-        var session = ScenarioFixture.LoadSession($"FBH - The Battle of {battle}.scen.xml");
+        var session = ScenarioFixture.LoadSession(scenario);
         session.StartObserverBattle();
         var ship = session.GameState.shipLogs.Single(s => s.namedShip.name.english == shipName);
         var entries = ship.embarkedLeaders.OrderBy(e => e.GetDisplayPriority()).ToList();
@@ -56,11 +56,11 @@ public sealed class LeaderEmbarkationTests
     }
 
     [Theory]
-    [InlineData("Cape Helles")]
-    [InlineData("Lemnos")]
-    public void AegeanFleetDivisionsKeepTheirCommandersAndLineAhead(string battle)
+    [InlineData("FBH - Battle of Elli.scen.xml")]
+    [InlineData("FBH - The Battle of Lemnos.scen.xml")]
+    public void AegeanFleetDivisionsKeepTheirCommandersAndLineAhead(string scenario)
     {
-        var session = ScenarioFixture.LoadSession($"FBH - The Battle of {battle}.scen.xml");
+        var session = ScenarioFixture.LoadSession(scenario);
         var state = session.GameState;
         var fleet = session.RootGroups.Single(g => g.name.english == "Greek Aegean Fleet");
         session.StartBattle(fleet.objectId);

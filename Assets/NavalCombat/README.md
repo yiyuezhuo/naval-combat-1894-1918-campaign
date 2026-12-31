@@ -4,7 +4,7 @@
 
 See the [ship appearance guide](ShipAppearance.md) for sources, modeling examples and the scenario audit. The [review list](ShipAppearanceReview.md) tracks unresolved historical and battery discrepancies.
 
-Open `Assets/NavalCombat/Scenes/ShipClassEditor.unity` with **Naval Combat > Open Ship Class Editor**, or use **Ship Class 编辑器** in the standalone scenario archive. The Windows build command includes both naval scenes. This is a runtime UI Toolkit editor; it does not require UnityEditor APIs in the player.
+In Unity, choose **Naval Combat > Open Ship Class Editor** to open `Assets/NavalCombat/Scenes/ShipClassEditor.unity`. In the standalone game, choose **Ship Class Editor** from the main menu. The Windows build command includes both naval scenes. The editor uses UI Toolkit at runtime and runs in the player without UnityEditor APIs.
 
 Open the **Weight** tab to compare estimated required tonnage with displacement, check the margin or overload, review the breakdown and adjust machinery and fuel load. Overweight designs can still be saved. See [the weight model, historical comparisons and catalog results](ShipWeightModel.md).
 
