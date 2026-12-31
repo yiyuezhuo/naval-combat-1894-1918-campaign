@@ -116,6 +116,7 @@ namespace Campaign3
             settings.Add(rules);
             var immobileShips = NavalGame.ImmobileShipRuleField(NavalGame.PreferredImmobileShipRule(true));
             settings.Add(immobileShips);
+            icons.AttachTooltip(immobileShips);
             var structuralDamage = NavalGame.StructuralDamageRuleField(NavalGame.StructuralDamageSinking);
             settings.Add(structuralDamage);
             structuralDamage.RegisterValueChangedCallback(e => NavalGame.StructuralDamageSinking = e.newValue);

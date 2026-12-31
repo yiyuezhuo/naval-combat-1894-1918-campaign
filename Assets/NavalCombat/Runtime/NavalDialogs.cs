@@ -726,6 +726,7 @@ public sealed partial class NavalGame
         body.Add(leaderRules);
         var immobileShips = ImmobileShipRuleField(game?.scenarioState.resolveImmobileShips ?? PreferredImmobileShipRule(host != null));
         body.Add(immobileShips);
+        tooltips.AttachTooltip(immobileShips);
         var structuralDamage = StructuralDamageRuleField(game?.scenarioState.sinkOnStructuralDamage ?? StructuralDamageSinking);
         body.Add(structuralDamage);
         DropdownField moonlight = null;
@@ -741,7 +742,6 @@ public sealed partial class NavalGame
         }
         var fog=new Toggle(Message("Fog of war","戦場の霧","战争迷雾","戰爭迷霧")){name="settingsFogOfWar",value=fogOfWar};body.Add(fog);
         var debug=new Toggle(Message("Debug mode","デバッグモード","调试模式","除錯模式")){name="settingsDebug",value=debugMode};body.Add(debug);
-        var follow=new Toggle(Message("Camera follows selection","選択艦を追尾","相机跟随选中舰艇","相機跟隨選中艦艇")){value=World.Follow};body.Add(follow);
         var rightDrag=RightDragPreference.CreateField(applyImmediately:false);body.Add(rightDrag);
         var scale=new Slider(Message("Ship scale","艦船倍率","舰船显示比例","艦船顯示比例"),1,12){value=Q<Slider>("scale").value};body.Add(scale);
         var coast=new DropdownField(L("MapDisplay"),Q<DropdownField>("coastline").choices,Q<DropdownField>("coastline").index);body.Add(coast);
@@ -789,7 +789,9 @@ public sealed partial class NavalGame
         }
         languageSetting.RegisterValueChangedCallback(_ =>
         {
-            languageSource.index=languageSetting.index;
+            // A nested change event can run after the dialog has already been rebuilt.
+            languageSource.SetValueWithoutNotify(languageSetting.value);
+            ApplyLanguage(languageSetting.index);
             pages.Pop();
             if (pages.Count>0 && pages.Peek().Body.name=="pauseMenu")
             {
@@ -834,11 +836,10 @@ public sealed partial class NavalGame
             if(debugMode!=debug.value)
             {
                 debugMode=debug.value;
-                Q<Label>("archiveSystemLanguage").EnableInClassList("hidden",!debugMode);
                 if(CurrentScreen=="archive")Filter();
             }
             RightDragPreference.Enabled=rightDrag.value;
-            Q<Toggle>("follow").value=follow.value;Q<Slider>("scale").value=scale.value;
+            Q<Slider>("scale").value=scale.value;
             Q<DropdownField>("coastline").value=coast.value;Q<Toggle>("music").value=music.value;Q<Toggle>("sound").value=sound.value;
             GameMusic.Tactical.Volume=musicVolume.value;audioPlayer.EffectsVolume=soundVolume.value;
             if(float.IsFinite(noPenetrationDamage.value))CoreParameter.Instance.noPenetrationDamageCoef=Mathf.Clamp01(noPenetrationDamage.value);

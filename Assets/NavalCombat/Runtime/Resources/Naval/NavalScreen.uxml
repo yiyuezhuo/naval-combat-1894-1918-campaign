@@ -8,7 +8,7 @@
     </ui:VisualElement>
     <ui:Label name="status" class="status" />
     <ui:VisualElement name="archive" class="page">
-      <ui:VisualElement class="toolbar"><ui:Label name="archiveTitle" text="Naval Combat 1894-1918" tooltip="Ui.Shell.ScenarioArchiveNavalCombat" class="title" /><ui:Label name="archiveVersion" /><ui:Label name="archiveSystemLanguage" class="hidden" /><ui:Label name="archiveCredit" text="by January Desk" /></ui:VisualElement>
+      <ui:VisualElement class="toolbar"><ui:Label name="archiveTitle" text="Naval Combat 1894-1918" tooltip="Ui.Shell.ScenarioArchiveNavalCombat" class="title" /><ui:Label name="archiveVersion" /><ui:Label name="archiveCredit" text="by January Desk" /></ui:VisualElement>
       <ui:VisualElement class="toolbar"><ui:DropdownField name="warFilter" /><ui:DropdownField name="historyFilter" /><ui:DropdownField name="recommendationFilter" /><ui:Button name="archiveSettings" text="Settings" tooltip="Ui.Shell.Settings" /><ui:Button name="archiveMainMenu" class="hidden" tooltip="Ui.Main.Return" style="margin-left:auto;" /></ui:VisualElement>
       <ui:TextField name="search" label="Search" />
       <ui:VisualElement class="columns">
@@ -41,8 +41,8 @@
         <ui:Button name="speed1" text="1×" /><ui:Button name="speed5" text="5×" /><ui:Button name="speed20" text="20×" /><ui:Button name="speed60" text="60×" /><ui:Button name="speed120" text="120×" /><ui:Button name="speed480" text="480×" />
         <ui:Button name="chart" /><ui:Button name="threeD" />
         <ui:Button name="bridge" text="Bridge" tooltip="Ui.Bridge.Enter" />
+        <ui:Button name="follow" text="Camera follows selection" />
         <ui:Button name="fit" text="Fit" tooltip="Ui.Shell.FitAllCurrentShipPositions" />
-        <ui:Toggle name="follow" label="Follow" tooltip="Ui.Shell.Follow" />
         <ui:Slider name="scale" label="Scale" low-value="1" high-value="12" value="1" class="scale" />
         <ui:Button name="report" text="Report" tooltip="Ui.Shell.ActionReport" />
         <ui:DropdownField name="coastline" label="Coast" class="coast" />

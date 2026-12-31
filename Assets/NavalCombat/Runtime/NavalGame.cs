@@ -33,13 +33,16 @@ public sealed partial class NavalGame : MonoBehaviour
     static string ImmobileRuleKey(bool campaign) => campaign ? "Naval.CampaignResolveImmobileShips" : "Naval.ResolveImmobileShips";
     public static bool PreferredImmobileShipRule(bool campaign) => PlayerPrefs.GetInt(ImmobileRuleKey(campaign), campaign ? 1 : 0) != 0;
     public static void SetPreferredImmobileShipRule(bool campaign, bool enabled) => PlayerPrefs.SetInt(ImmobileRuleKey(campaign), enabled ? 1 : 0);
-    public static Toggle ImmobileShipRuleField(bool enabled) => new Toggle(Message("Post-battle immobile ships","戦闘後の航行不能艦処理","战后不可机动舰船处理","戰後不可機動艦船處理"))
+    public static Toggle ImmobileShipRuleField(bool enabled) => new Toggle(Message(
+        "Count immobilized ships as sunk after battle", "戦闘後に航行不能艦を沈没扱いにする",
+        "战后将无法恢复机动的舰船判沉", "戰後將無法恢復機動的艦船判沉"))
     {
         name = "settingsImmobileShips", value = enabled,
-        tooltip = Message("Sink permanently immobile ships with armed mobile enemies and no armed mobile allies within 36,000 yards.",
-            "36,000ヤード以内に航行可能な武装敵艦がいて、同条件の味方艦がいない場合、航行能力を回復できない艦を沈没とします。",
-            "本场无法恢复机动的舰船，若 36,000 码内有可机动的武装敌舰且无同条件的友舰，则在战后判沉。",
-            "本場無法恢復機動的艦船，若 36,000 碼內有可機動的武裝敵艦且無同條件的友艦，則在戰後判沉。")
+        tooltip = Message(
+            "At scenario end, immobile ships count as sunk if there are enemy ships but no friendly ships within 36,000 yards.",
+            "シナリオ終了時、36,000ヤード以内に味方艦がおらず敵艦がいる航行不能艦は沈没扱いになります。",
+            "剧本结束时，在36000码内没有友方舰船且有敌方舰船的不可机动舰船算成沉没。",
+            "劇本結束時，在36000碼內沒有友方艦船且有敵方艦船的不可機動艦船算成沉沒。")
     };
 
     static string LeaderRuleKey(bool campaign) => campaign ? "Naval.CampaignLeaderRules" : "Naval.LeaderRules";
@@ -172,15 +175,7 @@ public sealed partial class NavalGame : MonoBehaviour
         Q<Toggle>("sound").RegisterValueChangedCallback(e=>audioPlayer.EffectsEnabled=e.newValue);
         var language=Q<DropdownField>("language");language.choices=NavalText.LanguageNames.ToList();
         language.SetValueWithoutNotify(language.choices[Array.IndexOf(NavalText.Cultures,NavalText.Instance.Culture)]);
-        language.RegisterValueChangedCallback(_ =>
-        {
-            NavalText.Instance.SetLanguage(NavalText.Cultures[language.index]);
-            ApplyLanguageFont();
-            Localize();
-            RefreshSelection(true);
-            if(CurrentScreen=="briefing")BuildPosts();
-            if (chosen != null && CurrentScreen=="archive") Preview(chosen);
-        });
+        language.RegisterValueChangedCallback(_ => ApplyLanguage(language.index));
         var list=Q<ListView>("scenarios");list.fixedItemHeight=28;
         list.makeItem=()=> {var label=new Label();label.AddToClassList("scenario-row");return label;};
         list.bindItem=(e,i)=>{((Label)e).text=CatalogLabel(filtered[i]);e.tooltip=CatalogLabel(filtered[i]);};
@@ -201,8 +196,8 @@ public sealed partial class NavalGame : MonoBehaviour
         foreach(var speed in SpeedRates) {var value=speed;Click("speed"+speed,()=>Session?.SetSimulationSpeed((SimulationSpeed)value));}
         Click("chart",()=>World.SetMode("Chart"));Click("threeD",()=>World.SetMode("3D"));
         Click("bridge",()=> {if(selection is ShipLog)World.SetMode("Bridge");});
+        Click("follow",()=>World.Follow=!World.Follow);
         Click("fit",()=>World.Fit());
-        Q<Toggle>("follow").RegisterValueChangedCallback(e=>World.Follow=e.newValue);
         Q<Slider>("scale").RegisterValueChangedCallback(e=>World.DisplayScale=e.newValue);
         Click("menu",()=>{if(CurrentScreen=="battle")OpenPause();else OpenSettingsDialog();});
         Click("report",OpenReport);
@@ -239,6 +234,15 @@ public sealed partial class NavalGame : MonoBehaviour
             Ready=true;
         }
         catch(Exception e){if(this!=null)Error(e);}
+    }
+    void ApplyLanguage(int index)
+    {
+        NavalText.Instance.SetLanguage(NavalText.Cultures[index]);
+        ApplyLanguageFont();
+        Localize();
+        RefreshSelection(true);
+        if(CurrentScreen=="briefing")BuildPosts();
+        if (chosen != null && CurrentScreen=="archive") Preview(chosen);
     }
     void Localize()
     {
@@ -580,6 +584,7 @@ public sealed partial class NavalGame : MonoBehaviour
             }
         }
         if(busy || Session?.GameState==null || CurrentScreen!="battle")return;
+        if(followButton.ClassListContains("command-selected")!=World.Follow)RefreshCameraFollow();
         var focused=root.focusController?.focusedElement as VisualElement;
         bool editing=focused!=null && (focused is TextField || focused.GetFirstAncestorOfType<TextField>()!=null || focused.GetFirstAncestorOfType<FloatField>()!=null);
         if(World.OnDeck)ReadDeckInput(!modal && contextMenu==null && !editing,keyboard);

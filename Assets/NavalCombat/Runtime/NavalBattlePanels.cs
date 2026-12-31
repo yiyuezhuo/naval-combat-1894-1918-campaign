@@ -38,8 +38,6 @@ public sealed partial class NavalGame
         var history=Q<DropdownField>("historyFilter");history.choices=new(){U("Ui.Archive.AllTypes"),U("Ui.Archive.Historical"),U("Ui.Archive.NonHistorical")};history.SetValueWithoutNotify(history.choices[0]);history.RegisterValueChangedCallback(_=>Filter());
         fogOfWar=PlayerPrefs.GetInt("Naval.FogOfWar",0)!=0;
         debugMode=PlayerPrefs.GetInt("Naval.DebugMode",0)!=0;
-        Q<Label>("archiveSystemLanguage").text=$"Application.systemLanguage: {UnityEngine.Application.systemLanguage}";
-        Q<Label>("archiveSystemLanguage").EnableInClassList("hidden",!debugMode);
         BindOrder(headingField,headingSlider,(id,value)=>Session.SetDesiredHeading(id,value));
         BindOrder(speedField,speedSlider,(id,value)=>Session.SetDesiredSpeed(id,value));
         Click("bridgeExit",()=>World.SetMode("Chart"));Click("bridgeAhead",World.BridgeAhead);

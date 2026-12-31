@@ -8,7 +8,7 @@ namespace NavalCombat.Unity
 {
 public sealed partial class NavalGame
 {
-    Button fleetDynamic,fleetOob,bridgeButton,centerButton,pauseButton;
+    Button fleetDynamic,fleetOob,bridgeButton,followButton,centerButton,pauseButton;
     readonly Button[] speedButtons=new Button[SpeedRates.Length];
     VisualElement battleScreen,maneuverOrders,damageTable,weaponReadout;
     Label battleStatus,shipStats,currentManeuver,damageAlerts;
@@ -31,6 +31,14 @@ public sealed partial class NavalGame
     bool IsSelectedContact=>Session?.IsContact(SelectedShip)==true;
     static string DelegateAiLabel() => Message("Full AI", "AI委任", "AI 托管", "AI 託管");
     static string ContactTitle()=>Message("Contact","接触艦","接触目标","接觸目標");
+
+    void RefreshCameraFollow()
+    {
+        followButton.EnableInClassList("command-selected",World.Follow);
+        tooltips.UpdateTooltip(followButton,World.Follow
+            ? Message("Stop following selection","選択艦の追尾を停止","停止跟随选中舰艇","停止跟隨選中艦艇")
+            : Message("Camera follows selection","選択艦を追尾","相机跟随选中舰艇","相機跟隨選中艦艇"));
+    }
 
     void ToggleSunkenShips()=>SetSunkenShipsVisible(!World.ShowSunkenShips);
     void SetSunkenShipsVisible(bool visible)
@@ -147,8 +155,9 @@ public sealed partial class NavalGame
         var height=Q<FloatField>("bridgeHeight");height.label=null;
         var heightGroup=new VisualElement();heightGroup.AddToClassList("bridge-height");bridgeTools.Add(heightGroup);
         heightGroup.Add(new Label{name="bridgeHeightLabel"});heightGroup.Add(height);
-        foreach(var n in new[]{"chart","threeD","bridge","resetView","zoomIn","zoomOut","fit"})actions.Add(Q<Button>(n));
+        foreach(var n in new[]{"chart","threeD","bridge","follow","resetView","zoomIn","zoomOut","fit"})actions.Add(Q<Button>(n));
         bridgeButton=Q<Button>("bridge");
+        followButton=Q<Button>("follow");
         centerButton=new Button(CenterSelectedShip){name="centerSelected"};
         actions.Add(centerButton);
 
@@ -204,7 +213,7 @@ public sealed partial class NavalGame
             ("settingsButton","settings"),("fleetDynamic","command"),("fleetOob","forces"),
             ("report","battle-balance"),("sunkenShips","report"),
             ("rangesButton","ranges"),("chart","chart-2d"),("threeD","view-3d"),("bridge","bridge"),
-            ("resetView","reset-view"),("zoomIn","zoom-in"),("zoomOut","zoom-out"),("fit","fit-fleet"),
+            ("follow","camera-follow"),("resetView","reset-view"),("zoomIn","zoom-in"),("zoomOut","zoom-out"),("fit","fit-fleet"),
             ("centerSelected","center-ship"),("tracksButton","tracks"),("helpButton","help"),("delegateAi","delegate-ai")})
             tooltips.Attach(Q<Button>(button),icon);
         LocalizeHud();
@@ -266,6 +275,7 @@ public sealed partial class NavalGame
         Q<Button>("zoomOut").tooltip=U("Ui.Shell.ZoomOut");
         LocalizeDeckActions();
         bridgeButton.tooltip=U("Ui.Bridge.Enter");
+        RefreshCameraFollow();
         Q<Button>("fit").tooltip=U("Ui.Shell.FitAllCurrentShipPositions");
         Q<Button>("resetView").tooltip=U("Ui.Shell.Reset");
         Q<Button>("logDetails").text=Message("Details","詳細","显示详情","顯示詳情");
