@@ -10195,6 +10195,9 @@ Threshold {3:0.00}</value>
   <data name="Ui.Main.Tutorials" xml:space="preserve"><value>Tutorials</value></data>
   <data name="Ui.Main.Tutorial" xml:space="preserve"><value>Naval Battle</value></data>
   <data name="Ui.Main.CampaignTutorial" xml:space="preserve"><value>Campaign</value></data>
+  <data name="Ui.Help.MiddleButton" xml:space="preserve"><value>middle mouse button</value></data>
+  <data name="Ui.Help.MiddleOrRightButton" xml:space="preserve"><value>middle or right mouse button</value></data>
+  <data name="Ui.Help.View" xml:space="preserve"><value>**View**: Drag with the {0} to pan. Hold Shift while dragging to rotate. Scroll to zoom. (WASD to pan, Q/E to turn, T/G to tilt in 3D, R/F to zoom.)</value></data>
   <data name="Ui.Tutorial.Title" xml:space="preserve"><value>Naval Battle Tutorial</value></data>
   <data name="Ui.Tutorial.Back" xml:space="preserve"><value>Back</value></data>
   <data name="Ui.Tutorial.Skip" xml:space="preserve"><value>Skip</value></data>
@@ -10202,11 +10205,11 @@ Threshold {3:0.00}</value>
   <data name="Ui.Tutorial.Locate" xml:space="preserve"><value>Refocus</value></data>
   <data name="Ui.Tutorial.Continue" xml:space="preserve"><value>Continue battle</value></data>
   <data name="Ui.Tutorial.Complete" xml:space="preserve"><value>Tutorial complete</value></data>
-  <data name="Ui.Tutorial.Zoom" xml:space="preserve"><value>Scroll or press R / F to zoom.</value></data>
-  <data name="Ui.Tutorial.Pan.Middle" xml:space="preserve"><value>Use WASD or drag with the middle button to pan.</value></data>
-  <data name="Ui.Tutorial.Orbit.Middle" xml:space="preserve"><value>Use Q/E to rotate or hold Shift and drag with the middle button. In 3D, use T/G to tilt up/down.</value></data>
-  <data name="Ui.Tutorial.Pan" xml:space="preserve"><value>Use WASD or drag with the middle or right button to pan.</value></data>
-  <data name="Ui.Tutorial.Orbit" xml:space="preserve"><value>Use Q/E to rotate or hold Shift and drag with the middle or right button. In 3D, use T/G to tilt up/down.</value></data>
+  <data name="Ui.Tutorial.Zoom" xml:space="preserve"><value>Scroll the mouse wheel to zoom (or use R/F).</value></data>
+  <data name="Ui.Tutorial.Pan.Middle" xml:space="preserve"><value>Drag with the middle mouse button to pan (or use WASD).</value></data>
+  <data name="Ui.Tutorial.Orbit.Middle" xml:space="preserve"><value>Hold Shift and drag with the middle mouse button to rotate (or use Q/E to turn and T/G to tilt in 3D).</value></data>
+  <data name="Ui.Tutorial.Pan" xml:space="preserve"><value>Drag with the middle or right mouse button to pan (or use WASD).</value></data>
+  <data name="Ui.Tutorial.Orbit" xml:space="preserve"><value>Hold Shift and drag with the middle or right mouse button to rotate (or use Q/E to turn and T/G to tilt in 3D).</value></data>
   <data name="Ui.Tutorial.Chart" xml:space="preserve"><value>Click 2D at the top to view the chart.</value></data>
   <data name="Ui.Tutorial.ThreeD" xml:space="preserve"><value>Click 3D to return to the sea view.</value></data>
   <data name="Ui.Tutorial.Return" xml:space="preserve"><value>Return to 3D to continue.</value></data>

@@ -11,9 +11,14 @@ internal static class ViewKeys
         if (!UnityEngine.Application.isFocused || view?.panel == null ||
             keys.ctrlKey.isPressed || keys.altKey.isPressed || keys.leftMetaKey.isPressed || keys.rightMetaKey.isPressed)
             return false;
-        for (var el = view.focusController?.focusedElement as VisualElement; el != null; el = el.parent)
-            if (el.ClassListContains(TextInputBaseField<string>.ussClassName)) return false;
-        return true;
+        return !IsTextInput(view.focusController?.focusedElement as VisualElement);
+    }
+
+    public static bool IsTextInput(VisualElement element)
+    {
+        for (var el = element; el != null; el = el.parent)
+            if (el.ClassListContains(TextInputBaseField<string>.ussClassName)) return true;
+        return false;
     }
 }
 

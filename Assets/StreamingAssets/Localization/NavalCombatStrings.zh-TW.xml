@@ -10116,6 +10116,9 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo</value>
   <data name="Ui.Main.Tutorials" xml:space="preserve"><value>教學</value></data>
   <data name="Ui.Main.Tutorial" xml:space="preserve"><value>海戰</value></data>
   <data name="Ui.Main.CampaignTutorial" xml:space="preserve"><value>戰役</value></data>
+  <data name="Ui.Help.MiddleButton" xml:space="preserve"><value>中鍵</value></data>
+  <data name="Ui.Help.MiddleOrRightButton" xml:space="preserve"><value>中鍵或右鍵</value></data>
+  <data name="Ui.Help.View" xml:space="preserve"><value>**視角**：按住{0}拖曳平移視角，拖曳時按住 Shift 可旋轉，滾動滾輪可縮放。（也可用 WASD 平移、Q/E 旋轉、R/F 縮放，3D 下用 T/G 調整俯仰。）</value></data>
   <data name="Ui.Tutorial.Title" xml:space="preserve"><value>海戰教學</value></data>
   <data name="Ui.Tutorial.Back" xml:space="preserve"><value>上一步</value></data>
   <data name="Ui.Tutorial.Skip" xml:space="preserve"><value>跳過</value></data>
@@ -10123,11 +10126,11 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo</value>
   <data name="Ui.Tutorial.Locate" xml:space="preserve"><value>定位</value></data>
   <data name="Ui.Tutorial.Continue" xml:space="preserve"><value>繼續戰鬥</value></data>
   <data name="Ui.Tutorial.Complete" xml:space="preserve"><value>教學完成</value></data>
-  <data name="Ui.Tutorial.Zoom" xml:space="preserve"><value>滾動滾輪或按 R / F 縮放視角。</value></data>
-  <data name="Ui.Tutorial.Pan.Middle" xml:space="preserve"><value>按 WASD 平移視角，也可用中鍵拖曳。</value></data>
-  <data name="Ui.Tutorial.Orbit.Middle" xml:space="preserve"><value>按 Q/E 左右旋轉，或按住 Shift 用中鍵拖曳。3D 視圖下按 T 抬頭、G 低頭。</value></data>
-  <data name="Ui.Tutorial.Pan" xml:space="preserve"><value>按 WASD 平移視角，也可用中鍵或右鍵拖曳。</value></data>
-  <data name="Ui.Tutorial.Orbit" xml:space="preserve"><value>按 Q/E 左右旋轉，或按住 Shift 用中鍵或右鍵拖曳。3D 視圖下按 T 抬頭、G 低頭。</value></data>
+  <data name="Ui.Tutorial.Zoom" xml:space="preserve"><value>滾動滾輪縮放視角（也可按 R/F）。</value></data>
+  <data name="Ui.Tutorial.Pan.Middle" xml:space="preserve"><value>按住中鍵拖曳，平移視角（也可用 WASD）。</value></data>
+  <data name="Ui.Tutorial.Orbit.Middle" xml:space="preserve"><value>按住 Shift，用中鍵拖曳旋轉視角（Q/E 左右旋轉，3D 下 T/G 調整俯仰）。</value></data>
+  <data name="Ui.Tutorial.Pan" xml:space="preserve"><value>按住中鍵或右鍵拖曳，平移視角（也可用 WASD）。</value></data>
+  <data name="Ui.Tutorial.Orbit" xml:space="preserve"><value>按住 Shift，用中鍵或右鍵拖曳旋轉視角（Q/E 左右旋轉，3D 下 T/G 調整俯仰）。</value></data>
   <data name="Ui.Tutorial.Chart" xml:space="preserve"><value>點擊頂部的 2D，切換到海圖。</value></data>
   <data name="Ui.Tutorial.ThreeD" xml:space="preserve"><value>點擊 3D，切回海面視角。</value></data>
   <data name="Ui.Tutorial.Return" xml:space="preserve"><value>切回 3D 繼續教學。</value></data>

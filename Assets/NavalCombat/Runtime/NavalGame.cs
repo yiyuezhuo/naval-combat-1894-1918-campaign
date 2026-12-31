@@ -87,6 +87,7 @@ public sealed partial class NavalGame : MonoBehaviour
     Texture2D scenarioBackground;
     CancellationTokenSource previewCancellation;
     bool busy, modal, refreshing;
+    int lastTextExitFrame = -1;
     float nextRefresh;
     float noticeUntil;
     string notice;
@@ -202,6 +203,11 @@ public sealed partial class NavalGame : MonoBehaviour
         Click("menu",()=>{if(CurrentScreen=="battle")OpenPause();else OpenSettingsDialog();});
         Click("report",OpenReport);
         SetupMapInput();
+        // A numeric field may lose focus before Update reads the last digit typed into it.
+        root.RegisterCallback<FocusOutEvent>(e=>
+        {
+            if(ViewKeys.IsTextInput(e.target as VisualElement))lastTextExitFrame=Time.frameCount;
+        },TrickleDown.TrickleDown);
         root.RegisterCallback<PointerDownEvent>(e=>{if(contextMenu!=null && e.target is VisualElement target && !contextMenu.Contains(target))CloseContext();},TrickleDown.TrickleDown);
         // The HUD portrait binds to the battle's preferences during panel setup.
         host = pendingHost;
@@ -585,24 +591,24 @@ public sealed partial class NavalGame : MonoBehaviour
         }
         if(busy || Session?.GameState==null || CurrentScreen!="battle")return;
         if(followButton.ClassListContains("command-selected")!=World.Follow)RefreshCameraFollow();
-        var focused=root.focusController?.focusedElement as VisualElement;
-        bool editing=focused!=null && (focused is TextField || focused.GetFirstAncestorOfType<TextField>()!=null || focused.GetFirstAncestorOfType<FloatField>()!=null);
+        bool editing=ViewKeys.IsTextInput(root.focusController?.focusedElement as VisualElement);
         if(World.OnDeck)ReadDeckInput(!modal && contextMenu==null && !editing,keyboard);
         if(!modal && contextMenu==null && !editing && keyboard!=null)
         {
             ReadMapNavigation(keyboard);
             if(keyboardZoom.TryRead(mapInput,out var deltaY))ZoomMap(deltaY);
             if(keyboard.spaceKey.wasPressedThisFrame)Session.TogglePause();
-            else if(keyboard.ctrlKey.isPressed || World.OnDeck)
+            else if(lastTextExitFrame!=Time.frameCount && !keyboard.shiftKey.isPressed &&
+                    !keyboard.ctrlKey.wasReleasedThisFrame && ViewKeys.CanRead(mapInput,keyboard))
             {
-                bool advance=keyboard.ctrlKey.isPressed;
-                for(int digit=advance?1:0;digit<=(advance?9:4);digit++)
+                bool deck=World.OnDeck;
+                for(int digit=deck?0:1;digit<=(deck?4:9);digit++)
                 {
                     var top=digit==0?Key.Digit0:Key.Digit1+(digit-1);
                     var pad=digit==0?Key.Numpad0:Key.Numpad1+(digit-1);
                     if(!keyboard[top].wasPressedThisFrame && !keyboard[pad].wasPressedThisFrame)continue;
-                    if(advance) Session.RunForMinutes(digit);
-                    else World.SelectDeckIdle((DeckIdle)digit);
+                    if(deck) World.SelectDeckIdle((DeckIdle)digit);
+                    else Session.RunForMinutes(digit);
                     break;
                 }
             }

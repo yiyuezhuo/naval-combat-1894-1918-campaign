@@ -10116,6 +10116,9 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Main.Tutorials" xml:space="preserve"><value>チュートリアル</value></data>
   <data name="Ui.Main.Tutorial" xml:space="preserve"><value>海戦</value></data>
   <data name="Ui.Main.CampaignTutorial" xml:space="preserve"><value>キャンペーン</value></data>
+  <data name="Ui.Help.MiddleButton" xml:space="preserve"><value>中ボタン</value></data>
+  <data name="Ui.Help.MiddleOrRightButton" xml:space="preserve"><value>中ボタンか右ボタン</value></data>
+  <data name="Ui.Help.View" xml:space="preserve"><value>**視点**：{0}でドラッグして移動し、Shift を押しながらドラッグして回転します。ホイールで拡大・縮小します。（WASD で移動、Q/E で左右回転、R/F で拡大・縮小、3D では T/G で上下回転。）</value></data>
   <data name="Ui.Tutorial.Title" xml:space="preserve"><value>海戦チュートリアル</value></data>
   <data name="Ui.Tutorial.Back" xml:space="preserve"><value>戻る</value></data>
   <data name="Ui.Tutorial.Skip" xml:space="preserve"><value>スキップ</value></data>
@@ -10123,11 +10126,11 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Tutorial.Locate" xml:space="preserve"><value>再表示</value></data>
   <data name="Ui.Tutorial.Continue" xml:space="preserve"><value>戦闘を続ける</value></data>
   <data name="Ui.Tutorial.Complete" xml:space="preserve"><value>訓練完了</value></data>
-  <data name="Ui.Tutorial.Zoom" xml:space="preserve"><value>ホイールか R / F で拡大・縮小します。</value></data>
-  <data name="Ui.Tutorial.Pan.Middle" xml:space="preserve"><value>WASD または中ボタンのドラッグで視点を移動します。</value></data>
-  <data name="Ui.Tutorial.Orbit.Middle" xml:space="preserve"><value>Q/E または Shift＋中ドラッグで左右に回転します。3D では T で上、G で下を向きます。</value></data>
-  <data name="Ui.Tutorial.Pan" xml:space="preserve"><value>WASD または中ボタンか右ボタンのドラッグで視点を移動します。</value></data>
-  <data name="Ui.Tutorial.Orbit" xml:space="preserve"><value>Q/E または Shift＋中ドラッグか右ドラッグで左右に回転します。3D では T で上、G で下を向きます。</value></data>
+  <data name="Ui.Tutorial.Zoom" xml:space="preserve"><value>ホイールを回して拡大・縮小します（R/F でも可）。</value></data>
+  <data name="Ui.Tutorial.Pan.Middle" xml:space="preserve"><value>中ボタンを押しながらドラッグして視点を移動します（WASD でも可）。</value></data>
+  <data name="Ui.Tutorial.Orbit.Middle" xml:space="preserve"><value>Shift を押しながら中ボタンでドラッグして視点を回転します（Q/E で左右回転、3D では T/G で上下回転）。</value></data>
+  <data name="Ui.Tutorial.Pan" xml:space="preserve"><value>中ボタンか右ボタンを押しながらドラッグして視点を移動します（WASD でも可）。</value></data>
+  <data name="Ui.Tutorial.Orbit" xml:space="preserve"><value>Shift を押しながら中ボタンか右ボタンでドラッグして視点を回転します（Q/E で左右回転、3D では T/G で上下回転）。</value></data>
   <data name="Ui.Tutorial.Chart" xml:space="preserve"><value>上部の 2D を押して海図に切り替えます。</value></data>
   <data name="Ui.Tutorial.ThreeD" xml:space="preserve"><value>3D を押して海上視点に戻ります。</value></data>
   <data name="Ui.Tutorial.Return" xml:space="preserve"><value>3D に戻って訓練を続けます。</value></data>

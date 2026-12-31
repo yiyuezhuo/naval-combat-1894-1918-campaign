@@ -116,9 +116,8 @@ public sealed partial class NavalGame
         if(touch)Tip("**View**: drag with one finger to pan; pinch to zoom.","**視点**：1本指でドラッグして移動。ピンチで拡大縮小。","**视角**：单指拖动平移；双指捏合缩放。","**視角**：單指拖動平移；雙指捏合縮放。");
         else
         {
-            var pan=U(RightDragPreference.Enabled?"Ui.Tutorial.Pan":"Ui.Tutorial.Pan.Middle");
-            var orbit=U(RightDragPreference.Enabled?"Ui.Tutorial.Orbit":"Ui.Tutorial.Orbit.Middle");
-            Tip($"**View**: {pan} {orbit} Use the wheel or press R to zoom in and F to zoom out.",$"**視点**：{pan}{orbit}ホイールでズーム。Rで拡大、Fで縮小。",$"**视角**：{pan}{orbit}滚轮缩放，R 放大，F 缩小。",$"**視角**：{pan}{orbit}滾輪縮放，R 放大，F 縮小。");
+            var button=U(RightDragPreference.Enabled?"Ui.Help.MiddleOrRightButton":"Ui.Help.MiddleButton");
+            tips.Add("- "+U("Ui.Help.View",button));
         }
         if(touch)Tip("**Select**: tap a unit.","**選択**：タップ。","**选择**：轻点单位。","**選擇**：輕點單位。");
         else Tip("**Select**: left-click a unit.","**選択**：左クリック。","**选择**：左键点击单位。","**選擇**：左鍵點擊單位。");
