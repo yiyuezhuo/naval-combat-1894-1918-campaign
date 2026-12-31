@@ -102,7 +102,7 @@ public sealed partial class NavalWorld
         SetWaveParameters(seaMaterial);
         if(wakeMaterial!=null)SetWaveParameters(wakeMaterial);
         if(bowMaterial!=null)SetWaveParameters(bowMaterial);
-        if(funnelMaterial!=null)SetWaveParameters(funnelMaterial);
+        if(funnelMaterial!=null)SetFunnelTime();
     }
     void ResetWakes()
     {

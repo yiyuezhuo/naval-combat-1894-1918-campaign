@@ -5,7 +5,7 @@ Shader "Naval/FunnelSmoke"
         _WaveTime("Presentation time",Float)=0
         _SeaState("Sea state",Float)=0
         _WaveHeight("Wave height",Float)=0
-        _ShipSpeed("Ship speed in knots",Float)=0
+        _StepLag("Display lag in seconds",Float)=0
         _SteamDemand("Extra steam demand",Float)=0
         [NoScaleOffset] _FunnelNoise("Density and slopes",2D)="gray"{}
         _SmokePhase("Ship phase",Float)=0
@@ -31,7 +31,14 @@ Shader "Naval/FunnelSmoke"
             #include "Waves.hlsl"
             TEXTURE2D(_FunnelNoise);
             SAMPLER(sampler_FunnelNoise);
-            float _ShipSpeed, _SteamDemand, _SmokePhase, _TailLifetime, _SampleSeconds;
+            float _StepLag, _SteamDemand, _SmokePhase, _TailLifetime, _SampleSeconds;
+            // Newest first. Each entry is world XZ and the forward unit vector
+            // at that second. Size matches FunnelTrail.Poses in NavalFunnelSmoke.
+            float4 _FunnelTrack[50];
+            float2 OutletAt(float4 pose,float2 offset)
+            {
+                return pose.xy+pose.zw*offset.y+float2(pose.w,-pose.z)*offset.x;
+            }
             struct Attributes { float3 outlet:POSITION; float4 puff:TEXCOORD0; };
             struct Varyings
             {
@@ -43,7 +50,6 @@ Shader "Naval/FunnelSmoke"
 
             Varyings vert(Attributes v)
             {
-                float load=saturate(abs(_ShipSpeed)/20);
                 // Sample a continuous plume more densely near its narrow mouth.
                 // dt is the represented time interval (the derivative of age).
                 float u=v.puff.z;
@@ -58,16 +64,25 @@ Shader "Naval/FunnelSmoke"
                     float2(emissionPhase*.045,seed+emissionPhase*.016),3).r*2-1;
                 float stoking=_SteamDemand*exp(-t*.32);
                 float scale=length(TransformObjectToWorldDir(float3(0,1,0),false));
-                float3 forward=TransformObjectToWorldDir(float3(0,0,1));
-                float2 drift=NavalSwellDirection*(min(_SeaState,12)*.65)
-                            -forward.xz*(clamp(_ShipSpeed,-30,30)*.5144);
-                float3 center=TransformObjectToWorld(v.outlet);
                 float entrained=1-exp(-t/.8);
+                // The exhaust briefly moves with its outlet before separating.
+                // Reconstruct each mouth at that time, including its turn about the hull.
+                float travel=t-.8*entrained;
+                float seconds=travel+_StepLag;
+                int index=min((int)seconds,48);
+                float4 newer=_FunnelTrack[index], older=_FunnelTrack[index+1];
+                float2 a=OutletAt(newer,v.outlet.xz*scale);
+                float2 b=OutletAt(older,v.outlet.xz*scale);
+                float2 wind=NavalSwellDirection*(min(_SeaState,12)*.65);
+                float2 drift=(b-a+wind)/scale;
+                float load=saturate(length(newer.xy-older.xy)/(20*.514444));
+                float3 center=float3(0,v.outlet.y*scale,0);
+                center.xz=lerp(a,b,frac(seconds))+wind*travel;
                 float spread=1-exp(-t/9);
                 float rise=2.6+load*1.8;
                 float buoyancy=1/(1+.06*t);
                 float2 eddy=float2(sin(emissionPhase*1.31),cos(emissionPhase*1.09));
-                center.xz+=scale*(drift*(t-.8*entrained)+spread*(1+outletRadius)*eddy);
+                center.xz+=scale*spread*(1+outletRadius)*eddy;
                 center.y+=scale*rise*t*buoyancy;
                 float radius=outletRadius*(1.18+1.5*spread)+(.49*t)+(2+load*2)*spread;
                 radius*=1+(.12*entrained+.22*spread)*pulse;

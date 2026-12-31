@@ -7,11 +7,86 @@ namespace NavalCombat.Unity;
 
 public sealed partial class NavalWorld
 {
-    const float TailLifetime=48;
+    const int TailLifetime=48;
     const int SamplesPerFunnel=40;
+    static readonly int FunnelTrackId=Shader.PropertyToID("_FunnelTrack");
+    static readonly int SmokePhaseId=Shader.PropertyToID("_SmokePhase");
+    static readonly int SteamDemandId=Shader.PropertyToID("_SteamDemand");
     readonly Dictionary<ShipLayoutMesh.Model,Mesh> funnelMeshes=new();
     Material funnelMaterial;
     MaterialPropertyBlock funnelProperties;
+
+    // One pose per simulation second, shared by all outlets. Include the step
+    // ahead of the interpolated display time and both ends of the oldest interval.
+    sealed class FunnelTrail
+    {
+        public readonly Vector4[] Poses=new Vector4[TailLifetime+2];
+        public DateTime Time,ContactSince;
+        public float Speed,Heading,Scale,Demand;
+        public int SeaState;
+        public bool Dirty;
+    }
+
+    void SetFunnelTime()
+    {
+        // Use the capped wave clock for turbulence. The trail still follows simulation time.
+        SetWaveParameters(funnelMaterial);
+        funnelMaterial.SetFloat("_StepLag",1-motionFraction);
+    }
+
+    void SampleFunnelTrail(ShipView view,ShipLog ship)
+    {
+        var trail=view.SmokeTrail??=new FunnelTrail();
+        var now=Session.GameState.scenarioState.dateTime;
+        if(trail.Time==now && trail.Time!=default)return;
+        var since=Session.IsContact(ship)?Session.GameState.ContactSince(Session.PlayerRootGroupId,ship):default;
+        var p=Project(ship.position.LatDeg,ship.position.LonDeg);
+        float heading=(float)ship.headingDeg,speed=(float)ship.speedKnots*.514444f;
+        var pose=FunnelPose(p,heading);
+        var poses=trail.Poses;
+        double elapsed=(now-trail.Time).TotalSeconds;
+        // BattleSession advances at most 60 seconds per frame.
+        bool reset=trail.Time==default || trail.ContactSince!=since || elapsed<0 || elapsed>60;
+        if(reset)
+        {
+            // Start with a straight plume. Never carry a hidden course across contact loss.
+            // A newly spotted ship has no interpolation interval until its next step.
+            int hold=motionFraction<1 && !previousShips.ContainsKey(ship)?1:0;
+            for(int i=1;i<poses.Length;i++)
+                poses[i]=new(p.x-(i-hold)*speed*pose.z,p.z-(i-hold)*speed*pose.w,pose.z,pose.w);
+        }
+        else if(elapsed>=1)
+        {
+            int steps=(int)elapsed;
+            var old=poses[0];
+            if(steps<poses.Length)Array.Copy(poses,0,poses,steps,poses.Length-steps);
+            // Multiple steps can pass in one fast-forward frame. Hermite interpolation
+            // preserves both end velocities instead of cutting across the turn.
+            for(int i=1;i<Math.Min(steps,poses.Length);i++)
+            {
+                float u=i/(float)steps,v=1-u;
+                float a=Mathf.LerpAngle(heading,trail.Heading,u)*Mathf.Deg2Rad;
+                float back=i*v*v*speed,forward=steps*u*u*v*trail.Speed;
+                float blend=u*u*(3-2*u);
+                poses[i]=new(Mathf.Lerp(pose.x,old.x,blend)-back*pose.z+forward*old.z,
+                             Mathf.Lerp(pose.y,old.y,blend)-back*pose.w+forward*old.w,
+                             Mathf.Sin(a),Mathf.Cos(a));
+            }
+        }
+        // Match the two actual positions used to display the ship, even if
+        // a fast-forward frame crossed the start or end of a turn.
+        if((reset || elapsed>1) && motionFraction<1 && previousShips.TryGetValue(ship,out var before))
+            poses[1]=FunnelPose(before.position,before.heading);
+        poses[0]=pose;
+        trail.Time=now;
+        trail.ContactSince=since;
+        trail.Heading=heading;
+        trail.Speed=speed;
+        trail.Dirty=true;
+    }
+
+    static Vector4 FunnelPose(Vector3 position,float heading)
+        =>new(position.x,position.z,Mathf.Sin(heading*Mathf.Deg2Rad),Mathf.Cos(heading*Mathf.Deg2Rad));
 
     void BuildFunnelSmoke(ShipView view)
     {
@@ -22,8 +97,8 @@ public sealed partial class NavalWorld
             funnelMaterial=new Material(Resources.Load<Shader>("Naval/FunnelSmoke"));
             funnelMaterial.SetTexture("_FunnelNoise",Resources.Load<Texture2D>("Naval/FunnelNoise"));
             funnelMaterial.SetFloat("_TailLifetime",TailLifetime);
-            funnelMaterial.SetFloat("_SampleSeconds",TailLifetime/SamplesPerFunnel);
-            SetWaveParameters(funnelMaterial);
+            funnelMaterial.SetFloat("_SampleSeconds",(float)TailLifetime/SamplesPerFunnel);
+            SetFunnelTime();
             funnelProperties=new MaterialPropertyBlock();
         }
         if(!funnelMeshes.TryGetValue(model,out var mesh))
@@ -34,33 +109,54 @@ public sealed partial class NavalWorld
         view.FunnelSmoke.sharedMaterial=funnelMaterial;
         view.FunnelSmoke.shadowCastingMode=ShadowCastingMode.Off;
         view.FunnelSmoke.receiveShadows=false;
-        view.SmokeSpeed=float.NaN;
+        if(view.SmokeTrail!=null)view.SmokeTrail.Dirty=true;
     }
 
     void UpdateFunnelSmoke(ShipView view,ShipLog ship,bool destroyed,float speed)
     {
         if(!view.FunnelSmoke)return;
         view.FunnelSmoke.enabled=!destroyed && ship.operationalState==ShipOperationalState.Operational;
+        if(!view.FunnelSmoke.enabled){view.SmokeTrail=null;return;}
+        SampleFunnelTrail(view,ship);
+        var trail=view.SmokeTrail;
+        float scale=ShipScale(ship);
         int seaState=Mathf.Clamp(Session.GameState.scenarioState.seaStateBeaufort,0,12);
         // Only fresh exhaust responds to additional steam demand. Use the order
         // received by the boiler room, which can lag behind the bridge.
         float demand=Mathf.Clamp01((Mathf.Abs((float)ship.desiredSpeedKnotsForBoilerRoom)-Mathf.Abs(speed))*.25f);
-        if(!view.FunnelSmoke.enabled || (speed==view.SmokeSpeed && seaState==view.SmokeSeaState && demand==view.SmokeDemand))return;
-        view.SmokeSpeed=speed;
-        view.SmokeSeaState=seaState;
-        view.SmokeDemand=demand;
-        funnelProperties.SetFloat("_ShipSpeed",speed);
-        funnelProperties.SetFloat("_SteamDemand",demand);
-        funnelProperties.SetFloat("_SmokePhase",(ship.GetHashCode() & 1023)/1024f);
+        bool refreshBounds=trail.Dirty || scale!=trail.Scale || seaState!=trail.SeaState;
+        if(!refreshBounds && demand==trail.Demand)return;
+        trail.Demand=demand;
+        funnelProperties.SetVectorArray(FunnelTrackId,trail.Poses);
+        funnelProperties.SetFloat(SteamDemandId,demand);
+        funnelProperties.SetFloat(SmokePhaseId,(ship.GetHashCode() & 1023)/1024f);
         view.FunnelSmoke.SetPropertyBlock(funnelProperties);
+        if(!refreshBounds)return;
+        trail.Dirty=false;
+        trail.Scale=scale;
+        trail.SeaState=seaState;
 
-        // Local -Z is aft. Wind can blow across the hull from either side.
-        var bounds=funnelMeshes[view.Geometry].bounds;
-        float aft=-Mathf.Clamp(speed,-30,30)*.5144f*TailLifetime;
-        float spread=seaState*.65f*TailLifetime+80; // wind displacement plus stretched puffs and eddies
-        bounds.center+=new Vector3(0,30,aft*.5f);
-        bounds.Expand(new Vector3(2*spread,200,Mathf.Abs(aft)+2*spread));
-        view.FunnelSmoke.localBounds=bounds;
+        UpdateFunnelBounds(view,trail);
+    }
+
+    void UpdateFunnelBounds(ShipView view,FunnelTrail trail)
+    {
+        // A local aft-facing box would cull the old part of a curved plume.
+        float scale=trail.Scale;
+        var outlets=funnelMeshes[view.Geometry].bounds;
+        var head=trail.Poses[0];
+        float minX=head.x,maxX=head.x,minZ=head.y,maxZ=head.y;
+        foreach(var pose in trail.Poses)
+        {
+            if(pose.x<minX)minX=pose.x;
+            if(pose.x>maxX)maxX=pose.x;
+            if(pose.y<minZ)minZ=pose.y;
+            if(pose.y>maxZ)maxZ=pose.y;
+        }
+        float spread=(outlets.center.magnitude+outlets.extents.magnitude+80)*scale+trail.SeaState*.65f*TailLifetime;
+        view.FunnelSmoke.bounds=new Bounds(
+            new Vector3((minX+maxX)*.5f,(outlets.center.y+30)*scale,(minZ+maxZ)*.5f),
+            new Vector3(maxX-minX+2*spread,(outlets.size.y+200)*scale,maxZ-minZ+2*spread));
     }
 
     // One draw for all funnels on a ship. The shader expands and advects each puff

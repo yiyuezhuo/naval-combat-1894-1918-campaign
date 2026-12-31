@@ -14,8 +14,7 @@ public sealed partial class NavalWorld
         public ShipLayoutMesh.Model Geometry;
         public MeshFilter Hull,Marker;
         public MeshRenderer BowWave,FunnelSmoke;
-        public float SmokeSpeed=float.NaN,SmokeDemand;
-        public int SmokeSeaState;
+        public FunnelTrail SmokeTrail;
         public float BowSpeed=-1;
         public MaterialPropertyBlock DeckShadows;
         public bool Ruined;
@@ -143,6 +142,9 @@ public sealed partial class NavalWorld
             bool closeUp=NearPreview(position);
             if(sinking.Submerged || (marker&&!closeUp))
             {
+                // Keep the trail while the chart substitutes a symbol for the model.
+                if(!sinking.Submerged && !ship.IsLandBattery() && ship.operationalState==ShipOperationalState.Operational)
+                    SampleFunnelTrail(view,ship);
                 if(view.Model!=null)view.Model.gameObject.SetActive(false);
                 continue;
             }
