@@ -78,6 +78,7 @@ public sealed class NavalMainMenu : MonoBehaviour
         settings.Add(NavalPortraitPreferences.Scenario.CreateField("scenarioPortraitPreference", "Scenario"));
         settings.Add(NavalPaintPreferences.CreateField());
         settings.Add(NightLightingPreference.CreateField());
+        RuntimePipelineSettings.AddTo(settings);
         settings.Add(CampaignAppearanceSettings.CreateField());
         cover.Q("settingsActions").Insert(0, RuntimeErrors.LogFolderButton());
         Localize();

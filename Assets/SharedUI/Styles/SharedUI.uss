@@ -54,3 +54,16 @@ Button.primary:active, Button.command-selected:active, Button.selected:active, B
     border-color: var(--ui-border);
     border-radius: var(--ui-radius-panel);
 }
+
+#runtimePipeline {
+    flex-shrink: 0;
+    border-top-width: 1px;
+    border-top-color: var(--ui-border);
+    margin: 14px 2px 6px;
+    padding-top: 12px;
+}
+#runtimePipeline Label { white-space: normal; flex-shrink: 0; }
+#runtimePipeline #pipelineStatus { -unity-font-style: bold; color: var(--ui-text); }
+#runtimePipeline #pipelineStatus.listening { color: var(--ui-accent); }
+#runtimePipeline #pipelineHint { color: var(--ui-secondary); font-size: 13px; margin: 5px 0 8px; }
+#runtimePipeline #pipelineHint.failed { color: var(--ui-danger); }

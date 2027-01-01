@@ -123,7 +123,7 @@ namespace Campaign3
             immobileShips.RegisterValueChangedCallback(e => NavalGame.SetPreferredImmobileShipRule(true, e.newValue));
             rules.RegisterValueChangedCallback(_ => NavalGame.SetPreferredLeaderRules(true, (NavalCombatCore.LeaderRuleMode)rules.index));
             AggressionControl(settings, world.Aggression, value => world.Aggression = value);
-            PortraitOptions(settings);
+            PortraitOptions(settings, includePipeline: true);
             settings.Add(RuntimeErrors.LogFolderButton());
             Button(panel, L("Back"), CloseDialog);
         }
@@ -156,7 +156,7 @@ namespace Campaign3
             portCards.Clear();
         }
 
-        RadioButtonGroup PortraitOptions(VisualElement host)
+        RadioButtonGroup PortraitOptions(VisualElement host, bool includePipeline = false)
         {
             Text(host, L("Officer portraits"), "section-title");
             var modes = new[] {
@@ -200,6 +200,7 @@ namespace Campaign3
             var admiral = Example(models, L("Japanese Admiral A"));
             admiral.AddToClassList("admiral-example");
             admiral.style.backgroundImage = admiralModelExample;
+            if (includePipeline) RuntimePipelineSettings.AddTo(host);
             host.Add(CampaignAppearanceSettings.CreateField(dewey, edwardian, admiral));
             return group;
         }

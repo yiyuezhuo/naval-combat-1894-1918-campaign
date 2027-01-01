@@ -10104,6 +10104,12 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Main.CampaignMusic" xml:space="preserve"><value>戦略音楽</value></data>
   <data name="Ui.Main.BattleMusic" xml:space="preserve"><value>海戦音楽</value></data>
   <data name="Ui.Errors.OpenFolder" xml:space="preserve"><value>ログフォルダーを開く</value></data>
+  <data name="Ui.Pipeline.Stopped" xml:space="preserve"><value>Unity Pipeline · 停止中</value></data>
+  <data name="Ui.Pipeline.Listening" xml:space="preserve"><value>Unity Pipeline · 127.0.0.1:{0}</value></data>
+  <data name="Ui.Pipeline.Start" xml:space="preserve"><value>サーバーを起動</value></data>
+  <data name="Ui.Pipeline.Stop" xml:space="preserve"><value>サーバーを停止</value></data>
+  <data name="Ui.Pipeline.Hint" xml:space="preserve"><value>LLM や強化学習エージェントなどの外部プログラムが、Unity Pipeline Server を通じてゲームの状態を確認・操作できるようにします。必要なときだけ有効にしてください。</value></data>
+  <data name="Ui.Pipeline.Failed" xml:space="preserve"><value>サーバーの状態を変更できません。ゲームのログを確認してください。</value></data>
   <data name="Ui.Errors.Count" xml:space="preserve"><value>エラー · {0} 件</value></data>
   <data name="Ui.Errors.Older" xml:space="preserve"><value>前のエラー</value></data>
   <data name="Ui.Errors.Newer" xml:space="preserve"><value>次のエラー</value></data>
