@@ -31,6 +31,7 @@
       <ui:TreeView name="posts" class="grow" />
       <ui:VisualElement class="toolbar">
         <ui:Button name="role" text="ASSUME SELECTED POST" tooltip="Ui.Shell.AssumeSelectedPost" class="primary" />
+        <ui:Button name="fleetTurns" text="FLEET SEATS · WEGO" />
         <ui:Button name="observer" text="OBSERVE" tooltip="Ui.Shell.EnterAsObserverAllSidesUnderAiControl" />
         <ui:Button name="back" text="BACK" tooltip="Ui.Shell.BackToScenarios" />
       </ui:VisualElement>

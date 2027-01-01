@@ -553,6 +553,8 @@ namespace NavalCombatCore
         // DCR Modifier or DCR modifier type?
 
         public ShipOperationalState operationalState = ShipOperationalState.Operational;
+        // A stopped ship may still have a crew. Abandoned and sinking ships do not.
+        public bool HasOperationalCrew => operationalState == ShipOperationalState.Operational;
         public bool isLandTarget;
         public double desiredSpeedKnotsForBoilerRoom; // DE 124, process command delay. Desired Speed Knot known by boiler room operator is the "effective" desired speed.
         public bool smokeGeneratorDisabled;
@@ -2234,7 +2236,7 @@ namespace NavalCombatCore
         public void StepTorpedoSector(double deltaSeconds)
         {
             firingTorpedos = 0;
-
+            if (!HasOperationalCrew) return;
             torpedoSectorStatus.Step(deltaSeconds);
         }
 
@@ -2242,7 +2244,7 @@ namespace NavalCombatCore
         {
             firingRounds = 0;
 
-            if (IsSurpriseRestricted())
+            if (!HasOperationalCrew || IsSurpriseRestricted())
                 return;
 
             foreach (var bs in batteryStatus)
@@ -2276,6 +2278,7 @@ namespace NavalCombatCore
 
         public int GetDamageControlRating()
         {
+            if (!HasOperationalCrew) return 0;
             var modOffset = GetSubStates<IDamageControlModifier>().Select(m => m.GetDamageControlRatingOffset()).DefaultIfEmpty(0).Sum();
             return Math.Max(0, (shipClass?.damageControlRatingUnmodified ?? 0) - damageControlRatingHits + modOffset);
         }
@@ -2285,6 +2288,7 @@ namespace NavalCombatCore
 
         DamageControlBlocks GetDamageControlBlocks()
         {
+            if (!HasOperationalCrew) return DamageControlBlocks.AllWork;
             var blocks = DamageControlBlocks.None;
             foreach (var modifier in GetSubStates<IDamageControlModifier>())
             {
@@ -2303,8 +2307,8 @@ namespace NavalCombatCore
             {
                 foreach (var state in GetSubStatesDownward())
                 {
-                    if (!state.damageControllable) continue;
                     state.damageControlApplied = false;
+                    if (!HasOperationalCrew || !state.damageControllable) continue;
                     candidates.Add((state, state.GetDamageControlPriority()));
                 }
             }

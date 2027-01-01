@@ -166,4 +166,22 @@ public sealed class TorpedoFirePolicyTests
         Step(ship, 1);
         Assert.Empty(game.launchedTorpedos);
     }
+
+    [Theory]
+    [InlineData(ShipOperationalState.AbandonShip)]
+    [InlineData(ShipOperationalState.FloodingObstruction)]
+    public void DisabledShooterCannotFireLoadedTubes(ShipOperationalState state)
+    {
+        var (game, ship, target) = Setup(200);
+        var tube = ship.torpedoSectorStatus.mountStatus[0];
+        using var context = TorpedoAttackContext.Begin();
+        Assert.True(Assert.Single(TorpedoFireEvaluation.Evaluate(ship, target, tube, context)).CanFire);
+        ship.operationalState = state;
+        var shot = Assert.Single(TorpedoFireEvaluation.Evaluate(ship, target, tube, context));
+        Assert.False(shot.CanFire);
+        Assert.False(shot.CanFireManually);
+        ship.StepTorpedoSector(1);
+        ship.torpedoSectorStatus.Step(1);
+        Assert.Empty(game.launchedTorpedos);
+    }
 }

@@ -1307,8 +1307,8 @@ namespace NavalCombatCore
                     if (FogOfWarEnabled && enemies.Count == 0) continue;
                     var solver = new WeaponTargetAssignmentSolver();
                     solver.Solve(
-                        meShipLogs.Where(s => s.doctrine.GetFireAutomaticType() == AutomaticType.Automatic && !s.IsSurpriseRestricted()),
-                        enemies
+                        meShipLogs.Where(s => s.HasOperationalCrew && s.doctrine.GetFireAutomaticType() == AutomaticType.Automatic && !s.IsSurpriseRestricted()),
+                        enemies.Where(s => s.HasOperationalCrew)
                     );
 
                     if (tacticalControlRoots.Count == 0) continue;
@@ -1921,6 +1921,7 @@ namespace NavalCombatCore
             {
                 foreach (var shipLog in shipLogsOnMap)
                 {
+                    if (!shipLog.HasOperationalCrew) continue;
                     foreach (var batteryStatus in shipLog.batteryStatus)
                     {
                         yield return batteryStatus;

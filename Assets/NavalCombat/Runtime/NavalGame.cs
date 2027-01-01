@@ -193,6 +193,7 @@ public sealed partial class NavalGame : MonoBehaviour
         Click("role",()=>StartParticipation(selectedPost.GetParentGroup()==null
             ? BattleParticipationMode.FleetCommand : BattleParticipationMode.RolePlaying));
         Click("observer",()=>StartParticipation(BattleParticipationMode.Observer));
+        Click("fleetTurns",OpenFleetSeats);
         Click("pause",()=>Session?.TogglePause());
         foreach(var speed in SpeedRates) {var value=speed;Click("speed"+speed,()=>Session?.SetSimulationSpeed((SimulationSpeed)value));}
         Click("chart",()=>World.SetMode("Chart"));Click("threeD",()=>World.SetMode("3D"));
@@ -381,7 +382,13 @@ public sealed partial class NavalGame : MonoBehaviour
         busy=true;Q<Button>("load").SetEnabled(false);Q<Label>("status").text="…";
         try
         {
-            if(Session!=null){Session.SetSimulationSpeed(SimulationSpeed.Paused);Session.GunneryShotsResolved-=OnShots;}
+            if(Session!=null)
+            {
+                Session.SetSimulationSpeed(SimulationSpeed.Paused);
+                Session.GunneryShotsResolved-=OnShots;
+                StopAgents();
+                if(Session.UsesFleetTurns) Session.ReturnToScenarioSelection();
+            }
             NavalHostServices.Configure();Session=new BattleSession(source);
             var loaded=await Session.LoadScenarioAsync(chosen.Id,lifetime.Token);if(this==null)return;
             if(!loaded)throw new InvalidOperationException(Session.ErrorMessage+"\n"+Session.ErrorDetails);
@@ -440,9 +447,18 @@ public sealed partial class NavalGame : MonoBehaviour
         if(mode==BattleParticipationMode.Observer)Session.StartObserverBattle(freshStart);
         else if(mode==BattleParticipationMode.RolePlaying)Session.StartRolePlayingBattle(selectedPost.objectId,freshStart);
         else Session.StartBattle(selectedPost.GetRootParent().objectId,freshStart);
+        EnterBattle();
+    }
+    void EnterBattle()
+    {
+        displayedFleet=Session.PlayerRootGroupId;
+        RefreshFleetTurnControls();
         var initialShip=Session.GetInitialSelectedShip(selectedPost?.objectId);
+        if(Session.UsesFleetTurns && initialShip==null)
+            initialShip=Session.GameState.shipLogsOnMap.FirstOrDefault(Session.IsPlayerSideMember);
         ShowScreen("battle");Select(initialShip);
         World.FrameBattleStart(host != null, initialShip);
+        if(Session.UsesFleetTurns) { lastPhase=Session.Phase; return; }
         if(host==null && Session.CurrentScenarioId==TutorialScenario) tutorial=new BasicBattleTutorial(this);
         else if(host==null && Session.CurrentScenarioId==MediumTutorialScenario) tutorial=new FormationTutorial(this);
         else if(!PlayerPrefs.HasKey(HelpSeenKey))OpenHelp(true);
@@ -566,6 +582,7 @@ public sealed partial class NavalGame : MonoBehaviour
     public void ReturnToArchive()
     {
         if(busy)return;
+        StopAgents();
         StopTutorial();
         if(Session!=null){Session.SetSimulationSpeed(SimulationSpeed.Paused);Session.GunneryShotsResolved-=OnShots;Session.ReturnToScenarioSelection();}
         ClearDialogs();selection=null;World.Gunfire.Reset();ShowScreen("archive");_ = RefreshCatalogAsync();
@@ -573,6 +590,8 @@ public sealed partial class NavalGame : MonoBehaviour
     void Update()
     {
         if(root==null || errors.HandleInput())return;
+        if(handoff!=null){localAgents?.Pump(paused:true);return;}
+        if(CurrentScreen=="battle" && Session?.UsesFleetTurns==true && RefreshFleetTurnControls())return;
         audioPlayer.SetPresentationState(CurrentScreen=="battle",modal,World);
         UpdateMapTouch();
         var keyboard=Keyboard.current;
@@ -591,6 +610,7 @@ public sealed partial class NavalGame : MonoBehaviour
             }
         }
         if(busy || Session?.GameState==null || CurrentScreen!="battle")return;
+        TickAgents();
         if(followButton.ClassListContains("command-selected")!=World.Follow)RefreshCameraFollow();
         bool editing=ViewKeys.IsTextInput(root.focusController?.focusedElement as VisualElement);
         if(World.OnDeck)ReadDeckInput(!modal && contextMenu==null && !editing,keyboard);
@@ -617,6 +637,7 @@ public sealed partial class NavalGame : MonoBehaviour
         var beforeAdvance=Session.GameState.scenarioState.dateTime;
         if(!modal)Session.AdvanceWallClock(tutorial is FormationTutorial lesson
             ? lesson.LimitAdvance(Time.unscaledDeltaTime) : Time.unscaledDeltaTime);
+        if(Session.UsesFleetTurns && RefreshFleetTurnControls())return;
         if(Session.AwaitingEndDecision && !modal) OpenEndDecision();
         if(Session.HasPlayerFog)
         {
@@ -729,6 +750,7 @@ public sealed partial class NavalGame : MonoBehaviour
     void OnApplicationPause(bool paused){if(paused)host?.Checkpoint(Session);}
     void OnDestroy()
     {
+        StopAgents();
         errors?.Dispose();
         previewCancellation?.Cancel();
         previewCancellation?.Dispose();
@@ -745,6 +767,7 @@ public sealed partial class NavalGame : MonoBehaviour
         {
             Session.SetSimulationSpeed(SimulationSpeed.Paused);
             Session.GunneryShotsResolved -= OnShots;
+            if(Session.UsesFleetTurns) Session.ReturnToScenarioSelection();
         }
 
         if (panelSettings != null && panelSettings.textSettings == textSettings)

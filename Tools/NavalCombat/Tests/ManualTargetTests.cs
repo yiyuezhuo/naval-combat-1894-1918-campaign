@@ -14,6 +14,40 @@ public sealed class ManualTargetTests
         return (session, actor, ships["Idzumo"]);
     }
 
+    [Theory]
+    [InlineData(ShipOperationalState.AbandonShip)]
+    [InlineData(ShipOperationalState.FloodingObstruction)]
+    public void DisabledShooterCannotUsePreviouslyAssignedGunsOrCountAsConcentratedFire(ShipOperationalState state)
+    {
+        var (session, actor, enemy) = Ulsan();
+        var battery = actor.batteryStatus[0];
+        var bearing = MeasureStats.MeasureApproximation(actor, enemy).observerToTargetBearingRelativeToBowDeg;
+        var gun = battery.mountStatus.First(m => m.MountRecord.IsInArc(bearing));
+        var rapid = actor.rapidFiringStatus[0];
+        var orders = new ManualTargetOrders();
+        orders.Guns[gun] = orders.RapidFire[(rapid, NavalUtils.GetBatterySide(bearing))] = true;
+        session.SetManualTargets(actor.objectId, enemy.objectId, orders);
+        var allocation = Assert.Single(rapid.targettingRecords);
+        actor.StepBatteryStatus(1);
+        Assert.True(gun.processSeconds > 0);
+        Assert.True(allocation.processingSeconds > 0);
+        var ammo = battery.ammunition.GetTotalValue();
+        var rapidAmmo = rapid.ammunition;
+        actor.operationalState = state;
+        using var ctx = GunneryFireContext.Begin();
+        Assert.DoesNotContain(actor, ctx.shipLogSupplementaryMap[enemy].shipLogsFiredAtMe);
+        Assert.False(gun.GetCurrentHitProbabilityBreakdown(ctx).canFire);
+        Assert.False(rapid.GetCurrentHitProbabilityBreakdown(allocation, ctx).canResolveProbability);
+        actor.StepBatteryStatus(120);
+        gun.Step(120);
+        rapid.Step(120);
+        Assert.Equal(0, actor.firingRounds);
+        Assert.Equal(ammo, battery.ammunition.GetTotalValue());
+        Assert.Equal(rapidAmmo, rapid.ammunition);
+        Assert.Empty(gun.logs);
+        Assert.Empty(rapid.logs);
+    }
+
     [Fact]
     public void AssignmentsAreIndependentAndDoNotChangeDoctrineOrLaunchWeapons()
     {

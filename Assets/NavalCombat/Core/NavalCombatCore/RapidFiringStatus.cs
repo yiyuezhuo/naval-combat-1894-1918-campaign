@@ -111,6 +111,7 @@ namespace NavalCombatCore
             NoTarget,
             DoctrineBlocked,
             OutOfArc,
+            MountNotOperational,
         }
 
         public class HitProbabilityBreakdown
@@ -305,6 +306,7 @@ namespace NavalCombatCore
                 BreakdownBlockedReason.NoTarget => Localize("No current firing target."),
                 BreakdownBlockedReason.DoctrineBlocked => Localize("Blocked by maximum firing distance doctrine."),
                 BreakdownBlockedReason.OutOfArc => Localize("Target is outside this mount's firing arc."),
+                BreakdownBlockedReason.MountNotOperational => Localize("Mount is not operational."),
                 _ => Localize("Blocked by an unknown reason.")
             };
         }
@@ -370,6 +372,11 @@ namespace NavalCombatCore
             var shooter = EntityManager.Instance.GetParent<ShipLog>(this);
             if (shooter == null)
                 return breakdown;
+            if (!shooter.HasOperationalCrew)
+            {
+                breakdown.blockedReason = BreakdownBlockedReason.MountNotOperational;
+                return breakdown;
+            }
 
             var r = GetRapidFireBatteryRecord();
             if (r == null)
@@ -520,7 +527,7 @@ namespace NavalCombatCore
         {
             var r = GetRapidFireBatteryRecord();
             var shooter = EntityManager.Instance.GetParent<ShipLog>(this);
-            if (shooter != null && shooter.IsSurpriseRestricted())
+            if (shooter == null || !shooter.HasOperationalCrew || shooter.IsSurpriseRestricted())
                 return;
 
             var fireCtx = GunneryFireContext.GetCurrentOrCreateTemp();

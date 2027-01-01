@@ -74,7 +74,9 @@ public sealed partial class NavalGame
         if(pages.Count>0){RenderDialog();return;}
         HideDialogFrame();
         audioPlayer.SetPresentationState(CurrentScreen=="battle",false,World);
-        if(Session?.Phase==BattlePhase.Running)Session.SetSimulationSpeed(modalSpeed);
+        // An external seat may have started resolution while this planning dialog was open.
+        if(Session?.Phase==BattlePhase.Running && !(Session.ResolvingTurn && Session.Speed!=SimulationSpeed.Paused))
+            Session.SetSimulationSpeed(modalSpeed);
     }
     void ClearDialogs(bool resume=false)
     {
@@ -116,6 +118,7 @@ public sealed partial class NavalGame
         var body=new VisualElement{name="pauseMenu"};body.AddToClassList("menu-body");body.Add(Text(Session?.ScenarioTitle??L("ScenarioArchiveNavalCombat")));
         PushDialog(U("Ui.Pause.Paused"),body).Actions.Clear();
         ActionButton(body,U("Ui.Pause.Resume"),CloseDialog);
+        AgentPauseButton(body);
         ActionButton(body,U("Ui.Pause.Settings"),OpenSettingsDialog);
         if(Session!=null)
         {

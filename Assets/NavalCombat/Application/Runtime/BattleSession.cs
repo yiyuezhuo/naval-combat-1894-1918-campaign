@@ -66,7 +66,7 @@ public sealed class ManualTargetOrders
     public Dictionary<MountStatusRecord, AmmunitionType> Ammunition { get; } = new();
 }
 
-public sealed class BattleSession
+public sealed partial class BattleSession : IBattleCommands
 {
     public const string DefaultScenarioId = "RJH - Battle of Ulsan.scen.xml";
     public const string DefaultScenarioTitle = "RJH - Battle of Ulsan";
@@ -189,6 +189,8 @@ public sealed class BattleSession
 
     public void ReturnToScenarioSelection()
     {
+        ClearFleetSeats();
+        ResetCommandTurn();
         Speed = SimulationSpeed.Paused;
         LastNonPausedSpeed = null;
         ParticipationMode = BattleParticipationMode.None;
@@ -206,6 +208,7 @@ public sealed class BattleSession
         var playerGroup = RootGroups.FirstOrDefault(group => group.objectId == playerRootGroupId)
             ?? throw new ArgumentException("Select a valid player fleet.", nameof(playerRootGroupId));
 
+        ClearFleetSeats();
         ParticipationMode = BattleParticipationMode.FleetCommand;
         PlayerRootGroupId = playerGroup.objectId;
         PlayerCommandObjectId = playerGroup.objectId;
@@ -230,6 +233,7 @@ public sealed class BattleSession
         if (root == null || !RootGroups.Any(candidate => candidate.objectId == root.objectId))
             throw new ArgumentException("The selected post does not belong to a scenario fleet.", nameof(commandObjectId));
 
+        ClearFleetSeats();
         ParticipationMode = BattleParticipationMode.RolePlaying;
         PlayerRootGroupId = root.objectId;
         PlayerCommandObjectId = command.objectId;
@@ -254,6 +258,7 @@ public sealed class BattleSession
         if (RootGroups.Count == 0)
             throw new InvalidOperationException("The scenario has no fleet to observe.");
 
+        ClearFleetSeats();
         ParticipationMode = BattleParticipationMode.Observer;
         PlayerRootGroupId = null;
         PlayerCommandObjectId = null;
@@ -272,6 +277,7 @@ public sealed class BattleSession
 
     void BeginBattle(string selection, bool initializeRaids)
     {
+        ResetCommandTurn();
         bool freshStart = initializeRaids && Phase == BattlePhase.Briefing;
         SelectedObjectId = selection;
         Speed = SimulationSpeed.Paused;
@@ -280,6 +286,7 @@ public sealed class BattleSession
         GameState.PrepareLeaderInfluence();
         Phase = BattlePhase.Running;
         if (freshStart) StartScenarioRaids();
+        RecordVisibleContacts();
         NotifyChanged();
     }
 
@@ -291,7 +298,8 @@ public sealed class BattleSession
         {
             if (leader.torpedoManeuver?.mission != TorpedoMission.IndependentAttack ||
                 !leader.IsManeuverLeader() || !leader.CanBeScreened()) continue;
-            bool player = IsPlayerShip(leader) && CanOrderTorpedoDivision(leader);
+            var view = ports.TryGetValue(GetSideId(leader) ?? "", out var seat) ? seat.View : this;
+            bool player = view.IsPlayerShip(leader) && view.CanOrderTorpedoDivision(leader);
             if (player || leader.UsesAutomaticManeuver())
                 ActivateTorpedoDivision(leader, player);
         }
@@ -330,7 +338,8 @@ public sealed class BattleSession
     {
         if (Phase != BattlePhase.Running || AwaitingEndDecision)
             return;
-        timedSecondsRemaining = 0;
+        if (UsesFleetTurns && !ResolvingTurn && speed != SimulationSpeed.Paused) return;
+        if (!UsesFleetTurns) timedSecondsRemaining = 0;
         if (speed != SimulationSpeed.Paused)
             LastNonPausedSpeed = speed;
         Speed = speed;
@@ -341,6 +350,7 @@ public sealed class BattleSession
 
     public void RunForMinutes(int minutes)
     {
+        if (UsesFleetTurns) return;
         if (minutes < 1 || minutes > 9 || Phase != BattlePhase.Running || AwaitingEndDecision) return;
         SetSimulationSpeed(Speed == SimulationSpeed.Paused
             ? LastNonPausedSpeed ?? SimulationSpeed.Maximum : Speed);
@@ -387,6 +397,7 @@ public sealed class BattleSession
             {
                 if (i == steps - 1) BeforeLastStep?.Invoke();
                 GameState.Step(1d);
+                RecordVisibleContacts();
                 hasStepInterval = true;
                 var condition = GetAutoEndCondition();
                 if (condition.cause == BattleEndCause.TimeLimit)
@@ -418,6 +429,7 @@ public sealed class BattleSession
             var launches = pendingTorpedoLaunches.ToArray(); pendingTorpedoLaunches.Clear();
             TorpedoesLaunched?.Invoke(launches, advanceSpeed);
         }
+        CompleteFleetTurn();
         NotifyChanged();
     }
 
@@ -942,6 +954,7 @@ public sealed class BattleSession
 
     public bool IsPlayerMember(IShipGroupMember member)
     {
+        if (UsesFleetTurns && !HumanCanPlan) return false;
         if (!IsPlayerSideMember(member) || PlayerCommandObjectId == null)
             return false;
         if (ParticipationMode == BattleParticipationMode.FleetCommand)
@@ -1233,7 +1246,8 @@ public sealed class BattleSession
             GameState.scenarioState.firstDisengaged = true;
         else
             GameState.scenarioState.acknowledgedMobilitySituation = mobilitySituation;
-        SetSimulationSpeed(LastNonPausedSpeed ?? SimulationSpeed.Realtime);
+        if (UsesFleetTurns) NotifyChanged();
+        else SetSimulationSpeed(LastNonPausedSpeed ?? SimulationSpeed.Realtime);
     }
 
     static bool IsArmed(ShipClass design) =>
@@ -1267,12 +1281,15 @@ public sealed class BattleSession
         if (GameState.scenarioState.resolveImmobileShips) ResolveImmobileShips();
         Victory = VictoryStatus.Generate(GameState);
         Phase = BattlePhase.Ended;
+        CompleteFleetTurn();
     }
 
     void NotifyChanged() => Changed?.Invoke();
 
     void AttachGameState(NavalGameState gameState)
     {
+        ClearFleetSeats();
+        ResetCommandTurn();
         accumulatedSimulationSeconds = 0;
         hasStepInterval = false;
         timedSecondsRemaining = 0;

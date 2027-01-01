@@ -132,6 +132,7 @@ public sealed partial class NavalGame
             speedButtons[i]=Q<Button>("speed"+SpeedRates[i]);
             speedControls.Add(speedButtons[i]);
         }
+        SetupFleetTurnControls(speedControls);
         timePanel.Add(Q<Button>("menu"));
         fleetDynamic=new Button(()=>OpenFleetDialog(true)){name="fleetDynamic"};
         fleetOob=new Button(()=>OpenFleetDialog(false)){name="fleetOob"};

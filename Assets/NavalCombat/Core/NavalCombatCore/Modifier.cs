@@ -142,7 +142,8 @@ namespace NavalCombatCore
             get
             {
                 if (!UsesDamageControlAllocation) return false;
-                var blocks = EntityManager.Instance.GetParent<ShipLog>(this)?.CurrentDamageControlBlocks ?? DamageControlBlocks.None;
+                var owner = GetShipLog(EntityManager.Instance.GetParent<ISubject>(this));
+                var blocks = owner?.CurrentDamageControlBlocks ?? DamageControlBlocks.None;
                 return (blocks & DamageControlBlocks.AllWork) == 0
                     && (lifeCycle != StateLifeCycle.ShipboardFire || (blocks & DamageControlBlocks.Firefighting) == 0)
                     && ((blocks & DamageControlBlocks.BatteryWork) == 0 || !IsBatteryRelated());
@@ -215,6 +216,8 @@ namespace NavalCombatCore
 
             if (lifeCycle == StateLifeCycle.SeverityBased)
             {
+                // Even an unallocated repair has a success roll. No crew means no repair roll.
+                if (GetShipLog(subject)?.HasOperationalCrew == false) return;
                 // M3 Damages Status Check
                 var damageContrlThreshold = severity + (damageControlApplied ? 0 : 20);
                 var permanentThreshold = damageControlApplied ? 2 : 7;
@@ -268,9 +271,10 @@ namespace NavalCombatCore
                         DamageEffectChart.AddNewDamageEffect(damageEffectCtx);
                     }
 
-                    var d100Offset = shipLog.GetSubStates<IDamageControlModifier>().Sum(m => m.GetFightingFireDieRollOffset());
-
-                    severity = RuleChart.ResolveFightingShipBoardFiresDelta(severity, damageControlApplied, d100Offset);
+                    // Unattended fires still cause damage and spread.
+                    var d100Offset = shipLog.HasOperationalCrew
+                        ? shipLog.GetSubStates<IDamageControlModifier>().Sum(m => m.GetFightingFireDieRollOffset()) : 0;
+                    severity = RuleChart.ResolveFightingShipBoardFiresDelta(severity, shipLog.HasOperationalCrew && damageControlApplied, d100Offset);
                     if (severity == 0)
                     {
                         EndAt(subject);
@@ -1143,7 +1147,7 @@ namespace NavalCombatCore
             var persistentOffset = shipLog.GetSubStates<ISevereFloodingRollModifier>().Select(mod => mod.GetSevereFloodingRollOffset()).DefaultIfEmpty(0).Max();
 
             var d = RandomUtils.D100F() + dieRollOffset + persistentOffset;
-            var c = damageControlApplied;
+            var c = shipLog.HasOperationalCrew && damageControlApplied;
 
             if (d <= (c ? 15 : 4))
             {

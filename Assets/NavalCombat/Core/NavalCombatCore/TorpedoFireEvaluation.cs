@@ -28,7 +28,7 @@ public sealed record TorpedoFireEvaluation(
     internal static TorpedoFireBlock Readiness(ShipLog shooter, TorpedoMountStatusRecord mount)
     {
         var blocks = TorpedoFireBlock.None;
-        if (!mount.IsOperational()) blocks |= TorpedoFireBlock.MountUnavailable;
+        if (!shooter.HasOperationalCrew || !mount.IsOperational()) blocks |= TorpedoFireBlock.MountUnavailable;
         if (mount.currentLoad <= 0) blocks |= TorpedoFireBlock.Empty;
         if (!shooter.torpedoSectorStatus.CanLaunch()) blocks |= TorpedoFireBlock.Salvo;
         if (shooter.IsSurpriseRestricted()) blocks |= TorpedoFireBlock.Surprise;

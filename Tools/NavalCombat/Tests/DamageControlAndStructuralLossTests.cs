@@ -4,6 +4,46 @@ namespace NavalCombat.Tests;
 
 public sealed class DamageControlAndStructuralLossTests
 {
+    [Theory]
+    [InlineData(ShipOperationalState.AbandonShip)]
+    [InlineData(ShipOperationalState.FloodingObstruction)]
+    public void LossOfCrewCancelsExistingAllocationsAndPreventsUnassistedRepairs(ShipOperationalState state)
+    {
+        var ship = ScenarioFixture.LoadSession().GameState.shipLogsOnMap.First(s => s.batteryStatus.Count > 0);
+        ship.shipClass.damageControlRatingUnmodified = 10;
+        var mount = ship.batteryStatus[0].mountStatus[0];
+        var damage = new SubState { lifeCycle = StateLifeCycle.SeverityBased, severity = 10 };
+        damage.BeginAt(mount);
+        var fire = new ShipboardFireState { lifeCycle = StateLifeCycle.ShipboardFire, severity = 20 };
+        fire.BeginAt(ship);
+        ship.DamageControlAssetAllocation();
+        Assert.True(damage.damageControlApplied);
+        Assert.True(fire.damageControlApplied);
+
+        ship.operationalState = state;
+        ship.DamageControlAssetAllocation();
+        Assert.Equal(0, ship.EffectiveDamageControlRating);
+        Assert.False(damage.damageControllable);
+        Assert.False(damage.damageControlApplied);
+        Assert.False(fire.damageControlApplied);
+        damage.severity = -100; // Guarantees a successful repair if the unassisted roll still runs.
+        damage.OnClockTick(mount, 120);
+        Assert.Contains(damage, mount.subStates);
+        var before = ship.damagePoint + ship.pendingDamagePoint;
+        fire.OnClockTick(ship, 120);
+        Assert.True(ship.damagePoint + ship.pendingDamagePoint > before);
+    }
+
+    [Fact]
+    public void SinkingStillCompletesWithoutDamageControl()
+    {
+        var ship = ScenarioFixture.LoadSession().GameState.shipLogsOnMap.First();
+        ship.operationalState = ShipOperationalState.FloodingObstruction;
+        new SinkingState { lifeCycle = StateLifeCycle.DieRollPassed, dieRollThreshold = 100 }.BeginAt(ship);
+        ship.StepDamageResolution(120);
+        Assert.Equal(MapState.Destroyed, ship.mapState);
+    }
+
     [Fact]
     public void AllocationEvaluatesEachCandidateOnceAndGivesTheWorstFiresPriority()
     {
@@ -27,6 +67,7 @@ public sealed class DamageControlAndStructuralLossTests
         new DamageControlModifier { isFightingFireBlocked = true }.BeginAt(ship);
         ship.DamageControlAssetAllocation();
         Assert.All(fires, fire => Assert.Equal(1, fire.PriorityCalls));
+        Assert.All(fires, fire => Assert.False(fire.damageControlApplied));
         Assert.True(damage.damageControlApplied);
     }
 

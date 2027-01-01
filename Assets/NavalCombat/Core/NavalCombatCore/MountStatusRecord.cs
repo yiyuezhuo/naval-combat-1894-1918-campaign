@@ -318,6 +318,7 @@ namespace NavalCombatCore
         {
             // reload
             var platform = EntityManager.Instance.GetParent<ShipLog>(this);
+            if (!platform.HasOperationalCrew) return;
             var record = MountRecord;
 
             var requested = barrels - currentLoad;
@@ -985,6 +986,11 @@ namespace NavalCombatCore
                 breakdown.blockedReason = BreakdownBlockedReason.ContextNotResolved;
                 return breakdown;
             }
+            if (!shooter.HasOperationalCrew)
+            {
+                breakdown.blockedReason = BreakdownBlockedReason.MountNotOperational;
+                return breakdown;
+            }
 
             var shooterTargetSup = fireCtx.GetOrCalcualteShipLogPairSupplementary(shooter, target);
             var stats = shooterTargetSup.stats;
@@ -1096,7 +1102,7 @@ namespace NavalCombatCore
 
                 // var shooter = GetPlatform();
                 var ctx = fireCtx.mountStatusRecordMap[this].ctx;
-                if (!ctx.fullyResolved || !NavalGameState.Instance.CanSee(ctx.shipLog, tgt))
+                if (!ctx.fullyResolved || !ctx.shipLog.HasOperationalCrew || !NavalGameState.Instance.CanSee(ctx.shipLog, tgt))
                     return;
 
                 ammunitionType = ResolvePreferredAmmunitionType(ctx, tgt);
