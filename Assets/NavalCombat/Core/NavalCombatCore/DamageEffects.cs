@@ -126,6 +126,12 @@ namespace NavalCombatCore
     // M1 Damage Effect
     public static class DamageEffectChart // This class is separated from the RuleChart, since it rely on ShipLog heavyly.
     {
+        static DamageEffectChart()
+        {
+            // The rule tables use numeric IDs. Keep the old spelling for direct callers.
+            damageEffectMap["DE102"] = damageEffectMap["102"];
+        }
+
         public static string AddNewDamageEffect(DamageEffectContext ctx)
         {
             var damageEffectId = ctx.damageSchema switch
@@ -599,7 +605,7 @@ namespace NavalCombatCore
             } },
 
             // DE 102
-            { "DE102", ctx=>{
+            { "102", ctx=>{
                 if(IsAB(ctx))
                 {
                     // Flooding in primary battery barbette. Roll to determine location of mount. Mount is permanently OOA for the duration of the game.

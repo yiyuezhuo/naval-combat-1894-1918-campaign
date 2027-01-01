@@ -20,6 +20,8 @@ public sealed class PlanarShipCollisionService : IMaskCheckService
 
     readonly Dictionary<ShipLog, Orientation> orientationCache = new();
     NavalGameState orientationCacheState;
+    DateTime hullSampleTime;
+    double largestHullRadius;
 
     public MaskCheckResult Check(LatLon src, LatLon dst)
     {
@@ -206,9 +208,26 @@ public sealed class PlanarShipCollisionService : IMaskCheckService
         double nearestLocalRightMeters = 0d;
         double nearestHalfLengthMeters = 0d;
 
-        foreach (var target in gameState.shipLogsOnMap)
+        // A movement probe is only a few ship lengths long. In large actions
+        // reject distant latitude bands before resolving each target's design.
+        // Positions are still read live as ships move in sequence within a step.
+        var maxLatitudeDelta = double.PositiveInfinity;
+        if (gameState.scenarioState.doingStep)
         {
-            if (ReferenceEquals(target, observer)
+            if (hullSampleTime != gameState.scenarioState.dateTime || largestHullRadius == 0)
+            {
+                hullSampleTime = gameState.scenarioState.dateTime;
+                largestHullRadius = 0;
+                foreach (var ship in gameState.shipLogs)
+                    if (TryGetPhysicalHalfExtents(ship, out var length, out var beam))
+                        largestHullRadius = Math.Max(largestHullRadius, length + beam);
+            }
+            maxLatitudeDelta = (maxDistanceMeters + largestHullRadius) / EarthMeanRadiusMeters * RadiansToDegrees;
+        }
+        foreach (var target in gameState.shipLogs)
+        {
+            if (target.mapState != MapState.Deployed || ReferenceEquals(target, observer)
+                || target.position == null || Math.Abs(target.position.LatDeg - origin.LatDeg) > maxLatitudeDelta
                 || !TryGetPhysicalHalfExtents(target, out var halfLengthMeters, out var halfBeamMeters)
                 || !TryIntersectSegmentWithShip(
                     segment,
@@ -253,6 +272,7 @@ public sealed class PlanarShipCollisionService : IMaskCheckService
             return;
 
         orientationCache.Clear();
+        largestHullRadius = 0;
         orientationCacheState = gameState;
     }
 

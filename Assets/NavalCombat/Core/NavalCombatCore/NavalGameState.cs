@@ -1043,7 +1043,11 @@ namespace NavalCombatCore
             var detached = shipLogs.Where(s => s.mapState != MapState.Deployed ||
                 s.operationalState != ShipOperationalState.Operational || s.GetMaxSpeedKnots() <= 4).ToHashSet();
             if (detached.Count == 0) return;
+            ReleaseFormationMembers(detached);
+        }
 
+        void ReleaseFormationMembers(HashSet<ShipLog> detached)
+        {
             // Only actual formation members compete for leadership. Resolve lost
             // followers first so two consecutive casualties can be skipped in one step.
             var children = shipLogs.Where(s => s.controlMode is ControlMode.FollowTarget or ControlMode.RelativeToTarget)
@@ -1074,6 +1078,16 @@ namespace NavalCombatCore
             foreach (var lost in detached)
                 if (lost.controlMode != ControlMode.Independent || children.Contains(lost)) Promote(lost);
 
+            foreach (var (lost, successor) in successors)
+            {
+                if (successor == null || FindRoot(lost) is not ShipGroup { fleetCommand: { } fleet }) continue;
+                foreach (var line in fleet.lines)
+                {
+                    var index = line.leaderIds.IndexOf(lost.objectId);
+                    if (index >= 0) line.leaderIds[index] = successor.objectId;
+                }
+            }
+
             // Retarget screens after both columns have promoted their successors.
             foreach (var lead in shipLogsOnMap)
             {
@@ -1081,7 +1095,7 @@ namespace NavalCombatCore
                 var old = EntityManager.Instance.Get<ShipLog>(lead.screenTargetObjectId);
                 if (old != null && !detached.Contains(old)) continue;
                 var next = old == null ? null : successors.GetValueOrDefault(old);
-                bool Eligible(ShipLog candidate) => candidate != null && candidate.CanBeScreened() &&
+                bool Eligible(ShipLog candidate) => candidate != null && candidate.CanBeScreened() && candidate.lineDeparture == null &&
                     (old.IsTorpedoCraft() || !candidate.IsTorpedoCraft()) &&
                     lead.CheckGiveControlTo(candidate) == ShipLog.CheckGiveControlToResult.Ok;
                 if (old != null && !Eligible(next))
@@ -1275,26 +1289,15 @@ namespace NavalCombatCore
             // Transfer orders before either tactical or operational AI can reassign a lost target.
             ProcessZeroSpeedFormationAdjustment();
             var shipLogsOnMapList = shipLogs.Where(x => x.mapState == MapState.Deployed).ToList();
-            UpdateTorpedoOrders(shipLogsOnMapList);
-            var autoOperationalShipLogs = shipLogsOnMapList.Where(s =>
-                s.operationalState == ShipOperationalState.Operational
-                && !s.IsLandBattery()
-                && !s.IsSurpriseRestricted()
-                && s.UsesAutomaticManeuver()
-            ).ToList();
-            var obstacleAvoidOperationalShipLogs = shipLogsOnMapList.Where(s =>
-                s.operationalState == ShipOperationalState.Operational
-                && !s.IsLandBattery()
-                && !s.IsSurpriseRestricted()
-            ).ToList();
-
-            // tempSubjectLogs.Clear();
-
-            // pre-advance resolution
             var weaponSimulationAssignmentClockTicked = scenarioState.weaponSimulationAssignmentClock.Step(deltaSeconds) > 0;
+            var fleetHelms = UpdateFleetOrders(weaponSimulationAssignmentClockTicked, scenarioState.dateTime);
+            UpdateTorpedoOrders(shipLogsOnMapList);
             if (weaponSimulationAssignmentClockTicked) // The clock is not limited to Weapon allocation though
             {
                 EnsureHostileProximitySnapshotCurrent();
+                var autoOperationalShipLogs = shipLogsOnMapList.Where(s =>
+                    s.operationalState == ShipOperationalState.Operational && !s.IsLandBattery() &&
+                    !s.IsSurpriseRestricted() && s.UsesAutomaticManeuver() && !fleetHelms.Contains(s)).ToList();
                 var tacticalControlRoots = ApplyAutomaticManeuverModes(autoOperationalShipLogs);
                 foreach ((var meShipLogs, var otherShipLogs) in GetOpposeSidePairs())
                 {
@@ -1308,6 +1311,7 @@ namespace NavalCombatCore
                         enemies
                     );
 
+                    if (tacticalControlRoots.Count == 0) continue;
                     var planner = new LowLevelCoursePlanner();
                     planner.Plan(
                         meShipLogs.Where(s =>
@@ -1326,6 +1330,7 @@ namespace NavalCombatCore
                 foreach(var g in shipLogsOnMapList.GroupBy(s => s.GetControlRoot()))
                 {
                     var leadShipLog = g.Key;
+                    if (fleetHelms.Contains(leadShipLog)) continue;
                     if (leadShipLog.IsTorpedoCraft() && leadShipLog.torpedoManeuver?.HasDetachedWaves == true) continue;
                     if(leadShipLog.UsesAutomaticManeuver())
                     {
@@ -1397,8 +1402,10 @@ namespace NavalCombatCore
             // not pay for the legacy geodesic probe fallback every model step.
             if (CoreParameter.Instance.checkLandCollision)
             {
-                foreach (var shipLog in obstacleAvoidOperationalShipLogs)
+                foreach (var shipLog in shipLogsOnMapList)
                 {
+                    if (shipLog.operationalState != ShipOperationalState.Operational || shipLog.IsLandBattery() ||
+                        shipLog.IsSurpriseRestricted()) continue;
                     var obstacleAvoidanceParameters = ResolveObstacleAvoidanceParameters(shipLog);
                     if (obstacleAvoidanceParameters == null)
                     {
@@ -1414,7 +1421,7 @@ namespace NavalCombatCore
             }
             else
             {
-                foreach (var shipLog in obstacleAvoidOperationalShipLogs)
+                foreach (var shipLog in shipLogsOnMapList)
                     shipLog.preCollsionAvoiding = false;
             }
 

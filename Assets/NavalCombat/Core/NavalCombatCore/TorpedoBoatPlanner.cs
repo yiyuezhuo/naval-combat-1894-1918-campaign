@@ -283,6 +283,7 @@ internal sealed partial class TorpedoBoatPlanner
         {
             var assigned = lead.screenTarget;
             if (assigned != null && assigned.CanBeScreened() &&
+                (assigned.lineDeparture == null || lead.automaticScreenGroupId == null) &&
                 (lead.automaticScreenGroupId == null || lead.automaticScreenGroupId == lead.parentObjectId) &&
                 NavalGameState.FindRoot(lead) == NavalGameState.FindRoot(assigned))
                 return assigned;
@@ -302,7 +303,7 @@ internal sealed partial class TorpedoBoatPlanner
             double distance = double.PositiveInfinity;
             foreach (var ship in group.Walk<ShipLog>())
             {
-                if (ship == lead || ship.IsTorpedoCraft() || !ship.CanBeScreened()) continue;
+                if (ship == lead || ship.lineDeparture != null || ship.IsTorpedoCraft() || !ship.CanBeScreened()) continue;
                 int priority = ship.shipClass.type switch
                 {
                     ShipType.Battleship or ShipType.Battlecruiser => 0,
