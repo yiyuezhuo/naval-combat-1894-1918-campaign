@@ -7080,8 +7080,17 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.EngineValueValue" xml:space="preserve">
     <value>Engine {0}/{1}</value>
   </data>
-  <data name="Ui.Shell.EnterAsObserverAllSidesUnderAiControl" xml:space="preserve">
-    <value>ENTER AS OBSERVER  ·  ALL SIDES UNDER AI CONTROL  →</value>
+  <data name="Ui.Shell.TurnBasedBattle" xml:space="preserve">
+    <value>Turn-Based Battle</value>
+  </data>
+  <data name="Ui.Shell.TurnBasedBattleHint" xml:space="preserve">
+    <value>Use simultaneous turns for hotseat play or for fleets controlled by external LLMs or reinforcement learning agents.</value>
+  </data>
+  <data name="Ui.Shell.EnterAsObserver" xml:space="preserve">
+    <value>ENTER AS OBSERVER  →</value>
+  </data>
+  <data name="Ui.Shell.ObserverHint" xml:space="preserve">
+    <value>All sides under AI control</value>
   </data>
   <data name="Ui.Shell.ExcessiveFlooding" xml:space="preserve">
     <value>EXCESSIVE FLOODING</value>

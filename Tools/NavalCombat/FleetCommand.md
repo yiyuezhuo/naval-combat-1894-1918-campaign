@@ -43,6 +43,30 @@ The AI records opening effective strength, including scenario damage. Capital st
 
 The damage chart resolves numeric `102` from the warship tables and additional rolls. The legacy spelling `DE102` uses the same primary barbette handler.
 
+## Light forces and cruiser patrols
+
+[LightForceAvoidance.cs](../../Assets/NavalCombat/Core/NavalCombatCore/LightForceAvoidance.cs) runs after the ordinary station orders, roughly every 15 simulated seconds. BB and BC formations check the projected track of each hull against visible operational CA, CL, DD and TB contacts. The safety layer also covers independent automatic capital divisions. Manual helms, casualty departures and confirmed fleet withdrawal take priority. It does not read hidden waypoints, ammunition or enemy orders.
+
+For each encounter, project relative motion to the closest point of approach over the next 300 seconds. Discard distant pairs that cannot reach the warning zone. A ship moving toward the formation increases the penalty. A torpedo setting contributes the lesser of its catalogue range and its travel over 420 seconds. Use the greatest of those reaches. Cruiser warning and inner radii start at 12,000 and 6,000 yards for CA, or 10,000 and 5,000 for CL. Destroyer and torpedo boat warnings start at 12,000 and 8,000 yards. Their inner radii grow with torpedo reach. A larger launch envelope also expands the warning radius.
+
+When the nominal course is risky, score offsets in 15-degree steps up to 60 degrees either side. Penalties include the worst encounter, accumulated risk, remaining close at the end of the projection, exposing the bow or stern to the nearest capital ship, leaving station and changing course. The accumulated penalty is capped at the worst individual penalty to limit reactions to distant boat concentrations. An imminent inner-zone crossing within 120 seconds allows offsets up to 90 degrees and faster helm orders. Hull turning limits remain in force. Abreast or deploying divisions share the turn. In column each division can protect its own part of the line. The van continues to lay a wake. After 45 seconds clear the helm returns toward station by at most 12 degrees per check. The original follow chain stays in place. The model estimates launch opportunities from observed motion. It does not track torpedoes already in the water.
+
+[CruiserPlanner.cs](../../Assets/NavalCombat/Core/NavalCombatCore/CruiserPlanner.cs) assigns missions on the ordinary two-minute planning clock. A cruiser squadron takes a nearby mobile BB or BC as support and keeps that ship until a replacement is over 3,000 yards closer or the support is unavailable. An offset station follows the projected track of the support. With no eligible capital ships, the existing independent planner remains in charge. A light cruiser leading only destroyers or torpedo boats remains a flotilla leader under `TorpedoBoatPlanner`.
+
+The nearest non-automatic `cruiserMission` setting up the ShipGroup hierarchy sets a standing assignment. For example, use `<cruiserMission>Scout</cruiserMission>` on a cruiser division. Omission selects `Automatic`. The setting controls manoeuvre only. The existing fire control solver selects gun targets.
+
+| Mission | Behaviour |
+| --- | --- |
+| Automatic | Spread stations on both flanks. Prefer close gun support for CA. Rotate CL divisions among scouting, screening and interception duties. |
+| Scout | Take a forward station about 8,200 yards out on the contact bearing or the support's course when no enemy main body is visible. |
+| Screen | Guard an offset station about 4,500 yards out. Temporary fleet disengagement recalls patrols to this duty. |
+| CounterScreen | Engage approaching enemy cruisers from the friendly side of their track. Patrol at 6,000 yards when there is no assignment. |
+| Intercept | Interpose against an approaching DD or TB, aiming about 3,000 yards short of its predicted position. Resume screening when clear. |
+| Support | Cover the line with gunfire from an offset of about 3,200 yards. |
+| Independent | Retain ordinary operational routing and tactical scoring. |
+
+Only one patrol at a time claims each light contact. Specific scenario assignments get first choice. Far from the enemy a patrol navigates to its moving station. Within 16,000 yards the low-level planner combines station error, distance to the mission target, clearance from hostile capital ships and normalized firepower scores. All trials start at the measured fix, projecting the lead once per trial. The saved patrol and temporary avoidance orders belong to the division head.
+
 ## Reproduction in the Unity Editor
 
 From this project root, with the Editor in Edit Mode and compilation complete, run the following PowerShell commands. The tools run in memory against the project assemblies. The first command exercises directed cases including succession, stragglers, manual control, fog, serialization, withdrawal and barbette hits. The remaining commands run the unmodified scenario with the chosen duration in seconds, random seed and fog setting.
@@ -56,7 +80,55 @@ unity command --project-path "$PWD" --timeout 600 script run -- --file Tools/Nav
 
 The benchmark loads *The Battle Fleets Engage*, starts both sides in observer mode and times only `NavalGameState.Step(1)`. Loading, CSV sampling, presentation, audio and rendering are excluded. Track and order samples are recorded each simulated minute in `AgentPreview/JutlandFleet/Assessment/`. Losses in the order file reflect the last assessment and freeze when withdrawal becomes final. The heading spread uses the original six British and seven German main-body leaders for consistent comparison. After a casualty, a former leader may be on a separate withdrawal course. Use track positions and the event log to interpret the spread. Planning samples are every 120th second. Timing varies with machine load and events during battle.
 
-## Verification of the withdrawal revision
+## Verifying light-force encounters
+
+The following commands use the same driver as the withdrawal checks. Use PowerShell 7 and the Unity Editor in Edit Mode. The last argument selects the output subdirectory under `AgentPreview/JutlandFleet`. A name ending in `Crossing` also sets up the closing-screen exercise in memory. The source scenario stays unchanged.
+
+```powershell
+function Measure-JutlandEncounter([int]$seconds, [bool]$fog, [string]$variant) {
+    $parameters = ConvertTo-Json -Compress -InputObject @($seconds,1916,$fog,$variant)
+    unity command --project-path "$PWD" --timeout 900 script run -- --file Tools/NavalCombat/JutlandBenchmark.cs --entry JutlandBenchmark.Measure --args $parameters --timeout 870
+}
+Measure-JutlandEncounter 4940 $true FinalFog
+Measure-JutlandEncounter 4940 $false Final
+Measure-JutlandEncounter 420 $false FinalCrossing
+Measure-JutlandEncounter 420 $false HeldCrossing
+Measure-JutlandEncounter 420 $false DrillCrossing
+```
+
+The baseline used the same harness on revision `49ef6f9d`. The Editor ran all 244 ships from 18:00 to 19:22:20 in observer mode with seed 1916. Each 15-second sample counts each operational battleship at most once per enemy category, regardless of how many ships are nearby. A single ship remaining close for a minute contributes four observations. Counts include detached ships and use ground truth for measurement even with fog enabled. The controller sees only current contacts. The ranges file records exposure and main-body contact. The duties file records station and avoidance orders by leader. Sampling runs outside the step timer.
+
+### Controlled encounter
+
+Three light cruisers approach King George V at 23 knots from 8,500 yards, on bearings offset by −6, 0 and +6 degrees from the van's course. A seven-minute exercise with automatic fire disabled compares six British divisions holding 135 degrees at 19 knots (`HeldCrossing`) with the same divisions on automatic helm (`DrillCrossing`). The minimum sampled separation rose from 408 to 1,682 yards. British battleship observations within 5,000 yards fell from 215 to 149. All 244 ships remained on the map. The six British heads held a common course at both four and seven minutes. The manoeuvre reduced exposure but could not prevent a fast opponent from closing.
+
+With automatic fire enabled, observations within 5,000 yards fell from 216 on the baseline to 48. The minimum sampled separation rose from 887 to 3,212 yards. Damage and loss of operational contacts affect this comparison. Both runs counted 112 observations of a battleship within 16,000 yards of a hostile capital ship.
+
+### Full engagements
+
+Unity 6000.7.1f1 on Windows. Each cell below counts battleship observations within the given range. Main-body contact uses hostile BB and BC. Counts indicate exposure, not hits or unique encounters.
+
+| Run | BB samples | CA/CL under 5,000 yd | DD/TB under 6,000 yd | Main body under 16,000 yd |
+| --- | ---: | ---: | ---: | ---: |
+| Fog on, baseline | 15,228 | 246 | 38 | 6,398 |
+| Fog on, revised | 16,028 | 0 | 0 | 4,229 |
+| Fog off, baseline | 16,115 | 0 | 67 | 2,589 |
+| Fog off, revised | 16,269 | 0 | 0 | 3,223 |
+
+The closest sampled cruiser and boat were 6,426 and 12,005 yards away with fog on, and 6,198 and 6,398 yards with fog off. Both revised runs produced all five coordinated patrol roles, emergency turns and recovery. The High Seas Fleet withdrew at 18:53:59 with fog on and 18:33:59 with fog off. The Grand Fleet retained a battle line in both cases. Fewer battleships spent time in range of the main body with fog on. Fifteen-second sampling can miss brief crossings. Results from one seed cannot establish a general safety or performance guarantee.
+
+| Run | Total step time | Mean step | 95th percentile | Slowest step | Mean planning step | Simulation speed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fog on, baseline | 132.21 s | 26.76 ms | 46.25 ms | 492.83 ms | 182.39 ms | 37.4× |
+| Fog on, revised | 142.74 s | 28.89 ms | 75.59 ms | 214.69 ms | 152.96 ms | 34.6× |
+| Fog off, baseline | 94.47 s | 19.12 ms | 34.51 ms | 384.62 ms | 173.38 ms | 52.3× |
+| Fog off, revised | 152.00 s | 30.77 ms | 79.93 ms | 483.77 ms | 285.25 ms | 32.5× |
+
+The revised runs took 8% and 61% longer respectively. The battles diverged after the first orders, changing engagement time and surviving ship counts. With fog off, for example, the original German withdrawal was at 18:17:59. To check the two new decision routines separately, an Editor probe repeated each 200 times for both sides at the initial fog-off positions after five warm-ups, restoring helms between trials. GuardDivisions averaged 1.05 ms per station check and PlanCruisers 1.37 ms per planning cycle. This probe excludes the downstream tactical scoring, routes, combat and presentation.
+
+All 51 directed checks passed. In a separate Play Mode run, the scene loaded 244 ships and assigned 15 patrols. After warm-up, 60 simulated seconds at 5× took 11.99 seconds across 391 frames. The console reported zero errors and 96 automatic ID creation warnings.
+
+## Earlier withdrawal checks
 
 Unity 6000.7.1f1 passed all 32 directed checks. The damage checks cover a penetrating numeric hit, a non-penetrating HE hit under the legacy ID and an additional damage roll. The fleet checks include a nearer enemy on the opposite flank, friendly motion, interrupted contact, the six-minute delay, a saved temporary order, a return to pursuit and emergency withdrawal.
 

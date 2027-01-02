@@ -7080,8 +7080,17 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.EngineValueValue" xml:space="preserve">
     <value>主机 {0}/{1}</value>
   </data>
-  <data name="Ui.Shell.EnterAsObserverAllSidesUnderAiControl" xml:space="preserve">
-    <value>以观察者进入 · 各方均由 AI 控制  →</value>
+  <data name="Ui.Shell.TurnBasedBattle" xml:space="preserve">
+    <value>回合制对战</value>
+  </data>
+  <data name="Ui.Shell.TurnBasedBattleHint" xml:space="preserve">
+    <value>同步回合制推进，用于热座对战或者外部LLM或强化学习智能体控制</value>
+  </data>
+  <data name="Ui.Shell.EnterAsObserver" xml:space="preserve">
+    <value>以观察者进入  →</value>
+  </data>
+  <data name="Ui.Shell.ObserverHint" xml:space="preserve">
+    <value>各方均由 AI 控制</value>
   </data>
   <data name="Ui.Shell.ExcessiveFlooding" xml:space="preserve">
     <value>过度进水</value>

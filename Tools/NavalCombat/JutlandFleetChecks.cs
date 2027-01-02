@@ -269,6 +269,122 @@ public static class JutlandFleetChecks
             var line = Fleet("Iron Duke").fleetCommand.lines.Single(l => l.leaderIds.Contains(Ship("Iron Duke").objectId));
             Check(line.phase == LinePhase.Cruising && !line.leaderIds.Contains(Ship("Marlborough").objectId),
                 "Hidden fleet cannot trigger deployment and independent orders are respected");
+
+            void Place(ShipLog s, ShipLog from, double range, double bearing, double heading, double speed)
+            {
+                var fix = MeasureStats.Approximation.CalculateNewPosition(from.position.LatDeg, from.position.LonDeg,
+                    bearing, range * .9144);
+                s.position = new LatLon(fix.newLat, fix.newLon);
+                s.headingDeg = s.desiredHeadingDeg = MeasureUtils.NormalizeAngle(heading);
+                s.speedKnots = s.desiredSpeedKnots = speed;
+            }
+            ShipGroup Group(ShipLog s) => ((IShipGroupMember)s).GetParentGroup();
+            var scout = Ship("Galatea");
+            var support = Ship("Defence");
+            Group(scout).cruiserMission = CruiserMission.Scout;
+            Group(support).cruiserMission = CruiserMission.Support;
+            Group(Ship("Falmouth")).cruiserMission = CruiserMission.Independent;
+            Plan();
+            Check(scout.cruiserOrder?.mission == CruiserMission.Scout && scout.cruiserOrder.targetId == null &&
+                scout.HasManualRoute() && scout.automaticOperationalRouteTargetObjectId == scout.cruiserOrder.supportId &&
+                support.cruiserOrder?.mission == CruiserMission.Support, "Hidden contacts leave friendly patrol routes intact");
+            Check(Ship("Falmouth").cruiserOrder == null && Ship("Fearless").cruiserOrder == null &&
+                Ship("Fearless").torpedoManeuver != null, "Independent cruisers and destroyer flotillas keep their planners");
+            var savedPatrol = XmlUtils.FromXML<CruiserOrder>(XmlUtils.ToXML(scout.cruiserOrder));
+            Check(savedPatrol.supportId == scout.cruiserOrder.supportId && savedPatrol.station.LatDeg == scout.cruiserOrder.station.LatDeg,
+                "Cruiser patrol station and support survive serialization");
+
+            game = Load();
+            var flagship = Ship("King George V");
+            foreach (var s in Fleet("König").Walk<ShipLog>()) s.position.LatDeg -= 2;
+            var light = Ship("Rostock");
+            Place(light, flagship, 8500, 135, 315, 23);
+            game.Step(1);
+            var linked = Fleet("Iron Duke").fleetCommand.lines.Single(l => l.leaderIds.Contains(flagship.objectId));
+            Check(flagship.avoidance != null && linked.leaderIds.All(id =>
+                MeasureUtils.GetPositiveAngleDifference(game.shipLogs.Single(s => s.objectId == id).desiredHeadingDeg,
+                    flagship.desiredHeadingDeg) < .1), "Parallel divisions choose one turn across a closing screen");
+            light.position.LatDeg -= 2;
+            Advance(50);
+            Check(flagship.avoidance?.phase == AvoidancePhase.Recover || flagship.avoidance == null,
+                "After the clearance hold, the lead recovers its formation course");
+            Advance(100);
+            Check(flagship.avoidance == null && linked.leaderIds.Count == 6 &&
+                Ship("Ajax").followedTarget == flagship, "Recovery preserves the line and follow chain");
+
+            game = Load();
+            foreach (var s in Fleet("Iron Duke").Walk<ShipLog>()) s.position.LatDeg += 2;
+            var rear = Ship("Deutschland");
+            var cruiser = Ship("Chester");
+            Place(cruiser, rear, 2300, rear.headingDeg + 65, rear.headingDeg + 245, 28);
+            game.Step(1);
+            Check(rear.avoidance?.phase == AvoidancePhase.Emergency,
+                "An urgent flank threat at the rear can override the wake");
+            var savedTurn = XmlUtils.FromXML<ScreenAvoidance>(XmlUtils.ToXML(rear.avoidance));
+            Check(savedTurn.clearAfter == rear.avoidance.clearAfter && savedTurn.orderedCourse == rear.desiredHeadingDeg,
+                "An avoidance order retains its recovery clock");
+            rear.doctrine.maneuverAutomaticType.isInherited = false;
+            rear.doctrine.maneuverAutomaticType.value = AutomaticType.Manual;
+            rear.desiredHeadingDeg = 123;
+            Advance(16);
+            Check(rear.avoidance == null && rear.desiredHeadingDeg == 123, "Manual helm supersedes emergency avoidance");
+
+            game = Load();
+            foreach (var s in Fleet("König").Walk<ShipLog>()) s.position.LatDeg -= 2;
+            flagship = Ship("King George V");
+            var boat = Fleet("König").Walk<ShipLog>().First(s => s.IsTorpedoCraft());
+            Place(boat, flagship, 7300, 135, 135, 33);
+            game.Step(1);
+            Check(flagship.avoidance == null, "A faster receding destroyer does not prompt a turn");
+            Place(boat, flagship, 7300, 135, 315, 33);
+            Advance(16);
+            Check(flagship.avoidance != null, "The same destroyer closing head-on triggers avoidance");
+            scout = Ship("Galatea");
+            Group(scout).cruiserMission = CruiserMission.Intercept;
+            Place(scout, flagship, 2900, 135, 135, 23);
+            Plan();
+            Check(scout.cruiserOrder?.mission == CruiserMission.Intercept && scout.cruiserOrder.targetId == boat.objectId,
+                "An interceptor takes a visible closing destroyer");
+            Check(Fleet("Iron Duke").Walk<ShipLog>().Count(s => s.cruiserOrder?.targetId == boat.objectId) == 1,
+                "Other cruiser divisions do not all chase the same boat");
+            boat.position.LatDeg -= 2;
+            game.SetFogOfWar(true);
+            Plan();
+            Check(scout.cruiserOrder?.targetId == null, "Lost threats cannot steer an interceptor");
+            Fleet("Iron Duke").fleetCommand.withdrawing = true;
+            Fleet("Iron Duke").fleetCommand.exit = new LatLon(58, 5);
+            Plan();
+            Check(scout.cruiserOrder == null && flagship.avoidance == null,
+                "General withdrawal supersedes patrol and evasion");
+
+            game = Load();
+            var planner = new LowLevelCoursePlanner();
+            var trialShip = Ship("Galatea");
+            var followers = new[] { trialShip, Ship("Phaeton") };
+            var (records, _, formations) = planner.Setup(followers);
+            var trialHead = records.First();
+            planner.DoExtrapolatePair(trialHead, formations[trialHead], 360);
+            var projected = new LatLon(trialHead.latitudeDeg, trialHead.longitudeDeg);
+            Check(Math.Abs(MeasureUtils.ApproximateDistanceYards(trialShip.position, projected) -
+                trialShip.speedKnots * MeasureUtils.navalMileToYard / 10) < 40, "Project each lead once per trial");
+            var previousLat = records.Last().latitudeDeg;
+            trialHead.ResetDF4ToOriginal();
+            planner.DoExtrapolatePair(trialHead, formations[trialHead], 360);
+            Check(records.Last().latitudeDeg == previousLat, "A repeated candidate starts every follower from the original fix");
+            foreach (var s in Fleet("König").Walk<ShipLog>()) s.position.LatDeg -= 2;
+            flagship = Ship("King George V");
+            cruiser = Ship("Rostock");
+            Place(cruiser, flagship, 11000, 135, 315, 20);
+            Place(trialShip, flagship, 3000, 135, 135, 20);
+            Group(trialShip).cruiserMission = CruiserMission.CounterScreen;
+            Plan();
+            Check(trialShip.cruiserOrder?.mission == CruiserMission.CounterScreen && trialShip.cruiserOrder.targetId == cruiser.objectId,
+                "A counter-screen can pick up an incoming cruiser");
+            var oldSupport = EntityManager.Instance.GetOnMapShipLog(trialShip.cruiserOrder.supportId);
+            oldSupport.damagePoint = oldSupport.shipClass.damagePoint * .7;
+            Plan();
+            Check(oldSupport.lineDeparture != null && trialShip.cruiserOrder?.supportId != oldSupport.objectId &&
+                trialShip.cruiserOrder?.supportId != null, "A patrol transfers away from a casualty");
             return string.Join("\n", results);
         }
         finally

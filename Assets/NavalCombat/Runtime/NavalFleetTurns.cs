@@ -19,7 +19,7 @@ public sealed partial class NavalGame
         var body = new ScrollView();
         var choices = new Dictionary<string, DropdownField>();
         var forms = new Dictionary<string, AgentFields>();
-        body.Add(Text("All human and agent fleets plan at the same pause. The battle runs for two minutes after everyone commits."));
+        body.Add(Text(L("TurnBasedBattleHint")));
         var selected = selectedPost?.GetRootParent()?.objectId;
         foreach (var fleet in Session.RootGroups)
         {
@@ -37,8 +37,7 @@ public sealed partial class NavalGame
         }
         var fog = new Toggle { text = "Fog of war", name = "turnFog", value = fogOfWar };
         body.Add(fog);
-        body.Add(Text("In-process seats wait for a local controller. Open Fleet to reconnect or take command. Battles with only built-in AI use observer mode."));
-        var page = PushDialog("Fleet seats · WEGO", body, size:"medium");
+        var page = PushDialog(L("TurnBasedBattle"), body, size:"medium");
         ActionButton(page.Actions, "Start battle", () =>
         {
             var settings = choices.Select(x => new FleetSeat(x.Key, (FleetController)x.Value.index)).ToArray();

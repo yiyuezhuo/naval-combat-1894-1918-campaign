@@ -7079,8 +7079,17 @@ https://github.com/yiyuezhuo/Late-Qing-Naval-Combat-Demo
   <data name="Ui.Shell.EngineValueValue" xml:space="preserve">
     <value>機関 {0}/{1}</value>
   </data>
-  <data name="Ui.Shell.EnterAsObserverAllSidesUnderAiControl" xml:space="preserve">
-    <value>観戦する · 全陣営AI指揮  →</value>
+  <data name="Ui.Shell.TurnBasedBattle" xml:space="preserve">
+    <value>ターン制対戦</value>
+  </data>
+  <data name="Ui.Shell.TurnBasedBattleHint" xml:space="preserve">
+    <value>同時ターン制で進行します。ホットシート対戦や、外部の LLM または強化学習エージェントによる艦隊の操作に使えます。</value>
+  </data>
+  <data name="Ui.Shell.EnterAsObserver" xml:space="preserve">
+    <value>観戦する  →</value>
+  </data>
+  <data name="Ui.Shell.ObserverHint" xml:space="preserve">
+    <value>全陣営を AI が指揮します</value>
   </data>
   <data name="Ui.Shell.ExcessiveFlooding" xml:space="preserve">
     <value>過大浸水</value>

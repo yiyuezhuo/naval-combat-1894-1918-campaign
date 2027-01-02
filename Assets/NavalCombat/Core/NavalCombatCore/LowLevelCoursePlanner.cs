@@ -234,6 +234,10 @@ namespace NavalCombatCore
             leadRecord.DoExtrapolate(extrapolateSeconds);
             foreach (var subRecord in subRecords)
             {
+                // Setup includes the lead in its own group. Project it once,
+                // and start each follower trial from the same measured fix.
+                if (subRecord == leadRecord) continue;
+                subRecord.ResetDF4ToOriginal();
                 subRecord.DoExtrapolate(extrapolateSeconds);
             }
         }
@@ -335,6 +339,7 @@ namespace NavalCombatCore
         {
             public double headingDeg;
             public double firefightScore;
+            public double stationCost;
 
             public override string ToString()
             {
@@ -362,23 +367,31 @@ namespace NavalCombatCore
                     boats.Plan(lead, friendlySubRecords.Select(r => (ShipLog)r.original).ToList());
                     continue;
                 }
-                // TODO: Add speed change (-20%, 0%, +20%)
+                var patrol = (friendlyLeadRecord.original as ShipLog)?.cruiserOrder;
                 var trials = new List<TrialRecord>();
                 for (var angle = 0d; angle < 360; angle += angleStepDeg)
                 {
                     friendlyLeadRecord.ResetDF4ToOriginal();
                     friendlyLeadRecord.headingDeg = angle;
+                    if (patrol != null) friendlyLeadRecord.speedKnots = patrol.speed;
                     DoExtrapolatePair(friendlyLeadRecord, friendlySubRecords, extrapolateSeconds);
                     var firefightScore = EvaluateFirefightScore(friendlySubRecords, enemyRecords);
                     // TODO: Add obstruct score?
                     trials.Add(new()
                     {
                         headingDeg = angle,
-                        firefightScore = firefightScore
+                        firefightScore = firefightScore,
+                        stationCost = patrol?.Cost(friendlyLeadRecord, enemyRecords) ?? 0
                     });
                 }
-                var maxScore = trials.Max(t => t.firefightScore);
-                var bestTrial = trials.First(t => t.firefightScore == maxScore);
+                // Normalize firepower within this division so the same mission
+                // constraint works for a lone scout and a squadron of cruisers.
+                var bestTrial = trials.OrderByDescending(t => t.firefightScore).First();
+                if (patrol != null)
+                {
+                    var spread = Math.Max(1, bestTrial.firefightScore - trials.Min(t => t.firefightScore));
+                    bestTrial = trials.OrderByDescending(t => .45 * t.firefightScore / spread - t.stationCost).First();
+                }
                 // Apply decision greedtly
                 friendlyLeadRecord.original.SetDesiredHeadingDeg(bestTrial.headingDeg);
             }

@@ -585,15 +585,17 @@ namespace NavalCombatCore
 
         void ApplyOperationalCombatRoute(ShipLog shipLog, ShipHostileProximityInfo proximityInfo)
         {
-            var targetShip = proximityInfo?.nearestEnemy;
-            var targetPosition = targetShip?.position;
+            var patrol = shipLog.cruiserOrder;
+            var targetShip = patrol == null ? proximityInfo?.nearestEnemy : EntityManager.Instance.GetOnMapShipLog(patrol.supportId);
+            var targetPosition = patrol?.station ?? targetShip?.position;
             if (targetShip == null || targetPosition == null)
             {
                 shipLog.ClearAutomaticOperationalRouteState();
                 return;
             }
 
-            var useFarDistanceReplanInterval = proximityInfo.nearestEnemyDistanceSquaredYards > TacticalManeuverDistanceSquaredYards;
+            var useFarDistanceReplanInterval = patrol == null &&
+                proximityInfo.nearestEnemyDistanceSquaredYards > TacticalManeuverDistanceSquaredYards;
             var nextReplanTime = useFarDistanceReplanInterval
                 ? scenarioState.dateTime.AddSeconds(OperationalRouteFarDistanceReplanIntervalSeconds)
                 : default;
@@ -1327,7 +1329,7 @@ namespace NavalCombatCore
             ProcessZeroSpeedFormationAdjustment();
             var shipLogsOnMapList = shipLogs.Where(x => x.mapState == MapState.Deployed).ToList();
             var weaponSimulationAssignmentClockTicked = scenarioState.weaponSimulationAssignmentClock.Step(deltaSeconds) > 0;
-            var fleetHelms = UpdateFleetOrders(weaponSimulationAssignmentClockTicked, scenarioState.dateTime);
+            var fleetHelms = UpdateFleetOrders(weaponSimulationAssignmentClockTicked, scenarioState.dateTime, out var guardHelms);
             UpdateTorpedoOrders(shipLogsOnMapList);
             if (weaponSimulationAssignmentClockTicked) // The clock is not limited to Weapon allocation though
             {
@@ -1376,6 +1378,8 @@ namespace NavalCombatCore
                         {
                             var desiredSpeedKnots = g.Select(s => s.GetMaxSpeedKnots()).Where(s => s >= 4).DefaultIfEmpty(leadMaxSpeed).Min();
                             leadShipLog.desiredSpeedKnots = Math.Max(0, desiredSpeedKnots - 2); // RTW stlye max speed - 2
+                            if (leadShipLog.cruiserOrder is { } patrol)
+                                leadShipLog.desiredSpeedKnots = Math.Min(desiredSpeedKnots, patrol.speed);
                             if (leadShipLog.torpedoManeuver is { } orders && orders.plannedAt == scenarioState.dateTime)
                                 leadShipLog.desiredSpeedKnots = Math.Min(leadShipLog.desiredSpeedKnots, orders.speedLimit);
                         }
@@ -1400,6 +1404,9 @@ namespace NavalCombatCore
                 // }
 
             }
+
+            // Independent divisions also need their newly planned helm checked.
+            guardHelms?.Invoke();
 
             // Advance
             scenarioState.Step(deltaSeconds);

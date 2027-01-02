@@ -8,7 +8,7 @@ See [Runtime fleet agents](RuntimeFleetAgents.md) for the local controller, Chat
 
 ## Fleet seats and WEGO (P2)
 
-In a standalone scenario briefing, select **Fleet seats · WEGO**. Assign each fleet to a human, the built-in AI, or an agent. Choose fog of war before starting. The existing post and observer buttons retain their real-time behavior.
+In a standalone scenario briefing, select **Turn-Based Battle**. Assign each fleet to a human, the built-in AI, or an agent. Choose fog of war before starting. The existing post and observer buttons retain their real-time behavior.
 
 - **Human** uses the existing map and orders. Open **Fleet** to review reports, issue formation orders or take over a pending agent. Choose **End turn · 2 min** to lock the fleet's orders. Pass control behind the opaque handoff screen if another human is planning.
 - **Built-in AI** uses automatic maneuver and weapons. It never holds up the clock. A battle with only built-in controllers uses the existing observer mode.

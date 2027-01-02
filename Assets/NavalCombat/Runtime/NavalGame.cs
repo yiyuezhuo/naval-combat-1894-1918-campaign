@@ -214,7 +214,10 @@ public sealed partial class NavalGame : MonoBehaviour
         // The HUD portrait binds to the battle's preferences during panel setup.
         host = pendingHost;
         pendingHost = null;
-        SetupPanels();Localize();
+        SetupPanels();
+        tooltips.AttachTooltip(Q<Button>("fleetTurns"), above:true);
+        tooltips.AttachTooltip(Q<Button>("observer"), above:true);
+        Localize();
         var startScenario = fromMenu && host == null ? MenuNavigation.InitialScenario : null;
         ShowScreen(startScenario == null ? "archive" : "loading");
         if(host != null)
@@ -260,6 +263,12 @@ public sealed partial class NavalGame : MonoBehaviour
         try
         {
         root.Query<VisualElement>().ForEach(e=> {if(e.tooltip?.StartsWith("Ui.")==true){var text=NavalText.Instance.Text(e.tooltip);if(e is TextElement t)t.text=text;else if(e is Toggle toggle)toggle.label=text;}});
+        var fleetTurns=Q<Button>("fleetTurns");
+        fleetTurns.text=L("TurnBasedBattle");
+        tooltips.UpdateTooltip(fleetTurns,L("TurnBasedBattleHint"));
+        var observer=Q<Button>("observer");
+        observer.text=L("EnterAsObserver");
+        tooltips.UpdateTooltip(observer,L("ObserverHint"));
         Q<Label>("archiveVersion").text=UnityEngine.Application.version;
         int lang=Array.IndexOf(NavalText.Cultures,NavalText.Instance.Culture);
         string T(string en,string ja,string cn,string tw)=>new[]{en,ja,cn,tw}[lang];

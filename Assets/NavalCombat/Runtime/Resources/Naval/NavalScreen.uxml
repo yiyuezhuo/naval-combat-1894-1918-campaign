@@ -9,7 +9,14 @@
     <ui:Label name="status" class="status" />
     <ui:VisualElement name="archive" class="page">
       <ui:VisualElement class="toolbar"><ui:Label name="archiveTitle" text="Naval Combat 1894-1918" tooltip="Ui.Shell.ScenarioArchiveNavalCombat" class="title" /><ui:Label name="archiveVersion" /><ui:Label name="archiveCredit" text="by January Desk" /></ui:VisualElement>
-      <ui:VisualElement class="toolbar"><ui:DropdownField name="warFilter" /><ui:DropdownField name="historyFilter" /><ui:DropdownField name="recommendationFilter" /><ui:Button name="archiveSettings" text="Settings" tooltip="Ui.Shell.Settings" /><ui:Button name="archiveMainMenu" class="hidden" tooltip="Ui.Main.Return" style="margin-left:auto;" /></ui:VisualElement>
+      <ui:VisualElement class="toolbar">
+        <ui:DropdownField name="warFilter" />
+        <ui:DropdownField name="historyFilter" />
+        <ui:DropdownField name="recommendationFilter" />
+        <ui:Button name="archiveSettings" text="Settings" tooltip="Ui.Shell.Settings" />
+        <ui:Button name="archiveReplays" text="Replays" />
+        <ui:Button name="archiveMainMenu" class="hidden" tooltip="Ui.Main.Return" style="margin-left:auto;" />
+      </ui:VisualElement>
       <ui:TextField name="search" label="Search" />
       <ui:VisualElement class="columns">
         <ui:ListView name="scenarios" class="scenario-list" />
@@ -23,7 +30,6 @@
             <ui:ScrollView name="scenarioScroll" class="grow"><ui:VisualElement name="scenarioPreview" /></ui:ScrollView>
           </ui:VisualElement>
           <ui:Button name="load" text="SELECT SCENARIO" tooltip="Ui.Shell.SelectScenario" class="primary" />
-          <ui:Button name="archiveReplays" text="Replays" />
         </ui:VisualElement>
       </ui:VisualElement>
     </ui:VisualElement>
@@ -32,8 +38,8 @@
       <ui:TreeView name="posts" class="grow" />
       <ui:VisualElement class="toolbar">
         <ui:Button name="role" text="ASSUME SELECTED POST" tooltip="Ui.Shell.AssumeSelectedPost" class="primary" />
-        <ui:Button name="fleetTurns" text="FLEET SEATS · WEGO" />
-        <ui:Button name="observer" text="OBSERVE" tooltip="Ui.Shell.EnterAsObserverAllSidesUnderAiControl" />
+        <ui:Button name="fleetTurns" text="Turn-Based Battle" />
+        <ui:Button name="observer" text="ENTER AS OBSERVER  →" />
         <ui:Button name="back" text="BACK" tooltip="Ui.Shell.BackToScenarios" />
       </ui:VisualElement>
     </ui:VisualElement>

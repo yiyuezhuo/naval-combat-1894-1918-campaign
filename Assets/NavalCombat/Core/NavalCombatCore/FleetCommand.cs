@@ -358,8 +358,9 @@ public partial class NavalGameState
 
     // Fleet orders own the helm only. The ordinary target solver still selects
     // defensive fire. Recheck station keeping between the slower gunnery decisions.
-    HashSet<ShipLog> UpdateFleetOrders(bool planning, DateTime now)
+    HashSet<ShipLog> UpdateFleetOrders(bool planning, DateTime now, out Action guardHelms)
     {
+        guardHelms = null;
         if (!planning && now < nextStationCheck) return null;
         if (nextStationCheck == default) CaptureFleetStrength();
         nextStationCheck = now.AddSeconds(15);
@@ -388,10 +389,24 @@ public partial class NavalGameState
             var divisions = ships.GroupBy(s => s.GetControlRoot())
                 .Where(g => g.Key.CanBeScreened() && g.Key.lineDeparture == null && UnderFleetOrders(g.Key))
                 .ToDictionary(g => g.Key.objectId, g => g.ToList());
+            foreach (var ship in gunships)
+            {
+                if (command.withdrawing || !divisions.TryGetValue(ship.objectId, out var members) ||
+                    ship.torpedoManeuver != null || !members.All(UnderFleetOrders))
+                {
+                    ship.avoidance = null;
+                    ship.cruiserOrder = null;
+                }
+            }
             if (command.withdrawing)
                 WithdrawFleet(command, divisions, assigned);
             else
+            {
                 CoordinateLines(command, divisions, contacts, now, planning, assigned);
+                guardHelms += () => GuardDivisions(command, divisions, contacts, now, assigned, planning);
+                if (planning && !command.cruiserForce)
+                    PlanCruisers(divisions, ships, contacts, command, now);
+            }
         }
         return assigned;
     }

@@ -135,6 +135,7 @@ public partial class NavalGameState
             foreach (var mount in ship.torpedoSectorStatus.mountStatus)
                 if (Lost(mount.firingTargetObjectId)) mount.SetFiringTarget(null);
             if (ship.automaticOperationalRouteTargetObjectId != null &&
+                ship.automaticOperationalRouteTargetObjectId != ship.cruiserOrder?.supportId &&
                 !SideHasContact(observer.side, EntityManager.Instance.GetOnMapShipLog(ship.automaticOperationalRouteTargetObjectId)))
             {
                 ship.ClearManualRoute();
