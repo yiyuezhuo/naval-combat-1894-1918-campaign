@@ -13,6 +13,7 @@ public sealed partial class NavalGame
     bool hideHudLeaderPortrait;
     bool debugMode;
     const string FogOfWarKey = "Naval.FogOfWar";
+    const string ShowEnemyTorpedoesKey = "Naval.ShowEnemyTorpedoes";
     Toggle scenarioFogOfWar;
     string planSignature;
     Texture2D vesselPlan;
@@ -32,6 +33,7 @@ public sealed partial class NavalGame
         hideSmallShipLabels=PlayerPrefs.GetInt("Naval.HideSmallLabels",0)!=0;
         shipLabelMinPixels=Mathf.Max(0,PlayerPrefs.GetFloat("Naval.LabelMinPixels",1.7f));
         World.SceneStyle=PlayerPrefs.GetInt("Naval.SceneStyle",0);World.ProjectileMode=(NavalCombat.Avalonia.Services.GunneryVisualMode)PlayerPrefs.GetInt("Naval.Projectiles",2);
+        World.ShowEnemyTorpedoes=PlayerPrefs.GetInt(ShowEnemyTorpedoesKey,1)!=0;
         audioPlayer.EffectsVolume=PlayerPrefs.GetFloat("Naval.EffectsVolume",.3f);
         SetupNativeControls();
         SetupCatalogFilter();
@@ -104,6 +106,7 @@ public sealed partial class NavalGame
         PlayerPrefs.SetInt("Naval.LabelMode",shipLabelMode);PlayerPrefs.SetInt("Naval.HideSmallLabels",hideSmallShipLabels?1:0);PlayerPrefs.SetFloat("Naval.LabelMinPixels",shipLabelMinPixels);
         PlayerPrefs.SetInt("Naval.NamePrefix",(int)shipNamePrefix);PlayerPrefs.SetInt("Naval.TrimName",trimShipSuffix?1:0);
         PlayerPrefs.SetInt("Naval.SceneStyle",World.SceneStyle);PlayerPrefs.SetInt("Naval.Projectiles",(int)World.ProjectileMode);
+        PlayerPrefs.SetInt(ShowEnemyTorpedoesKey,World.ShowEnemyTorpedoes?1:0);
         PlayerPrefs.SetFloat("Naval.EffectsVolume",audioPlayer.EffectsVolume);PlayerPrefs.Save();
     }
     bool CanManeuver(ShipLog ship)=>ship!=null&&Session?.Phase==BattlePhase.Running&&Session.IsPlayerShip(ship)&&ship.mapState==MapState.Deployed&&ship.operationalState==ShipOperationalState.Operational&&!ship.IsLandBattery();

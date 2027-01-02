@@ -40,6 +40,8 @@ public class FogOfWarHudTests : NavalHudTestFixture
             simulate.Click(settings);
             yield return null;
             Assert.That(root.Q<Toggle>("settingsFogOfWar").value, Is.EqualTo(fog.value));
+            Assert.That(root.Q<Toggle>("settingsShowEnemyTorpedoes").value,
+                Is.EqualTo(PlayerPrefs.GetInt("Naval.ShowEnemyTorpedoes", 1) != 0));
 
             var loading = game.OpenScenarioAsync(BattleSession.DefaultScenarioId);
             yield return new WaitUntil(() => loading.IsCompleted);
@@ -60,6 +62,42 @@ public class FogOfWarHudTests : NavalHudTestFixture
             else PlayerPrefs.DeleteKey(key);
             PlayerPrefs.Save();
         }
+    }
+
+    [UnityTest]
+    public IEnumerator EnemyTorpedoSettingOnlyOverridesFogForTorpedoes()
+    {
+        yield return OpenFleet("RJH - Torpedo Attack, Port Arthur.scen.xml", "Asashio", fogOfWar: true);
+        var session = game.Session;
+        var state = session.GameState;
+        var own = state.shipLogsOnMap.First(session.IsPlayerSideMember);
+        var enemy = state.shipLogsOnMap.First(s => !session.IsPlayerSideMember(s));
+        enemy.position = new LatLon(38, 130);
+        state.RefreshVisualContacts();
+        Assert.That(session.CanDisplay(enemy), Is.False);
+
+        var friendly = new LatLon(own.position.LatDeg + .001, own.position.LonDeg);
+        var hostile = new LatLon(own.position.LatDeg - .001, own.position.LonDeg);
+        state.launchedTorpedos.Add(new() { shooterId = own.objectId, position = friendly, mapState = MapState.Deployed });
+        state.launchedTorpedos.Add(new() { shooterId = enemy.objectId, position = hostile, mapState = MapState.Deployed });
+        bool DrawnAt(LatLon point)
+        {
+            var start = game.World.Project(point.LatDeg, point.LonDeg) + Vector3.up * 2;
+            return game.World.GetComponentsInChildren<LineRenderer>().Any(line =>
+                line.positionCount > 0 && line.GetPosition(0) == start);
+        }
+
+        game.World.ShowEnemyTorpedoes = true;
+        yield return null;
+        Assert.That(DrawnAt(hostile) && DrawnAt(friendly));
+        Assert.That(session.CanDisplay(enemy), Is.False);
+        game.World.ShowEnemyTorpedoes = false;
+        yield return null;
+        Assert.That(DrawnAt(hostile), Is.False);
+        Assert.That(DrawnAt(friendly));
+        state.SetFogOfWar(false);
+        yield return null;
+        Assert.That(DrawnAt(hostile) && DrawnAt(friendly));
     }
 
     [UnityTest]

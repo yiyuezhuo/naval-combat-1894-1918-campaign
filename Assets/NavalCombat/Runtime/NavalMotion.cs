@@ -7,6 +7,8 @@ namespace NavalCombat.Unity
 {
 public sealed partial class NavalWorld
 {
+    public bool ShowEnemyTorpedoes { get; set; } = true;
+
     // Presentation only. Orders, contact checks and saves always use the model.
     readonly Dictionary<ShipLog,(Vector3 position,float heading,float speed)> previousShips=new();
     readonly List<(LaunchedTorpedo torpedo,Vector3 position,float heading,double traveled)> previousTorpedoes=new();
@@ -92,13 +94,16 @@ public sealed partial class NavalWorld
     }
     void DrawTorpedoes(float lineWidth)
     {
+        bool Visible(LaunchedTorpedo torpedo) =>
+            ShowEnemyTorpedoes || !Session.HasPlayerFog || Session.IsPlayerSideMember(torpedo.GetShooter());
+
         // Membership at the start of the interval delays both appearance and removal
         // until the display clock reaches the tick where the change was resolved.
         if(displayTime<Session.GameState.scenarioState.dateTime)
         {
             foreach(var (torpedo,start,heading,traveled) in previousTorpedoes)
             {
-                if(Session.HasPlayerFog&&!Session.IsPlayerSideMember(torpedo.GetShooter()))continue;
+                if(!Visible(torpedo))continue;
                 var end=Project(torpedo.position.LatDeg,torpedo.position.LonDeg);
                 // A blocked final step records distance but leaves the position unchanged.
                 // Approximate only that last visual segment. The model is never modified.
@@ -111,7 +116,7 @@ public sealed partial class NavalWorld
         }
         foreach(var torpedo in Session.GameState.launchedTorpedosOnMap)
         {
-            if(Session.HasPlayerFog&&!Session.IsPlayerSideMember(torpedo.GetShooter()))continue;
+            if(!Visible(torpedo))continue;
             DrawTorpedo(Project(torpedo.position.LatDeg,torpedo.position.LonDeg),(float)torpedo.headingDeg,lineWidth);
         }
     }

@@ -131,8 +131,20 @@ public sealed partial class NavalGame
             else
                 ActionButton(body,Message("Conclude battle","戦闘終了","结束战斗","結束戰鬥"),()=>Confirm(L("AfterActionReport"),()=>{Session.ConcludeBattle("Action concluded by player.");OpenReport();}),Session.Phase==BattlePhase.Running);
         }
-        if(host == null)ActionButton(body,U("Ui.Pause.Scenarios"),()=>Confirm(U("Ui.Pause.Scenarios"),ReturnToArchive));
+        if(host == null)AddScenarioReturn(body,confirm:true);
         ActionButton(body,MenuNavigation.ReturnLabel,()=>Confirm(MenuNavigation.ReturnLabel,MenuNavigation.Return));
+    }
+    void AddScenarioReturn(VisualElement parent,bool confirm=false)
+    {
+        var isTutorial=(Session?.CurrentScenarioId ?? chosen?.Id) is TutorialScenario or MediumTutorialScenario;
+        var label=isTutorial ? Message("Return to tutorial","チュートリアルに戻る","返回教程","返回教學") : U("Ui.Pause.Scenarios");
+        Action leave=isTutorial ? MenuNavigation.ReturnToTutorial : ReturnToArchive;
+        var button=ActionButton(parent,label,()=>
+        {
+            if(confirm)Confirm(label,leave);
+            else {ClearDialogs();leave();}
+        });
+        if(isTutorial)button.name="returnToTutorial";
     }
     void AddReturnToCampaign(VisualElement parent)
     {
@@ -162,7 +174,7 @@ public sealed partial class NavalGame
                 return;
             }
             ActionButton(page.Actions,U("Ui.Pause.Restart"),()=>Confirm(U("Ui.Pause.Restart"),LoadChosen));
-            ActionButton(page.Actions,U("Ui.Pause.Scenarios"),()=>{ClearDialogs();ReturnToArchive();});
+            AddScenarioReturn(page.Actions);
         }
     }
     void OpenFault(string message,string details)
@@ -179,7 +191,7 @@ public sealed partial class NavalGame
             return;
         }
         ActionButton(page.Actions,U("Ui.Pause.Restart"),()=>{ClearDialogs();LoadChosen();});
-        ActionButton(page.Actions,U("Ui.Pause.Scenarios"),()=>{ClearDialogs();ReturnToArchive();});
+        AddScenarioReturn(page.Actions);
     }
     void OpenCommandError(string message)=>PushDialog(L("TheRequestedTacticalOrderIsNotValid"),Text(message));
     void Tactical(Action action)
@@ -745,6 +757,9 @@ public sealed partial class NavalGame
             body.Add(moonlight);
         }
         var fog=new Toggle(U("Ui.Fog-of-War")){name="settingsFogOfWar",value=scenarioFogOfWar.value};body.Add(fog);
+        var enemyTorpedoes=new Toggle(Message("Show enemy torpedoes","敵の魚雷を表示","显示敌方鱼雷","顯示敵方魚雷"))
+            {name="settingsShowEnemyTorpedoes",value=World.ShowEnemyTorpedoes};
+        body.Add(enemyTorpedoes);
         var debug=new Toggle(Message("Debug mode","デバッグモード","调试模式","除錯模式")){name="settingsDebug",value=debugMode};body.Add(debug);
         var rightDrag=RightDragPreference.CreateField(applyImmediately:false);body.Add(rightDrag);
         var scale=new Slider(Message("Ship scale","艦船倍率","舰船显示比例","艦船顯示比例"),1,12){value=Q<Slider>("scale").value};body.Add(scale);
@@ -838,6 +853,7 @@ public sealed partial class NavalGame
                     RefreshBattleTable();
                 }
             }
+            World.ShowEnemyTorpedoes=enemyTorpedoes.value;
             if(debugMode!=debug.value)
             {
                 debugMode=debug.value;

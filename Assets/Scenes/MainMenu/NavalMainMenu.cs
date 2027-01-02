@@ -29,7 +29,7 @@ public sealed class NavalMainMenu : MonoBehaviour
         if (titleFont) cover.Q("title").style.unityFontDefinition = FontDefinition.FromFont(titleFont);
         cover.Q<Label>("credits").text = $"v{Application.version}   ·   by January Desk";
         void Bind(string id, Action action) => cover.Q<Button>(id).clicked += action;
-        Bind("Tutorials", () => ShowPanel("tutorialBackdrop", "Tutorial"));
+        Bind("Tutorials", ShowTutorials);
         Bind("Tutorial", () => MenuNavigation.Open(MenuNavigation.Scenarios, scenario: NavalGame.TutorialScenario));
         Bind("MediumTutorial", () => MenuNavigation.Open(MenuNavigation.Scenarios, scenario: NavalGame.MediumTutorialScenario));
         Bind("tutorialBack", ClosePanel);
@@ -82,7 +82,10 @@ public sealed class NavalMainMenu : MonoBehaviour
         settings.Add(CampaignAppearanceSettings.CreateField());
         cover.Q("settingsActions").Insert(0, RuntimeErrors.LogFolderButton());
         Localize();
+        if (MenuNavigation.TakeTutorialRequest()) ShowTutorials();
     }
+
+    void ShowTutorials() => ShowPanel("tutorialBackdrop", "Tutorial");
 
     static void SetFont(VisualElement element, int index)
     {

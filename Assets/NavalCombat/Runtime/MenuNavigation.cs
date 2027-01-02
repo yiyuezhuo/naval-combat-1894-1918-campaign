@@ -13,6 +13,7 @@ public static class MenuNavigation
     public static string InitialScenario { get; private set; }
     public static string ReturnLabel => NavalText.Instance.Text("Ui.Main.Return");
     static bool continueCampaign;
+    static bool openTutorials;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void Reset()
@@ -20,6 +21,7 @@ public static class MenuNavigation
         Entry = null;
         InitialScenario = null;
         continueCampaign = false;
+        openTutorials = false;
     }
 
     public static void Open(string scene, bool resume = false, string scenario = null)
@@ -37,9 +39,20 @@ public static class MenuNavigation
         return resume;
     }
 
-    public static void Return()
+    public static bool TakeTutorialRequest()
+    {
+        bool requested = openTutorials;
+        openTutorials = false;
+        return requested;
+    }
+
+    public static void Return() => ReturnToMenu(false);
+    public static void ReturnToTutorial() => ReturnToMenu(true);
+
+    static void ReturnToMenu(bool showTutorials)
     {
         Reset();
+        openTutorials = showTutorials;
         SceneManager.LoadScene("MainMenu");
     }
 }
