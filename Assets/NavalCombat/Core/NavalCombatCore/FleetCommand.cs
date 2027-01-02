@@ -395,17 +395,20 @@ public partial class NavalGameState
                     ship.torpedoManeuver != null || !members.All(UnderFleetOrders))
                 {
                     ship.avoidance = null;
-                    ship.cruiserOrder = null;
+                    ship.ClearCruiserOrder();
                 }
             }
             if (command.withdrawing)
                 WithdrawFleet(command, divisions, assigned);
             else
             {
-                CoordinateLines(command, divisions, contacts, now, planning, assigned);
-                guardHelms += () => GuardDivisions(command, divisions, contacts, now, assigned, planning);
-                if (planning && !command.cruiserForce)
-                    PlanCruisers(divisions, ships, contacts, command, now);
+                var core = command.cruiserForce ? CruiserCore(divisions) : null;
+                if (core != null)
+                    foreach (var leader in core) leader.ClearCruiserOrder();
+                CoordinateLines(command, divisions, contacts, now, planning, assigned, core);
+                guardHelms += () => GuardDivisions(command, divisions, contacts, now, assigned, planning, core);
+                if (planning)
+                    PlanCruisers(divisions, ships, contacts, command, now, core);
             }
         }
         return assigned;

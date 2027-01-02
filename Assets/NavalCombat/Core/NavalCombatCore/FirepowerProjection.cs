@@ -19,12 +19,19 @@ internal sealed class FirepowerProjection
         public readonly double rapidRange, torpedoRange, assignmentRange;
         public readonly List<TorpedoMountStatusRecord> loadedTubes = new();
 
-        public Ship(ShipLog log, List<IWTABattery> batteries)
+        // A manoeuvre estimate uses the contact's design, not its hidden
+        // ammunition, orders or damage. Only the shooter's full snapshot is needed.
+        public Ship(ShipLog log)
         {
             this.log = log;
-            this.batteries = batteries;
             design = log.shipClass;
             preferredAmmo = BatteryStatus.PreferredAmmunitionFor(log);
+            beltFactor = 1;
+        }
+
+        public Ship(ShipLog log, List<IWTABattery> batteries) : this(log)
+        {
+            this.batteries = batteries;
             beltFactor = log.GetSubStates<IArmorModifier>().Select(m => m.GetMainBeltArmorCoef()).DefaultIfEmpty(1).Min();
             surprised = log.IsSurpriseRestricted();
             var limit = log.doctrine.GetMaximumFiringDistanceYardsFor100mmLess();

@@ -50,26 +50,13 @@ public partial class NavalGameState
         {
             ship = target;
             velocity = Motion(target);
-            // Only class data and observed motion. A slow long-range setting
-            // cannot cover its full catalogue range during a short encounter.
-            reach = 0;
-            var sector = target.shipClass.torpedoSector;
-            if (sector != null && sector.mountLocationRecords.Count > 0)
-                foreach (var setting in sector.torpedoSettings)
-                    if (setting.speedKnots > 0 && setting.rangeYards > 0)
-                        reach = Math.Max(reach, Math.Min(setting.rangeYards, YardsPerSecond(setting.speedKnots) * 420));
-
-            (double alert, double close) = target.shipClass.type switch
-            {
-                ShipType.ArmoredCruiser => (12000, 6000),
-                ShipType.LightCruiser => (10000, 5000),
-                ShipType.Destroyer => (12000, 6000),
-                _ => (8000, 4000)
-            };
-            if (target.IsTorpedoCraft())
-                close = Math.Clamp(reach + 1500, 2500, close + 1500);
-            danger = Math.Max(close, .85 * reach);
-            caution = Math.Max(alert, danger + 3500);
+            reach = GunEngagement.TorpedoReach(target);
+            // A cruiser with short torpedoes can still bring a dangerous
+            // secondary battery to bear. Keep this separate from launch risk.
+            double guns = Cruiser(target) ? GunEngagement.DesignRange(target) : 0;
+            danger = Math.Clamp(Math.Max(reach + 900, .32 * guns), 1500, 6500);
+            caution = Math.Max(Math.Min(.62 * guns, 12000),
+                danger + Math.Clamp(YardsPerSecond(target.speedKnots) * 270, 1800, 5000));
         }
     }
 
@@ -106,14 +93,14 @@ public partial class NavalGameState
     }
 
     static void GuardDivisions(FleetCommand command, Dictionary<string, List<ShipLog>> divisions, List<ShipLog> contacts,
-        DateTime now, HashSet<ShipLog> assigned, bool planning)
+        DateTime now, HashSet<ShipLog> assigned, bool planning, HashSet<ShipLog> core)
     {
         var lights = new List<LightContact>();
         var heavy = new List<ShipLog>();
         foreach (var ship in contacts)
         {
-            if (ship.IsTorpedoCraft() || Cruiser(ship)) lights.Add(new LightContact(ship));
-            else if (Capital(ship)) heavy.Add(ship);
+            if (ship.IsTorpedoCraft() || core == null && Cruiser(ship)) lights.Add(new LightContact(ship));
+            else if (Capital(ship) || Cruiser(ship)) heavy.Add(ship);
         }
         var threats = new List<Encounter>();
         // Abreast divisions must not choose opposite sides of the same screen.
@@ -137,8 +124,8 @@ public partial class NavalGameState
         foreach (var (id, members) in divisions)
         {
             var lead = Lead(id);
-            if (parallel.Contains(id) || !Capital(lead) || lead.torpedoManeuver != null ||
-                !members.All(s => Capital(s) && UnderFleetOrders(s))) continue;
+            if (parallel.Contains(id) || !(core?.Contains(lead) ?? Capital(lead)) || lead.torpedoManeuver != null ||
+                !members.All(s => Gunship(s) && UnderFleetOrders(s))) continue;
             Protect(lead, members);
         }
 

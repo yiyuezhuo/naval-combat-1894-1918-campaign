@@ -1618,6 +1618,7 @@ namespace NavalCombatCore
         public void StepProcessControl(double deltaSeconds)
         {
             recentCollisionClock.Step(deltaSeconds);
+            if (cruiserOrder != null && !UsesAutomaticManeuver()) ClearCruiserOrder();
 
             if (IsLandBattery())
             {
@@ -2652,16 +2653,6 @@ namespace NavalCombatCore
             var currentAmmoWeightPounds = GetCurentAmmoWeightsPounds();
             return maxAmmoWeightPounds - currentAmmoWeightPounds;
         }
-        // return 1d * batteryFirepower + 20d * torpedoThreat + 1d * rapidFiringFirepower;
-        // TODO: Add Port/Starboard Rapid Firing
-        // TODO: Add Torpedo Threat (ignore angle?)
-        // Light forces evaluate a loaded tube's actual launch opportunity in TorpedoBoatPlanner.
-        double LineTorpedoPower() => IsTorpedoCraft() ? 0 : EvaluateTorpedoThreatScore() * 20;
-        public double EvaluateBowFirepowerScore() => EvaluateBatteryFirepowerScore(0, TargetAspect.Broad, 0, 0) + LineTorpedoPower();
-        public double EvaluateStarboardFirepowerScore() => EvaluateBatteryFirepowerScore(0, TargetAspect.Broad, 0, 90) + EvaluateRapidFiringFirepowerScore(0, 90) + LineTorpedoPower();
-        public double EvaluateSternFirepowerScore() => EvaluateBatteryFirepowerScore(0, TargetAspect.Broad, 0, 180) + LineTorpedoPower();
-        public double EvaluatePortFirepowerScore() => EvaluateBatteryFirepowerScore(0, TargetAspect.Broad, 0, 270) + EvaluateRapidFiringFirepowerScore(0, 270) + LineTorpedoPower();
-
         public ControlMode GetControlMode() => controlMode;
         IExtrapolable IExtrapolable.GetFollowedTarget() => followedTarget;
         double IExtrapolable.GetFollowDistanceYards() => followDistanceYards;

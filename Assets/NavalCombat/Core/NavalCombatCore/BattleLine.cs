@@ -115,17 +115,14 @@ public partial class NavalGameState
         first.AddStringLog("Deploying into line of battle.");
     }
 
-    static double BattleCourse(ShipLog van, ShipLog enemy, double previous, bool pursuing)
+    static double BattleCourse(ShipLog van, ShipLog enemy, double previous, bool pursuing, double desired)
     {
         double range = Distance(van, enemy);
         double bearing = Bearing(van.position, enemy.position);
-        // Close from beyond gun range, then present the broadside. Hold the
-        // current tack instead of reversing whenever two targets exchange rank.
-        double angle = Math.Clamp(90 - (range - 12500) / 210, 0, 115);
-        // Cut inside an opening enemy track beyond effective broadside range.
-        // Retain the normal stand-off distance once back in contact.
-        if (pursuing && range > 12500)
-            angle = Math.Max(0, 90 - (range - 12500) / 85);
+        // Steer into the chosen band, then present the broadside. Shorter
+        // ranged lines need a steeper approach over a smaller distance.
+        double scale = Math.Max(35, desired / (pursuing && range > desired ? 145 : 65));
+        double angle = Math.Clamp(90 - (range - desired) / scale, 0, 120);
         double sign = MeasureUtils.NormalizeAngle(bearing - previous) < 180 ? -1 : 1;
         return MeasureUtils.MoveAngleTowards(previous, MeasureUtils.NormalizeAngle(bearing + angle * sign), 12);
     }
@@ -236,11 +233,12 @@ public partial class NavalGameState
     }
 
     static void CoordinateLines(FleetCommand command, Dictionary<string, List<ShipLog>> divisions,
-        List<ShipLog> contacts, DateTime now, bool planning, HashSet<ShipLog> assigned)
+        List<ShipLog> contacts, DateTime now, bool planning, HashSet<ShipLog> assigned, HashSet<ShipLog> core)
     {
-        var eligible = divisions.Keys.Select(Lead).Where(lead => Capital(lead) && lead.torpedoManeuver == null &&
-            LineAssignment(lead) != "Independent" && divisions[lead.objectId].All(s =>
-                Capital(s) && UnderFleetOrders(s) && s.controlMode != ControlMode.RelativeToTarget)).ToList();
+        var eligible = divisions.Keys.Select(Lead).Where(lead => (core?.Contains(lead) ?? Capital(lead)) &&
+            lead.torpedoManeuver == null && LineAssignment(lead) != "Independent" &&
+            divisions[lead.objectId].All(s => (core == null ? Capital(s) : Cruiser(s)) &&
+                UnderFleetOrders(s) && s.controlMode != ControlMode.RelativeToTarget)).ToList();
         var free = new List<ShipLog>(eligible);
         foreach (var line in command.lines)
         {
@@ -255,6 +253,8 @@ public partial class NavalGameState
         double away = MeasureUtils.NormalizeAngle(command.threatBearing + 180);
         var targets = contacts.Where(s => s.shipClass.type == ShipType.Battleship).ToList();
         if (targets.Count == 0) targets = contacts.Where(Capital).ToList();
+        if (targets.Count == 0) targets = contacts.Where(s => s.shipClass.type == ShipType.ArmoredCruiser).ToList();
+        if (targets.Count == 0) targets = contacts.Where(Cruiser).ToList();
         if (targets.Count == 0) targets = contacts.Where(s => s.shipClass.IsCombatShip()).ToList();
         foreach (var line in command.lines)
         {
@@ -271,11 +271,14 @@ public partial class NavalGameState
             if (planning && fallingBack)
                 line.course = MeasureUtils.MoveAngleTowards(line.course, away, 30);
             else if (planning && enemy != null && line.phase == LinePhase.Engaging)
-                line.course = BattleCourse(van, enemy, line.course, command.openingAssessments >= 2);
+            {
+                var engagement = new GunEngagement(line.leaderIds.SelectMany(id => divisions[id]), enemy);
+                line.course = BattleCourse(van, enemy, line.course, command.openingAssessments >= 2, engagement.preferred);
+            }
             SteerLine(line, line.leaderIds.Select(Lead).ToList(), divisions, assigned, now);
         }
         if (!fallingBack) return;
-        // Single divisions and cruiser-only actions have no shared wake.
+        // Divisions outside a line have no shared wake.
         foreach (var (id, members) in divisions)
         {
             var lead = Lead(id);

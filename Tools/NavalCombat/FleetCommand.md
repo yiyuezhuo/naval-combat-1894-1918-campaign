@@ -37,23 +37,35 @@ The AI records opening effective strength, including scenario damage. Capital st
 
 - **Losses.** At least 15% of opening strength must be lost. Losing 30% of opening strength, having a third of the force unavailable and losing 12% of opening strength within ten minutes are alternative signs of depletion. All three together still count as one condition.
 - **Local pressure.** Within 30,000 yards of the assessment ship, compare operational capital ships using the same displacement and speed calculation for both sides. A stopped ship contributes half its tonnage and a ship at design speed minus two knots contributes all of it. A ship out of line can still fire locally. Enemy contacts must be visible. The AI does not inspect enemy damage, orders or ammunition.
-- **Enemy movement.** Compare consecutive positions of the same visible ships from a fixed reference point for each interval. This removes the effect of friendly motion. At least 60% of local enemy tonnage must move away at a radial speed of at least five knots for two consecutive intervals. New, interrupted or stale contacts cannot contribute to that evidence. On confirmation the fleet cancels tentative withdrawal and battle lines steer a closer intercept beyond 12,500 yards.
+- **Enemy movement.** Compare consecutive positions of the same visible ships from a fixed reference point for each interval. This removes the effect of friendly motion. At least 60% of local enemy tonnage must move away at a radial speed of at least five knots for two consecutive intervals. New, interrupted or stale contacts cannot contribute to that evidence. On confirmation the fleet cancels tentative withdrawal and battle lines steer a closer intercept when outside the chosen engagement range.
 - **Temporary disengagement.** Two consecutive assessments with depletion and local strength below 85% of the opponent's order a turn away. The line stays together and its van can turn up to 30 degrees per assessment. The fleet resumes normal manoeuvres if depletion clears, the balance returns to parity, local opponents disappear or enemy separation is confirmed.
 - **General withdrawal.** If pressure persists for six minutes of temporary disengagement, the fleet withdraws. One fresh observation of separation delays commitment for confirmation. At 55% lost the fleet withdraws immediately on assessment, including when the enemy is retiring. Automatic divisions steer parallel withdrawal courses and the gunnery solver remains active. A confirmed withdrawal stays in force after contact is lost and when loading older saves.
 
 The damage chart resolves numeric `102` from the warship tables and additional rolls. The legacy spelling `DE102` uses the same primary barbette handler.
 
+## Engagement policy
+
+[GunEngagement.cs](../../Assets/NavalCombat/Core/NavalCombatCore/GunEngagement.cs) selects a manoeuvre reference from contacts available to the side. A visible patrol assignment takes precedence. Distance penalties of 2,000 yards for light cruisers, 12,000 for torpedo craft and 20,000 for other non-line contacts keep a nearby auxiliary from defining the gun duel. A formed line retains its preference for enemy battle divisions. Individual gun and torpedo assignments remain independent of these helm references.
+
+On each two-minute planning tick, build four directional curves with twelve distance samples per available battery. The existing firepower projection prices available mounts, ammunition, doctrine, firing arcs, directors, target speed, rate of fire and expected damage against the observed design at broad aspect. Visibility caps the curves with fog on. The planner uses the opposing design’s nominal reach, without querying its magazines or damage. Each trial uses the next distance sample for each gun and blends adjacent cardinal bearings. A gun outside its limit contributes zero.
+
+For each hull measure the farthest positive sample and the distance retaining 30% of peak delivery. Weight their division averages by the square root of peak delivery. The initial aim is 34% of reach plus 26% of retained-power distance. A range advantage raises the aim, a disadvantage lowers it. A division with a useful window beyond enemy reach can maintain a one-sided salvo. Predicted torpedo reach sets a safety margin, capped so short-ranged guns can still engage. With no effective guns the division tries to clear enemy gun range.
+
+The battle line uses this aim to turn from approach to broadside. Independent leaders compare twenty six-minute projections, including a turn penalty and the formation’s remaining distance error. Torpedo credit requires a loaded working tube, a feasible intercept inside range, firing arc and the normal opportunity threshold. The launch solver still enforces the actual firing conditions, including safe passage. No per-trial data is stored in a save.
+
 ## Light forces and cruiser patrols
 
 [LightForceAvoidance.cs](../../Assets/NavalCombat/Core/NavalCombatCore/LightForceAvoidance.cs) runs after the ordinary station orders, roughly every 15 simulated seconds. BB and BC formations check the projected track of each hull against visible operational CA, CL, DD and TB contacts. The safety layer also covers independent automatic capital divisions. Manual helms, casualty departures and confirmed fleet withdrawal take priority. It does not read hidden waypoints, ammunition or enemy orders.
 
-For each encounter, project relative motion to the closest point of approach over the next 300 seconds. Discard distant pairs that cannot reach the warning zone. A ship moving toward the formation increases the penalty. A torpedo setting contributes the lesser of its catalogue range and its travel over 420 seconds. Use the greatest of those reaches. Cruiser warning and inner radii start at 12,000 and 6,000 yards for CA, or 10,000 and 5,000 for CL. Destroyer and torpedo boat warnings start at 12,000 and 8,000 yards. Their inner radii grow with torpedo reach. A larger launch envelope also expands the warning radius.
+For each encounter, project relative motion to the closest point of approach over the next 300 seconds. Discard distant pairs that cannot reach the warning zone. A ship moving toward the formation increases the penalty. For each torpedo setting, take the lesser of 80% of catalogue range and 300 seconds of travel. Use the larger of the greatest reach plus 900 yards or 32% of a cruiser’s gun range, clamped to 1,500–6,500 yards, for the inner radius. The warning radius adds 270 seconds of observed travel, clamped to 1,800–5,000 yards. For cruisers it also covers 62% of gun range up to 12,000 yards. This allows for short-legged early torpedoes and retains a collision margin for unarmed contacts. Cruiser main bodies in cruiser-only battles screen against DD and TB threats while engaging the opposing cruisers.
 
 When the nominal course is risky, score offsets in 15-degree steps up to 60 degrees either side. Penalties include the worst encounter, accumulated risk, remaining close at the end of the projection, exposing the bow or stern to the nearest capital ship, leaving station and changing course. The accumulated penalty is capped at the worst individual penalty to limit reactions to distant boat concentrations. An imminent inner-zone crossing within 120 seconds allows offsets up to 90 degrees and faster helm orders. Hull turning limits remain in force. Abreast or deploying divisions share the turn. In column each division can protect its own part of the line. The van continues to lay a wake. After 45 seconds clear the helm returns toward station by at most 12 degrees per check. The original follow chain stays in place. The model estimates launch opportunities from observed motion. It does not track torpedoes already in the water.
 
-[CruiserPlanner.cs](../../Assets/NavalCombat/Core/NavalCombatCore/CruiserPlanner.cs) assigns missions on the ordinary two-minute planning clock. A cruiser squadron takes a nearby mobile BB or BC as support and keeps that ship until a replacement is over 3,000 yards closer or the support is unavailable. An offset station follows the projected track of the support. With no eligible capital ships, the existing independent planner remains in charge. A light cruiser leading only destroyers or torpedo boats remains a flotilla leader under `TorpedoBoatPlanner`.
+[CruiserPlanner.cs](../../Assets/NavalCombat/Core/NavalCombatCore/CruiserPlanner.cs) assigns missions on the ordinary two-minute planning clock. A cruiser squadron takes a nearby mobile BB or BC as support and keeps that ship until a replacement is over 3,000 yards closer or the support is unavailable. An offset station follows the projected track of the support. When the force starts without an eligible BB or BC, automatic CA divisions become the main body. Compatible divisions use the same line and wake rules as capital ships. With only light cruisers the strongest available automatic division anchors the other patrols. A single division keeps its own gun planner. Explicit patrol assignments, independent orders, manual helms and detached casualties are excluded from automatic core selection. A light cruiser leading only destroyers or torpedo boats remains a flotilla leader under `TorpedoBoatPlanner`.
 
 The nearest non-automatic `cruiserMission` setting up the ShipGroup hierarchy sets a standing assignment. For example, use `<cruiserMission>Scout</cruiserMission>` on a cruiser division. Omission selects `Automatic`. The setting controls manoeuvre only. The existing fire control solver selects gun targets.
+
+The following offsets are nominal. The patrol radius scales with the support ship’s design gun range divided by 20,500 yards, clamped to 0.42–1.15.
 
 | Mission | Behaviour |
 | --- | --- |
@@ -65,7 +77,50 @@ The nearest non-automatic `cruiserMission` setting up the ShipGroup hierarchy se
 | Support | Cover the line with gunfire from an offset of about 3,200 yards. |
 | Independent | Retain ordinary operational routing and tactical scoring. |
 
-Only one patrol at a time claims each light contact. Specific scenario assignments get first choice. Far from the enemy a patrol navigates to its moving station. Within 16,000 yards the low-level planner combines station error, distance to the mission target, clearance from hostile capital ships and normalized firepower scores. All trials start at the measured fix, projecting the lead once per trial. The saved patrol and temporary avoidance orders belong to the division head.
+Only one patrol at a time claims each light contact. Specific scenario assignments get first choice. Far from the enemy a patrol navigates to its moving station. Within 16,000 yards the low-level planner combines station error, projected clearance from hostile capital ships, the mission target’s range and the division’s normalized firepower score. All trials start at the measured fix, projecting the lead once per trial. The saved patrol and temporary avoidance orders belong to the division head.
+
+## Reproducing the range checks
+
+Run these Editor scripts from the project root in Edit Mode after compilation. Use the same benchmark file on the comparison revision. Arguments are output folder name, duration in seconds, seed, fog setting and number of scenarios. The order is Yalu, Ulsan, Yellow Sea, Tsushima and Jutland. To repeat a single battle use the RunOne entry point with the zero-based scenario index as the final argument. Files go to the ignored `AgentPreview/Engagement/<label>` folder.
+
+```powershell
+unity command --project-path "$PWD" --timeout 220 script run -- --file Tools/NavalCombat/EngagementChecks.cs --entry EngagementChecks.Run --timeout 210
+unity command --project-path "$PWD" --timeout 220 script run -- --file Tools/NavalCombat/JutlandFleetChecks.cs --entry JutlandFleetChecks.Run --timeout 210
+unity command --project-path "$PWD" --timeout 900 script run -- --file Tools/NavalCombat/EngagementBenchmark.cs --entry EngagementBenchmark.Run --args '["After",3600,1916,true,5]' --timeout 870
+```
+
+The two-minute CSV samples give the nearest operational enemy BB, BC, CA or CL to each surviving formation leader, using actual positions for measurement. The helm sees only side contacts. The summary counts conventional gun records from those four shooter types, excluding rapid-fire batteries. Distance is measured at firing time, weighted by shots. “Vs line” counts records targeting those same four types, regardless of actual formation. Heavy batteries have at least 11.9 inches of calibre.
+
+### Five-scenario comparison
+
+Unity 6000.7.1f1, Windows, observer mode, fog on, seed 1916, 3,600 one-second steps. Old means revision `59dfae29`. The two runs for each scenario used identical start conditions. Both sides made new decisions. These results measure one engagement per version, including all subsequent changes in firing, damage and withdrawal. They cannot establish a universal performance delta or historical accuracy.
+
+| Scenario | Side | Old median (yd) | New median (yd) | Old shots | New shots | Old vs line | New vs line |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Yalu River (1894) | Combined Fleet | 9479 | 5601 | 868 | 3809 | 868 | 3809 |
+| Yalu River (1894) | Beiyang Fleet | 6484 | 5383 | 86 | 868 | 10 | 781 |
+| Ulsan (1904) | Vladivostok Squadron | 8137 | 6680 | 1607 | 1451 | 1607 | 1451 |
+| Ulsan (1904) | 2nd Fleet | 7796 | 6080 | 1223 | 883 | 1223 | 883 |
+| Yellow Sea (1904) | Combined Fleet | 7268 | 6120 | 3471 | 3872 | 1687 | 2425 |
+| Yellow Sea (1904) | 1st Pacific Fleet | 7679 | 7616 | 4564 | 4238 | 1322 | 2697 |
+| Tsushima (1905) | Combined Fleet | 7907 | 6755 | 8425 | 10242 | 3896 | 6764 |
+| Tsushima (1905) | Pacific Fleet | 10082 | 7173 | 3610 | 6181 | 2946 | 5518 |
+| Jutland (1916) | Grand Fleet | 12599 | 10828 | 7111 | 8067 | 6806 | 5340 |
+| Jutland (1916) | High Seas Fleet | 12992 | 11446 | 7993 | 8971 | 7216 | 8014 |
+
+The timer covers only the model step. Loading, sampling, rendering and audio are outside the timer. Planning values are means for the full steps containing an assignment tick. Tsushima starts 60 seconds into a 120-second cycle. Its original periodic samples missed the tick, so the planning columns omit it. The benchmark now reads the simulation clock. A separate revised Tsushima run measured 70.75 ms per planning step and 42.09 s total, with identical shot counts and identical formation CSV data. The table retains the original paired total and p95.
+
+| Scenario | Old total (s) | New total (s) | Change | Old p95 (ms) | New p95 (ms) | Old planning (ms) | New planning (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Yalu River (1894) | 8.62 | 10.97 | +27.3% | 4.94 | 7.06 | 36.19 | 19.08 |
+| Ulsan (1904) | 6.31 | 6.59 | +4.4% | 4.42 | 4.51 | 14.59 | 9.98 |
+| Yellow Sea (1904) | 26.73 | 25.96 | -2.9% | 19.70 | 19.20 | 67.77 | 40.96 |
+| Tsushima (1905) | 39.58 | 44.65 | +12.8% | 31.85 | 35.65 | — | — |
+| Jutland (1916) | 111.58 | 116.15 | +4.1% | 86.74 | 81.24 | 170.66 | 161.45 |
+
+At Yalu, the Beiyang heavy mounts fired 77 of 77 rounds at enemy battleships or cruisers, up from 0 of 31. The fleet withdrew after 49 minutes 59 seconds in the revised run. At Ulsan, Idzumo led the armored division with Naniwa scouting and Takachiho and Tsushima screening at the first decision. The Russian division kept its own formation. The more distant patrols spent much of the hour approaching. At Tsushima no sampled battleship leader before withdrawal was within 3,000 yards of an enemy gunship. This samples leaders every two minutes and does not exclude closer passes between samples.
+
+All 19 engagement checks and all 51 existing fleet checks passed in the Editor. Against Yoshino the undamaged Dingyuan probe selected 2,880 yards with a 7,904-yard envelope. For Yoshino against Dingyuan the values were 6,271 and 12,282 yards. These are one-ship planning probes without fog. They differ from achieved firing distances with moving fleets.
 
 ## Reproduction in the Unity Editor
 

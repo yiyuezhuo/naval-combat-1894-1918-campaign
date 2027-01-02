@@ -17,6 +17,20 @@ public partial class ShipGroup
 public partial class ShipLog
 {
     public CruiserOrder cruiserOrder;
+
+    internal void ClearCruiserOrder()
+    {
+        // Patrol paths share the route queue with player waypoints. Discard
+        // only an automatically issued path that still ends at our station.
+        if (cruiserOrder?.supportId != null && automaticOperationalRouteTargetObjectId == cruiserOrder.supportId)
+        {
+            if (HasManualRoute() && automaticOperationalRouteTargetPosition != null &&
+                MeasureUtils.ApproximateDistanceYards(manualRoute[^1], automaticOperationalRouteTargetPosition) < 1)
+                ClearManualRoute();
+            ClearAutomaticOperationalRouteState();
+        }
+        cruiserOrder = null;
+    }
 }
 
 public sealed class CruiserOrder
@@ -28,10 +42,11 @@ public sealed class CruiserOrder
     public double speed;
     public DateTime since;
 
-    // Score the same six-minute trials as the gunnery planner. Keep the
-    // tactical target on the flank and stay inside the moving patrol area.
+    // Station keeping and the gun duel share a range policy. The light
+    // detachment stays on its own flank instead of charging the main body.
     internal double Cost(LowLevelCoursePlanner.ExtrapolatedRecord trial,
-        List<LowLevelCoursePlanner.ExtrapolatedRecord> enemies)
+        LowLevelCoursePlanner.ExtrapolatedRecord target, GunEngagement duel,
+        List<(LowLevelCoursePlanner.ExtrapolatedRecord contact, double reach)> battleships)
     {
         var frame = new MeasureUtils.LocalProjection(trial.latitudeDeg, trial.longitudeDeg);
         double Range(double lat, double lon)
@@ -40,28 +55,36 @@ public sealed class CruiserOrder
             return Math.Sqrt(x * x + y * y);
         }
         double separation = Range(station.LatDeg, station.LonDeg);
-        double standOff = mission == CruiserMission.Support ? 9500 : 12000;
-        double safety = 0, engagement = 0;
-        foreach (var contact in enemies)
+        double distance = Range(target.latitudeDeg, target.longitudeDeg);
+        double safety = mission is CruiserMission.Intercept or CruiserMission.CounterScreen ? .6 : .95;
+        double penalty = Math.Max(0, safety * duel.preferred - distance) / 1400;
+        // Intercepting a picket must not send the screen through another
+        // battleship. A patrol with shorter guns can still close to fire.
+        foreach (var (contact, reach) in battleships)
         {
-            if (contact.original is not ShipLog s) continue;
-            bool capital = s.shipClass.type is ShipType.Battleship or ShipType.Battlecruiser;
-            if (!capital && s.objectId != targetId) continue;
-            double range = Range(contact.latitudeDeg, contact.longitudeDeg);
-            if (capital)
-                safety = Math.Max(safety, Math.Max(0, standOff - range) / 1600);
-            if (s.objectId == targetId)
-            {
-                double desired = mission == CruiserMission.Intercept ? 3500 : mission == CruiserMission.CounterScreen ? 6000 : standOff;
-                engagement = Math.Abs(range - desired) / 8500;
-            }
+            double gap = Math.Min(.87 * duel.reach, reach * (mission == CruiserMission.Support ? .43 : .53));
+            double yards = Range(contact.latitudeDeg, contact.longitudeDeg);
+            penalty = Math.Max(penalty, Math.Max(0, gap - yards) / 1200);
         }
-        return separation / 4200 + safety + engagement;
+        return separation / Math.Clamp(.55 * duel.preferred, 2000, 5000) + penalty;
     }
 }
 
 public partial class NavalGameState
 {
+    // Cruiser-only forces keep the CA divisions as the main body. With only
+    // light cruisers, leave one strongest division free to fight the gun duel.
+    static HashSet<ShipLog> CruiserCore(Dictionary<string, List<ShipLog>> divisions)
+    {
+        var candidates = divisions.Keys.Select(Lead).Where(s => Cruiser(s) && s.torpedoManeuver == null &&
+            MissionFor(s) == CruiserMission.Automatic &&
+            divisions[s.objectId].All(m => Cruiser(m) && UnderFleetOrders(m))).ToList();
+        var core = candidates.Where(s => s.shipClass.type == ShipType.ArmoredCruiser).ToHashSet();
+        if (core.Count == 0 && candidates.Count > 0)
+            core.Add(candidates.OrderByDescending(s => divisions[s.objectId].Sum(Strength)).First());
+        return core;
+    }
+
     static CruiserMission MissionFor(ShipLog lead)
     {
         for (var group = ((IShipGroupMember)lead).GetParentGroup(); group != null;
@@ -92,10 +115,13 @@ public partial class NavalGameState
     }
 
     static void PlanCruisers(Dictionary<string, List<ShipLog>> divisions, List<ShipLog> ships,
-        List<ShipLog> contacts, FleetCommand command, DateTime now)
+        List<ShipLog> contacts, FleetCommand command, DateTime now, HashSet<ShipLog> core)
     {
-        var supportShips = ships.Where(s => Capital(s) && s.lineDeparture == null && s.CanBeScreened()).ToList();
+        var supportShips = core == null
+            ? ships.Where(s => Capital(s) && s.lineDeparture == null && s.CanBeScreened()).ToList()
+            : ships.Where(s => core.Contains(s)).ToList();
         var enemyLine = contacts.Where(Capital).ToList();
+        if (enemyLine.Count == 0) enemyLine = contacts.Where(Cruiser).ToList();
         var claimed = new HashSet<ShipLog>();
         int screenIndex = 0;
         // Give scenario assignments first choice of their contacts. Stable
@@ -107,16 +133,16 @@ public partial class NavalGameState
         {
             var members = divisions[lead.objectId];
             // CL flotilla leaders with DD/TB followers keep TorpedoBoatPlanner.
-            if (lead.torpedoManeuver != null || !members.All(s => Cruiser(s) && UnderFleetOrders(s)))
+            if (core?.Contains(lead) == true || lead.torpedoManeuver != null || !members.All(s => Cruiser(s) && UnderFleetOrders(s)))
             {
-                lead.cruiserOrder = null;
+                lead.ClearCruiserOrder();
                 continue;
             }
             var task = assignment;
             var support = Nearest(lead, supportShips);
             if (support == null || task == CruiserMission.Independent)
             {
-                lead.cruiserOrder = null;
+                lead.ClearCruiserOrder();
                 continue;
             }
             var old = lead.cruiserOrder;
@@ -146,6 +172,9 @@ public partial class NavalGameState
                 task = armored ? CruiserMission.Support :
                     slot % 3 == 0 ? CruiserMission.Scout : CruiserMission.Screen;
 
+            // Scale the patrol to the weapons of its formation. An early
+            // cruiser should not scout a whole gun range ahead of its support.
+            double scale = Math.Clamp(GunEngagement.DesignRange(support) / 20500, .42, 1.15);
             double radius = task switch
             {
                 CruiserMission.Scout => 8200,
@@ -153,6 +182,7 @@ public partial class NavalGameState
                 CruiserMission.CounterScreen => 6000,
                 _ => 4500
             };
+            radius *= scale;
             double angle = bearing + flank * (18 + 12 * (slot / 2 % 4));
             if (target != null)
             {
@@ -160,7 +190,8 @@ public partial class NavalGameState
                 var projected = Ahead(target.position, target.headingDeg, YardsPerSecond(target.speedKnots) * 120);
                 angle = Bearing(support.position, projected);
                 // Interpose without running through the attacking formation.
-                double gap = task == CruiserMission.Intercept ? 3000 : 5000;
+                double gap = Math.Min((task == CruiserMission.Intercept ? 3000 : 5000) * scale,
+                    .55 * GunEngagement.DesignRange(lead));
                 radius = Math.Clamp(MeasureUtils.ApproximateDistanceYards(support.position, projected) - gap, 1500, 8000);
             }
             else if (task == CruiserMission.Scout || task == CruiserMission.Support)

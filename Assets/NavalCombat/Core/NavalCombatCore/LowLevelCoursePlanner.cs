@@ -1,5 +1,4 @@
 
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System;
@@ -10,14 +9,6 @@ namespace NavalCombatCore
 {
     public interface IExtrapolable : IDF4Model
     {
-        // Firing Platform attributes
-        double EvaluateSurvivability();
-        double EvaluateFirepowerScore();
-        double EvaluateBowFirepowerScore();
-        double EvaluateStarboardFirepowerScore();
-        double EvaluateSternFirepowerScore();
-        double EvaluatePortFirepowerScore();
-
         LowLevelCoursePlanner.ExtrapolatedRecord.Role GetRole();
 
         // Control related
@@ -36,11 +27,6 @@ namespace NavalCombatCore
     public class LowLevelCoursePlanner
     {
         public double angleStepDeg => CoreParameter.Instance.angleStepDeg; // 360 / 18 = 20 test angles => (0, 18, 36, 54, ...)
-        public double attackCoef => CoreParameter.Instance.attackCoef;
-        // public double defenceCoef = 1d;
-        public double defenceCoef => CoreParameter.Instance.defenceCoef;
-        public double distanceCoef => CoreParameter.Instance.distanceCoef;
-
         public class ExtrapolatedRecord : IDF4Model
         {
             public IExtrapolable original;
@@ -49,7 +35,7 @@ namespace NavalCombatCore
             {
                 Line, // normal scoring
                 Screen, // Light forces get formation orders from TorpedoBoatPlanner.
-                Disengage // attack, distance score is disable for this unit. Mainly for damaged unit when doctrine enable this behaviour.
+                Disengage // Noncombatants open the range.
             }
 
             // Frozen States
@@ -62,13 +48,6 @@ namespace NavalCombatCore
             public bool relativeToTargetAbsolute;
 
             public Role role = Role.Line;
-
-            public double survivability;
-            public double firepowerScore;
-            public double bowFirepowerScore;
-            public double starboardFirepowerScore;
-            public double sternFirepowerScore;
-            public double portFirepowerScore;
 
             // Planner State
             public double latitudeDeg;
@@ -139,26 +118,6 @@ namespace NavalCombatCore
                 return this; // Independent or unsupported mode control itself.
             }
 
-            public double EvaluateSmoothedFirepower(double observerToTargetwBearingRelativeToBowDeg)
-            {
-                var angle = MeasureUtils.NormalizeAngle(observerToTargetwBearingRelativeToBowDeg);
-                if (angle <= 90)
-                {
-                    return bowFirepowerScore * (90 - angle) / 90 + starboardFirepowerScore * angle / 90;
-                }
-                else if (angle < 180)
-                {
-                    return starboardFirepowerScore * (180 - angle) / 90 + sternFirepowerScore * (angle - 90) / 90;
-                }
-                else if (angle < 270)
-                {
-                    return sternFirepowerScore * (270 - angle) / 90 + portFirepowerScore * (angle - 180) / 90;
-                }
-                else
-                {
-                    return portFirepowerScore * (360 - angle) / 90 + bowFirepowerScore * (angle - 270) / 90;
-                }
-            }
         }
 
         public (List<ExtrapolatedRecord>, Dictionary<IExtrapolable, ExtrapolatedRecord>, Dictionary<ExtrapolatedRecord, List<ExtrapolatedRecord>>) Setup(IEnumerable<IExtrapolable> objects)
@@ -172,14 +131,6 @@ namespace NavalCombatCore
                 relativeToTargetAzimuth = f.GetRelativeToTargetAzimuth(),
                 relativeToTargetAbsolute = f.GetRelativeToTargetAbsolute(),
                 role = f.GetRole(),
-                survivability = f.EvaluateSurvivability(),
-                firepowerScore = f.EvaluateFirepowerScore(),
-                bowFirepowerScore = f.EvaluateBowFirepowerScore(),
-                starboardFirepowerScore = f.EvaluateStarboardFirepowerScore(),
-                sternFirepowerScore = f.EvaluateSternFirepowerScore(),
-                portFirepowerScore = f.EvaluatePortFirepowerScore(),
-                // followedTarget = f.GetFollowedTarget(),
-
             }.ResetDF4ToOriginal()).ToList();
 
             // Correct Invalid controlMode (E.X a unit is set to follow an invalid target would be treated as independent)
@@ -250,112 +201,20 @@ namespace NavalCombatCore
             }
         }
 
-        public double EvaluateAttackScore(ExtrapolatedRecord shooter, ExtrapolatedRecord target)
-        {
-            // Exact method
-            // var stats = MeasureStats.Measure(shooter, target);
-            // var distanceYards = stats.distanceYards;
-            // var shooterToTargetBearingRelativeToBowDeg = stats.observerToTargetBearingRelativeToBowDeg;
-            // Approximation method
-            var distanceYards = (double)MeasureStats.Approximation.HaversineDistanceYards(shooter, target);
-            var shooterToTargetBearingRelativeToBowDeg = MeasureUtils.GetPositiveAngleDifference((double)MeasureStats.Approximation.CalculateInitialBearing(shooter, target), shooter.headingDeg);
-
-            var distanceScore = Math.Max(0, (36000 - distanceYards) / 36000); // 1 ~ 0 (0 yards ~ 36000 yards)
-            var angleScore = shooter.EvaluateSmoothedFirepower(shooterToTargetBearingRelativeToBowDeg);
-            var firepowerScore = distanceScore * angleScore;
-            // var valueScore = target.firepowerScore / target.survivability;
-            var valueScore = Math.Max(1, target.firepowerScore) / Math.Max(1, target.survivability);
-            return firepowerScore * valueScore;
-        }
-
-        public double EvaluateAttackScore(ExtrapolatedRecord shooter, List<ExtrapolatedRecord> targets, bool attackScore)
-        {
-            if(attackScore && shooter.role == ExtrapolatedRecord.Role.Disengage)
-                return 0; // Disable attack score for disengage unit
-
-            return targets.Select(t => EvaluateAttackScore(shooter, t)).DefaultIfEmpty(0).Max();
-        }
-
-        public double EvaluateAttackScore(List<ExtrapolatedRecord> shooters, List<ExtrapolatedRecord> targets, bool attackScore)
-        {
-            return shooters.Sum(s => EvaluateAttackScore(s, targets, attackScore));
-        }
-
-        public static double expectedCombatRangeYardLow = 3500;
-        public static double expectedCombatRangeYardHigh = 12000;
-
-        public double EvaluateDistanceScore(ExtrapolatedRecord shooter, List<ExtrapolatedRecord> targets)
-        {
-            if(targets.Count == 0)
-                return 0;
-
-            // if(shooter.role == ExtrapolatedRecord.ExtrapolatedRecordRole.Disengage) // Disable dist score for disengage unit
-            //     return 0;
-
-            var minDistYard = targets.Min(target => (double)MeasureStats.Approximation.HaversineDistanceYards(shooter, target));
-            // var minDistYard = targets.Select(target => (double)MeasureStats.Approximation.HaversineDistanceYards(shooter, target)).DefaultIfEmpty(0).Max();
-            
-            // var distScore = 0d;
-            // if(minDistYard < expectedCombatRangeYardLow)
-            //     distScore = minDistYard / expectedCombatRangeYardLow; // Prefer to keep > 2000 yards
-            // if(minDistYard < expectedCombatRangeYardHigh)
-            //     distScore = 1; // Make no preference for (2000, 8000) yards
-            // distScore = (expectedCombatRangeYardHigh + expectedCombatRangeYardLow - minDistYard) / expectedCombatRangeYardLow; // 2000 ~ 0 (8000 yards ~ 10000 yards) (prefer at least keep contact)
-            var distScore = 0d;
-            if(minDistYard < expectedCombatRangeYardLow)
-            {
-                distScore = Math.Log(Math.Max(minDistYard, 1) / expectedCombatRangeYardLow); // Prefer to keep > 2000 yards
-            }
-            else if(minDistYard < expectedCombatRangeYardHigh)
-            {
-                distScore = 1; // Make no preference for (2000, 8000) yards
-            }
-            else
-            {
-                distScore = (expectedCombatRangeYardHigh - minDistYard) / expectedCombatRangeYardLow; // 2000 ~ 0 (8000 yards ~ 10000 yards) (prefer at least keep contact)
-            }
-
-            return distScore * shooter.survivability;
-        }
-
-        public double EvaluateDistanceScore(List<ExtrapolatedRecord> shooters, List<ExtrapolatedRecord> targets)
-        {
-            // return shooters.Sum(shooter => EvaluateDistanceScore(shooter, targets));
-            return shooters.Where(shooter => shooter.role == ExtrapolatedRecord.Role.Line)
-                .Sum(shooter => EvaluateDistanceScore(shooter, targets));
-        }
-
-        public double EvaluateFirefightScore(List<ExtrapolatedRecord> freidnly, List<ExtrapolatedRecord> enemy)
-        {
-            var attackScore = EvaluateAttackScore(freidnly, enemy, true);
-            var defenceScore = -EvaluateAttackScore(enemy, freidnly, false);
-            // return attackScore * attackCoef + defenceScore * defenceCoef;
-            var distanceScore = EvaluateDistanceScore(freidnly, enemy); // expected firefight position
-
-            return attackScore * attackCoef + defenceScore * defenceCoef + distanceScore * distanceCoef;
-        }
-
-        public class TrialRecord
-        {
-            public double headingDeg;
-            public double firefightScore;
-            public double stationCost;
-
-            public override string ToString()
-            {
-                return $"TrialRecord({headingDeg}, {firefightScore})";
-            }
-        }
-
         public void Plan(IEnumerable<IExtrapolable> friendlyObjects, IEnumerable<IExtrapolable> enemyObjects, double extrapolateSeconds)
         {
-            var (friendlyRecords, objectToFriendlyRecord, friendlyLeadToSubInducedRecords) = Setup(friendlyObjects);
+            var (_, _, friendlyLeadToSubInducedRecords) = Setup(friendlyObjects);
             var (enemyRecords, objectToEnemyRecord, enemyLeadToSubInducedRecords) = Setup(enemyObjects);
 
             // Naive Enemy Extrapolation
             DoExtrapolate(enemyLeadToSubInducedRecords, extrapolateSeconds);
 
             // Greedy friendly extrapolation based search
+            var contacts = enemyRecords.Select(r => r.original).OfType<ShipLog>().ToList();
+            var battleships = enemyRecords.Where(r => r.original is ShipLog s &&
+                    s.operationalState == ShipOperationalState.Operational &&
+                    s.shipClass.type is ShipType.Battleship or ShipType.Battlecruiser)
+                .Select(r => (r, GunEngagement.DesignRange((ShipLog)r.original))).ToList();
             TorpedoBoatPlanner boats = null;
             foreach (var (friendlyLeadRecord, friendlySubRecords) in friendlyLeadToSubInducedRecords)
             {
@@ -367,33 +226,32 @@ namespace NavalCombatCore
                     boats.Plan(lead, friendlySubRecords.Select(r => (ShipLog)r.original).ToList());
                     continue;
                 }
-                var patrol = (friendlyLeadRecord.original as ShipLog)?.cruiserOrder;
-                var trials = new List<TrialRecord>();
+                if (friendlyLeadRecord.original is not ShipLog head) continue;
+                var focus = GunEngagement.Focus(head, contacts);
+                if (focus == null) continue;
+                var target = objectToEnemyRecord[focus];
+                var patrol = head.cruiserOrder;
+                var formation = friendlySubRecords.Select(r => (ShipLog)r.original);
+                var engagement = new GunEngagement(formation, focus);
+                double best = double.NegativeInfinity, course = head.headingDeg;
                 for (var angle = 0d; angle < 360; angle += angleStepDeg)
                 {
                     friendlyLeadRecord.ResetDF4ToOriginal();
                     friendlyLeadRecord.headingDeg = angle;
                     if (patrol != null) friendlyLeadRecord.speedKnots = patrol.speed;
                     DoExtrapolatePair(friendlyLeadRecord, friendlySubRecords, extrapolateSeconds);
-                    var firefightScore = EvaluateFirefightScore(friendlySubRecords, enemyRecords);
-                    // TODO: Add obstruct score?
-                    trials.Add(new()
-                    {
-                        headingDeg = angle,
-                        firefightScore = firefightScore,
-                        stationCost = patrol?.Cost(friendlyLeadRecord, enemyRecords) ?? 0
-                    });
+                    double turn = MeasureUtils.GetPositiveAngleDifference(angle, head.headingDeg) / 90;
+                    double score = friendlyLeadRecord.role == ExtrapolatedRecord.Role.Disengage
+                        ? MeasureStats.Approximation.HaversineDistanceYards(friendlyLeadRecord, target) / 2000
+                        : engagement.Score(friendlySubRecords, target);
+                    if (patrol != null)
+                        score = .55 * score - patrol.Cost(friendlyLeadRecord, target, engagement, battleships);
+                    // An instantaneous reversal in the projection costs real
+                    // time under helm. Prefer keeping the current tack on ties.
+                    score -= .18 * turn * turn;
+                    if (score > best) (best, course) = (score, angle);
                 }
-                // Normalize firepower within this division so the same mission
-                // constraint works for a lone scout and a squadron of cruisers.
-                var bestTrial = trials.OrderByDescending(t => t.firefightScore).First();
-                if (patrol != null)
-                {
-                    var spread = Math.Max(1, bestTrial.firefightScore - trials.Min(t => t.firefightScore));
-                    bestTrial = trials.OrderByDescending(t => .45 * t.firefightScore / spread - t.stationCost).First();
-                }
-                // Apply decision greedtly
-                friendlyLeadRecord.original.SetDesiredHeadingDeg(bestTrial.headingDeg);
+                friendlyLeadRecord.original.SetDesiredHeadingDeg(course);
             }
         }
     }
