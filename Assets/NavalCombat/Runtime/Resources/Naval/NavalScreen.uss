@@ -259,7 +259,9 @@ Button.division-button { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 
 .hud-section > .unity-foldout__toggle:hover .unity-toggle__text { color: var(--ui-link); }
 .hud-section .prose { margin-bottom: 5px; }
 .hud-section .status-row, .hud-section .weapon-row { font-size: 12px; }
-#shipStats { color: var(--ui-secondary); font-size: 13px; margin-bottom: 4px; }
+#shipStatsRow { flex-direction: row; align-items: flex-end; flex-shrink: 0; margin-bottom: 4px; font-size: 13px; }
+#shipStats { flex-grow: 1; flex-shrink: 1; min-width: 0; margin-bottom: 0; color: var(--ui-secondary); }
+#shipReadiness { flex-shrink: 0; margin-left: 6px; white-space: nowrap; color: var(--ui-warning); }
 .maneuver-row { flex-direction: row; align-items: center; }
 .maneuver-row > .unity-slider { flex-grow: 1; flex-basis: 0; min-width: 0; }
 .maneuver-row > .unity-float-field { width: 75px; }

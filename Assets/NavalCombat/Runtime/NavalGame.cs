@@ -528,6 +528,7 @@ public sealed partial class NavalGame : MonoBehaviour
         if(root==null)return;
         bridgeButton.SetEnabled(selection is ShipLog s && s.IsOnMap() && !IsSelectedContact);
         centerButton.SetEnabled(CanCenterOn(SelectedShip));
+        RefreshShipReadiness(SelectedShip);
         if(selection==null)return;
         shipSection.text=selection.GetMemberName();
         refreshing=true;

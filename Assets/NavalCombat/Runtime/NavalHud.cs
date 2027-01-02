@@ -11,7 +11,7 @@ public sealed partial class NavalGame
     Button fleetDynamic,fleetOob,bridgeButton,followButton,centerButton,pauseButton;
     readonly Button[] speedButtons=new Button[SpeedRates.Length];
     VisualElement battleScreen,maneuverOrders,damageTable,weaponReadout;
-    Label battleStatus,shipStats,currentManeuver,damageAlerts;
+    Label battleStatus,shipStats,shipReadiness,currentManeuver,damageAlerts;
     ScrollView battleLog,shipInspector;
     FloatField headingField,speedField;
     Slider headingSlider,speedSlider;
@@ -51,6 +51,16 @@ public sealed partial class NavalGame
         button.EnableInClassList("command-selected",visible);
         tooltips.UpdateTooltip(button,label);
         Q<Button>("touchSunkenShips").text=label;
+    }
+
+    void RefreshShipReadiness(ShipLog ship)
+    {
+        bool show = ship?.IsOnMap() == true && Session.CanInspect(ship) && ship.IsSurpriseRestricted();
+        shipReadiness.EnableInClassList("hidden", !show);
+        shipReadiness.text = show
+            ? U(ship.GetResolvedAwaking() ? "Core.Awaking ({0} min)" : "Core.Sleep ({0} min)",
+                ship.GetResolvedAwakeCountdownMinutes())
+            : "";
     }
 
     void RefreshContactPresentation()
@@ -195,7 +205,11 @@ public sealed partial class NavalGame
         damageAlerts=shipInspector.Q<Label>("damageAlerts");
         weaponReadout=shipInspector.Q<VisualElement>("weaponReadout");
         foreach(var child in shipInspector.contentContainer.Children().ToList())parked.Add(child);
-        shipSection.contentContainer.Add(shipStats);shipSection.Add(maneuverOrders);shipInspector.Add(shipSection);
+        var statsRow=new VisualElement{name="shipStatsRow"};
+        shipReadiness=new Label{name="shipReadiness"};
+        shipReadiness.AddToClassList("hidden");
+        statsRow.Add(shipStats);statsRow.Add(shipReadiness);
+        shipSection.Add(statsRow);shipSection.Add(maneuverOrders);shipInspector.Add(shipSection);
         SetupDivisionOrders();
         shipInspector.Add(damageSection);damageSection.Add(damageTable);damageSection.Add(damageAlerts);
         var damageHeader=new VisualElement{name="damageHeader"};
