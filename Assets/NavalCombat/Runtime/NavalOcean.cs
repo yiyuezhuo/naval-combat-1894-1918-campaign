@@ -93,7 +93,7 @@ public sealed partial class NavalWorld
     }
     void UpdateOcean()
     {
-        if(Session.Phase==BattlePhase.Running)
+        if(Session.Phase==BattlePhase.Running || Session.IsReplay)
         {
             surfaceClock+=(float)displayDelta;
             // Keep waves readable at fast-forward speeds. Wake age still follows the simulation.
@@ -127,7 +127,7 @@ public sealed partial class NavalWorld
                 var mesh=new Mesh{name="Ship wake ribbon"};mesh.MarkDynamic();go.GetComponent<MeshFilter>().sharedMesh=mesh;
                 var renderer=go.GetComponent<MeshRenderer>();renderer.sharedMaterial=wakeMaterial;renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=false;
                 wakes[ship]=trail=new WakeTrail{Object=go,Mesh=mesh};
-                if(!sinking && !Session.IsContact(ship))
+                if(!sinking && !Session.IsReplay && !Session.IsContact(ship))
                 {
                     var p=DisplayPosition(ship);var f=Quaternion.Euler(0,DisplayHeading(ship),0)*Vector3.forward*Mathf.Sign((float)ship.speedKnots);
                     // A steady-motion visual wake at scenario entry, replaced by sampled motion as play advances.
@@ -142,8 +142,19 @@ public sealed partial class NavalWorld
                 BuildSinkingWash(trail,view,ship);
                 continue;
             }
-            var since=Session.IsContact(ship)?Session.GameState.ContactSince(Session.PlayerRootGroupId,ship):default;
+            var since=Session.IsContact(ship)?Session.VisibleSince(ship):default;
             if(trail.ContactSince!=since){trail.ContactSince=since;trail.Samples.Clear();}
+            if(Session.IsReplay && trail.Samples.Count==0)
+            {
+                trail.LastSampleTime=surfaceClock;
+                for(int age=0;age<=WakeLifetime;age+=3)
+                {
+                    if(!Session.TryReplayMotion(ship,age,out var sample))break;
+                    var direction=Quaternion.Euler(0,sample.Heading,0)*Vector3.forward*Mathf.Sign(sample.Speed);
+                    trail.Samples.Add(new(Project(sample.Lat,sample.Lon),direction,surfaceClock-age,
+                        Mathf.Clamp01(Mathf.Abs(sample.Speed)/12)));
+                }
+            }
             var position=DisplayPosition(ship);
             var forward=Quaternion.Euler(0,DisplayHeading(ship),0)*Vector3.forward*((float)ship.speedKnots<0?-1:1);
             if(speed>.3f)

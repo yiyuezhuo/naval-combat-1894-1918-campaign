@@ -57,7 +57,7 @@ public sealed partial class NavalWorld
             int first=0;
             if(contact)
             {
-                var since=Session.GameState.ContactSince(Session.PlayerRootGroupId,ship);
+                var since=Session.VisibleSince(ship);
                 first=ship.timeLocLogs.FindIndex(point=>point.time>=since);
                 if(first<0)first=ship.timeLocLogs.Count;
             }

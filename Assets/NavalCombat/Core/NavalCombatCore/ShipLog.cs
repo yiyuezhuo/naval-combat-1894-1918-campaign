@@ -410,6 +410,19 @@ namespace NavalCombatCore
 
         [XmlAttribute]
         public double lonDeg;
+        [XmlAttribute] public double headingDeg, speedKnots;
+        [XmlAttribute, System.ComponentModel.DefaultValue(0d)] public double damagePoint;
+        [XmlAttribute, System.ComponentModel.DefaultValue(ShipOperationalState.Operational)] public ShipOperationalState condition;
+        [XmlAttribute, System.ComponentModel.DefaultValue(0)] public int engineFloods, boilerFloods;
+        [XmlAttribute, System.ComponentModel.DefaultValue(-1f)] public float portBeam = -1, starboardBeam = -1;
+        public List<FireLocation> fires;
+
+        public class FireLocation
+        {
+            [XmlAttribute] public string id;
+            [XmlAttribute] public float severity;
+            [XmlAttribute] public int sector;
+        }
     }
 
     public class AmmunitionLoadoutWeightRecord
@@ -549,6 +562,14 @@ namespace NavalCombatCore
         public double desiredHeadingDeg;
         public MapState mapState;
         public ShipLoss loss;
+        public ShipExplosion explosion;
+
+        public sealed class ShipExplosion
+        {
+            [XmlAttribute] public DateTime time;
+            [XmlAttribute] public Catastrophe kind;
+            public ShipBlastEvent Event(string target) => new(time, target, new DamageOutcome { Explosion = kind });
+        }
 
         // DCR Modifier or DCR modifier type?
 
@@ -1193,6 +1214,7 @@ namespace NavalCombatCore
         public void ClearLogs()
         {
             logs.Clear();
+            explosion = null;
 
             foreach (var bty in batteryStatus)
             {
@@ -2264,14 +2286,31 @@ namespace NavalCombatCore
             {
                 if (timeLocLogs.Count == 0 || timeLocLogs[^1].time.Minute != NavalGameState.Instance.scenarioState.dateTime.Minute)
                 {
-                    timeLocLogs.Add(new TimeLoc
-                    {
-                        time = NavalGameState.Instance.scenarioState.dateTime,
-                        latDeg = position.LatDeg,
-                        lonDeg = position.LonDeg
-                    });
+                    timeLocLogs.Add(TrackPoint(NavalGameState.Instance.scenarioState.dateTime));
                 }
             }
+        }
+
+        public TimeLoc TrackPoint(DateTime at)
+        {
+            var point = new TimeLoc {
+                time = at, latDeg = position.LatDeg, lonDeg = position.LonDeg,
+                headingDeg = headingDeg, speedKnots = speedKnots, damagePoint = damagePoint,
+                condition = operationalState, engineFloods = dynamicStatus.engineRoomFloodingHits,
+                boilerFloods = dynamicStatus.boilerRoomFloodingHits,
+                portBeam = searchLightHits?.portEnabled == true ? (float)searchLightHits.portDirectionDeg : -1,
+                starboardBeam = searchLightHits?.starboardEnabled == true ? (float)searchLightHits.starboardDirectionDeg : -1
+            };
+            foreach (var fire in subStates)
+            {
+                if (fire.severity <= 0 || (fire.lifeCycle != StateLifeCycle.ShipboardFire &&
+                    fire is not (SectorFireState or ShipboardFireState))) continue;
+                (point.fires ??= new()).Add(new TimeLoc.FireLocation {
+                    id = fire.objectId, severity = (float)fire.severity,
+                    sector = fire is SectorFireState sector ? (int)sector.fireAndSmokeVLocation : -1
+                });
+            }
+            return point;
         }
 
         public double EffectiveDamageControlRating => GetDamageControlRating() * crewDamageControlFactor * (1 + .2 * EnhancedTacticalTier());

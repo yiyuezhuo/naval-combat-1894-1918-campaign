@@ -6,8 +6,21 @@ using CoreUtils;
 
 namespace NavalCombatCore;
 
+// The first observer to acquire a target and the last to lose it update the fleet.
+// A change without a fleet switches fog on or off.
+// Only the acquisition carries a fix. Losing contact must not reveal the hidden position.
+public sealed class ContactChange
+{
+    [XmlAttribute] public DateTime time;
+    [XmlAttribute] public string side, target;
+    [XmlAttribute] public bool visible;
+    public TimeLoc fix;
+}
+
 public partial class NavalGameState
 {
+    public List<ContactChange> contactHistory = new();
+    public bool ShouldSerializecontactHistory() => contactHistory.Count != 0;
     [XmlIgnore] public bool FogOfWarEnabled { get; private set; }
     readonly HashSet<(ShipLog observer, ShipLog target)> visualContacts = new();
     HashSet<(string side, ShipLog target)> sideContacts = new(), previousSideContacts = new();
@@ -25,8 +38,15 @@ public partial class NavalGameState
 
     public void SetFogOfWar(bool enabled)
     {
-        if (FogOfWarEnabled == enabled) return;
+        if (FogOfWarEnabled == enabled)
+        {
+            // A resumed battle has no runtime contacts until the first refresh.
+            if (!enabled && contactHistory.LastOrDefault(c => c.side == null)?.visible == true)
+                contactHistory.Add(new ContactChange { time = scenarioState.dateTime });
+            return;
+        }
         FogOfWarEnabled = enabled;
+        contactHistory.Add(new ContactChange { time = scenarioState.dateTime, visible = enabled });
         hostileProximitySnapshot = null;
         sightedDuringMinute.Clear();
         contactSince.Clear();
@@ -83,9 +103,19 @@ public partial class NavalGameState
         {
             hostileProximitySnapshot = null;
             foreach (var key in previousSideContacts)
-                if (!sideContacts.Contains(key)) contactSince.Remove(key);
+                if (!sideContacts.Contains(key))
+                {
+                    contactSince.Remove(key);
+                    contactHistory.Add(new ContactChange { time = scenarioState.dateTime,
+                        side = key.side, target = key.target.objectId });
+                }
             foreach (var key in sideContacts)
-                if (!previousSideContacts.Contains(key)) contactSince[key] = scenarioState.dateTime;
+                if (!previousSideContacts.Contains(key))
+                {
+                    contactSince[key] = scenarioState.dateTime;
+                    contactHistory.Add(new ContactChange { time = scenarioState.dateTime, side = key.side,
+                        target = key.target.objectId, visible = true, fix = key.target.TrackPoint(scenarioState.dateTime) });
+                }
         }
         foreach (var observer in ships)
         {

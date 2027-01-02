@@ -186,6 +186,7 @@ public sealed partial class NavalGame : MonoBehaviour
         Click("load",LoadChosen);Click("back",ReturnToArchive);
         Click("viewScenarioImage",ViewScenarioImage);
         Click("archiveSettings",OpenSettingsDialog);
+        Click("archiveReplays",OpenReplayLibrary);
         bool fromMenu = MenuNavigation.Entry == MenuNavigation.Scenarios;
         Q<Label>("archiveTitle").parent.EnableInClassList("hidden", fromMenu);
         Q<Button>("archiveMainMenu").EnableInClassList("hidden", !fromMenu);
@@ -253,6 +254,7 @@ public sealed partial class NavalGame : MonoBehaviour
     }
     void Localize()
     {
+        Q<Button>("archiveReplays").text=Message("Replays","リプレイ","回放","回放");
         var wasRefreshing=refreshing;
         refreshing=true;
         try
@@ -557,6 +559,7 @@ public sealed partial class NavalGame : MonoBehaviour
         if(name!="battle"){World.EndDeckWalk();ClearOfficerCards();}
         World.ViewCamera.enabled=true;World.ViewCamera.cullingMask=name=="battle"?~(1<<NavalWorld.PreviewLayer):0;
         root.EnableInClassList("archive-screen",name=="archive");
+        root.EnableInClassList("replay-screen",name=="replay");
         root.EnableInClassList("briefing-screen",name=="briefing");
         root.EnableInClassList("battle-hud",name=="battle");if(name!="battle"){World.HideShipPreview();hudLeaderPortrait?.SetSuspended(true);}
         World.enabled=name=="battle";
@@ -590,6 +593,7 @@ public sealed partial class NavalGame : MonoBehaviour
     void Update()
     {
         if(root==null || errors.HandleInput())return;
+        if(Replay!=null){UpdateReplay();return;}
         if(handoff!=null){localAgents?.Pump(paused:true);return;}
         if(CurrentScreen=="battle" && Session?.UsesFleetTurns==true && RefreshFleetTurnControls())return;
         audioPlayer.SetPresentationState(CurrentScreen=="battle",modal,World);
@@ -659,6 +663,7 @@ public sealed partial class NavalGame : MonoBehaviour
     void LateUpdate()
     {
         if(errors?.IsOpen == true)return;
+        if(Replay!=null){LayoutReplayLabels();return;}
         if(root?.panel!=null && Session!=null && CurrentScreen=="battle"){UpdateMapLabels();UpdateRaidOverlay();UpdateHudPreview();tutorial?.Update();}
     }
     readonly List<VisualElement> labelLeaders=new();
@@ -750,6 +755,7 @@ public sealed partial class NavalGame : MonoBehaviour
     void OnApplicationPause(bool paused){if(paused)host?.Checkpoint(Session);}
     void OnDestroy()
     {
+        Replay?.Dispose();
         StopAgents();
         errors?.Dispose();
         previewCancellation?.Cancel();

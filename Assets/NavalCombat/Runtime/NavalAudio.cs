@@ -37,7 +37,7 @@ public sealed class NavalAudio : MonoBehaviour
     }
     public int ActiveVoiceCount=>voices.Count(v=>v.Active&&v.End>AudioSettings.dspTime);
     bool CanPlay=>isActiveAndEnabled && EffectsEnabled && effectsVolume>0 && viewActive && !modal
-        && session?.Phase==BattlePhase.Running && session.Speed!=SimulationSpeed.Paused && config!=null;
+        && (session?.Phase==BattlePhase.Running || session?.IsReplay==true) && session.Speed!=SimulationSpeed.Paused && config!=null;
 
     void Awake()
     {
@@ -70,7 +70,7 @@ public sealed class NavalAudio : MonoBehaviour
         shotWorld.ShotsPresented+=Shots;shotWorld.TorpedoesPresented+=Torpedoes;session.Changed+=StateChanged;
         shotWorld.LargeExplosionPresented+=LargeExplosion;
     }
-    void Detach()
+    internal void Detach()
     {
         if(session==null)return;
         shotWorld.ShotsPresented-=Shots;shotWorld.TorpedoesPresented-=Torpedoes;session.Changed-=StateChanged;

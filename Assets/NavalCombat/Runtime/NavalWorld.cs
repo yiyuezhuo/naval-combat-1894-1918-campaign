@@ -312,24 +312,24 @@ public sealed partial class NavalWorld : MonoBehaviour
         if (walker!=null && walker.Valid) walker.Tick(ViewCamera);
         UpdateWakes();
         UpdateTracks();
-        UpdateRangeOverlay(selected);
+        if(!Session.IsReplay)UpdateRangeOverlay(selected);
         usedEffects=0;
         var lineWidth=Mathf.Max(1,distance/1600);
-        if(ViewMode!="Bridge")
+        if(!Session.IsReplay && ViewMode!="Bridge")
             foreach(var ship in Session.GameState.shipLogsOnMap)
                 if(ship.IsManeuverLeader() && (Session.IsObserverMode || Session.IsPlayerSideMember(ship)))
                     DrawCourseOrder(ship,DisplayPosition(ship)+Vector3.up*OverlayHeight(3));
         if(selected!=null)
         {
             var p=DisplayPosition(selected)+Vector3.up*OverlayHeight(3);
-            if(ViewMode=="Chart" && Session.CanInspect(selected))DrawSearchlightSectors(selected,p);
-            if(ViewMode!="Bridge" && Session.CanInspect(selected))DrawSelectedFireLines(selected,p);
+            if(!Session.IsReplay && ViewMode=="Chart" && Session.CanInspect(selected))DrawSearchlightSectors(selected,p);
+            if(!Session.IsReplay && ViewMode!="Bridge" && Session.CanInspect(selected))DrawSelectedFireLines(selected,p);
             if(ViewMode!="Bridge")
             {
                 var radius=SelectionRadius(selected);
                 for(int i=0;i<32;i++){float a=i*Mathf.PI/16,b=(i+1)*Mathf.PI/16;Line(p+new Vector3(Mathf.Sin(a),0,Mathf.Cos(a))*radius,p+new Vector3(Mathf.Sin(b),0,Mathf.Cos(b))*radius,OverlayColor(SelectionColor),lineWidth,ChartOverlayLayer);}
             }
-            if(Session.CanInspect(selected) && selected.HasManualRoute())
+            if(!Session.IsReplay && Session.CanInspect(selected) && selected.HasManualRoute())
             {
                 var color=OverlayColor(Color.white);
                 foreach(var waypoint in selected.manualRoute)

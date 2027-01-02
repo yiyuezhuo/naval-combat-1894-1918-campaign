@@ -400,6 +400,8 @@ namespace NavalCombatCore
                 sourceName = classSector.name.Clone(),
                 damageClass = classSector.damageClass,
                 headingDeg = firingAngle,
+                launchTime = NavalGameState.Instance.scenarioState.dateTime,
+                launchPosition = platform.position.Clone(),
                 position = platform.position.Clone(),
                 shooterId = platform.objectId,
                 desiredTargetObjectId = target?.objectId,

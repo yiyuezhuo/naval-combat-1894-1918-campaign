@@ -286,6 +286,8 @@ public sealed partial class BattleSession : IBattleCommands
         GameState.PrepareLeaderInfluence();
         Phase = BattlePhase.Running;
         if (freshStart) StartScenarioRaids();
+        // Anchor the existing minute tracks before the first movement step.
+        foreach (var ship in GameState.shipLogsOnMap) ship.StepLogging();
         RecordVisibleContacts();
         NotifyChanged();
     }
@@ -970,10 +972,10 @@ public sealed partial class BattleSession : IBattleCommands
         return false;
     }
 
-    public bool HasPlayerFog => GameState?.FogOfWarEnabled == true && PlayerRootGroupId != null && !IsObserverMode;
+    public bool HasPlayerFog => (IsReplay ? replayFog : GameState?.FogOfWarEnabled == true) && PlayerRootGroupId != null && !IsObserverMode;
     public bool CanInspect(IShipGroupMember member) => !HasPlayerFog || IsPlayerSideMember(member);
     public bool CanDisplay(ShipLog ship) => !HasPlayerFog || ship != null &&
-        (IsPlayerSideMember(ship) || GameState.SideHasContact(PlayerRootGroupId, ship));
+        (IsPlayerSideMember(ship) || (IsReplay ? replayContacts.ContainsKey(ship) : GameState.SideHasContact(PlayerRootGroupId, ship)));
     public bool IsContact(ShipLog ship) => HasPlayerFog && ship != null && !IsPlayerSideMember(ship);
 
     public bool CanPresentShot(GunneryShotResolvedEvent shot) => !HasPlayerFog ||
@@ -1016,7 +1018,7 @@ public sealed partial class BattleSession : IBattleCommands
             yield break;
         foreach (var entry in GameState.shipLogs
             .Where(ship => ship != null && CanInspect(ship))
-            .SelectMany(ship => ship.logs.Select(log => (ship, log)))
+            .SelectMany(ship => ship.logs.Where(log => !IsReplay || log.time <= GameState.scenarioState.dateTime).Select(log => (ship, log)))
             .OrderByDescending(entry => entry.log.time)
             .Take(limit))
         {

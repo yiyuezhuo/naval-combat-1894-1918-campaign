@@ -125,6 +125,7 @@ public sealed partial class NavalGame
             if(host != null && Session.Phase!=BattlePhase.Ended)ActionButton(body,host.SuspendLabel,()=>host.Suspend(Session));
             if(host == null)ActionButton(body,U("Ui.Pause.Restart"),()=>Confirm(U("Ui.Pause.Restart"),LoadChosen));
             ActionButton(body,L("ActionReport"),OpenReport);
+            AddReplayActions(body, false);
             if(host!=null && Session.Phase==BattlePhase.Ended)
                 AddReturnToCampaign(body);
             else
@@ -137,19 +138,21 @@ public sealed partial class NavalGame
     {
         ActionButton(parent,Message("Return to campaign","戦略画面に戻る","返回战略界面","返回戰略介面"),host.ReturnToHost).name="returnToCampaign";
     }
-    void OpenReport()
+    void OpenReport() => OpenReportPage(true);
+    void OpenReportPage(bool finish)
     {
         if(Session==null)return;
         if(Session.Phase==BattlePhase.Ended)
         {
             lastPhase=Session.Phase;
-            host?.Finish(Session);
+            if(finish)host?.Finish(Session);
         }
         var plans=new VictoryPlans();
         var page=PushDialog(L("AfterActionReport"),BuildVictoryReport(plans),plans.Dispose,"large");
         if(Session.Phase==BattlePhase.Ended)
         {
             page.Actions.Clear();ActionButton(page.Actions,L("ViewFinalSituation"),()=>ClearDialogs());
+            AddReplayActions(page.Actions, true);
             if(host!=null)
             {
                 AddReturnToCampaign(page.Actions);

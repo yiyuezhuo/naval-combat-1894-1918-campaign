@@ -29,6 +29,8 @@ namespace NavalCombatCore
         public string desiredTargetObjectId;
         public ShipLog GetDesiredTarget() => EntityManager.Instance.Get<ShipLog>(desiredTargetObjectId); // torpedo may not attack its initial desired target but this can be labeled
 
+        public DateTime launchTime, endTime;
+        public LatLon launchPosition;
         public LatLon position = new();
         public double speedKnots; // current speed vs "max" speed defined in the class
         public double headingDeg;
@@ -223,6 +225,7 @@ namespace NavalCombatCore
                 mapState = MapState.Destroyed;
                 endgameType = LaunchedTorpedoEndgameType.OutOfRange;
             }
+            if (mapState == MapState.Destroyed) endTime = NavalGameState.Instance.scenarioState.dateTime;
             if (blast != null && endgameType == LaunchedTorpedoEndgameType.Hit)
                 NavalGameState.Instance.PublishBlast(blast);
         }

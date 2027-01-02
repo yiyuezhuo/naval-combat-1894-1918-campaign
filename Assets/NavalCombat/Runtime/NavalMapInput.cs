@@ -82,7 +82,7 @@ public sealed partial class NavalGame
 
     static int Pressed(KeyControl key)=>key.isPressed || key.wasPressedThisFrame ? 1 : 0;
     static Vector2 PanKeys(Keyboard keys)=>new(Pressed(keys.dKey)-Pressed(keys.aKey),Pressed(keys.wKey)-Pressed(keys.sKey));
-    bool CanNavigateMap(Keyboard keys)=>(World.ViewMode is "3D" or "Chart") && !World.OnDeck && ViewKeys.CanRead(mapInput,keys);
+    bool CanNavigateMap(Keyboard keys)=>(World.ViewMode is "3D" or "Chart") && !World.OnDeck && ViewKeys.CanRead(Replay == null ? mapInput : replayMap,keys);
 
     void ReadMapNavigation(Keyboard keys)
     {

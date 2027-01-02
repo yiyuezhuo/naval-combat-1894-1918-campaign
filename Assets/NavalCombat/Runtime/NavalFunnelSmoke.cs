@@ -39,7 +39,7 @@ public sealed partial class NavalWorld
         var trail=view.SmokeTrail??=new FunnelTrail();
         var now=Session.GameState.scenarioState.dateTime;
         if(trail.Time==now && trail.Time!=default)return;
-        var since=Session.IsContact(ship)?Session.GameState.ContactSince(Session.PlayerRootGroupId,ship):default;
+        var since=Session.IsContact(ship)?Session.VisibleSince(ship):default;
         var p=Project(ship.position.LatDeg,ship.position.LonDeg);
         float heading=(float)ship.headingDeg,speed=(float)ship.speedKnots*.514444f;
         var pose=FunnelPose(p,heading);
@@ -53,7 +53,14 @@ public sealed partial class NavalWorld
             // A newly spotted ship has no interpolation interval until its next step.
             int hold=motionFraction<1 && !previousShips.ContainsKey(ship)?1:0;
             for(int i=1;i<poses.Length;i++)
-                poses[i]=new(p.x-(i-hold)*speed*pose.z,p.z-(i-hold)*speed*pose.w,pose.z,pose.w);
+            {
+                if(Session.TryReplayMotion(ship,i,out var sample))
+                    poses[i]=FunnelPose(Project(sample.Lat,sample.Lon),sample.Heading);
+                else if(Session.IsReplay && i>1)
+                    poses[i]=poses[i-1];
+                else
+                    poses[i]=new(p.x-(i-hold)*speed*pose.z,p.z-(i-hold)*speed*pose.w,pose.z,pose.w);
+            }
         }
         else if(elapsed>=1)
         {
@@ -78,7 +85,9 @@ public sealed partial class NavalWorld
         if((reset || elapsed>1) && motionFraction<1 && previousShips.TryGetValue(ship,out var before))
             poses[1]=FunnelPose(before.position,before.heading);
         poses[0]=pose;
-        trail.Time=now;
+        // Replay supplies fractional poses. Advance the history clock only on
+        // whole seconds, or a high frame rate would leave the plume behind.
+        trail.Time=Session.IsReplay ? now.AddTicks(-(now.Ticks%TimeSpan.TicksPerSecond)) : now;
         trail.ContactSince=since;
         trail.Heading=heading;
         trail.Speed=speed;

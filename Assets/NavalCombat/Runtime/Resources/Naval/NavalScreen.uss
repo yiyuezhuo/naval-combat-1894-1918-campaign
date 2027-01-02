@@ -93,6 +93,21 @@
 .hint-action .hint-key { border-width: 1px; border-color: var(--ui-secondary); border-radius: 3px; height: 17px; padding: 0 4px; font-size: 10px; -unity-text-align: middle-center; }
 .ship-label { border-radius: var(--ui-radius-sm); position: absolute; left: 0; top: 0; color: #ff837a; background-color: var(--ui-caption); font-size: 12px; padding: 2px 4px; max-width: 150px; }
 .ship-label.friendly { color: var(--ui-link); }
+.replay-screen .masthead, .replay-screen #status { display: none; }
+#replayPanel { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+#replayMap { flex-grow: 1; overflow: hidden; }
+.replay-bar { background-color: var(--ui-bg); padding: 4px 10px; }
+#replayControls { padding-bottom: 9px; }
+#replayBadge { color: var(--ui-link); -unity-font-style: bold; padding: 0 10px 0 4px; }
+#replayTitle, #replayInfo { flex-grow: 1; flex-basis: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#replayInfo, #replayElapsed { color: var(--ui-secondary); font-size: 13px; padding: 0 6px; }
+#replayClock { font-size: 20px; -unity-font-style: bold; min-width: 104px; padding: 0 6px; }
+#replayView { width: 248px; }
+#replayEvents { color: var(--ui-link); margin: 0 12px; font-size: 13px; }
+#replayRate { width: 90px; }
+#replayPlay { min-width: 82px; }
+#replaySlider { flex-grow: 1; min-width: 80px; height: 26px; margin: 0 12px; }
+.replay-file { -unity-text-align: middle-left; white-space: normal; flex-shrink: 0; padding: 8px; }
 .wreck-pin { position: absolute; left: 0; top: 0; width: 24px; height: 24px; padding: 1px; border-radius: 12px; background-color: var(--ui-caption); --unity-image-tint-color: #ef958d; }
 .wreck-pin.friendly { --unity-image-tint-color: #87c9ed; }
 .wreck-stem { position: absolute; width: 1px; height: 18px; top: 24px; left: 11px; }

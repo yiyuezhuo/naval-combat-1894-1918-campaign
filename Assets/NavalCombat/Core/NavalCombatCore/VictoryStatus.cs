@@ -410,8 +410,13 @@ namespace NavalCombatCore
         public static ObservedDamage ClassifyDamage(ShipLog ship)
         {
             if (ship.mapState == MapState.Destroyed) return ObservedDamage.Sunk;
-            if (ship.damagePoint == 0) return ObservedDamage.Undamaged;
-            var ratio = ship.damagePoint / Math.Max(1, ship.shipClass.damagePoint);
+            return ClassifyDamage(ship.damagePoint, ship.shipClass.damagePoint);
+        }
+
+        public static ObservedDamage ClassifyDamage(double damage, double maximum)
+        {
+            if (damage == 0) return ObservedDamage.Undamaged;
+            var ratio = damage / Math.Max(1, maximum);
             return ratio > 0.7 ? ObservedDamage.Heavy : ratio > 0.25 ? ObservedDamage.Medium : ObservedDamage.Light;
         }
 

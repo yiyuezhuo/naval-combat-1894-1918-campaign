@@ -111,6 +111,13 @@ namespace CoreUtils
 
         static EntityManager _instance;
 
+        internal static EntityManager Exchange(EntityManager next)
+        {
+            var previous = _instance;
+            _instance = next;
+            return previous;
+        }
+
         public static EntityManager Instance
         {
             get

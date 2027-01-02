@@ -91,7 +91,7 @@ public sealed partial class BattleSession
             t.visibility.ToString(), t.seaStateBeaufort, t.weaponSimulationAssignmentClock.intervalSeconds,
             GameState.shipLogsOnMap.Where(IsPlayerSideMember).Select(DescribeFriendly).ToArray(),
             Contacts().Select(x => new Contact(TrackOf(x), ShipTypeLossItem.ClassifyDamage(x).ToString(),
-                HasPlayerFog ? GameState.ContactSince(PlayerRootGroupId, x) : null,
+                HasPlayerFog ? VisibleSince(x) : null,
                 x.shipClass.batteryRecords.Select(b => (double)b.shellSizeInch).Distinct().ToArray())).ToArray())
         {
             Controller = seat?.Controller,

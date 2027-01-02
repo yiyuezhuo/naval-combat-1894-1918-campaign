@@ -21,6 +21,25 @@ public sealed partial class NavalWorld
     double displayDelta;
     float visualSeconds;
 
+    internal void ResetReplayMotion()
+    {
+        OnVisibilityChanged();
+        ResetWakes();
+        previousShips.Clear();
+        previousTorpedoes.Clear();
+        foreach(var view in shipViews.Values)view.SmokeTrail=null;
+        displayTime=Session.GameState.scenarioState.dateTime;
+        displayDelta=visualSeconds=0;
+    }
+
+    internal void DetachReplay()
+    {
+        DetachMotion();
+        ResetReplayMotion();
+        ResetShipViews();
+        Session=null;
+    }
+
     void DetachMotion()
     {
         if(Session==null)return;

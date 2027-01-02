@@ -82,14 +82,26 @@ namespace NavalCombatCore
     {
         public event Action<GunneryShotResolvedEvent> GunneryShotResolved;
         public event Action<ShipBlastEvent> ShipBlast;
-        internal void PublishBlast(ShipBlastEvent blast) => ShipBlast?.Invoke(blast);
+        static void NoteExplosion(string id, DateTime time, DamageOutcome result)
+        {
+            if (result is { Explosion: not Catastrophe.None } && EntityManager.Instance.Get<ShipLog>(id) is { } target)
+                target.explosion ??= new() { time = time, kind = result.Explosion };
+        }
+        internal void PublishBlast(ShipBlastEvent blast)
+        {
+            NoteExplosion(blast.TargetId, blast.ResolutionTime, blast.Outcome);
+            ShipBlast?.Invoke(blast);
+        }
         internal void PublishCatastrophe(ShipLog target, Catastrophe kind) =>
             PublishBlast(new ShipBlastEvent(scenarioState.dateTime, target.objectId, new DamageOutcome { Explosion = kind }));
         public event Action<TorpedoLaunchedEvent> TorpedoLaunched;
         internal void PublishTorpedoLaunched(TorpedoLaunchedEvent launched) => TorpedoLaunched?.Invoke(launched);
 
-        internal void PublishGunneryShotResolved(GunneryShotResolvedEvent resolvedEvent) =>
+        internal void PublishGunneryShotResolved(GunneryShotResolvedEvent resolvedEvent)
+        {
+            NoteExplosion(resolvedEvent.TargetId, resolvedEvent.ResolutionTime, resolvedEvent.Outcome);
             GunneryShotResolved?.Invoke(resolvedEvent);
+        }
 
         public static ObstacleAvoidanceMode playerControlObstacleAvoidanceMode = ObstacleAvoidanceMode.Weak;
         public const double TacticalManeuverDistanceYards = 16000d;
@@ -801,6 +813,31 @@ namespace NavalCombatCore
         public static void ClearInstance()
         {
             _instance = null;
+        }
+
+        // Ship models resolve IDs through the active registry. Keep the entire prior
+        // registry intact while an offline replay owns the world, including on failure.
+        public sealed class ReplayScope : IDisposable
+        {
+            readonly NavalGameState previous;
+            readonly EntityManager registry;
+            bool disposed;
+
+            public ReplayScope(NavalGameState display)
+            {
+                previous = _instance;
+                registry = EntityManager.Exchange(new EntityManager());
+                try { UpdateInstance(display); }
+                catch { Dispose(); throw; }
+            }
+
+            public void Dispose()
+            {
+                if (disposed) return;
+                disposed = true;
+                _instance = previous;
+                EntityManager.Exchange(registry);
+            }
         }
 
         /// <summary>Explicit installation edit. Retain surviving states by ID, remove deleted
