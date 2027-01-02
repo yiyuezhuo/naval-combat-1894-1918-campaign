@@ -4,7 +4,7 @@ The game hosts one IPv4 loopback listener per battle. Each controller pulls its 
 
 ## Two local controllers
 
-1. Open a standalone scenario and select **Turn-Based Battle**. Choose **Agent → Local API** separately for both sides. Enable **Fog of war** and start.
+1. Check **Fog-of-War** beside **Settings** on the scenario selection screen, then open a standalone scenario. Select **Turn-Based Battle**, choose **Agent → Local API** separately for both sides and start.
 2. Open **Fleet**. Use **Copy private connection** for one fleet. Save that single JSON object to a private file outside the project. Repeat for the other fleet using a separate file. Close the dialog so orders can resume.
 3. Give each session only its own file. Ask it to control that seat through `local_agent.py`, wait for turns and use no other game data. With two concurrent sessions either can go first. When using a single operator to alternate sessions, switch after each commit. Waiting for the next turn before switching will block both.
 4. At each new timestamp inspect the last report and plan again. Simulation advances by up to 120 seconds once all active seats have committed. A pending disengagement or similar end decision belongs to the host. Leave the result screen open until both clients have read their final reports.

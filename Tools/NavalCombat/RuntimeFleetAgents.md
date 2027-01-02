@@ -1,6 +1,6 @@
 # Runtime fleet agents
 
-Start a standalone naval scenario, open **Turn-Based Battle** and assign **Agent** to one or more fleets. Choose each fleet's connection independently. Enable **Fog of war** before starting if the controller should only see shared contacts. Existing single-player, observer and in-process options remain available.
+On the scenario selection screen, leave **Fog-of-War** enabled if controllers should only see shared contacts. Select a standalone scenario, open **Turn-Based Battle** and assign **Agent** to one or more fleets. Choose each fleet's connection independently. Existing single-player, observer and in-process options remain available.
 
 | Connection | Behavior |
 | --- | --- |

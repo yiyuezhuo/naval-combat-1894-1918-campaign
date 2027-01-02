@@ -35,8 +35,6 @@ public sealed partial class NavalGame
                 form.style.display = field.index == (int)FleetController.Agent ? DisplayStyle.Flex : DisplayStyle.None);
             body.Add(form);
         }
-        var fog = new Toggle { text = "Fog of war", name = "turnFog", value = fogOfWar };
-        body.Add(fog);
         var page = PushDialog(L("TurnBasedBattle"), body, size:"medium");
         ActionButton(page.Actions, "Start battle", () =>
         {
@@ -47,7 +45,7 @@ public sealed partial class NavalGame
                 foreach (var seat in settings.Where(x => x.Controller == FleetController.Agent))
                     clients[seat.SideId] = forms[seat.SideId].CreateClient();
                 ClearDialogs();
-                StartFleetTurns(settings, fog.value);
+                StartFleetTurns(settings, scenarioFogOfWar.value);
                 foreach (var side in clients.Keys.ToArray())
                 {
                     forms[side].Apply(this, side, clients[side]);
@@ -65,7 +63,7 @@ public sealed partial class NavalGame
     {
         if (host != null || Session?.Phase != BattlePhase.Briefing)
             throw new InvalidOperationException("Fleet seats require a standalone scenario briefing.");
-        fogOfWar = fog;
+        scenarioFogOfWar.SetValueWithoutNotify(fog);
         Session.GameState.SetFogOfWar(fog);
         Session.StartFleetBattle(seats);
         EnterBattle();

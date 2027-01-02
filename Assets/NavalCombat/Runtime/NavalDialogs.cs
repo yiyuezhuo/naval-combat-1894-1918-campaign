@@ -145,6 +145,9 @@ public sealed partial class NavalGame
         if(Session.Phase==BattlePhase.Ended)
         {
             lastPhase=Session.Phase;
+            // A selected enemy contact now has a full inspector, even without reselection.
+            RefreshContactPresentation();
+            nextRefresh=nextPanelRefresh=0;
             if(finish)host?.Finish(Session);
         }
         var plans=new VictoryPlans();
@@ -741,7 +744,7 @@ public sealed partial class NavalGame
             }, (int)game.scenarioState.Moonlight) { name = "settingsMoonlight" };
             body.Add(moonlight);
         }
-        var fog=new Toggle(Message("Fog of war","戦場の霧","战争迷雾","戰爭迷霧")){name="settingsFogOfWar",value=fogOfWar};body.Add(fog);
+        var fog=new Toggle(U("Ui.Fog-of-War")){name="settingsFogOfWar",value=scenarioFogOfWar.value};body.Add(fog);
         var debug=new Toggle(Message("Debug mode","デバッグモード","调试模式","除錯模式")){name="settingsDebug",value=debugMode};body.Add(debug);
         var rightDrag=RightDragPreference.CreateField(applyImmediately:false);body.Add(rightDrag);
         var scale=new Slider(Message("Ship scale","艦船倍率","舰船显示比例","艦船顯示比例"),1,12){value=Q<Slider>("scale").value};body.Add(scale);
@@ -823,12 +826,12 @@ public sealed partial class NavalGame
                 game.scenarioState.leaderRulesChosen = true;
                 game.PrepareLeaderInfluence();
             }
-            if(fogOfWar!=fog.value)
+            if(scenarioFogOfWar.value!=fog.value)
             {
-                fogOfWar=fog.value;
-                if(CurrentScreen=="battle")
+                scenarioFogOfWar.value=fog.value;
+                if(CurrentScreen=="battle" && Session.Phase==BattlePhase.Running)
                 {
-                    Session.GameState.SetFogOfWar(fogOfWar);
+                    Session.GameState.SetFogOfWar(fog.value);
                     World.OnVisibilityChanged();
                     Select(selection);
                     nextPanelRefresh=0;

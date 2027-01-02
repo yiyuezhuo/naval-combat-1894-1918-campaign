@@ -972,7 +972,9 @@ public sealed partial class BattleSession : IBattleCommands
         return false;
     }
 
-    public bool HasPlayerFog => (IsReplay ? replayFog : GameState?.FogOfWarEnabled == true) && PlayerRootGroupId != null && !IsObserverMode;
+    // Replays also use Ended, but their fleet views follow the recorded visibility.
+    public bool HasPlayerFog => PlayerRootGroupId != null && !IsObserverMode &&
+        (IsReplay ? replayFog : Phase != BattlePhase.Ended && GameState?.FogOfWarEnabled == true);
     public bool CanInspect(IShipGroupMember member) => !HasPlayerFog || IsPlayerSideMember(member);
     public bool CanDisplay(ShipLog ship) => !HasPlayerFog || ship != null &&
         (IsPlayerSideMember(ship) || (IsReplay ? replayContacts.ContainsKey(ship) : GameState.SideHasContact(PlayerRootGroupId, ship)));

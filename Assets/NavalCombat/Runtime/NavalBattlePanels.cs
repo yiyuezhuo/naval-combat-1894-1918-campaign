@@ -12,7 +12,8 @@ public sealed partial class NavalGame
 {
     bool hideHudLeaderPortrait;
     bool debugMode;
-    bool fogOfWar;
+    const string FogOfWarKey = "Naval.FogOfWar";
+    Toggle scenarioFogOfWar;
     string planSignature;
     Texture2D vesselPlan;
     ShipNamePrefixMode shipNamePrefix;
@@ -36,7 +37,13 @@ public sealed partial class NavalGame
         SetupCatalogFilter();
         var wars=Q<DropdownField>("warFilter");wars.choices=WarFilterChoices();wars.SetValueWithoutNotify(wars.choices[0]);wars.RegisterValueChangedCallback(_=>Filter());
         var history=Q<DropdownField>("historyFilter");history.choices=new(){U("Ui.Archive.AllTypes"),U("Ui.Archive.Historical"),U("Ui.Archive.NonHistorical")};history.SetValueWithoutNotify(history.choices[0]);history.RegisterValueChangedCallback(_=>Filter());
-        fogOfWar=PlayerPrefs.GetInt("Naval.FogOfWar",0)!=0;
+        scenarioFogOfWar=Q<Toggle>("scenarioFogOfWar");
+        scenarioFogOfWar.SetValueWithoutNotify(PlayerPrefs.GetInt(FogOfWarKey,1)!=0);
+        scenarioFogOfWar.RegisterValueChangedCallback(e=>
+        {
+            PlayerPrefs.SetInt(FogOfWarKey,e.newValue?1:0);
+            PlayerPrefs.Save();
+        });
         debugMode=PlayerPrefs.GetInt("Naval.DebugMode",0)!=0;
         BindOrder(headingField,headingSlider,(id,value)=>Session.SetDesiredHeading(id,value));
         BindOrder(speedField,speedSlider,(id,value)=>Session.SetDesiredSpeed(id,value));
@@ -93,7 +100,6 @@ public sealed partial class NavalGame
         PlayerPrefs.SetInt("Naval.HideHudLeaderPortrait",hideHudLeaderPortrait?1:0);
         PlayerPrefs.SetInt(NavalLeaderPortraitCache.LowQualityPreference,cardPortraits.LowQuality?1:0);
         PlayerPrefs.SetInt("Naval.OfficerCardSort",(int)cardSort);
-        PlayerPrefs.SetInt("Naval.FogOfWar",fogOfWar?1:0);
         PlayerPrefs.SetInt("Naval.DebugMode",debugMode?1:0);
         PlayerPrefs.SetInt("Naval.LabelMode",shipLabelMode);PlayerPrefs.SetInt("Naval.HideSmallLabels",hideSmallShipLabels?1:0);PlayerPrefs.SetFloat("Naval.LabelMinPixels",shipLabelMinPixels);
         PlayerPrefs.SetInt("Naval.NamePrefix",(int)shipNamePrefix);PlayerPrefs.SetInt("Naval.TrimName",trimShipSuffix?1:0);

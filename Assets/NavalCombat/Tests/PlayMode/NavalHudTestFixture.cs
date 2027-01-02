@@ -19,24 +19,32 @@ public abstract class NavalHudTestFixture : RuntimeUITestFixture
 {
     protected NavalGame game;
 
-    protected IEnumerator OpenFleet(string scenario, string flagship, BattleParticipationMode participation = BattleParticipationMode.FleetCommand)
+    const BindingFlags Flags = BindingFlags.NonPublic | BindingFlags.Instance;
+    void CloseDialogs() => typeof(NavalGame).GetMethod("ClearDialogs", Flags).Invoke(game, new object[] { false });
+
+    protected IEnumerator OpenArchive()
     {
         yield return EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/NavalCombat/Scenes/NavalCombat.unity",
             new LoadSceneParameters(LoadSceneMode.Single));
         game = Object.FindAnyObjectByType<NavalGame>();
         yield return new WaitUntil(() => game.Ready);
         SetUIContent(game.GetComponent<UIDocument>());
-        const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Instance;
-        void CloseDialogs() => typeof(NavalGame).GetMethod("ClearDialogs", flags).Invoke(game, new object[] { false });
         CloseDialogs();
+        yield return null;
+    }
+
+    protected IEnumerator OpenFleet(string scenario, string flagship,
+        BattleParticipationMode participation = BattleParticipationMode.FleetCommand, bool fogOfWar = false)
+    {
+        yield return OpenArchive();
+        rootVisualElement.Q<Toggle>("scenarioFogOfWar").SetValueWithoutNotify(fogOfWar);
         var loading = game.OpenScenarioAsync(scenario);
         yield return new WaitUntil(() => loading.IsCompleted);
         loading.GetAwaiter().GetResult();
         var session = game.Session;
         var lead = session.GameState.shipLogsOnMap.Single(s => s.namedShip.name.english == flagship);
-        typeof(NavalGame).GetField("selectedPost", flags).SetValue(game,
+        typeof(NavalGame).GetField("selectedPost", Flags).SetValue(game,
             session.RootGroups.Single(g => g.objectId == session.GetSideId(lead)));
-        typeof(NavalGame).GetField("fogOfWar", flags).SetValue(game, false);
         game.StartParticipation(participation);
         session.SetSimulationSpeed(SimulationSpeed.Paused);
         CloseDialogs();

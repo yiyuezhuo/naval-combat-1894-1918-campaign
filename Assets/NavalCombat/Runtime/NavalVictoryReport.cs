@@ -102,7 +102,7 @@ public sealed partial class NavalGame
         var columns = new VisualElement();
         columns.AddToClassList("columns");
         detail.Add(columns);
-        bool restricted=Session.HasPlayerFog && Session.Phase!=NavalCombat.Application.BattlePhase.Ended;
+        bool restricted=Session.HasPlayerFog;
         foreach(var side in status.sideVictoryStatuses)
         {
             if(restricted && side.sideObjectId!=Session.PlayerRootGroupId)continue;

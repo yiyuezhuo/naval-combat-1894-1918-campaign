@@ -258,6 +258,7 @@ public sealed partial class NavalGame : MonoBehaviour
     void Localize()
     {
         Q<Button>("archiveReplays").text=Message("Replays","リプレイ","回放","回放");
+        scenarioFogOfWar.text=U("Ui.Fog-of-War");
         var wasRefreshing=refreshing;
         refreshing=true;
         try
@@ -453,7 +454,7 @@ public sealed partial class NavalGame : MonoBehaviour
     public void StartParticipation(BattleParticipationMode mode)
     {
         // Initial raid planning must use the same contacts as the running battle.
-        Session.GameState.SetFogOfWar(fogOfWar);
+        Session.GameState.SetFogOfWar(scenarioFogOfWar.value);
         bool freshStart=host?.Resuming != true;
         if(mode==BattleParticipationMode.Observer)Session.StartObserverBattle(freshStart);
         else if(mode==BattleParticipationMode.RolePlaying)Session.StartRolePlayingBattle(selectedPost.objectId,freshStart);

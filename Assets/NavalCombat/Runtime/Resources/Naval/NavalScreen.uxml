@@ -13,7 +13,10 @@
         <ui:DropdownField name="warFilter" />
         <ui:DropdownField name="historyFilter" />
         <ui:DropdownField name="recommendationFilter" />
-        <ui:Button name="archiveSettings" text="Settings" tooltip="Ui.Shell.Settings" />
+        <ui:VisualElement class="scenario-settings">
+          <ui:Button name="archiveSettings" text="Settings" tooltip="Ui.Shell.Settings" />
+          <ui:Toggle name="scenarioFogOfWar" text="Fog of war" />
+        </ui:VisualElement>
         <ui:Button name="archiveReplays" text="Replays" />
         <ui:Button name="archiveMainMenu" class="hidden" tooltip="Ui.Main.Return" style="margin-left:auto;" />
       </ui:VisualElement>
