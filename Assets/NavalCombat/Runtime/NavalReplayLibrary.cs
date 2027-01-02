@@ -131,8 +131,15 @@ public sealed partial class NavalGame
 
     void ExitReplay()
     {
+        journal?.Dispose();
+        journal = null;
         replayPanel?.RemoveFromHierarchy();
         replayPanel = null;
+        replayMap = null;
+        replaySlider = null;
+        replayRate = null;
+        replayClock = replayElapsed = replayInfo = null;
+        replayPlay = replayEvents = replayChart = replayModels = replayFollow = null;
         replayLabels.Clear();
         replaySelection = null;
         if (Replay != null)

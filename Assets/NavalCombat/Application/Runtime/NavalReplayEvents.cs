@@ -60,6 +60,7 @@ internal sealed class NavalReplayEvents
     }
 
     public Batch Find(int second) => batches.GetValueOrDefault(second);
+    public IEnumerable<GunneryShotResolvedEvent> Shots => batches.Values.SelectMany(b => b.Shots);
 
     void AddShot(NavalReplayTrack from, string id, string weapon, DateTime time, double inches,
         double yards, bool hit, MountFiringRecord gun)

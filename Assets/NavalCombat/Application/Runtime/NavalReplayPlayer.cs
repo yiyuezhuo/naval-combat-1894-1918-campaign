@@ -74,13 +74,17 @@ public sealed class NavalReplayPlayer : IDisposable
     int side = -1;
     int applied = -1;
     bool closed;
-    string SideId => side < 0 ? null : sides[side].objectId;
+    internal string SideId => side < 0 ? null : sides[side].objectId;
 
     public NavalReplay Tape { get; }
     public BattleSession Display { get; }
+    public NavalReplayLog Log { get; }
     public double Seconds { get; private set; }
     public bool Playing { get; set; }
     public SimulationSpeed Rate { get; set; } = SimulationSpeed.Fast;
+    public SimulationSpeed PlaybackRate => Reviewing ? SimulationSpeed.Realtime : Rate;
+    double? reviewEnd;
+    public bool Reviewing => reviewEnd.HasValue;
     public int Viewpoint => side;
     public (int Rounds, int Hits, int Launches) Activity { get; private set; }
 
@@ -99,6 +103,7 @@ public sealed class NavalReplayPlayer : IDisposable
             foreach (var c in model.contactHistory)
                 if (c.side != null && tracks.TryGetValue(c.target, out var track)) track.AddContact(c);
             events = new NavalReplayEvents(model, tracks);
+            Log = new NavalReplayLog(this, events, tracks);
             torpedoes = model.launchedTorpedos.ToArray();
             endpoints = torpedoes.Select(t => t.position.Clone()).ToArray();
             Seek(0);
@@ -117,10 +122,11 @@ public sealed class NavalReplayPlayer : IDisposable
         if (index < -1 || index >= sides.Length) throw new ArgumentOutOfRangeException(nameof(index));
         side = index;
         applied = -1;
+        Log.Select(Log.Filter);
         Seek(Seconds);
     }
 
-    ContactChange Mode(DateTime time)
+    internal ContactChange Mode(DateTime time)
     {
         for (int i = modes.Length - 1; i >= 0; i--)
             if (modes[i].time <= time) return modes[i];
@@ -147,14 +153,29 @@ public sealed class NavalReplayPlayer : IDisposable
 
     public void Seek(double seconds)
     {
+        reviewEnd = null;
+        Apply(seconds);
+    }
+
+    public void Review(ReplayLogEntry entry)
+    {
+        double at = (entry.Time - Tape.Start).TotalSeconds;
+        reviewEnd = Math.Min(Tape.Duration, at + 2);
+        Apply(Math.Max(0, at - 5));
+        Playing = Seconds < reviewEnd.Value;
+    }
+
+    void Apply(double seconds)
+    {
         if (closed) throw new ObjectDisposedException(nameof(NavalReplayPlayer));
         if (double.IsNaN(seconds)) throw new ArgumentOutOfRangeException(nameof(seconds));
         Seconds = Math.Clamp(seconds, 0, Tape.Duration);
         var time = Tape.Start.AddTicks((long)(Seconds * TimeSpan.TicksPerSecond));
         Display.GameState.scenarioState.dateTime = time;
         var mode = Mode(time);
-        bool refresh = applied != (int)Seconds || Display.Speed != Rate;
-        if (refresh) Display.ReplayView(SideId, mode?.visible == true, Rate);
+        bool refresh = applied != (int)Seconds || Display.Speed != PlaybackRate;
+        if (refresh) Display.ReplayView(SideId, mode?.visible == true, PlaybackRate);
+        Log.Seek(time);
         foreach (var track in tracks.Values)
         {
             var window = default(NavalReplayTrack.Window);
@@ -186,13 +207,18 @@ public sealed class NavalReplayPlayer : IDisposable
     {
         if (!Playing || closed) return;
         int before = (int)Seconds;
-        Seek(Seconds + Math.Max(0, wallSeconds) * (int)Rate);
+        Apply(Math.Min(reviewEnd ?? Tape.Duration, Seconds + Math.Max(0, wallSeconds) * (int)PlaybackRate));
         for (int n = before + 1; n <= (int)Seconds; ++n)
         {
             if (events.Find(n) is not { } batch) continue;
             var time = Tape.Start.AddSeconds(n);
             var mode = Mode(time);
             Display.PresentReplay(batch, id => Visible(id, time, mode));
+        }
+        if (Seconds >= reviewEnd)
+        {
+            Playing = false;
+            reviewEnd = null;
         }
     }
 

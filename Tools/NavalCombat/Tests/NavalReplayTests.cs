@@ -18,6 +18,107 @@ public sealed class NavalReplayTests
     }
 
     [Fact]
+    public void LogMergesImpactsWithoutDoubleCountingAndReviewStopsAfterEvent()
+    {
+        var s = ScenarioFixture.LoadSession();
+        s.StartObserverBattle();
+        var game = s.GameState;
+        var start = game.scenarioState.beginDateTime;
+        game.scenarioState.dateTime = start.AddSeconds(30);
+        var from = s.RootGroups.First().Walk<ShipLog>().First(x => x.IsOnMap());
+        var to = s.RootGroups.Last().Walk<ShipLog>().First(x => x.IsOnMap());
+        var at = start.AddSeconds(10);
+        foreach (var dp in new[] { 542, 606 })
+        {
+            string id = "torpedo-" + dp;
+            game.launchedTorpedos.Add(new LaunchedTorpedo {
+                objectId = id, shooterId = from.objectId, hitTargetObjectId = to.objectId,
+                endgameType = LaunchedTorpedoEndgameType.Hit, inflictDamagePoint = dp, endTime = at
+            });
+            to.logs.Add(new ShipLogTorpedoHitLog { time = at, torpedoObjectId = id, damagePoint = dp });
+        }
+        to.loss = new ShipLoss { time = at.AddSeconds(1), kind = SinkingKind.Structural };
+        to.mapState = MapState.Destroyed;
+        using var p = new NavalReplayPlayer(Reload(s), Source());
+        var log = p.Log;
+        p.Seek(9.99);
+        Assert.Equal(0, log.MajorCount);
+        p.Seek(11);
+        Assert.Equal(2, log.MajorCount);
+        Assert.Equal(SinkingKind.Structural, log.Major(0).Loss);
+        var hit = log.Major(1);
+        Assert.Equal(2, hit.Count);
+        Assert.Equal(1148, hit.Hits.Sum(x => x.Damage));
+        Assert.Equal(from.objectId, hit.Shooter.objectId);
+        log.Select(ReplayLogFilter.Major, hit.Shooter);
+        Assert.Equal(1, log.Count);
+        log.Select(ReplayLogFilter.Events, hit.Target);
+        Assert.Equal(2, log.Count);
+        p.Rate = SimulationSpeed.Accelerated;
+        p.Review(hit);
+        Assert.Equal(5, p.Seconds);
+        Assert.Equal(0, log.Count);
+        Assert.Equal(SimulationSpeed.Realtime, p.PlaybackRate);
+        p.Advance(5);
+        Assert.Equal(1, log.Count);
+        p.Advance(30);
+        Assert.Equal(12, p.Seconds);
+        Assert.False(p.Playing);
+        Assert.Equal(SimulationSpeed.Accelerated, p.PlaybackRate);
+        p.Review(hit);
+        p.Seek(0);
+        Assert.False(p.Reviewing);
+        Assert.Throws<ArgumentOutOfRangeException>(() => log[0]);
+    }
+
+    [Fact]
+    public void LogUsesVisibilityAtImpactEvenAfterContactsChange()
+    {
+        var s = ScenarioFixture.LoadSession();
+        s.StartObserverBattle();
+        var g = s.GameState;
+        var start = g.scenarioState.beginDateTime;
+        g.scenarioState.dateTime = start.AddSeconds(30);
+        var fleet = s.RootGroups.First();
+        var own = fleet.Walk<ShipLog>().First(x => x.IsOnMap());
+        var enemy = s.RootGroups.Last().Walk<ShipLog>().First(x => x.IsOnMap());
+        g.contactHistory.Clear();
+        g.contactHistory.Add(new() { time = start, visible = true });
+        g.contactHistory.Add(new() { time = start.AddSeconds(10), visible = true,
+            side = fleet.objectId, target = enemy.objectId, fix = new TimeLoc { time = start.AddSeconds(10) } });
+        g.contactHistory.Add(new() { time = start.AddSeconds(20), side = fleet.objectId, target = enemy.objectId });
+        own.logs.Add(new ShipLogStringLog { time = start, description = "Unverified third-party information" });
+        foreach (var sec in new[] { 5, 15, 25 })
+        {
+            own.logs.Add(new ShipLogBatteryHitLog { time = start.AddSeconds(sec), shooterId = enemy.objectId, damagePoint = 5 });
+            enemy.logs.Add(new ShipLogRapidFiringGunHitLog { time = start.AddSeconds(sec), shooterId = own.objectId, damagePoint = 20 });
+        }
+        enemy.explosion = new() { time = start.AddSeconds(26), kind = Catastrophe.Magazine };
+        using var p = new NavalReplayPlayer(Reload(s), Source());
+        p.Seek(30);
+        var log = p.Log;
+        Assert.Equal(7, log.Count);
+        var contact = log[0].Target;
+        p.SetViewpoint(0);
+        Assert.Equal(4, log.Count);
+        Assert.Equal(0, log.MajorCount);
+        Assert.Null(log[0].Shooter);
+        Assert.Equal(5, Assert.Single(log[0].Hits).Damage);
+        log.Select(ReplayLogFilter.Events, contact);
+        Assert.Equal(2, log.Count);
+        Assert.Empty(log[0].Hits);
+        Assert.Same(contact, log[1].Shooter);
+        p.Seek(12);
+        Assert.Equal(0, log.Count);
+        log.Select(ReplayLogFilter.Reports);
+        Assert.Equal(0, log.Count);
+        p.SetViewpoint(-1);
+        Assert.True(log.Count > 0);
+        log.Select(ReplayLogFilter.Events);
+        Assert.Equal(2, log.Count);
+    }
+
+    [Fact]
     public void FinalStateAloneReplaysBothSeatsWithoutAdvancingTheOriginal()
     {
         var s = ScenarioFixture.LoadSession();
@@ -80,6 +181,8 @@ public sealed class NavalReplayTests
             p.Advance(2);
             Assert.False(p.Playing);
             Assert.Equal(shots, played);
+            p.Log.Select(ReplayLogFilter.Gunnery);
+            Assert.Equal(shots, Enumerable.Range(0, p.Log.Count).Sum(i => p.Log[i].Count));
             Assert.Equal(launches, fired);
             Assert.Equal(original.position.LatDeg, ship.position.LatDeg);
             foreach (var pair in live.shipLogs.Zip(model.shipLogs))

@@ -95,7 +95,7 @@
 .ship-label.friendly { color: var(--ui-link); }
 .replay-screen .masthead, .replay-screen #status { display: none; }
 #replayPanel { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
-#replayMap { flex-grow: 1; overflow: hidden; }
+#replayMap { flex-grow: 1; flex-basis: 0; overflow: hidden; }
 .replay-bar { background-color: var(--ui-bg); padding: 4px 10px; }
 #replayControls { padding-bottom: 9px; }
 #replayBadge { color: var(--ui-link); -unity-font-style: bold; padding: 0 10px 0 4px; }
@@ -106,7 +106,49 @@
 #replayEvents { color: var(--ui-link); margin: 0 12px; font-size: 13px; }
 #replayRate { width: 90px; }
 #replayPlay { min-width: 82px; }
-#replaySlider { flex-grow: 1; min-width: 80px; height: 26px; margin: 0 12px; }
+#replayTimeline { flex-grow: 1; min-width: 80px; margin: 0 12px; }
+#replaySlider { height: 22px; margin: 0; }
+#replayMarkers { height: 12px; margin: 0 6px; }
+Button.replay-marker {
+    position: absolute; top: 0; width: 12px; min-height: 12px; height: 12px; padding: 0; margin: 0;
+    background-color: var(--ui-warning); border-width: 2px 4px; border-color: var(--ui-bg); border-radius: 5px;
+}
+Button.replay-marker.cluster { border-width: 1px 2px; }
+Button.replay-marker:hover { background-color: var(--ui-text); }
+.ship-label.replay-highlight { background-color: var(--ui-bg); color: var(--ui-warning); -unity-font-style: bold; }
+#replayFeed { position: absolute; left: 12px; bottom: 10px; align-items: flex-start; }
+#replayFeed Button { background-color: var(--ui-overlay); color: var(--ui-warning); font-size: 13px; }
+#replayLog {
+    width: 378px; max-width: 46%; flex-shrink: 0; background-color: var(--ui-surface);
+    border-left-width: 1px; border-left-color: var(--ui-border);
+}
+.replay-log-bar { flex-direction: row; align-items: center; padding: 5px 8px; flex-shrink: 0; }
+.replay-log-bar Button { font-size: 13px; padding: 4px 9px; }
+#replayLogFilter { width: 166px; margin: 0; }
+#replayLogScope, #replayLogOnly, #replayLatest { flex-grow: 1; flex-basis: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#replayLogClose { font-size: 18px; min-width: 32px; }
+#replayLogList { flex-grow: 1; flex-basis: 0; min-height: 0; overflow: hidden; }
+#replayLogEmpty { color: var(--ui-secondary); padding: 12px; white-space: normal; }
+Button.replay-entry {
+    height: 54px; padding: 4px 12px; margin: 0; border-radius: 0; border-width: 0 0 1px 3px;
+    border-color: var(--ui-border); border-left-color: transparent; align-items: stretch;
+    justify-content: center; background-color: var(--ui-surface); flex-shrink: 0;
+}
+Button.replay-entry:hover { background-color: var(--ui-hover); }
+Button.replay-entry.inspected { background-color: var(--ui-hover); border-left-color: var(--ui-link); }
+Button.replay-entry Label, #replayDetailTitle {
+    font-size: 14px; -unity-text-align: middle-left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    margin: 0; padding: 0; height: 21px;
+}
+Button.replay-entry .replay-entry-heading { color: var(--ui-secondary); font-size: 13px; }
+Button.replay-entry .replay-pair { flex-direction: row; }
+Button.replay-entry Label.replay-arrow { margin: 0 6px; color: var(--ui-secondary); flex-shrink: 0; }
+Button.replay-entry .blue { color: var(--ui-link); }
+Button.replay-entry .red { color: var(--ui-danger); }
+Button.replay-entry Label.major { color: var(--ui-warning); -unity-font-style: bold; }
+#replayDetailTitle { -unity-font-style: bold; padding: 0 12px; margin: 10px 0 4px; flex-shrink: 0; color: var(--ui-link); }
+#replayDetailScroll { height: 66px; padding: 0 12px; }
+#replayDetailText { white-space: normal; color: var(--ui-secondary); font-size: 13px; margin: 0; }
 .replay-file { -unity-text-align: middle-left; white-space: normal; flex-shrink: 0; padding: 8px; }
 .wreck-pin { position: absolute; left: 0; top: 0; width: 24px; height: 24px; padding: 1px; border-radius: 12px; background-color: var(--ui-caption); --unity-image-tint-color: #ef958d; }
 .wreck-pin.friendly { --unity-image-tint-color: #87c9ed; }
